@@ -1,6 +1,6 @@
 {
   "_note": "所有数值已按《杀戮尖塔》官方实测值校准；见 01_资料搜集/00_杀戮尖塔_官方Wiki核定数据.md",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "combat": {
     "energy_start": 3,
     "energy_growth": 1,

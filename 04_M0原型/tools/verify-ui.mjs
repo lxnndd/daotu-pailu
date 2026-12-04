@@ -19,7 +19,7 @@ const ROOT = path.resolve(HERE, '..'); // 04_M0原型
 const PROJECT = path.resolve(ROOT, '..'); // 卡牌对战游戏
 const DEFAULT_OUT = path.join(PROJECT, '_diag_icons', 'shots');
 
-const VALID_SCENES = ['map', 'map-mobile', 'hand', 'hand-mobile', 'shop', 'minions', 'reward', 'reward-mobile', 'event', 'event-mobile'];
+const VALID_SCENES = ['map', 'map-mobile', 'deck', 'deck-mobile', 'hand', 'hand-mobile', 'shop', 'minions', 'reward', 'reward-mobile', 'event', 'event-mobile'];
 
 function parseArgs(argv) {
   const out = {
@@ -349,6 +349,95 @@ async function runScene(cdp, scene, opts) {
     assert(info.relicCount >= 6, `${scene}: 遗物图标数不足 (${info.relicCount})`);
     assert(info.reachCount > 0, `${scene}: 无可达地图节点`);
     assert(info.edgeCount > 0, `${scene}: 地图连线未渲染`);
+  } else if (scene === 'deck' || scene === 'deck-mobile') {
+    const info = await cdp.evalJs(`(async () => {
+      document.getElementById('mapPanel')?.classList.remove('on');
+      deckShowUpgrade = false;
+      const costDownId = [...data.cards.values()].find((c) => c.upgrade && typeof c.cost === 'number' && typeof c.upgrade.cost === 'number' && c.upgrade.cost < c.cost)?.id;
+      const curseId = [...data.cards.values()].find((c) => c.type === 'curse')?.id;
+      const firstStrike = G.run.deck[0];
+      if (costDownId) G.run.deck.push(costDownId);
+      if (curseId) G.run.deck.push(curseId);
+      G.run.upgraded = firstStrike ? [firstStrike] : [];
+      G.run.relics = ['basic_sword_manual', 'basic_talisman_pouch', 'basic_alchemy_cauldron', 'basic_body_mirror', 'basic_demon_seal', 'relic_sword_manual_plus', 'relic_talisman_pouch_plus', 'relic_alchemy_cauldron_plus', 'relic_body_mirror_plus', 'relic_demon_seal_plus'];
+      renderRelics();
+      showDeck();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const box = document.getElementById('ovBox');
+      const txt = box ? box.textContent : '';
+      const upCard = document.querySelector('#deckBody .card.up');
+      const upShadow = upCard ? getComputedStyle(upCard).boxShadow : '';
+      const upBorder = upCard ? getComputedStyle(upCard).borderColor : '';
+      const cntTexts = [...document.querySelectorAll('#deckBody .deckCount')].map((e) => e.textContent.trim());
+      const starterIds = G.run.relics;
+      const missingRelicIcons = starterIds.filter((id) => !(data.relicIcons && typeof data.relicIcons[id] === 'string' && data.relicIcons[id].startsWith('data:image/webp')));
+      const barImgs = [...document.querySelectorAll('#relicBar .relicChip img.ri')];
+      const brokenRelicImgs = barImgs.filter((i) => !i.complete || i.naturalWidth === 0).length;
+      return {
+        deckMode: !!box && box.classList.contains('deckMode'),
+        hasIrrelevantText: /生命\\s*\\d+\\/\\d+|金币\\s*\\d+/.test(txt),
+        hasTitleCountDup: (txt.match(/卡组/g) || []).length > 1,
+        hasUpCard: !!upCard,
+        hasGreenHalo: /118,\\s*214,\\s*150|108,\\s*218,\\s*148|96,\\s*214,\\s*136|90,\\s*190,\\s*120/.test(upShadow + ' ' + upBorder),
+        cntTexts,
+        missingRelicIcons,
+        barImgCount: barImgs.length,
+        brokenRelicImgs,
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      };
+    })()`);
+    assert(info.deckMode, `${scene}: #ovBox 未挂 deckMode`);
+    assert(!info.hasIrrelevantText, `${scene}: 仍存在生命/金币等无关信息`);
+    assert(!info.hasTitleCountDup, `${scene}: 存在重复「卡组」标题`);
+    assert(info.hasUpCard, `${scene}: 未渲染已升级卡`);
+    assert(!info.hasGreenHalo, `${scene}: 升级卡仍残留绿色光环/绿框`);
+    assert(!info.cntTexts.includes('×1') && info.cntTexts.some((t) => /^×[2-9]\d*$/.test(t)), `${scene}: 数量角标规则异常 ${JSON.stringify(info.cntTexts)}`);
+    assert(info.missingRelicIcons.length === 0, `${scene}: 缺少初始遗物原画图标 ${JSON.stringify(info.missingRelicIcons)}`);
+    assert(info.barImgCount === 10 && info.brokenRelicImgs === 0, `${scene}: 顶栏遗物原画异常 bar=${info.barImgCount} broken=${info.brokenRelicImgs}`);
+    assert(info.scrollW <= info.innerW + 1, `${scene}: 横向溢出 ${info.scrollW} > ${info.innerW}`);
+
+    let shotPath = '';
+    if (opts.shots) {
+      shotPath = path.join(opts.outDir, `${scene}.png`);
+      await cdp.shot(shotPath);
+    }
+
+    const upRes = await cdp.evalJs(`(async () => {
+      document.getElementById('ovUpToggle')?.click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const upVals = document.querySelectorAll('#deckBody .upVal').length;
+      const prevTags = document.querySelectorAll('#deckBody .deckTag.isPrev').length;
+      const faded = document.querySelectorAll('#deckBody .deckCardWrap.noUpgrade').length;
+      return {
+        toggleOn: !!document.getElementById('ovUpToggle')?.classList.contains('on'),
+        upVals,
+        prevTags,
+        faded,
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      };
+    })()`);
+    assert(upRes.toggleOn && upRes.upVals >= 3 && upRes.prevTags >= 4 && upRes.faded >= 1, `${scene}: 切换查看升级后渲染异常 ${JSON.stringify(upRes)}`);
+    assert(upRes.scrollW <= upRes.innerW + 1, `${scene}: 升级预览横向溢出`);
+    if (opts.shots) {
+      await cdp.shot(path.join(opts.outDir, `${scene}-upgrade.png`));
+    }
+
+    const cmpRes = await cdp.evalJs(`(async () => {
+      document.querySelector('#deckBody .deckCardWrap.canCmp[data-up="0"]')?.click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const pop = document.getElementById('deckCmpPop');
+      const cards = pop ? pop.querySelectorAll('.card').length : 0;
+      const upVals = pop ? pop.querySelectorAll('.upVal').length : 0;
+      return { hasPop: !!pop, cards, upVals, scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth };
+    })()`);
+    assert(cmpRes.hasPop && cmpRes.cards === 2 && cmpRes.upVals >= 1, `${scene}: 双卡对比弹层异常 ${JSON.stringify(cmpRes)}`);
+    assert(cmpRes.scrollW <= cmpRes.innerW + 1, `${scene}: 对比弹层横向溢出`);
+    if (opts.shots) {
+      await cdp.shot(path.join(opts.outDir, `${scene}-compare.png`));
+    }
+    return shotPath;
   } else if (scene === 'hand' || scene === 'hand-mobile') {
     const info = await cdp.evalJs(`(async () => {
       document.getElementById('mapPanel')?.classList.remove('on');

@@ -190,10 +190,8 @@
   .rTag.r-common{border-color:#5b6b8a;color:#9fb0cc}
   .rTag.r-uncommon{border-color:#4f9ad0;color:#8fc4e8}
   .rTag.r-rare{border-color:#d9a441;color:#f2c46a}
-  /* 已升级 / 已选中的样式必须排在稀有度之后 —— 三者都是 border-color，靠顺序决定优先级：
-     稀有度是底、升级绿与选中金压在上面（稀有度仍由卡面文字标注）。 */
-  .card.up{border-color:rgba(118,214,150,.85);box-shadow:0 0 0 1px rgba(118,214,150,.35),0 0 16px rgba(90,190,120,.22)}
-  .card.up .cn{text-shadow:0 0 9px rgba(134,224,164,.75)}
+  /* 已升级 / 已选中的样式：取消外圈绿光，升级靠翡翠卡名 + 发光加号 + 数值变绿区分 */
+  .card.up .cn{color:#7ef2a6;text-shadow:0 1px 3px rgba(0,0,0,.96),0 0 8px rgba(74,218,128,.32)}
   .card.sel{border-color:var(--accent)!important;box-shadow:0 0 0 2px rgba(224,169,74,.3)}
   /* 「抽 N 弃 M」待选状态：整手牌变成可点选的弃牌目标 */
   .card.pickable{border-color:#e0a94a;box-shadow:0 0 0 2px rgba(224,169,74,.45),0 0 18px rgba(224,169,74,.35);cursor:pointer;animation:pickPulse 1.15s ease-in-out infinite}
@@ -920,8 +918,8 @@
     border:1px solid rgba(255,255,255,.24);white-space:nowrap;z-index:2;align-self:center}
   .card .cd{position:static;flex:1;margin:7px 0 0;font-size:12px;line-height:1.42;
     color:#dfe5f2;text-align:center;overflow:hidden}
-  .card.up{border-color:var(--tc);box-shadow:inset 0 0 0 2px rgba(118,214,150,.45),0 8px 22px rgba(0,0,0,.45)}
-  .card.up .cn{text-shadow:0 0 9px rgba(134,224,164,.75)}
+  .card.up{box-shadow:inset 0 1px 0 rgba(255,236,184,.22),inset 0 0 0 1px rgba(235,196,108,.22),0 8px 22px rgba(0,0,0,.48)}
+  .card.up .cn{color:#7ef2a6;text-shadow:0 1px 3px rgba(0,0,0,.96),0 0 8px rgba(74,218,128,.32)}
   .card.pickable{border-color:#e0a94a}
   /* ── 随从牌：炉石版式 ── */
   .card.t-minion{padding:0}
@@ -1076,14 +1074,24 @@
   #player.pveFight{padding-bottom:18px}
   #board .enemy .eName{padding:0 52px 2px}
 
-  /* ── v138 遗物图标 ── */
-  .relicChip.hasIcon{padding:2px 4px;gap:0}
-  .relicChip .ri{width:26px;height:26px;display:block;image-rendering:auto}
+  /* ── v138 / v1.0.1 遗物图标宝匣槽位 ── */
+  .relicChip.hasIcon{
+    padding:3px;gap:0;border-radius:9px;
+    background:radial-gradient(circle at 50% 26%,rgba(58,66,88,.76),rgba(16,19,28,.94));
+    border:1px solid rgba(224,185,96,.36);
+    box-shadow:inset 0 1px 0 rgba(255,236,184,.16),0 2px 6px rgba(0,0,0,.48);
+    transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+  }
+  .relicChip.hasIcon:hover{
+    transform:translateY(-1px);
+    border-color:rgba(244,202,108,.82);
+    box-shadow:inset 0 1px 0 rgba(255,244,210,.28),0 4px 10px rgba(0,0,0,.58),0 0 10px rgba(224,185,96,.22);
+  }
+  .relicChip .ri{width:26px;height:26px;display:block;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.65))}
   .relicChip .rname{font-size:12.5px}
-  .relicCmpCard .rn .ri{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
+  .relicCmpCard .rn .ri{width:24px;height:24px;vertical-align:-6px;margin-right:6px;object-fit:contain}
 
   .relicChip .remoji{font-size:20px;line-height:1;display:block}
-  .relicChip .ri{filter:brightness(1.08) saturate(1.05)}
 
   .relicCmpCard .rn .remoji{font-size:19px;margin-right:6px;vertical-align:-2px}
 
@@ -1095,11 +1103,11 @@
   .relicPick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 18px;
     background:#1b2030;border:1px solid var(--line2);border-radius:14px;cursor:pointer;min-width:112px}
   .relicPick:hover{border-color:var(--accent);background:#222840}
-  .relicPick .ri,.relicPick .remoji{width:56px;height:56px;font-size:40px;line-height:1;
-    display:flex;align-items:center;justify-content:center}
+  .relicPick .ri,.relicPick .remoji{width:64px;height:64px;font-size:40px;line-height:1;
+    display:flex;align-items:center;justify-content:center;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.65))}
   .relicPick .rpName{font-size:12.5px;color:var(--fg2)}
   .relicBig .rbIcon{margin:10px 0 4px}
-  .relicBig .rbIcon .ri{width:56px;height:56px}
+  .relicBig .rbIcon .ri{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.68))}
   .relicBig .rbIcon .remoji{font-size:44px}
 
   /* ══════════ v141 标题画面 / 开始界面 ══════════ */
@@ -1260,12 +1268,12 @@
   .packCards{display:flex;gap:8px}
   .packCol .card{width:132px}
   .packCol .card .cd{font-size:10.5px}
-  /* v155 卡组面板：卡面样式 + 数量角标 */
+  /* v1.0.1 卡组面板：卡面样式 + 多张时数量角标 */
   .deckGrid.deckGridCard{gap:12px;align-items:flex-start}
-  .deckCardWrap{display:flex;flex-direction:column;align-items:center;gap:6px}
-  .deckCount{position:absolute;right:6px;bottom:6px;font:700 12px/1 var(--font-body,#e6e9f2);color:#0b0e15;
-    background:var(--accent);border-radius:9px;padding:3px 7px;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:2}
-  .deckUpNote{max-width:168px;font-size:10.5px;line-height:1.35;color:var(--fg3);text-align:center}
+  .deckCardWrap{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
+  .deckCount{position:absolute;right:6px;bottom:6px;font:800 11.5px/1 var(--font-body,#e6e9f2);color:#1a1206;
+    background:linear-gradient(180deg,#f2cb72,#bc872e);border:1px solid rgba(255,244,210,.7);
+    border-radius:8px;padding:3px 7px;box-shadow:0 2px 8px rgba(0,0,0,.5);z-index:8}
   .relicChip{position:relative}
   .relicChip .relicN{position:absolute;right:-3px;bottom:-3px;font-style:normal;font-size:10px;line-height:1;padding:2px 4px;border-radius:7px;background:var(--accent);color:#231a06;font-weight:700}
   #top #btnLog,#top #btnRestart{border:1px solid var(--line2);border-radius:8px;background:var(--panel2);padding:6px 12px;color:var(--fg2);font-size:13px;cursor:pointer}
@@ -1746,7 +1754,22 @@
   .card:not(.t-minion).r-rare{--frameIn:rgba(230,184,76,.48);--frameGlow:rgba(230,184,76,.32);border-color:#d8a944}
   .card:not(.t-minion).r-special{--frameIn:rgba(182,126,232,.42);--frameGlow:rgba(182,126,232,.26)}
   .card:not(.t-minion).up{
-    box-shadow:inset 0 1px 0 rgba(210,255,228,.32),inset 0 0 0 2px rgba(108,218,148,.68),inset 0 0 0 3.5px rgba(108,218,148,.24),0 10px 24px rgba(0,0,0,.55),0 0 16px rgba(96,214,136,.32);
+    box-shadow:inset 0 1px 0 rgba(255,232,174,.26),inset 0 0 0 1px rgba(235,196,108,.24),0 10px 24px rgba(0,0,0,.55);
+  }
+  .card:not(.t-minion).up .cn{
+    color:#7ef2a6;
+    border-top-color:rgba(130,228,164,.48);
+    border-bottom-color:rgba(232,192,102,.38);
+  }
+  .card:not(.t-minion).up::after{filter:brightness(1.18)}
+  .card .upPlus{font-style:normal;color:#a8ffd0;font-weight:900;margin-left:2px;text-shadow:0 0 7px rgba(96,236,152,.7)}
+  .card .cd .upVal,#tapPreview .upVal{color:#7ef2a6;font-weight:800;text-shadow:0 0 6px rgba(74,218,128,.28)}
+  .mstats .upStat{color:#7ef2a6!important;text-shadow:0 0 6px rgba(74,218,128,.35)}
+  .upDeltaTag{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    margin-top:4px;padding:1px 7px;border-radius:999px;
+    font-size:10px;font-weight:700;line-height:1.35;color:#8cf2b0;
+    background:rgba(30,78,52,.52);border:1px solid rgba(114,224,154,.42);
   }
   .card:not(.t-minion).sel{
     border-color:var(--accent)!important;
@@ -2101,9 +2124,10 @@
     padding:1px 6px;border-radius:999px;background:rgba(240,196,106,.22);color:#ffe6a8;font-size:11.5px;font-weight:800;
   }
   #mapTopBar #mapActions .mBtn.mBack{border-color:rgba(230,180,90,.65);color:#f5d896}
-  #mapRelicBar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:2px 6px}
+  #mapRelicBar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:2px 6px}
   #mapRelicBar:empty,#mapHint:empty{display:none}
-  #mapRelicBar .relicChip{width:28px;height:28px}
+  #mapRelicBar .relicChip{width:34px;height:34px;padding:3px}
+  #mapRelicBar .relicChip .ri{width:26px;height:26px}
 
   @media (max-width: 820px){
     #mapPanel{padding:6px 8px 0}
@@ -2124,8 +2148,9 @@
     .mPotions{height:25px;padding:2px 4px;gap:3px}
     .mPotSlot{width:19px;height:19px;font-size:11px}
     .mPotSlot img{width:17px;height:17px}
-    #mapRelicBar{justify-content:flex-start;padding:0 2px;gap:4px}
-    #mapRelicBar .relicChip{width:24px;height:24px}
+    #mapRelicBar{justify-content:flex-start;padding:0 2px;gap:5px}
+    #mapRelicBar .relicChip{width:28px;height:28px;padding:2px}
+    #mapRelicBar .relicChip .ri{width:22px;height:22px}
   }
 
   /* ══════════ v216 战后奖励面板重做 ══════════ */
@@ -2325,6 +2350,116 @@
     .evOptHead b{font-size:13.5px}
     .evOptRes{font-size:12px}
   }
+
+  /* ══════════ v1.0.1 卡组界面与升级预览重做 ══════════ */
+  #ovBox.deckMode{
+    position:relative;max-width:min(1380px,96vw);width:min(1380px,96vw);
+    padding:0 22px 22px;border-radius:16px;
+    background:
+      radial-gradient(110% 34% at 50% 0%,rgba(232,188,88,.12),rgba(0,0,0,0) 64%),
+      linear-gradient(180deg,#1b2030 0%,#10141f 100%);
+    border:1.5px solid rgba(224,185,96,.42);
+    box-shadow:0 22px 58px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,244,210,.15);
+  }
+  .deckHead{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin:0 -22px 16px;padding:14px 22px 12px;
+    background:linear-gradient(180deg,rgba(26,31,46,.98),rgba(19,23,35,.96));
+    border-bottom:1px solid rgba(224,185,96,.24);
+    backdrop-filter:blur(6px);
+  }
+  .deckHeadL{display:flex;align-items:baseline;gap:10px;min-width:0}
+  #ovBox.deckMode .deckTitle{margin:0;font-size:21px;font-weight:800;letter-spacing:.08em;color:#f3cf7c}
+  .deckTotal{
+    padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;
+    color:#e9d6a6;background:rgba(224,185,96,.14);border:1px solid rgba(224,185,96,.38);white-space:nowrap;
+  }
+  .deckHeadR{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .upSwitch{
+    height:34px;padding:0 13px 0 9px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;color:#cfd6e6;
+    background:rgba(16,20,32,.9);border:1px solid rgba(132,148,184,.42);
+    transition:border-color .16s,background .16s,color .16s,box-shadow .16s;
+  }
+  .upSwitch:hover{border-color:rgba(228,186,92,.72);color:#f3e6c8}
+  .upSwitch .upTrack{
+    position:relative;width:34px;height:18px;border-radius:999px;
+    background:#2a3246;border:1px solid rgba(160,174,204,.35);transition:background .16s,border-color .16s;
+  }
+  .upSwitch .upThumb{
+    position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;
+    background:#b9c3d8;transition:transform .16s ease,background .16s ease;
+  }
+  .upSwitch.on{
+    color:#9ff7be;border-color:rgba(110,224,152,.78);
+    background:linear-gradient(180deg,rgba(24,62,42,.92),rgba(14,40,27,.95));
+    box-shadow:0 0 14px rgba(82,216,136,.22);
+  }
+  .upSwitch.on .upTrack{background:rgba(76,206,126,.45);border-color:rgba(130,238,168,.75)}
+  .upSwitch.on .upThumb{transform:translateX(16px);background:#b9ffd0}
+  .deckCloseBtn{
+    height:34px;padding:0 15px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700;
+    background:linear-gradient(180deg,rgba(78,60,26,.92),rgba(44,34,15,.95));
+    border:1px solid rgba(228,186,92,.72);color:#ffe7aa;transition:border-color .14s,filter .14s;
+  }
+  .deckCloseBtn:hover{border-color:#ffd97c;filter:brightness(1.1)}
+  #deckBody{min-height:140px}
+  #ovBox.deckMode .deckGrid.deckGridCard{gap:14px 12px;align-items:flex-start}
+  .deckCardWrap.canCmp .card{cursor:pointer;transition:transform .14s ease,box-shadow .14s ease}
+  .deckCardWrap.canCmp .card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.62),0 0 14px rgba(235,196,108,.28)}
+  .deckCardWrap.noUpgrade{opacity:.42;filter:saturate(.5)}
+  .deckTag{
+    padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.03em;line-height:1.25;
+  }
+  .deckTag.isPrev{color:#9cf7bc;background:rgba(28,74,48,.75);border:1px solid rgba(114,224,154,.55)}
+  .deckTag.isDone{color:#f2d288;background:rgba(68,52,20,.75);border:1px solid rgba(224,185,96,.48)}
+
+  /* 点击单卡弹出的升级前后并排对比弹层 */
+  .deckCmpBackdrop{
+    position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;padding:16px;
+    background:rgba(5,7,12,.76);backdrop-filter:blur(4px);
+  }
+  .deckCmpPanel{
+    width:min(600px,94vw);padding:18px 20px 16px;border-radius:16px;
+    background:linear-gradient(180deg,#1e2436 0%,#121622 100%);
+    border:1.5px solid rgba(228,186,92,.58);
+    box-shadow:0 22px 60px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,244,210,.18);
+    text-align:center;
+  }
+  .deckCmpRow{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:6px 0 12px}
+  .deckCmpCol{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .deckCmpLab{
+    padding:2px 11px;border-radius:999px;font-size:11.5px;font-weight:700;
+    background:rgba(28,34,50,.85);border:1px solid rgba(128,144,180,.4);color:#b7c2da;
+  }
+  .deckCmpLab.after{background:rgba(28,74,48,.78);border-color:rgba(114,224,154,.65);color:#9ef7be}
+  .deckCmpMid{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px}
+  .deckCmpArrow{font-size:26px;font-weight:800;color:#e8be66;line-height:1;text-shadow:0 0 12px rgba(232,190,102,.42)}
+  .deckCmpTags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}
+
+  @media (max-width: 820px){
+    #ovBox.deckMode{width:96vw;padding:0 10px 14px;border-radius:12px}
+    .deckHead{margin:0 -10px 10px;padding:10px 12px;gap:8px}
+    #ovBox.deckMode .deckTitle{font-size:17.5px}
+    .deckTotal{font-size:11.5px;padding:1px 8px}
+    .deckHeadR{gap:6px}
+    .upSwitch{height:30px;padding:0 10px 0 7px;font-size:12px;gap:6px}
+    .upSwitch .upTrack{width:28px;height:16px}
+    .upSwitch .upThumb{width:10px;height:10px}
+    .upSwitch.on .upThumb{transform:translateX(12px)}
+    .deckCloseBtn{height:30px;padding:0 11px;font-size:12px}
+    #ovBox.deckMode .deckGrid.deckGridCard{
+      display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:10px 8px;
+    }
+    #ovBox.deckMode .deckCardWrap .card{zoom:.84}
+    .deckCmpPanel{padding:14px 10px 12px}
+    .deckCmpRow{gap:10px;flex-wrap:nowrap}
+    .deckCmpCol .card{zoom:.78}
+    .deckCmpMid{min-width:24px}
+    .deckCmpArrow{font-size:20px}
+  }
 </style>
 </head>
 <body>
@@ -2416,6 +2551,7 @@ const data = loadGameData();
 const tracker = newTracker();
 const T = (k) => data.i18n[k] ?? k;
 const cardName = (id, up) => T('card.' + id + '.name') + (up ? '+' : '');
+const cardNameHtml = (id, up) => escapeHtml(T('card.' + id + '.name')) + (up ? '<i class="upPlus">+</i>' : '');
 /** 稀有度：卡面配色 + 文字标签，两者都要 —— 配色让人一眼扫到，文字让人第一次就懂 */
 const RARITY_ZH = { basic: '基础', common: '普通', uncommon: '罕见', rare: '稀有' };
 const rarityOf = (id) => data.cards.get(id)?.rarity || 'common';
@@ -2463,26 +2599,83 @@ function costBadgeClass(shownCost, def, upgraded) {
   if (shownCost === 'X' || shownCost === -1) return ' cost-x';
   if (shownCost === '–' || shownCost == null || (def && def.unplayable)) return ' cost-none';
   if (def && typeof shownCost === 'number') {
-    const base = (upgraded && def.upgrade && typeof def.upgrade.cost === 'number')
-      ? def.upgrade.cost
-      : (typeof def.cost === 'number' ? def.cost : null);
-    if (base !== null) {
-      if (shownCost < base) return ' cost-down';
-      if (shownCost > base) return ' cost-up';
-    }
+    const origBase = typeof def.cost === 'number' ? def.cost : null;
+    const upBase = (upgraded && def.upgrade && typeof def.upgrade.cost === 'number') ? def.upgrade.cost : origBase;
+    if (upBase !== null && shownCost > upBase) return ' cost-up';
+    if (origBase !== null && shownCost < origBase) return ' cost-down';
   }
   return '';
 }
 // v200：卡面只写「特效名 + 层数」，特效名统一上色，玩家默认知道含义（不再把整句解释塞进卡面）
 const DESC_KEYWORDS = ['挑衅', '金身', '复活', '连击', '死歌', '战吼', '超限', '吸血', '突袭', '过载', '多重', '狂风'];
 const escapeHtml = (x) => x.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-const descHtml = (id, up) => {
-  const text = cardDesc(id, up);
-  if (!text) return '';
-  let out = escapeHtml(text);
+const highlightDescKeywords = (escaped) => {
+  let out = escaped;
   for (const kw of DESC_KEYWORDS) out = out.split(kw).join(`<span class="kw">${kw}</span>`);
   return out;
 };
+const descHtml = (id, up) => {
+  const text = cardDesc(id, up);
+  if (!text) return '';
+  return highlightDescKeywords(escapeHtml(text));
+};
+function descHtmlUpDiff(id) {
+  const baseText = cardDesc(id, false) || '';
+  const upText = cardDesc(id, true) || '';
+  if (!upText) return '';
+  if (!baseText || baseText === upText) return descHtml(id, true);
+  const re = /(\d+|[A-Za-z]+|[\u4e00-\u9fa5]|[^\dA-Za-z\u4e00-\u9fa5])/g;
+  const a = baseText.match(re) || [];
+  const b = upText.match(re) || [];
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      dp[i][j] = a[i] === b[j] ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const matched = new Array(n).fill(false);
+  let i = 0, j = 0;
+  while (i < m && j < n) {
+    if (a[i] === b[j]) { matched[j] = true; i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+    else j++;
+  }
+  let html = '', buf = '', bufDiff = false;
+  const flush = () => {
+    if (!buf) return;
+    const esc = highlightDescKeywords(escapeHtml(buf));
+    html += (bufDiff && /[\dA-Za-z\u4e00-\u9fa5]/.test(buf)) ? `<span class="upVal">${esc}</span>` : esc;
+    buf = '';
+  };
+  for (let k = 0; k < n; k++) {
+    const isDiff = !matched[k];
+    if (k > 0 && isDiff !== bufDiff) flush();
+    bufDiff = isDiff;
+    buf += b[k];
+  }
+  flush();
+  return html;
+}
+function upgradeDeltaTags(id) {
+  const def = data.cards.get(id);
+  if (!def || !def.upgrade) return [];
+  const up = def.upgrade;
+  const tags = [];
+  const c0 = cardDisplayCost(def, false), c1 = cardDisplayCost(def, true);
+  if (String(c0) !== String(c1)) tags.push(`费用 ${c0}→${c1}`);
+  if (def.type === 'minion') {
+    if (up.atk != null && up.atk !== def.atk) tags.push(`攻击 ${def.atk}→${up.atk}`);
+    if (up.hp != null && up.hp !== def.hp) tags.push(`生命 ${def.hp}→${up.hp}`);
+  }
+  const d0 = cardDesc(id, false) || '', d1 = cardDesc(id, true) || '';
+  const kw0 = new Set(def.keywords || []), kw1 = new Set(up.keywords || def.keywords || []);
+  if ((def.exhaust && up.exhaust === false) || (/消耗/.test(d0) && !/消耗/.test(d1))) tags.push('移除消耗');
+  if ((def.ethereal && up.ethereal === false) || (/虚无/.test(d0) && !/虚无/.test(d1))) tags.push('移除虚无');
+  if ((!kw0.has('innate') && kw1.has('innate')) || (!/固有/.test(d0) && /固有/.test(d1))) tags.push('新增固有');
+  if ((!kw0.has('retain') && kw1.has('retain')) || (!/保留/.test(d0) && /保留/.test(d1))) tags.push('新增保留');
+  return tags;
+}
 function collectCardNumOps(effects, out) {
   out = out || { dmgs: [], blks: [] };
   for (const e of effects || []) {
@@ -2605,9 +2798,11 @@ const minionStats = (id, up) => {
   if (!def || def.type !== 'minion') return '';
   const atk = (up && def.upgrade && def.upgrade.atk != null) ? def.upgrade.atk : def.atk;
   const hp = (up && def.upgrade && def.upgrade.hp != null) ? def.upgrade.hp : def.hp;
+  const atkUp = !!(up && def.upgrade && def.upgrade.atk != null && def.upgrade.atk !== def.atk);
+  const hpUp = !!(up && def.upgrade && def.upgrade.hp != null && def.upgrade.hp !== def.hp);
   const iconData = data.minionIcons && data.minionIcons[id];
   const fig = iconData ? `<img class="mfigImg" src="${iconData}" alt="">` : (MINION_FIG[id] || '🐾');
-  return `<div class="mfig"><div class="mfigRing"></div><div class="mfigPort">${fig}</div><i class="mGem" aria-hidden="true"></i></div><div class="mstats"><span class="matk">${atk}</span><span class="mhp">${hp}</span></div>`;
+  return `<div class="mfig"><div class="mfigRing"></div><div class="mfigPort">${fig}</div><i class="mGem" aria-hidden="true"></i></div><div class="mstats"><span class="matk${atkUp ? ' upStat' : ''}">${atk}</span><span class="mhp${hpUp ? ' upStat' : ''}">${hp}</span></div>`;
 };
 const statusName = (id) => T('status.' + id + '.name');
 const statusDesc = (id) => T('status.' + id + '.desc');
@@ -3499,7 +3694,7 @@ function renderHand() {
       : (playable ? '' : 'no');
     return `<div class="card ${cls}${rarityClass(c.defId)}${c.upgraded ? ' up' : ''} ${G.sel && G.sel.uid === c.uid ? 'sel' : ''}" data-i="${i}">
       <div class="cost${costBadgeClass(cost, def, c.upgraded)}">${cost === -1 ? 'X' : cost}</div>
-      <div class="cn">${cardName(c.defId, c.upgraded)}</div>
+      <div class="cn">${cardNameHtml(c.defId, c.upgraded)}</div>
       <div class="ct">${typeZh}</div>
       <div class="cd">${liveDescHtml(c, onlyFoe)}</div>
       ${enchantBadgeOf(c)}${innateBadgeOf(c)}
@@ -3640,9 +3835,9 @@ function maybeShowCardChoose() {
     const cost = cardDisplayCost(def, up);
     return `<div class="card${rarityClass(id)}${up ? ' up' : ''}" data-i="${i}" style="cursor:pointer">
       <div class="cost${costBadgeClass(cost, def, up)}">${cost}</div>
-      <div class="cn">${cardName(id, up)}</div>
+      <div class="cn">${cardNameHtml(id, up)}</div>
       <div class="ct">${TYPE_ZH[def.type] || def.type}</div>
-      <div class="cd">${descHtml(id, up)}</div>${enchantBadgeOf(id)}${innateBadgeOf(up ? { defId: id, upgraded: true } : id)}${minionStats(id, up)}</div>`;
+      <div class="cd">${up ? descHtmlUpDiff(id) : descHtml(id, false)}</div>${enchantBadgeOf(id)}${innateBadgeOf(up ? { defId: id, upgraded: true } : id)}${minionStats(id, up)}</div>`;
   }).join('');
   showOverlay(`<h2>选择一张牌</h2>
     <p>从 ${pool.length} 张候选中选 1 张加入手牌${up ? '（已升级）' : ''}${st.pendingCardChoose.free ? '（本场免费）' : ''}。</p>
@@ -4594,9 +4789,9 @@ function showReward() {
     const cost = cardDisplayCost(def, up);
     return `<div class="card${rarityClass(id)}${up ? ' up' : ''}" data-i="${i}" style="cursor:pointer">
       <div class="cost${costBadgeClass(cost, def, up)}">${cost}</div>
-      <div class="cn">${cardName(id, up)}</div>
+      <div class="cn">${cardNameHtml(id, up)}</div>
       <div class="ct">${TYPE_ZH[def.type] || def.type}</div>
-      <div class="cd">${descHtml(id, up)}</div>${enchantBadgeOf(id)}${innateBadgeOf(up ? { defId: id, upgraded: true } : id)}${minionStats(id, up)}</div>`;
+      <div class="cd">${up ? descHtmlUpDiff(id) : descHtml(id, false)}</div>${enchantBadgeOf(id)}${innateBadgeOf(up ? { defId: id, upgraded: true } : id)}${minionStats(id, up)}</div>`;
   }).join('');
   const relicChoices = run.relicChoices ?? [];
   const tags = [];
@@ -4769,10 +4964,14 @@ function showRest() {
   const leave = document.getElementById('ovLeave');
   const upPrev = document.getElementById('ovUpPreview');
   if (upPrev) upPrev.onclick = () => {
-    const prev = deckShowUpgrade;
-    deckShowUpgrade = true;
-    showOverlay('<h2>升级预览</h2><p style="color:var(--fg3)">卡组中每张牌升级后的效果（绿色为变化）。</p>' + deckListHtml() + '<div style="margin-top:16px"><button class="primary" id="ovClosePreview">返回休息</button></div>');
-    document.getElementById('ovClosePreview').onclick = () => { deckShowUpgrade = prev; showRest(); };
+    showOverlay(`<div class="deckHead">
+        <div class="deckHeadL"><h2 class="deckTitle">升级预览</h2><span class="deckTotal">${run.deck.length} 张</span></div>
+        <div class="deckHeadR"><button class="deckCloseBtn" id="ovClosePreview">返回休息</button></div>
+      </div>
+      <div id="deckBody">${deckListHtml(true)}</div>`);
+    document.getElementById('ovBox').classList.add('wide', 'deckMode');
+    bindDeckCardCompare();
+    document.getElementById('ovClosePreview').onclick = () => showRest();
   };
   if (leave) leave.onclick = () => {
     recStep('rest_leave', { hpPct: Math.round((run.hp / run.maxHp) * 100) });
@@ -4809,37 +5008,19 @@ function showRest() {
   };
 }
 
-/** 休息点升级完成后的确认面板：明确告诉玩家升了哪张、数值变成什么 */
+/** 休息点升级完成后的确认面板：直接展示升级前 ➜ 升级后双卡对比 */
 function showUpgraded(id, onDone) {
   SFX.play('upgrade');
-  const def = data.cards.get(id);
-  // 升级后的实际费用（有些牌升级只降费，如催化剂 3→2）
-  const cost = cardDisplayCost(def, true);
-  const typeZh = TYPE_ZH[def.type] || def.type;
+  const tags = upgradeDeltaTags(id);
+  const tagHtml = tags.length ? `<div class="deckCmpTags">${tags.map((t) => `<span class="upDeltaTag">${escapeHtml(t)}</span>`).join('')}</div>` : '';
   showOverlay(`<h2>参悟有成</h2>
-    <div class="choiceRow" style="justify-content:center">
-      <div class="card${rarityClass(id)} up">
-        <div class="cost${costBadgeClass(cost, def, true)}">${cost}</div>
-        <div class="cn">${cardName(id, true)}</div>
-        <div class="ct">${typeZh}</div>
-        <div class="cd">${descHtml(id, true)}</div>
-        ${minionStats(id, true)}
-      </div>
+    <div class="deckCmpRow">
+      <div class="deckCmpCol"><span class="deckCmpLab">升级前</span>${renderPreviewCardHtml(id, false)}</div>
+      <div class="deckCmpMid"><span class="deckCmpArrow">➜</span></div>
+      <div class="deckCmpCol"><span class="deckCmpLab after">升级后</span>${renderPreviewCardHtml(id, true)}</div>
     </div>
-    <div class="upDiffBox" id="ovUpDiff" style="display:none"></div>
-    <div style="margin-top:14px">
-      <button id="ovUpToggle">查看升级效果</button>
-      <button class="primary" id="ovUpDone">继续</button>
-    </div>`);
-  const diffBox = document.getElementById('ovUpDiff');
-  const diffText = upgradeDiffOf(id);
-  diffBox.innerHTML = `<div class="upDiffTitle">升级效果对比</div><div class="upDiffBody">${diffText || '（无变化）'}</div>`;
-  const toggle = document.getElementById('ovUpToggle');
-  toggle.onclick = () => {
-    const open = diffBox.style.display !== 'none';
-    diffBox.style.display = open ? 'none' : 'block';
-    toggle.textContent = open ? '查看升级效果' : '收起升级效果';
-  };
+    ${tagHtml}
+    <div style="margin-top:10px"><button class="primary" id="ovUpDone">继续</button></div>`);
   const done = onDone || afterNode;
   document.getElementById('ovUpDone').onclick = () => {
     if (G.run.pendingChoice && (G.run.pendingChoice.count ?? 0) > 0) showRemovalPick(done);
@@ -4875,9 +5056,9 @@ function showRemovalPick(onDone) {
     return `<div class="pickWrap${ok ? '' : ' no'}" data-id="${d.id}" data-up="${up ? 1 : 0}">
       <div class="card${rarityClass(d.id)}${up ? ' up' : ''}">
         <div class="cost${costBadgeClass(cost, def, up)}">${cost}</div>
-        <div class="cn">${cardName(d.id, up)}</div>
+        <div class="cn">${cardNameHtml(d.id, up)}</div>
         <div class="ct">${typeZh}</div>
-        <div class="cd">${descHtml(d.id, up)}</div>
+        <div class="cd">${up ? descHtmlUpDiff(d.id) : descHtml(d.id, false)}</div>
         ${minionStats(d.id, up)}
       </div>
       ${d.n > 1 ? `<div class="pickCount">×${d.n}</div>` : ''}
@@ -5472,34 +5653,81 @@ function upgradeDiffOf(id) {
   return costLine + descLine;
 }
 
-function deckListHtml() {
+function renderPreviewCardHtml(id, up, opts = {}) {
+  const def = data.cards.get(id);
+  if (!def) return '';
+  const showUp = !!(up && def.upgrade);
+  const cost = cardDisplayCost(def, showUp);
+  const cdBody = showUp ? descHtmlUpDiff(id) : descHtml(id, false);
+  const deltaTags = opts.deltaTags ? upgradeDeltaTags(id) : [];
+  const deltaHtml = deltaTags.length ? `<div class="upDeltaTag">${escapeHtml(deltaTags.join(' · '))}</div>` : '';
+  return `<div class="card${rarityClass(id)}${showUp ? ' up' : ''}"${opts.attr || ' style="cursor:default"'}>
+    <div class="cost${costBadgeClass(cost, def, showUp)}">${cost}</div>
+    <div class="cn">${cardNameHtml(id, showUp)}</div>
+    <div class="ct">${TYPE_ZH[def.type] || def.type}</div>
+    <div class="cd">${cdBody}${deltaHtml}</div>
+    ${enchantBadgeOf(id)}${innateBadgeOf(showUp ? { defId: id, upgraded: true } : id)}
+    ${minionStats(id, showUp)}${opts.cardTail || ''}
+  </div>`;
+}
+
+function deckListHtml(forceUpgrade) {
   const run = G.run;
+  const previewUp = forceUpgrade !== undefined ? !!forceUpgrade : !!deckShowUpgrade;
   const costOf = (id) => { const c = data.cards.get(id)?.cost; return typeof c === 'number' ? c : 99; };
   const list = deckSummary(data, run).slice().sort((a, b) => costOf(a.id) - costOf(b.id) || a.zh.localeCompare(b.zh));
-  // 玩家要求：卡组里的牌也用卡面样式展示（与图鉴/手牌一致），右下角标数量
   const cards = list.map((d) => {
     const def = data.cards.get(d.id);
-    const up = d.upgraded;
-    const cost = cardDisplayCost(def, up);
-    const upDesc = deckShowUpgrade
-      ? `<div class="deckUpNote">${up
-        ? '升级前：' + cardDisplayCost(def, false) + ' 费 · ' + cardDesc(d.id, false)
-        : '升级后：' + upgradeDiffOf(d.id)}</div>`
+    const canUp = !!(def && def.upgrade);
+    const isUpNow = d.upgraded;
+    const showUp = isUpNow || (previewUp && canUp);
+    const countBadge = d.n > 1 ? `<span class="deckCount">×${d.n}</span>` : '';
+    const statusTag = previewUp && canUp
+      ? `<span class="deckTag ${isUpNow ? 'isDone' : 'isPrev'}">${isUpNow ? '已升级' : '升级预览'}</span>`
       : '';
-    return `<div class="deckCardWrap">
-      <div class="card${rarityClass(d.id)}${up ? ' up' : ''}" style="cursor:default">
-        <div class="cost${costBadgeClass(cost, def, up)}">${cost}</div>
-        <div class="cn">${cardName(d.id, up)}</div>
-        <div class="ct">${TYPE_ZH[def?.type] || def?.type || ''}</div>
-        <div class="cd">${descHtml(d.id, up)}</div>
-        ${minionStats(d.id, up)}
-        <span class="deckCount">×${d.n}</span>
-      </div>
-      ${upDesc}
-    </div>`;
+    const wrapCls = 'deckCardWrap' + (canUp ? ' canCmp' : (previewUp ? ' noUpgrade' : ''));
+    const dataAttr = canUp ? ` data-cid="${d.id}" data-up="${isUpNow ? '1' : '0'}"` : '';
+    const cardHtml = renderPreviewCardHtml(d.id, showUp, {
+      attr: canUp ? '' : ' style="cursor:default"',
+      deltaTags: previewUp && !isUpNow && canUp,
+      cardTail: countBadge,
+    });
+    return `<div class="${wrapCls}"${dataAttr}>${cardHtml}${statusTag}</div>`;
   }).join('');
-  return `<div class="zoneTitle" style="text-align:center">卡组（${run.deck.length} 张）</div>`
-    + `<div class="deckGrid deckGridCard">${cards}</div>`;
+  return `<div class="deckGrid deckGridCard">${cards}</div>`;
+}
+
+function closeDeckCompare() {
+  document.getElementById('deckCmpPop')?.remove();
+}
+
+function openDeckCompare(id, alreadyUp) {
+  const def = data.cards.get(id);
+  if (!def || !def.upgrade) return;
+  closeDeckCompare();
+  const tags = upgradeDeltaTags(id);
+  const tagHtml = tags.length ? `<div class="deckCmpTags">${tags.map((t) => `<span class="upDeltaTag">${escapeHtml(t)}</span>`).join('')}</div>` : '';
+  const pop = document.createElement('div');
+  pop.id = 'deckCmpPop';
+  pop.className = 'deckCmpBackdrop';
+  pop.innerHTML = `<div class="deckCmpPanel" role="dialog" aria-label="升级效果对比">
+      <div class="deckCmpRow">
+        <div class="deckCmpCol"><span class="deckCmpLab">升级前${alreadyUp ? '（原卡）' : '（当前）'}</span>${renderPreviewCardHtml(id, false)}</div>
+        <div class="deckCmpMid"><span class="deckCmpArrow">➜</span></div>
+        <div class="deckCmpCol"><span class="deckCmpLab after">升级后${alreadyUp ? '（当前）' : ''}</span>${renderPreviewCardHtml(id, true)}</div>
+      </div>
+      ${tagHtml}
+      <button class="deckCloseBtn" id="deckCmpClose">返回卡组</button>
+    </div>`;
+  document.body.appendChild(pop);
+  pop.onclick = (e) => { if (e.target === pop) closeDeckCompare(); };
+  document.getElementById('deckCmpClose').onclick = closeDeckCompare;
+}
+
+function bindDeckCardCompare() {
+  document.querySelectorAll('#deckBody .deckCardWrap.canCmp').forEach((el) => {
+    el.onclick = () => openDeckCompare(el.dataset.cid, el.dataset.up === '1');
+  });
 }
 
 function traceText() {
@@ -5760,19 +5988,35 @@ function startTestBattle() {
 function showDeck() {
   const run = G.run;
   if (!run) return;
-  // 玩家 m06381：「卡组就只放卡，遗物还是在上面浮动鼠标看就行」——
-  // 遗物列表从面板里撤掉，改由顶栏那条常驻遗物条悬停查看，面板只留卡组本身。
-  showOverlay(`<h2>卡组</h2>
-    <p>生命 ${run.hp}/${run.maxHp} · 金币 ${run.gold} · 卡组 ${run.deck.length} 张</p>
-    <div style="margin:8px 0"><button id="ovUpToggle">${deckShowUpgrade ? '隐藏升级效果' : '显示升级效果'}</button></div>
-    ${deckListHtml()}
-    <div style="margin-top:16px"><button class="primary" id="ovClose">关闭</button></div>`);
-  document.getElementById('ovBox').classList.add('wide');
-  document.getElementById('ovUpToggle').onclick = () => {
+  showOverlay(`<div class="deckHead">
+      <div class="deckHeadL">
+        <h2 class="deckTitle">卡组</h2>
+        <span class="deckTotal">${run.deck.length} 张</span>
+      </div>
+      <div class="deckHeadR">
+        <button type="button" class="upSwitch${deckShowUpgrade ? ' on' : ''}" id="ovUpToggle" role="switch" aria-checked="${deckShowUpgrade ? 'true' : 'false'}">
+          <span class="upTrack"><i class="upThumb"></i></span>
+          <span class="upLbl">查看升级</span>
+        </button>
+        <button class="deckCloseBtn" id="ovClose">关闭</button>
+      </div>
+    </div>
+    <div id="deckBody">${deckListHtml()}</div>`);
+  document.getElementById('ovBox').classList.add('wide', 'deckMode');
+  bindDeckCardCompare();
+  const upBtn = document.getElementById('ovUpToggle');
+  upBtn.onclick = () => {
     deckShowUpgrade = !deckShowUpgrade;
-    showDeck();   // 原地重绘，滚动位置会回到顶部，可接受
+    upBtn.classList.toggle('on', deckShowUpgrade);
+    upBtn.setAttribute('aria-checked', deckShowUpgrade ? 'true' : 'false');
+    const body = document.getElementById('deckBody');
+    if (body) {
+      body.innerHTML = deckListHtml();
+      bindDeckCardCompare();
+    }
   };
   document.getElementById('ovClose').onclick = () => {
+    closeDeckCompare();
     hideOverlay();
     // 关闭后回到当前 phase 的界面（战斗则什么都不做）
     if (G.run.phase !== 'battle') step();
@@ -5789,9 +6033,9 @@ function pileListHtml(pile) {
     const cost = cc < 0 ? 'X' : cc;
     return `<div class="deckCardWrap"><div class="card${rarityClass(c.defId)}${c.upgraded ? ' up' : ''}" style="cursor:default">
       <div class="cost${costBadgeClass(cost, def, c.upgraded)}">${cost}</div>
-      <div class="cn">${cardName(c.defId, c.upgraded)}</div>
+      <div class="cn">${cardNameHtml(c.defId, c.upgraded)}</div>
       <div class="ct">${TYPE_ZH[def?.type] || def?.type || ''}</div>
-      <div class="cd">${descHtml(c.defId, c.upgraded)}</div>
+      <div class="cd">${c.upgraded ? descHtmlUpDiff(c.defId) : descHtml(c.defId, false)}</div>
       ${minionStats(c.defId, c.upgraded)}
     </div></div>`;
   }).join('');
@@ -5814,16 +6058,18 @@ function showPile(kind) {
 
 // ─────────── 覆盖层与工具 ───────────
 function showOverlay(html, titleMode) {
+  closeDeckCompare();
   const _ob = document.getElementById('ovBox');
   _ob.innerHTML = html;
-  _ob.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode');
+  _ob.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode');
   const ov = document.getElementById('ov');
   ov.classList.add('on');
   ov.classList.toggle('titleMode', !!titleMode);
 }
 function hideOverlay() {
+  closeDeckCompare();
   document.getElementById('ov').classList.remove('on');
-  document.getElementById('ovBox')?.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode');
+  document.getElementById('ovBox')?.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode');
 }
 
 /**
@@ -5993,14 +6239,7 @@ function cmpCardHtml(id) {
   const def = data.cards.get(id);
   if (!def) return '';
   const up = !!(CMP.up && def.upgrade);
-  const cost = cardDisplayCost(def, up);
-  return `<div class="card${rarityClass(id)}${up ? ' up' : ''}" style="cursor:default">
-      <div class="cost${costBadgeClass(cost, def, up)}">${cost}</div>
-      <div class="cn">${cardName(id, up)}</div>
-      <div class="ct">${TYPE_ZH[def.type] || def.type}</div>
-      <div class="cd">${descHtml(id, up)}</div>
-      ${minionStats(id, up)}
-    </div>`;
+  return renderPreviewCardHtml(id, up);
 }
 
 function cmpPotionHtml(id) {
@@ -6245,6 +6484,7 @@ document.addEventListener('keydown', (e) => {
   const ovOn = document.getElementById('ov')?.classList.contains('on');
   const mapOn = document.getElementById('mapPanel')?.classList.contains('on');
   if (e.code === 'Escape') {
+    if (document.getElementById('deckCmpPop')) { closeDeckCompare(); return; }
     if (ovOn) {
       const cb = document.getElementById('ovClose') || document.getElementById('cmpBack') || document.getElementById('ovErr');
       if (cb) cb.click();
@@ -6820,9 +7060,9 @@ function pvpCardHtml(c, i, myTurn, picking, choosing) {
   const cls = (playable ? '' : 'no') + rarityClass(c.defId) + (c.upgraded ? ' up' : '') + (PVP.picked === i ? ' sel' : '');
   return `<div class="card ${cls}" data-i="${i}">
     <div class="cost${costBadgeClass(cost, def, c.upgraded)}">${cost === -1 ? 'X' : cost}</div>
-    <div class="cn">${cardName(c.defId, c.upgraded)}</div>
+    <div class="cn">${cardNameHtml(c.defId, c.upgraded)}</div>
     <div class="ct">${TYPE_ZH[def.type] || def.type}</div>
-    <div class="cd">${descHtml(c.defId, c.upgraded)}</div>
+    <div class="cd">${c.upgraded ? descHtmlUpDiff(c.defId) : descHtml(c.defId, false)}</div>
     ${enchantBadgeOf(c)}${innateBadgeOf(c)}
     ${minionStats(c.defId, c.upgraded)}
   </div>`;
