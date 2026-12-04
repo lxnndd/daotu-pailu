@@ -1,0 +1,497 @@
+[
+  {
+    "id": "sword_breath",
+    "name_key": "card.sword_breath.name",
+    "desc_key": "card.sword_breath.desc",
+    "class": "sword",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      },
+      {
+        "op": "draw",
+        "count": 1
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "gain_energy",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "count": 2
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_breath.webp"
+  },
+  {
+    "id": "sword_practice",
+    "name_key": "card.sword_practice.name",
+    "desc_key": "card.sword_practice.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength_per_turn",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength_per_turn",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_practice.webp"
+  },
+  {
+    "id": "sword_bleed",
+    "name_key": "card.sword_bleed.name",
+    "desc_key": "card.sword_bleed.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 8,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "bleed",
+        "stacks": 3,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff",
+      "bleed"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 8,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "bleed",
+          "stacks": 5,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/sword_bleed.webp"
+  },
+  {
+    "id": "sword_insight",
+    "name_key": "card.sword_insight.name",
+    "desc_key": "card.sword_insight.desc",
+    "class": "sword",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 2,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 3,
+          "target": "self"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_insight.webp"
+  },
+  {
+    "id": "sword_kill",
+    "name_key": "card.sword_kill.name",
+    "desc_key": "card.sword_kill.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "draw_on_kill",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "draw_on_kill",
+          "stacks": 3,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_kill.webp"
+  },
+  {
+    "id": "sword_caltrop",
+    "name_key": "card.sword_caltrop.name",
+    "desc_key": "card.sword_caltrop.desc",
+    "class": "sword",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "bleed",
+        "stacks": 3,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "bleed"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "bleed",
+          "stacks": 5,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "art": "cards/sword_caltrop.webp"
+  },
+  {
+    "id": "sword_counter",
+    "name_key": "card.sword_counter.name",
+    "desc_key": "card.sword_counter.desc",
+    "class": "sword",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 8,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "thorns",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 10,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "thorns",
+          "stacks": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_counter.webp"
+  },
+  {
+    "id": "sword_valor",
+    "name_key": "card.sword_valor.name",
+    "desc_key": "card.sword_valor.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "rage_on_hurt",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "rage_on_hurt",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_valor.webp"
+  },
+  {
+    "id": "sword_ironarmor",
+    "name_key": "card.sword_ironarmor.name",
+    "desc_key": "card.sword_ironarmor.desc",
+    "class": "sword",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 14,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 18,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_ironarmor.webp"
+  },
+  {
+    "id": "sword_gale",
+    "name_key": "card.sword_gale.name",
+    "desc_key": "card.sword_gale.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 4,
+        "target": "target",
+        "times_from": "attacks_played_this_turn",
+        "times_bonus": 1,
+        "times_cap": 5
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "multi"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "target",
+          "times_from": "attacks_played_this_turn",
+          "times_bonus": 1,
+          "times_cap": 6
+        }
+      ]
+    },
+    "art": "cards/sword_gale.webp"
+  },
+  {
+    "id": "sword_double",
+    "name_key": "card.sword_double.name",
+    "desc_key": "card.sword_double.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 4,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 16,
+        "target": "target",
+        "times": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "multi"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 20,
+          "target": "target",
+          "times": 2
+        }
+      ]
+    },
+    "art": "cards/sword_double.webp"
+  },
+  {
+    "id": "sword_blood",
+    "name_key": "card.sword_blood.name",
+    "desc_key": "card.sword_blood.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 20,
+        "target": "target"
+      },
+      {
+        "op": "lose_hp",
+        "amount": 2,
+        "target": "self",
+        "ignore_block": true
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "drawback",
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 24,
+          "target": "target"
+        },
+        {
+          "op": "lose_hp",
+          "amount": 2,
+          "target": "self",
+          "ignore_block": true
+        }
+      ]
+    },
+    "art": "cards/sword_blood.webp"
+  },
+  {
+    "id": "sword_execute",
+    "name_key": "card.sword_execute.name",
+    "desc_key": "card.sword_execute.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "target_hp_below_pct",
+          "value": 75
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 15,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 10,
+            "target": "target"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "target_hp_below_pct",
+            "value": 75
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 19,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 12,
+              "target": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/sword_execute.webp"
+  }
+]

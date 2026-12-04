@@ -1,0 +1,312 @@
+[
+  {
+    "id": "body_immovable",
+    "name_key": "card.body_immovable.name",
+    "desc_key": "card.body_immovable.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "block_on_turn_start",
+        "stacks": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "block_on_turn_start",
+          "stacks": 7,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_immovable.webp"
+  },
+  {
+    "id": "body_thornking",
+    "name_key": "card.body_thornking.name",
+    "desc_key": "card.body_thornking.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "thorns_double",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "thorns"
+    ],
+    "upgrade": {
+      "cost": 3
+    },
+    "art": "cards/body_thornking.webp"
+  },
+  {
+    "id": "body_avalanche",
+    "name_key": "card.body_avalanche.name",
+    "desc_key": "card.body_avalanche.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 5,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_from_block",
+        "multiplier": 1,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_from_block",
+          "multiplier": 1.5,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/body_avalanche.webp"
+  },
+  {
+    "id": "body_diamond",
+    "name_key": "card.body_diamond.name",
+    "desc_key": "card.body_diamond.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 10,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "regen_per_turn",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense",
+      "heal"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 14,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "regen_per_turn",
+          "stacks": 3,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_diamond.webp"
+  },
+  {
+    "id": "body_undying",
+    "name_key": "card.body_undying.name",
+    "desc_key": "card.body_undying.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "revive_once",
+        "stacks": 50,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "comeback"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "revive_once",
+          "stacks": 60,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_undying.webp"
+  },
+  {
+    "id": "body_invincible",
+    "name_key": "card.body_invincible.name",
+    "desc_key": "card.body_invincible.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "turn_start_damage_block",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "thorns"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "turn_start_damage_block",
+          "stacks": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_invincible.webp"
+  },
+  {
+    "id": "body_unmoving",
+    "name_key": "card.body_unmoving.name",
+    "desc_key": "card.body_unmoving.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 7,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "barricade",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "cost": 6
+    },
+    "art": "cards/body_unmoving.webp"
+  },
+  {
+    "id": "body_titan",
+    "name_key": "card.body_titan.name",
+    "desc_key": "card.body_titan.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 5,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 2,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "block_on_turn_start",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 3,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "block_on_turn_start",
+          "stacks": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_titan.webp"
+  },
+  {
+    "id": "body_perfection",
+    "name_key": "card.body_perfection.name",
+    "desc_key": "card.body_perfection.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal_from_block"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "heal"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "heal_from_block"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_perfection.webp"
+  }
+]

@@ -1,0 +1,556 @@
+[
+  {
+    "id": "special_apotheosis",
+    "name_key": "card.special_apotheosis.name",
+    "desc_key": "card.special_apotheosis.desc",
+    "class": "special",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "upgrade_all_cards"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "innate"
+    ],
+    "tags": [
+      "scaling",
+      "exhaust",
+      "innate"
+    ],
+    "upgrade": {
+      "cost": 1
+    },
+    "art": "cards/special_apotheosis.webp"
+  },
+  {
+    "id": "special_apparition",
+    "name_key": "card.special_apparition.name",
+    "desc_key": "card.special_apparition.desc",
+    "class": "special",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "intangible",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "ethereal"
+    ],
+    "tags": [
+      "defense",
+      "exhaust",
+      "ethereal"
+    ],
+    "upgrade": {
+      "keywords": [
+        "exhaust"
+      ]
+    },
+    "art": "cards/special_apparition.webp"
+  },
+  {
+    "id": "special_chrysalis",
+    "name_key": "card.special_chrysalis.name",
+    "desc_key": "card.special_chrysalis.desc",
+    "class": "special",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "add_random_card",
+        "count": 3,
+        "type": "skill",
+        "rarity": "any",
+        "to": "draw_pile",
+        "free": true
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "random",
+      "engine",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "add_random_card",
+          "count": 5,
+          "type": "skill",
+          "rarity": "any",
+          "to": "draw_pile",
+          "free": true
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/special_chrysalis.webp"
+  },
+  {
+    "id": "special_metamorphosis",
+    "name_key": "card.special_metamorphosis.name",
+    "desc_key": "card.special_metamorphosis.desc",
+    "class": "special",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "add_random_card",
+        "count": 3,
+        "type": "attack",
+        "rarity": "any",
+        "to": "draw_pile",
+        "free": true
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "random",
+      "play",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "add_random_card",
+          "count": 5,
+          "type": "attack",
+          "rarity": "any",
+          "to": "draw_pile",
+          "free": true
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/special_metamorphosis.webp"
+  },
+  {
+    "id": "special_brightest_flame",
+    "name_key": "card.special_brightest_flame.name",
+    "desc_key": "card.special_brightest_flame.desc",
+    "class": "special",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      },
+      {
+        "op": "gain_energy",
+        "amount": 2
+      },
+      {
+        "op": "max_hp",
+        "amount": -1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "draw",
+      "energy",
+      "risk"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "draw",
+          "count": 3
+        },
+        {
+          "op": "gain_energy",
+          "amount": 3
+        },
+        {
+          "op": "max_hp",
+          "amount": -1
+        }
+      ]
+    },
+    "art": "cards/special_brightest_flame.webp"
+  },
+  {
+    "id": "special_whistle",
+    "name_key": "card.special_whistle.name",
+    "desc_key": "card.special_whistle.desc",
+    "class": "special",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 3,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 33,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "stun",
+        "stacks": 1,
+        "target": "target"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "debuff",
+      "finisher",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 44,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "stun",
+          "stacks": 1,
+          "target": "target"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/special_whistle.webp"
+  },
+  {
+    "id": "special_cold_light",
+    "name_key": "card.special_cold_light.name",
+    "desc_key": "card.special_cold_light.desc",
+    "class": "special",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "keywords": [
+      "retain",
+      "exhaust"
+    ],
+    "tags": [
+      "energy",
+      "retain",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "gain_energy",
+          "amount": 3
+        }
+      ]
+    },
+    "art": "cards/special_cold_light.webp"
+  },
+  {
+    "id": "special_neows_fury",
+    "name_key": "card.special_neows_fury.name",
+    "desc_key": "card.special_neows_fury.desc",
+    "class": "special",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 10,
+        "target": "target"
+      },
+      {
+        "op": "reclaim_discard",
+        "count": 2
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "draw",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 14,
+          "target": "target"
+        },
+        {
+          "op": "reclaim_discard",
+          "count": 3
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/special_neows_fury.webp"
+  },
+  {
+    "id": "special_relax",
+    "name_key": "card.special_relax.name",
+    "desc_key": "card.special_relax.desc",
+    "class": "special",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 15,
+        "target": "self"
+      },
+      {
+        "op": "next_turn_draw",
+        "count": 2
+      },
+      {
+        "op": "next_turn_energy",
+        "amount": 2
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "block",
+      "draw",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 17,
+          "target": "self"
+        },
+        {
+          "op": "next_turn_draw",
+          "count": 3
+        },
+        {
+          "op": "next_turn_energy",
+          "amount": 3
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/special_relax.webp"
+  },
+  {
+    "id": "special_wish",
+    "name_key": "card.special_wish.name",
+    "desc_key": "card.special_wish.desc",
+    "class": "special",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "search_draw_pile",
+        "card_type": "any"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "search",
+      "exhaust"
+    ],
+    "upgrade": {
+      "keywords": [
+        "exhaust",
+        "retain"
+      ]
+    },
+    "art": "cards/special_wish.webp"
+  },
+  {
+    "id": "special_squash",
+    "name_key": "card.special_squash.name",
+    "desc_key": "card.special_squash.desc",
+    "class": "special",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 10,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 2,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "attack",
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 12,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 3,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/special_squash.webp"
+  },
+  {
+    "id": "special_exterminate",
+    "name_key": "card.special_exterminate.name",
+    "desc_key": "card.special_exterminate.desc",
+    "class": "special",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 1,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 3,
+        "target": "all_enemies",
+        "times": 4
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "attack",
+      "aoe"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "all_enemies",
+          "times": 4
+        }
+      ]
+    },
+    "art": "cards/special_exterminate.webp"
+  },
+  {
+    "id": "special_enlightenment",
+    "name_key": "card.special_enlightenment.name",
+    "desc_key": "card.special_enlightenment.desc",
+    "class": "special",
+    "type": "skill",
+    "rarity": "special",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "hand_cost_set",
+        "cost": 1
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "skill",
+      "engine",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "hand_cost_set",
+          "cost": 1,
+          "this_combat": true
+        }
+      ]
+    },
+    "art": "cards/special_enlightenment.webp"
+  }
+]

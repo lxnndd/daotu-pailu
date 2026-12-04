@@ -1,0 +1,337 @@
+[
+  {
+    "id": "demon_descent",
+    "name_key": "card.demon_descent.name",
+    "desc_key": "card.demon_descent.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 5,
+        "target": "self"
+      },
+      {
+        "op": "max_hp",
+        "amount": -10
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "drawback"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 7,
+          "target": "self"
+        },
+        {
+          "op": "max_hp",
+          "amount": -10
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/demon_descent.webp"
+  },
+  {
+    "id": "demon_deathwish",
+    "name_key": "card.demon_deathwish.name",
+    "desc_key": "card.demon_deathwish.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "revive_with_strength",
+        "stacks": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "comeback"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "revive_with_strength",
+          "stacks": 8,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/demon_deathwish.webp"
+  },
+  {
+    "id": "demon_soulpact",
+    "name_key": "card.demon_soulpact.name",
+    "desc_key": "card.demon_soulpact.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 5,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "hurt_to_strength",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "drawback",
+      "scaling"
+    ],
+    "upgrade": {
+      "cost": 4
+    },
+    "art": "cards/demon_soulpact.webp"
+  },
+  {
+    "id": "demon_finalpact",
+    "name_key": "card.demon_finalpact.name",
+    "desc_key": "card.demon_finalpact.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 12,
+        "target": "self",
+        "ignore_block": true
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      },
+      {
+        "op": "draw",
+        "count": 4
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "energy",
+      "drawback",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "lose_hp",
+          "amount": 12,
+          "target": "self",
+          "ignore_block": true
+        },
+        {
+          "op": "gain_energy",
+          "amount": 4
+        },
+        {
+          "op": "draw",
+          "count": 5
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/demon_finalpact.webp"
+  },
+  {
+    "id": "demon_eternalnight",
+    "name_key": "card.demon_eternalnight.name",
+    "desc_key": "card.demon_eternalnight.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "debuff_all_turn_start",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "debuff_all_turn_start",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/demon_eternalnight.webp"
+  },
+  {
+    "id": "demon_bloodsea",
+    "name_key": "card.demon_bloodsea.name",
+    "desc_key": "card.demon_bloodsea.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount_from_hp_lost": 0.6,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from_hp_lost": 0.8,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/demon_bloodsea.webp"
+  },
+  {
+    "id": "demon_bloodshield",
+    "name_key": "card.demon_bloodshield.name",
+    "desc_key": "card.demon_bloodshield.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block_from_hp_lost",
+        "ratio": 0.5
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block_from_hp_lost",
+          "ratio": 0.7
+        }
+      ]
+    },
+    "art": "cards/demon_bloodshield.webp"
+  },
+  {
+    "id": "demon_darketernity",
+    "name_key": "card.demon_darketernity.name",
+    "desc_key": "card.demon_darketernity.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "max_hp_per_curse",
+        "amount": 5
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse_synergy",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "max_hp_per_curse",
+          "amount": 8
+        }
+      ]
+    },
+    "art": "cards/demon_darketernity.webp"
+  },
+  {
+    "id": "demon_curseburst",
+    "name_key": "card.demon_curseburst.name",
+    "desc_key": "card.demon_curseburst.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "all_enemies"
+      },
+      {
+        "op": "damage_per_curse",
+        "amount": 6,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse_synergy",
+      "aoe"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 7,
+          "target": "all_enemies"
+        },
+        {
+          "op": "damage_per_curse",
+          "amount": 8,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "art": "cards/demon_curseburst.webp"
+  }
+]

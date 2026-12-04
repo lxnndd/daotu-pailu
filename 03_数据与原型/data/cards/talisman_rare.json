@@ -1,0 +1,299 @@
+[
+  {
+    "id": "talisman_lifelink",
+    "name_key": "card.talisman_lifelink.name",
+    "desc_key": "card.talisman_lifelink.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "summon_lifesteal",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "cost": 1
+    },
+    "art": "cards/talisman_lifelink.webp"
+  },
+  {
+    "id": "talisman_eternal",
+    "name_key": "card.talisman_eternal.name",
+    "desc_key": "card.talisman_eternal.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "summon_limit_up",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "summon_limit_up",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_eternal.webp"
+  },
+  {
+    "id": "talisman_purify",
+    "name_key": "card.talisman_purify.name",
+    "desc_key": "card.talisman_purify.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal_summons",
+        "amount": 5
+      },
+      {
+        "op": "refresh_all_runes"
+      },
+      {
+        "op": "block",
+        "amount": 10,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "heal_summons",
+          "amount": 8
+        },
+        {
+          "op": "refresh_all_runes"
+        },
+        {
+          "op": "block",
+          "amount": 14,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/talisman_purify.webp"
+  },
+  {
+    "id": "talisman_immortal",
+    "name_key": "card.talisman_immortal.name",
+    "desc_key": "card.talisman_immortal.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "summon_revive",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "cost": 1
+    },
+    "art": "cards/talisman_immortal.webp"
+  },
+  {
+    "id": "talisman_ascend",
+    "name_key": "card.talisman_ascend.name",
+    "desc_key": "card.talisman_ascend.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "summon_strength_up",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "summon_strength_up",
+          "stacks": 3,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_ascend.webp"
+  },
+  {
+    "id": "talisman_myriad",
+    "name_key": "card.talisman_myriad.name",
+    "desc_key": "card.talisman_myriad.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "trigger_all_runes"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "trigger_all_runes"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/talisman_myriad.webp"
+  },
+  {
+    "id": "talisman_grand",
+    "name_key": "card.talisman_grand.name",
+    "desc_key": "card.talisman_grand.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "summon_random",
+        "count": 6,
+        "kind": "rune"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "summon_random",
+          "count": 6,
+          "kind": "rune"
+        },
+        {
+          "op": "draw",
+          "count": 2
+        }
+      ]
+    },
+    "art": "cards/talisman_grand.webp"
+  },
+  {
+    "id": "talisman_unity",
+    "name_key": "card.talisman_unity.name",
+    "desc_key": "card.talisman_unity.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "summon_kind_bonus",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "summon_kind_bonus",
+          "stacks": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_unity.webp"
+  },
+  {
+    "id": "talisman_overload",
+    "name_key": "card.talisman_overload.name",
+    "desc_key": "card.talisman_overload.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage_per_summon",
+        "amount": 14,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_per_summon",
+          "amount": 18,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "art": "cards/talisman_overload.webp"
+  }
+]

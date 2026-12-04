@@ -1,0 +1,241 @@
+[
+  {
+    "id": "summon_wally",
+    "name_key": "card.summon_wally.name",
+    "desc_key": "card.summon_wally.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech"
+    ],
+    "race": "mech",
+    "atk": 1,
+    "hp": 1,
+    "art": "cards/summon_wally.webp"
+  },
+  {
+    "id": "summon_eve",
+    "name_key": "card.summon_eve.name",
+    "desc_key": "card.summon_eve.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "summon",
+        "unit": "summon_wally",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech",
+      "reborn",
+      "battlecry"
+    ],
+    "race": "mech",
+    "atk": 2,
+    "hp": 6,
+    "art": "cards/summon_eve.webp"
+  },
+  {
+    "id": "summon_chaos_smith",
+    "name_key": "card.summon_chaos_smith.name",
+    "desc_key": "card.summon_chaos_smith.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech"
+    ],
+    "race": "mech",
+    "atk": 1,
+    "hp": 6,
+    "art": "cards/summon_chaos_smith.webp"
+  },
+  {
+    "id": "summon_mechanic",
+    "name_key": "card.summon_mechanic.name",
+    "desc_key": "card.summon_mechanic.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 5,
+    "target": "self",
+    "effects": [
+      {
+        "op": "cleanse",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech",
+      "battlecry"
+    ],
+    "race": "mech",
+    "atk": 1,
+    "hp": 8,
+    "art": "cards/summon_mechanic.webp"
+  },
+  {
+    "id": "summon_holy_water",
+    "name_key": "card.summon_holy_water.name",
+    "desc_key": "card.summon_holy_water.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 5,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech"
+    ],
+    "race": "mech",
+    "atk": 0,
+    "hp": 3,
+    "art": "cards/summon_holy_water.webp"
+  },
+  {
+    "id": "summon_alphago",
+    "name_key": "card.summon_alphago.name",
+    "desc_key": "card.summon_alphago.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 5,
+    "target": "self",
+    "effects": [
+      {
+        "op": "buff_all_summons",
+        "atk": 4,
+        "hp": 4,
+        "race": "mech",
+        "exclude_self": true
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech",
+      "battlecry"
+    ],
+    "race": "mech",
+    "atk": 4,
+    "hp": 4,
+    "art": "cards/summon_alphago.webp"
+  },
+  {
+    "id": "summon_mech_bunny",
+    "name_key": "card.summon_mech_bunny.name",
+    "desc_key": "card.summon_mech_bunny.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech"
+    ],
+    "race": "mech",
+    "atk": 1,
+    "hp": 1,
+    "art": "cards/summon_mech_bunny.webp"
+  },
+  {
+    "id": "summon_war_machine",
+    "name_key": "card.summon_war_machine.name",
+    "desc_key": "card.summon_war_machine.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech",
+      "overload"
+    ],
+    "race": "mech",
+    "overload": 4,
+    "atk": 1,
+    "hp": 1,
+    "art": "cards/summon_war_machine.webp"
+  },
+  {
+    "id": "summon_rusty_shield",
+    "name_key": "card.summon_rusty_shield.name",
+    "desc_key": "card.summon_rusty_shield.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 6,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech",
+      "taunt",
+      "divine_shield",
+      "deathrattle"
+    ],
+    "race": "mech",
+    "atk": 0,
+    "hp": 4,
+    "art": "cards/summon_rusty_shield.webp"
+  },
+  {
+    "id": "summon_mark999",
+    "name_key": "card.summon_mark999.name",
+    "desc_key": "card.summon_mark999.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 8,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 10,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "mech",
+      "divine_shield",
+      "multi",
+      "deathrattle",
+      "battlecry"
+    ],
+    "race": "mech",
+    "atk": 8,
+    "hp": 12,
+    "art": "cards/summon_mark999.webp"
+  }
+]

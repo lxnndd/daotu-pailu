@@ -1,0 +1,555 @@
+[
+  {
+    "id": "demon_blade",
+    "name_key": "card.demon_blade.name",
+    "desc_key": "card.demon_blade.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 14,
+        "target": "target"
+      },
+      {
+        "op": "lose_hp",
+        "amount": 3,
+        "target": "self",
+        "ignore_block": true
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "drawback"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 19,
+          "target": "target"
+        },
+        {
+          "op": "lose_hp",
+          "amount": 3,
+          "target": "self",
+          "ignore_block": true
+        }
+      ]
+    },
+    "art": "cards/demon_blade.webp"
+  },
+  {
+    "id": "demon_drain",
+    "name_key": "card.demon_drain.name",
+    "desc_key": "card.demon_drain.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 7,
+        "target": "target",
+        "lifesteal": true
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "heal"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 10,
+          "target": "target",
+          "lifesteal": true
+        }
+      ]
+    },
+    "art": "cards/demon_drain.webp"
+  },
+  {
+    "id": "demon_chain",
+    "name_key": "card.demon_chain.name",
+    "desc_key": "card.demon_chain.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 3,
+        "target": "all_enemies"
+      },
+      {
+        "op": "add_card",
+        "card_id": "curse_obsession",
+        "to": "deck",
+        "count": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks": 3,
+          "target": "all_enemies"
+        },
+        {
+          "op": "add_card",
+          "card_id": "curse_obsession",
+          "to": "deck",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/demon_chain.webp"
+  },
+  {
+    "id": "demon_insanity",
+    "name_key": "card.demon_insanity.name",
+    "desc_key": "card.demon_insanity.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 3,
+        "target": "self"
+      },
+      {
+        "op": "lose_hp",
+        "amount": 3,
+        "target": "self",
+        "ignore_block": true
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "drawback"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 5,
+          "target": "self"
+        },
+        {
+          "op": "lose_hp",
+          "amount": 3,
+          "target": "self",
+          "ignore_block": true
+        }
+      ]
+    },
+    "art": "cards/demon_insanity.webp"
+  },
+  {
+    "id": "demon_heal",
+    "name_key": "card.demon_heal.name",
+    "desc_key": "card.demon_heal.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "heal"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 7,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/demon_heal.webp"
+  },
+  {
+    "id": "demon_soulreap",
+    "name_key": "card.demon_soulreap.name",
+    "desc_key": "card.demon_soulreap.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 12,
+        "target": "target"
+      },
+      {
+        "op": "on_kill",
+        "effects": [
+          {
+            "op": "gain_energy",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 16,
+          "target": "target"
+        },
+        {
+          "op": "on_kill",
+          "effects": [
+            {
+              "op": "gain_energy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/demon_soulreap.webp"
+  },
+  {
+    "id": "demon_splash",
+    "name_key": "card.demon_splash.name",
+    "desc_key": "card.demon_splash.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "damage_on_self_damage",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "drawback"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "damage_on_self_damage",
+          "stacks": 5,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/demon_splash.webp"
+  },
+  {
+    "id": "demon_cursepower",
+    "name_key": "card.demon_cursepower.name",
+    "desc_key": "card.demon_cursepower.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength_per_curse",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength_per_curse",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/demon_cursepower.webp"
+  },
+  {
+    "id": "demon_bloodgod",
+    "name_key": "card.demon_bloodgod.name",
+    "desc_key": "card.demon_bloodgod.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "turn_start_self_damage_aoe",
+        "stacks": 9,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "drawback"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "turn_start_self_damage_aoe",
+          "stacks": 13,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/demon_bloodgod.webp"
+  },
+  {
+    "id": "demon_thirst",
+    "name_key": "card.demon_thirst.name",
+    "desc_key": "card.demon_thirst.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "self_hp_below_pct",
+          "value": 50
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 22,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 12,
+            "target": "target"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "self_hp_below_pct",
+            "value": 50
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 28,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 16,
+              "target": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/demon_thirst.webp"
+  },
+  {
+    "id": "demon_bloodrage",
+    "name_key": "card.demon_bloodrage.name",
+    "desc_key": "card.demon_bloodrage.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "self_damage_to_strength",
+        "amount": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "drawback",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "self_damage_to_strength",
+          "amount": 2
+        }
+      ]
+    },
+    "art": "cards/demon_bloodrage.webp"
+  },
+  {
+    "id": "demon_ritual",
+    "name_key": "card.demon_ritual.name",
+    "desc_key": "card.demon_ritual.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 3,
+        "target": "self"
+      },
+      {
+        "op": "block_per_curse",
+        "amount": 3
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 5,
+          "target": "self"
+        },
+        {
+          "op": "block_per_curse",
+          "amount": 5
+        }
+      ]
+    },
+    "art": "cards/demon_ritual.webp"
+  },
+  {
+    "id": "demon_erode",
+    "name_key": "card.demon_erode.name",
+    "desc_key": "card.demon_erode.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "has_status",
+          "status_id": "weak",
+          "min_stacks": 1,
+          "target": "target"
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 18,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 12,
+            "target": "target"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "has_status",
+            "status_id": "weak",
+            "min_stacks": 1,
+            "target": "target"
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 24,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 15,
+              "target": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/demon_erode.webp"
+  }
+]

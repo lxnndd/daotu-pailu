@@ -1,0 +1,646 @@
+{
+  "_note": "所有数值已按《杀戮尖塔》官方实测值校准；见 01_资料搜集/00_杀戮尖塔_官方Wiki核定数据.md",
+  "version": "v1.0.0",
+  "combat": {
+    "energy_start": 3,
+    "energy_growth": 1,
+    "energy_cap": 10,
+    "energy_per_turn": 3,
+    "draw_per_turn": 5,
+    "hand_limit": 10,
+    "summon_limit": 5,
+    "rune_limit": 5,
+    "block_clears_at_turn_start": true,
+    "player_goes_first": true,
+    "max_turns": 99
+  },
+  "player": {
+    "starting_hp": 90,
+    "starting_gold": 99,
+    "potion_slots": 3,
+    "potion_slots_max": 6,
+    "starting_deck_by_class": {
+      "sword": {
+        "sword_strike": 5,
+        "sword_guard": 4,
+        "sword_thrust": 1
+      },
+      "talisman": {
+        "talisman_strike": 5,
+        "talisman_ward": 4,
+        "talisman_call": 1
+      },
+      "alchemy": {
+        "alchemy_toss": 5,
+        "alchemy_brew": 4,
+        "alchemy_fume": 1
+      },
+      "body": {
+        "body_punch": 5,
+        "body_guard": 4,
+        "body_stance": 1
+      },
+      "demon": {
+        "demon_claw": 5,
+        "demon_shroud": 4,
+        "demon_bloodrite": 1
+      }
+    },
+    "starting_relic": "basic_sword_manual",
+    "starting_relic_by_class": {
+      "sword": "basic_sword_manual",
+      "talisman": "basic_talisman_pouch",
+      "alchemy": "basic_alchemy_cauldron",
+      "body": "basic_body_mirror",
+      "demon": "basic_demon_seal"
+    }
+  },
+  "card_pools": {
+    "minion_percent": 20
+  },
+  "races": [
+    {
+      "id": "mech",
+      "zh": "机械族",
+      "en": "Mech",
+      "color": "#d4a83a",
+      "icon": "⚙",
+      "tiers": [
+        {
+          "count": 2,
+          "zh": "战斗开始时获得 6 点格挡",
+          "en": "Start each combat with 6 Block"
+        },
+        {
+          "count": 3,
+          "zh": "回合结束时，若本回合打出过机械随从牌，获得 3 点格挡",
+          "en": "At end of turn, gain 3 Block if you played a Mech minion this turn"
+        },
+        {
+          "count": 4,
+          "zh": "机械随从获得 +2/+2，且召唤时获得金身",
+          "en": "Your Mechs gain +2/+2 and Divine Shield when summoned"
+        }
+      ]
+    },
+    {
+      "id": "beast",
+      "zh": "妖兽族",
+      "en": "Beast",
+      "color": "#c05a32",
+      "icon": "🐺",
+      "tiers": [
+        {
+          "count": 2,
+          "zh": "战斗开始时获得 1 层力量",
+          "en": "Start each combat with 1 Strength"
+        },
+        {
+          "count": 3,
+          "zh": "每回合首次打出攻击牌时，额外造成 2 点伤害",
+          "en": "Your first Attack each turn deals 2 extra damage"
+        },
+        {
+          "count": 4,
+          "zh": "妖兽随从攻击 +3；妖兽随从死亡时对所有敌人造成 5 点伤害",
+          "en": "Your Beasts have +3 Attack; when a Beast dies, deal 5 to all enemies"
+        }
+      ]
+    },
+    {
+      "id": "runespirit",
+      "zh": "符灵族",
+      "en": "Rune Spirit",
+      "color": "#4f9ad0",
+      "icon": "🧿",
+      "tiers": [
+        {
+          "count": 2,
+          "zh": "战斗开始时抽 1 张牌",
+          "en": "Start each combat by drawing 1 card"
+        },
+        {
+          "count": 3,
+          "zh": "每回合首次打出技能牌时抽 1 张牌",
+          "en": "Your first Skill each turn draws 1 card"
+        },
+        {
+          "count": 4,
+          "zh": "每回合开始时获得 1 点额外能量",
+          "en": "Gain 1 extra Energy at the start of each turn"
+        }
+      ]
+    },
+    {
+      "id": "pillspirit",
+      "zh": "丹灵族",
+      "en": "Pill Spirit",
+      "color": "#d0564a",
+      "icon": "💊",
+      "tiers": [
+        {
+          "count": 2,
+          "zh": "战斗开始时回复 5 点生命",
+          "en": "Start each combat by healing 5 HP"
+        },
+        {
+          "count": 3,
+          "zh": "回合结束时，若本回合未失去生命，回复 3 点生命",
+          "en": "At end of turn, heal 3 if you lost no HP this turn"
+        },
+        {
+          "count": 4,
+          "zh": "药水效果 +50%；战斗开始时获得 1 瓶随机药水",
+          "en": "Potions are 50% stronger; start each combat with a random potion"
+        }
+      ]
+    },
+    {
+      "id": "swordspirit",
+      "zh": "剑灵族",
+      "en": "Sword Spirit",
+      "color": "#9fb8d8",
+      "icon": "⚔",
+      "tiers": [
+        {
+          "count": 2,
+          "zh": "攻击牌 +1 伤害",
+          "en": "Your Attacks deal 1 extra damage"
+        },
+        {
+          "count": 3,
+          "zh": "每回合首次攻击额外执行 1 次",
+          "en": "Your first Attack each turn repeats once"
+        },
+        {
+          "count": 4,
+          "zh": "对生命低于 30% 的敌人伤害 +50%",
+          "en": "Deal 50% more damage to enemies below 30% HP"
+        }
+      ]
+    },
+    {
+      "id": "wraith",
+      "zh": "幽魂族",
+      "en": "Wraith",
+      "color": "#8a6fc0",
+      "icon": "👻",
+      "tiers": [
+        {
+          "count": 2,
+          "zh": "战斗开始时对全体敌人施加 1 层虚弱",
+          "en": "Start each combat by applying 1 Weak to all enemies"
+        },
+        {
+          "count": 3,
+          "zh": "回合结束时对随机敌人施加 2 层中毒",
+          "en": "At end of turn, apply 2 Poison to a random enemy"
+        },
+        {
+          "count": 4,
+          "zh": "敌人死亡时获得 1 点能量并抽 1 张牌",
+          "en": "Whenever an enemy dies, gain 1 Energy and draw 1 card"
+        }
+      ]
+    },
+    {
+      "id": "ironskin",
+      "zh": "炼体族",
+      "en": "Ironskin",
+      "color": "#b08a5a",
+      "icon": "💪",
+      "tiers": [
+        {
+          "count": 2,
+          "zh": "最大生命 +8",
+          "en": "Gain 8 max HP"
+        },
+        {
+          "count": 3,
+          "zh": "战斗开始时获得 2 层铁血",
+          "en": "Start each combat with 2 Metallicize"
+        },
+        {
+          "count": 4,
+          "zh": "每回合首次获得格挡时，该次格挡翻倍",
+          "en": "The first Block you gain each turn is doubled"
+        }
+      ]
+    },
+    {
+      "id": "plant",
+      "zh": "灵植族",
+      "en": "Plant",
+      "color": "#5fa84f",
+      "icon": "🌿",
+      "tiers": [
+        {
+          "count": 2,
+          "zh": "每回合开始时回复 2 点生命",
+          "en": "Heal 2 HP at the start of each turn"
+        },
+        {
+          "count": 3,
+          "zh": "每 3 回合获得 1 层再生与 1 层力量",
+          "en": "Every 3 turns, gain 1 Regen and 1 Strength"
+        },
+        {
+          "count": 4,
+          "zh": "生命上限 +15；每回合首次受到的伤害减半",
+          "en": "Gain 15 max HP; the first damage you take each turn is halved"
+        }
+      ]
+    }
+  ],
+  "card_rewards": {
+    "rare_offset": {
+      "start_minus": 5,
+      "per_reward_plus": 1,
+      "max_plus": 40,
+      "reset_on_rare": true
+    },
+    "by_source": {
+      "normal_combat": {
+        "common": 60,
+        "uncommon": 37,
+        "rare": 3
+      },
+      "elite_combat": {
+        "common": 50,
+        "uncommon": 40,
+        "rare": 10
+      },
+      "shop": {
+        "common": 54,
+        "uncommon": 37,
+        "rare": 9
+      },
+      "boss": {
+        "rare": 100
+      }
+    },
+    "act_bonus": {
+      "from_act": 2,
+      "rare_per_act": 2,
+      "uncommon_per_act": 10
+    },
+    "choice_count": 4,
+    "skippable": true
+  },
+  "gold": {
+    "normal_combat": [
+      10,
+      20
+    ],
+    "elite_combat": [
+      25,
+      35
+    ],
+    "boss": [
+      95,
+      105
+    ],
+    "chest_small": [
+      15,
+      22
+    ],
+    "chest_medium": [
+      30,
+      40
+    ],
+    "chest_large": [
+      45,
+      60
+    ],
+    "boss_heal_hp_lost_pct": 100
+  },
+  "chests": {
+    "size_weights": {
+      "small": 50,
+      "medium": 33,
+      "large": 17
+    },
+    "relic_by_size": {
+      "small": {
+        "common": 75,
+        "uncommon": 25,
+        "rare": 0
+      },
+      "medium": {
+        "common": 35,
+        "uncommon": 50,
+        "rare": 15
+      },
+      "large": {
+        "common": 0,
+        "uncommon": 75,
+        "rare": 25
+      }
+    },
+    "gold_chance": {
+      "small": 50,
+      "medium": 35,
+      "large": 50
+    }
+  },
+  "relic_drops": {
+    "generic_pool": {
+      "common": 50,
+      "uncommon": 33,
+      "rare": 17
+    },
+    "elite_guaranteed": 1,
+    "boss_choice": 3,
+    "boss_skippable": true
+  },
+  "shop": {
+    "shelf": {
+      "class_cards": 5,
+      "class_card_mix": {
+        "attack": 2,
+        "skill": 2,
+        "power": 1
+      },
+      "discounted_card_chance": 50,
+      "colorless_cards": 2,
+      "colorless_mix": {
+        "uncommon": 1,
+        "rare": 1
+      },
+      "relics": 3,
+      "rightmost_relic_is_shop_exclusive": true,
+      "potions": 3,
+      "card_removal": 1
+    },
+    "prices": {
+      "card_common": [
+        45,
+        55
+      ],
+      "card_uncommon": [
+        68,
+        83
+      ],
+      "card_rare": [
+        135,
+        165
+      ],
+      "colorless_multiplier": 1.2,
+      "relic_common": [
+        143,
+        158
+      ],
+      "relic_uncommon": [
+        238,
+        263
+      ],
+      "relic_rare": [
+        285,
+        315
+      ],
+      "relic_shop_exclusive": [
+        143,
+        158
+      ],
+      "potion_common": [
+        48,
+        53
+      ],
+      "potion_uncommon": [
+        71,
+        79
+      ],
+      "potion_rare": [
+        95,
+        105
+      ],
+      "card_removal_start": 75,
+      "card_removal_increment": 25
+    }
+  },
+  "potions": {
+    "drop_chance_base": 40,
+    "drop_chance_step": 10,
+    "drop_chance_reset_per_act": true,
+    "rarity_weights": {
+      "common": 65,
+      "uncommon": 25,
+      "rare": 10
+    },
+    "usable_out_of_combat": [
+      "potion_fruit_juice",
+      "potion_heal_small",
+      "potion_fairy"
+    ]
+  },
+  "rest_site": {
+    "heal_pct_max_hp": 42,
+    "options": [
+      "rest",
+      "upgrade"
+    ]
+  },
+  "base_difficulty": {
+    "enemy_hp": 0,
+    "elite_hp": 0,
+    "boss_hp": 0,
+    "enemy_dmg": 0,
+    "elite_dmg": 0,
+    "boss_dmg": 0
+  },
+  "map": {
+    "rows_per_act": 17,
+    "max_rooms_per_row": 6,
+    "connections_per_room": [
+      1,
+      3
+    ],
+    "starting_choices": [
+      3,
+      4
+    ],
+    "node_weights": {
+      "normal_combat": 53,
+      "elite": 8,
+      "rest": 12,
+      "shop": 5,
+      "unknown": 22
+    },
+    "elite_weight_multiplier_ascension1": 1.6,
+    "anchors": {
+      "1": "normal_combat_easy_pool",
+      "9": "treasure",
+      "15": "rest",
+      "16": "boss_gate",
+      "17": "boss_chest"
+    },
+    "unknown_room": {
+      "baseline": {
+        "event": 55,
+        "monster": 20,
+        "shop": 12,
+        "treasure": 13
+      },
+      "dynamic_increment": 10,
+      "reset_on_hit": true,
+      "reset_per_act": true
+    },
+    "encounter_anti_repeat": {
+      "elite_no_consecutive": true,
+      "normal_no_repeat_within": 2
+    },
+    "enemy_pool_split": {
+      "easy_pool_first_combats": {
+        "act1": 3,
+        "act2": 2,
+        "act3": 2
+      }
+    }
+  },
+  "act_progression": {
+    "start_hp": 10,
+    "hp_gain_per_node": 5,
+    "boss_starting_energy_bonus": {
+      "6": 1,
+      "7": 2,
+      "8": 3
+    },
+    "passive_buff_after_nodes": [
+      1,
+      5
+    ],
+    "active_treasure_after_nodes": [
+      3,
+      7
+    ],
+    "card_pack_choice": 3,
+    "player_always_first": true,
+    "draw_on_tie": "replay_same_node"
+  },
+  "ascension": {
+    "max_level": 10,
+    "levels": [
+      {
+        "level": 1,
+        "zh": "精英更常出现",
+        "en": "Elites spawn more often",
+        "mods": {
+          "elite_freq": 0.5
+        }
+      },
+      {
+        "level": 2,
+        "zh": "治疗效果降低 20%",
+        "en": "Healing reduced by 20%",
+        "mods": {
+          "rest_heal_pct": -0.2
+        }
+      },
+      {
+        "level": 3,
+        "zh": "敌人与宝箱掉落的金币减少 25%",
+        "en": "Enemies and Treasure Chests drop 25% less Gold",
+        "mods": {
+          "gold_pct": -0.25
+        }
+      },
+      {
+        "level": 4,
+        "zh": "开局药水栏位 -1",
+        "en": "Start each run with 1 less potion slot",
+        "mods": {
+          "potion_slots": -1
+        }
+      },
+      {
+        "level": 5,
+        "zh": "开局获得一张诅咒",
+        "en": "Start each run Cursed",
+        "mods": {
+          "start_curse": 1
+        }
+      },
+      {
+        "level": 6,
+        "zh": "商店删牌费用 +50%",
+        "en": "Removing cards at the Merchant is more expensive",
+        "mods": {
+          "shop_removal_pct": 0.5
+        }
+      },
+      {
+        "level": 7,
+        "zh": "稀有牌与升级牌出现更少",
+        "en": "Rare and Upgraded cards appear less often",
+        "mods": {
+          "rare_card_pct": -0.4
+        }
+      },
+      {
+        "level": 8,
+        "zh": "所有敌人生命 +10%",
+        "en": "All enemies are harder to kill",
+        "mods": {
+          "enemy_hp": 0.1,
+          "elite_hp": 0.1,
+          "boss_hp": 0.1
+        }
+      },
+      {
+        "level": 9,
+        "zh": "所有敌人伤害 +10%",
+        "en": "All enemies have deadlier attacks",
+        "mods": {
+          "enemy_dmg": 0.1,
+          "elite_dmg": 0.1,
+          "boss_dmg": 0.1
+        }
+      },
+      {
+        "level": 10,
+        "zh": "第三层结尾打两名 Boss",
+        "en": "Fight two bosses at the end of Act 3",
+        "mods": {
+          "double_boss": 1
+        }
+      }
+    ]
+  },
+  "rewards_meta": {
+    "target_win_rate": [
+      0.25,
+      0.4
+    ],
+    "class_win_rate_spread_max": 0.08,
+    "single_card_winrate_outlier": 0.08,
+    "avg_turns": {
+      "normal": [
+        3,
+        5
+      ],
+      "elite": [
+        6,
+        9
+      ],
+      "boss": [
+        8,
+        12
+      ]
+    },
+    "target_win_rate_by_level": {
+      "0": [
+        0.25,
+        0.42
+      ],
+      "5": [
+        0.12,
+        0.22
+      ],
+      "10": [
+        0.02,
+        0.1
+      ]
+    },
+    "ascension_min_drop": 0.008
+  }
+}

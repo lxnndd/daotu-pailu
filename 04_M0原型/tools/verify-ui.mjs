@@ -1,0 +1,577 @@
+#!/usr/bin/env node
+// 零依赖极速 CDP 浏览器验收工具（单 Edge 实例，毫秒级切换桌面/手机视口，3~6 秒跑完全套检查）
+// 用法：
+//   node tools/verify-ui.mjs                                  # 本地三层试玩.html，默认跑 map,map-mobile,hand,shop
+//   node tools/verify-ui.mjs --scenes map,map-mobile          # 按需只测指定场景
+//   node tools/verify-ui.mjs --scenes map,map-mobile,hand,hand-mobile,shop,minions
+//   node tools/verify-ui.mjs --url http://47.105.123.182:8728 --scenes map --no-shots
+
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import net from 'node:net';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..'); // 04_M0原型
+const PROJECT = path.resolve(ROOT, '..'); // 卡牌对战游戏
+const DEFAULT_OUT = path.join(PROJECT, '_diag_icons', 'shots');
+
+const VALID_SCENES = ['map', 'map-mobile', 'hand', 'hand-mobile', 'shop', 'minions', 'reward', 'reward-mobile', 'event', 'event-mobile'];
+
+function parseArgs(argv) {
+  const out = {
+    url: '',
+    scenes: ['map', 'map-mobile', 'hand', 'shop'],
+    outDir: DEFAULT_OUT,
+    shots: true,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--url' && argv[i + 1]) out.url = argv[++i].replace(/\/+$/, '');
+    else if (a === '--scenes' && argv[i + 1]) {
+      out.scenes = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    } else if (a === '--out' && argv[i + 1]) {
+      out.outDir = path.resolve(argv[++i]);
+    } else if (a === '--no-shots') {
+      out.shots = false;
+    }
+  }
+  for (const s of out.scenes) {
+    if (!VALID_SCENES.includes(s)) {
+      throw new Error(`未知场景 "${s}"，可选：${VALID_SCENES.join(', ')}`);
+    }
+  }
+  return out;
+}
+
+function findBrowserBin() {
+  const cands = [
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  ];
+  for (const p of cands) if (existsSync(p)) return p;
+  throw new Error('未找到本地 Edge/Chrome 可执行文件');
+}
+
+function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const srv = net.createServer();
+    srv.unref();
+    srv.on('error', reject);
+    srv.listen(0, '127.0.0.1', () => {
+      const addr = srv.address();
+      const port = typeof addr === 'object' && addr ? addr.port : 0;
+      srv.close(() => resolve(port));
+    });
+  });
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const assert = (cond, msg) => { if (!cond) throw new Error('断言失败: ' + msg); };
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.json': 'application/json; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+};
+
+function startStaticServer() {
+  const indexHtml = readFileSync(path.join(ROOT, '三层试玩.html'));
+  const assetsDir = path.join(ROOT, 'assets');
+  return new Promise((resolve, reject) => {
+    const srv = createServer((req, res) => {
+      const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+      if (urlPath === '/' || urlPath === '/index.html') {
+        res.writeHead(200, { 'Content-Type': MIME['.html'] });
+        res.end(indexHtml);
+        return;
+      }
+      if (urlPath.startsWith('/assets/')) {
+        const rel = urlPath.slice('/assets/'.length);
+        const full = path.resolve(assetsDir, rel);
+        if (!full.startsWith(assetsDir) || !existsSync(full)) {
+          res.writeHead(404);
+          res.end('Not Found');
+          return;
+        }
+        const ext = path.extname(full).toLowerCase();
+        res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+        res.end(readFileSync(full));
+        return;
+      }
+      res.writeHead(404);
+      res.end('Not Found');
+    });
+    srv.on('error', reject);
+    srv.listen(0, '127.0.0.1', () => {
+      const addr = srv.address();
+      resolve({ server: srv, url: `http://127.0.0.1:${addr.port}` });
+    });
+  });
+}
+
+class CdpSession {
+  constructor(browserBin) {
+    this.browserBin = browserBin;
+    this.profileDir = path.join(os.tmpdir(), `daotu-cdp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+    this.proc = null;
+    this.ws = null;
+    this.nextId = 1;
+    this.pending = new Map();
+    this.consoleErrors = [];
+    this.httpErrors = [];
+  }
+
+  async start(url) {
+    mkdirSync(this.profileDir, { recursive: true });
+    const debugPort = await getFreePort();
+    this.proc = spawn(this.browserBin, [
+      '--headless=new',
+      '--disable-gpu',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--disable-extensions',
+      '--disable-background-networking',
+      '--disable-background-timer-throttling',
+      '--disable-renderer-backgrounding',
+      '--mute-audio',
+      '--remote-debugging-port=' + debugPort,
+      '--user-data-dir=' + this.profileDir,
+      'about:blank',
+    ], { stdio: 'ignore', windowsHide: true });
+
+    let wsUrl = '';
+    const deadline = Date.now() + 12000;
+    while (Date.now() < deadline) {
+      try {
+        const res = await fetch(`http://127.0.0.1:${debugPort}/json/list`);
+        if (res.ok) {
+          const list = await res.json();
+          const page = Array.isArray(list) && list.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
+          if (page) { wsUrl = page.webSocketDebuggerUrl; break; }
+        }
+      } catch {}
+      await sleep(80);
+    }
+    if (!wsUrl) throw new Error('Edge CDP 调试端口未能就绪');
+
+    await new Promise((resolve, reject) => {
+      const ws = new globalThis.WebSocket(wsUrl);
+      this.ws = ws;
+      ws.addEventListener('open', resolve, { once: true });
+      ws.addEventListener('error', (ev) => reject(new Error('CDP WebSocket 连接失败')), { once: true });
+      ws.addEventListener('message', (ev) => this._onMessage(ev.data));
+    });
+
+    await this.send('Page.enable');
+    await this.send('Runtime.enable');
+    await this.send('Network.enable');
+
+    await this.setViewport(1280, 860, 1, false);
+    await this.send('Page.navigate', { url });
+    await this.waitFor('typeof data !== "undefined" && typeof showMap === "function" && typeof createRun === "function"', 12000);
+  }
+
+  _onMessage(raw) {
+    let msg;
+    try { msg = JSON.parse(String(raw)); } catch { return; }
+    if (msg.id) {
+      const p = this.pending.get(msg.id);
+      if (!p) return;
+      this.pending.delete(msg.id);
+      if (msg.error) p.reject(new Error(`CDP ${p.method}: ${msg.error.message}`));
+      else p.resolve(msg.result);
+    } else if (msg.method === 'Runtime.consoleAPICalled') {
+      const p = msg.params;
+      if (p && p.type === 'error') {
+        const txt = (p.args || []).map((a) => (a.value !== undefined ? String(a.value) : (a.description || ''))).join(' ');
+        this.consoleErrors.push(txt || 'console.error');
+      }
+    } else if (msg.method === 'Runtime.exceptionThrown') {
+      const ex = msg.params && msg.params.exceptionDetails;
+      const txt = (ex && ((ex.exception && ex.exception.description) || ex.text)) || 'Uncaught exception';
+      this.consoleErrors.push(txt);
+    } else if (msg.method === 'Network.responseReceived') {
+      const r = msg.params && msg.params.response;
+      if (!r || r.status < 400) return;
+      if (r.status === 404 && r.url && r.url.endsWith('/favicon.ico')) return;
+      this.httpErrors.push(`${r.status} ${r.url}`);
+    }
+  }
+
+  send(method, params = {}) {
+    const id = this.nextId++;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject, method });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  async evalJs(expression) {
+    const res = await this.send('Runtime.evaluate', {
+      expression,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    if (res.exceptionDetails) {
+      const msg = (res.exceptionDetails.exception && res.exceptionDetails.exception.description) || res.exceptionDetails.text || 'JS eval error';
+      throw new Error('页面执行异常: ' + msg);
+    }
+    return res.result ? res.result.value : undefined;
+  }
+
+  async waitFor(fnOrExpr, timeoutMs = 8000) {
+    const deadline = Date.now() + timeoutMs;
+    const expr = fnOrExpr.trim().startsWith('(') ? `(${fnOrExpr})()` : `!!(${fnOrExpr})`;
+    while (Date.now() < deadline) {
+      if (await this.evalJs(expr).catch(() => false)) return;
+      await sleep(50);
+    }
+    throw new Error('等待超时: ' + fnOrExpr);
+  }
+
+  async setViewport(width, height, deviceScaleFactor = 1, mobile = false) {
+    await this.send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor,
+      mobile,
+    });
+    await this.send('Emulation.setTouchEmulationEnabled', {
+      enabled: mobile,
+      maxTouchPoints: mobile ? 5 : 1,
+    });
+  }
+
+  async waitPaint() {
+    await this.evalJs('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))');
+  }
+
+  async shot(filePath) {
+    mkdirSync(path.dirname(filePath), { recursive: true });
+    const res = await this.send('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(filePath, Buffer.from(res.data, 'base64'));
+  }
+
+  async close() {
+    try { if (this.ws && this.ws.readyState === 1) this.ws.close(); } catch {}
+    if (this.proc && !this.proc.killed) {
+      try { this.proc.kill('SIGKILL'); } catch {}
+    }
+    await sleep(120);
+    try { rmSync(this.profileDir, { recursive: true, force: true }); } catch {}
+  }
+}
+
+async function prepareRun(cdp) {
+  await cdp.evalJs(`(() => {
+    localStorage.clear();
+    G.rng = newRng();
+    G.ascension = 0;
+    G.run = createRun(data, { classId: 'sword', seed: 202612, rng: G.rng, ascension: 0 });
+    G.state = null;
+    G.sel = null;
+    G.busy = false;
+    G.battleMapOpen = false;
+    G.classId = 'sword';
+    G.trace = [];
+    G.run.relicChoices = [];
+    G.run.pendingRelicShow = [];
+    G.run.hp = 65;
+    G.run.gold = 184;
+    G.run.potions = ['potion_fire', 'potion_fairy'];
+    const extraRelics = [...data.relics.keys()].filter((r) => data.relics.get(r).rarity !== 'basic').slice(0, 6);
+    for (const r of extraRelics) {
+      if (!G.run.relics.includes(r)) G.run.relics.push(r);
+    }
+    hideOverlay();
+    renderTop();
+  })()`);
+}
+
+async function runScene(cdp, scene, opts) {
+  const isMobile = scene.endsWith('-mobile');
+  if (isMobile) await cdp.setViewport(360, 700, 2, true);
+  else await cdp.setViewport(1280, 860, 1, false);
+
+  await prepareRun(cdp);
+
+  if (scene === 'map' || scene === 'map-mobile') {
+    const info = await cdp.evalJs(`(async () => {
+      document.getElementById('ov')?.classList.remove('on');
+      G.run.phase = 'map';
+      G.run.nodeCol = -1;
+      G.run.nodeIndex = 1;
+      G.run.fromCol = 0;
+      G.run.path = [{ act: 1, row: 0, col: 0, type: 'battle' }];
+      showMap();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const panel = document.getElementById('mapPanel');
+      const bar = document.getElementById('mapTopBar');
+      const stats = document.getElementById('mapStats');
+      const actions = document.getElementById('mapActions');
+      const relicBar = document.getElementById('mapRelicBar');
+      const pill = stats.querySelector('.mPill');
+      const pots = stats.querySelector('.mPotions');
+      const deckBtn = actions.querySelector('[data-a="deck"]');
+      const barRect = bar.getBoundingClientRect();
+      return {
+        panelOn: panel.classList.contains('on'),
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+        barH: Math.round(barRect.height),
+        barRightOverflow: Math.round(barRect.right - window.innerWidth),
+        pillH: pill ? Math.round(pill.getBoundingClientRect().height) : 0,
+        potsH: pots ? Math.round(pots.getBoundingClientRect().height) : 0,
+        deckOk: !!deckBtn && deckBtn.getBoundingClientRect().height > 0,
+        relicCount: relicBar ? relicBar.querySelectorAll('.relicChip').length : 0,
+        reachCount: document.querySelectorAll('#mapRows .mNode.reach').length,
+        edgeCount: document.querySelectorAll('#mapSvg line, #mapSvg path').length,
+      };
+    })()`);
+    assert(info.panelOn, `${scene}: mapPanel 未打开`);
+    assert(info.scrollW <= info.innerW + 1, `${scene}: 横向溢出 scrollWidth=${info.scrollW} > innerWidth=${info.innerW}`);
+    assert(info.barRightOverflow <= 1, `${scene}: #mapTopBar 超出视口右边界 (${info.barRightOverflow}px)`);
+    assert(Math.abs(info.potsH - info.pillH) <= 2, `${scene}: 药水胶囊高度异常 (${info.potsH} vs ${info.pillH})`);
+    assert(info.deckOk, `${scene}: 卡组按钮不可见`);
+    assert(info.relicCount >= 6, `${scene}: 遗物图标数不足 (${info.relicCount})`);
+    assert(info.reachCount > 0, `${scene}: 无可达地图节点`);
+    assert(info.edgeCount > 0, `${scene}: 地图连线未渲染`);
+  } else if (scene === 'hand' || scene === 'hand-mobile') {
+    const info = await cdp.evalJs(`(async () => {
+      document.getElementById('mapPanel')?.classList.remove('on');
+      G.run.phase = 'battle';
+      G.run.nodeCol = 0;
+      beginBattle();
+      hideOverlay();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const handCards = document.querySelectorAll('#hand .card');
+      const orb = document.querySelector('#manaRow .mOrb');
+      const pips = document.querySelectorAll('#manaRow .manaPips i.on');
+      return {
+        handCount: handCards.length,
+        orbVisible: !!orb && orb.getBoundingClientRect().width > 0,
+        pipsOn: pips.length,
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      };
+    })()`);
+    assert(info.handCount >= 4, `${scene}: 手牌数不足 (${info.handCount})`);
+    assert(info.orbVisible && info.pipsOn >= 3, `${scene}: 法力匣或灵珠未正常渲染`);
+    assert(info.scrollW <= info.innerW + 1, `${scene}: 横向溢出 ${info.scrollW} > ${info.innerW}`);
+  } else if (scene === 'shop') {
+    const info = await cdp.evalJs(`(async () => {
+      document.getElementById('mapPanel')?.classList.remove('on');
+      G.run.gold = 299;
+      G.run.shop = buildShop(data, G.run, G.rng);
+      G.run.phase = 'shop';
+      showShop();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const cards = document.querySelectorAll('#ovBox .shopCard');
+      return {
+        cardCount: cards.length,
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      };
+    })()`);
+    assert(info.cardCount >= 5, `shop: 商品卡牌不足 (${info.cardCount})`);
+    assert(info.scrollW <= info.innerW + 1, `shop: 横向溢出 ${info.scrollW} > ${info.innerW}`);
+  } else if (scene === 'minions') {
+    const info = await cdp.evalJs(`(async () => {
+      document.getElementById('mapPanel')?.classList.remove('on');
+      showCompendium();
+      const tab = [...document.querySelectorAll('#cmpTabs .cmpTab')].find((e) => /随从/.test(e.textContent));
+      if (tab) tab.click();
+      await new Promise((r) => setTimeout(r, 80));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const cards = [...document.querySelectorAll('#cmpBody .card.t-minion')];
+      const imgs = cards.map((c) => c.querySelector('img.mfigImg')).filter(Boolean);
+      const broken = imgs.filter((i) => !i.complete || i.naturalWidth === 0).length;
+      return { count: cards.length, imgCount: imgs.length, broken };
+    })()`);
+    assert(info.count === 10, `minions: 随从数应为 10，实际 ${info.count}`);
+    assert(info.imgCount === 10 && info.broken === 0, `minions: 存在未加载图片 img=${info.imgCount} broken=${info.broken}`);
+  } else if (scene === 'reward' || scene === 'reward-mobile') {
+    const setupExpr = `(() => {
+      document.getElementById('mapPanel')?.classList.remove('on');
+      G.run.phase = 'reward';
+      G.run.currentType = 'battle';
+      G.run.nodeCol = 0;
+      G.run.nodeIndex = 0;
+      G.run.potions = ['potion_fire'];
+      G.run.lastPotion = 'potion_fairy';
+      G.run.relicChoices = [];
+      G.run.pendingRelicShow = [];
+      G.run.pendingCardRewards = [];
+      G.run.pendingPacks = null;
+      G.run.pendingRareChoice = [];
+      const clsCards = [...data.cards.values()].filter((c) => c.class === 'sword' && c.rarity !== 'basic' && c.type !== 'status' && c.type !== 'curse').slice(0, 3).map((c) => c.id);
+      G.run.rewardChoices = [...clsCards, 'summon_wally'];
+      showReward();
+    })()`;
+    const info = await cdp.evalJs(`(async () => {
+      ${setupExpr};
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const box = document.getElementById('ovBox');
+      const cards = [...document.querySelectorAll('#ovCards .card')];
+      const potImg = document.querySelector('.rwPotCard img');
+      return {
+        rewardMode: !!box && box.classList.contains('rewardMode'),
+        cardCount: cards.length,
+        potImgOk: !potImg || (potImg.complete && potImg.naturalWidth > 0),
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      };
+    })()`);
+    assert(info.rewardMode, `${scene}: #ovBox 未挂 rewardMode`);
+    assert(info.cardCount === 4, `${scene}: 奖励卡牌应为 4 张，实际 ${info.cardCount}`);
+    assert(info.potImgOk, `${scene}: 药水图片未加载完成`);
+    assert(info.scrollW <= info.innerW + 1, `${scene}: 横向溢出 ${info.scrollW} > ${info.innerW}`);
+
+    let shotPath = '';
+    if (opts.shots) {
+      shotPath = path.join(opts.outDir, `${scene}.png`);
+      await cdp.shot(shotPath);
+    }
+
+    // 回归 A：先选卡 → 仅剩药水 → 领药水 → 自动关闭奖励并进入地图（绝无空壳奖励弹窗）
+    const regA = await cdp.evalJs(`(() => {
+      document.querySelector('#ovCards .card')?.click();
+      const midCards = document.querySelectorAll('#ovCards .card').length;
+      const midPot = !!document.getElementById('ovTakePotion');
+      const midOvOn = document.getElementById('ov').classList.contains('on');
+      document.getElementById('ovTakePotion')?.click();
+      return {
+        midCards,
+        midPot,
+        midOvOn,
+        endOvOn: document.getElementById('ov').classList.contains('on'),
+        endMapOn: document.getElementById('mapPanel').classList.contains('on'),
+      };
+    })()`);
+    assert(regA.midOvOn && regA.midCards === 0 && regA.midPot, `${scene} 回归A中段异常: ${JSON.stringify(regA)}`);
+    assert(!regA.endOvOn && regA.endMapOn, `${scene} 回归A结束后出现滞留空弹窗或未回地图: ${JSON.stringify(regA)}`);
+
+    // 回归 B：先领药水 → 仅剩卡牌 → 选卡 → 自动关闭奖励并进入地图
+    await prepareRun(cdp);
+    const regB = await cdp.evalJs(`(() => {
+      ${setupExpr};
+      document.getElementById('ovTakePotion')?.click();
+      const midCards = document.querySelectorAll('#ovCards .card').length;
+      const midPot = !!document.getElementById('ovTakePotion');
+      const midOvOn = document.getElementById('ov').classList.contains('on');
+      document.querySelector('#ovCards .card')?.click();
+      return {
+        midCards,
+        midPot,
+        midOvOn,
+        endOvOn: document.getElementById('ov').classList.contains('on'),
+        endMapOn: document.getElementById('mapPanel').classList.contains('on'),
+      };
+    })()`);
+    assert(regB.midOvOn && !regB.midPot && regB.midCards === 4, `${scene} 回归B中段异常: ${JSON.stringify(regB)}`);
+    assert(!regB.endOvOn && regB.endMapOn, `${scene} 回归B结束后出现滞留空弹窗或未回地图: ${JSON.stringify(regB)}`);
+
+    return shotPath;
+  } else if (scene === 'event' || scene === 'event-mobile') {
+    const info = await cdp.evalJs(`(async () => {
+      document.getElementById('mapPanel')?.classList.remove('on');
+      G.run.phase = 'event';
+      G.run.act = 1;
+      G.run.eventId = 'sts2_unrest_site';
+      G.run.seenEvents = [];
+      showEvent();
+      await new Promise((r) => setTimeout(r, 80));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const box = document.getElementById('ovBox');
+      const img = document.querySelector('.evArtCol img');
+      const opts = document.querySelectorAll('#ovOpts .evOpt');
+      const negs = document.querySelectorAll('.evNeg');
+      const poss = document.querySelectorAll('.evPos');
+      return {
+        eventMode: !!box && box.classList.contains('eventMode'),
+        imgOk: !!img && img.complete && img.naturalWidth > 0,
+        optCount: opts.length,
+        negCount: negs.length,
+        posCount: poss.length,
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      };
+    })()`);
+    assert(info.eventMode, `${scene}: #ovBox 未挂 eventMode`);
+    assert(info.imgOk, `${scene}: 奇遇插画未加载完成`);
+    assert(info.optCount >= 2, `${scene}: 选项不足 (${info.optCount})`);
+    assert(info.negCount >= 1 && info.posCount >= 1, `${scene}: 语义分色未命中 neg=${info.negCount} pos=${info.posCount}`);
+    assert(info.scrollW <= info.innerW + 1, `${scene}: 横向溢出 ${info.scrollW} > ${info.innerW}`);
+
+    let shotPath = '';
+    if (opts.shots) {
+      shotPath = path.join(opts.outDir, `${scene}.png`);
+      await cdp.shot(shotPath);
+    }
+
+    const resOk = await cdp.evalJs(`(() => {
+      document.querySelector('#ovOpts .evOpt:not(:disabled)')?.click();
+      const box = document.getElementById('ovBox');
+      return !!box && box.classList.contains('eventResMode') && !!document.querySelector('.evResStatus');
+    })()`);
+    assert(resOk, `${scene}: 点击事件选项后结算页异常`);
+    return shotPath;
+  }
+
+  let shotPath = '';
+  if (opts.shots) {
+    shotPath = path.join(opts.outDir, `${scene}.png`);
+    await cdp.shot(shotPath);
+  }
+  return shotPath;
+}
+
+async function main() {
+  const t0 = Date.now();
+  const opts = parseArgs(process.argv.slice(2));
+  let srvWrap = null;
+  const cdp = new CdpSession(findBrowserBin());
+
+  try {
+    let targetUrl = opts.url;
+    if (!targetUrl) {
+      srvWrap = await startStaticServer();
+      targetUrl = srvWrap.url;
+    }
+    await cdp.start(targetUrl);
+
+    for (const sc of opts.scenes) {
+      const ts = Date.now();
+      const shotPath = await runScene(cdp, sc, opts);
+      const dt = ((Date.now() - ts) / 1000).toFixed(2);
+      console.log(`✔ [${sc}] PASS (${dt}s)${shotPath ? ' -> ' + shotPath : ''}`);
+    }
+
+    assert(cdp.consoleErrors.length === 0, `控制台/JS 异常 (${cdp.consoleErrors.length}): ${cdp.consoleErrors.join(' | ')}`);
+    assert(cdp.httpErrors.length === 0, `HTTP 错误 (${cdp.httpErrors.length}): ${cdp.httpErrors.join(' | ')}`);
+
+    const total = ((Date.now() - t0) / 1000).toFixed(2);
+    console.log(`\n✅ 全部 ${opts.scenes.length} 个场景验收通过（总耗时 ${total}s，控制台异常 0，HTTP 异常 0）`);
+  } finally {
+    await cdp.close();
+    if (srvWrap) srvWrap.server.close();
+  }
+}
+
+main().catch((err) => {
+  console.error('❌ 验收失败:', err && err.message ? err.message : err);
+  process.exit(1);
+});

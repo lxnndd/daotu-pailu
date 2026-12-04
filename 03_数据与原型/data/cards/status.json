@@ -1,0 +1,679 @@
+[
+  {
+    "id": "status_soot",
+    "name_key": "card.status_soot.name",
+    "desc_key": "card.status_soot.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_soot.webp"
+  },
+  {
+    "id": "status_dazed",
+    "name_key": "card.status_dazed.name",
+    "desc_key": "card.status_dazed.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [
+      "ethereal"
+    ],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_dazed.webp"
+  },
+  {
+    "id": "status_burn",
+    "name_key": "card.status_burn.name",
+    "desc_key": "card.status_burn.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [
+      {
+        "op": "self_damage_if_in_hand_at_turn_end",
+        "amount": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_burn.webp"
+  },
+  {
+    "id": "status_infection",
+    "name_key": "card.status_infection.name",
+    "desc_key": "card.status_infection.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [
+      {
+        "op": "self_damage_if_in_hand_at_turn_end",
+        "amount": 3
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_infection.webp"
+  },
+  {
+    "id": "status_toxic",
+    "name_key": "card.status_toxic.name",
+    "desc_key": "card.status_toxic.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 1,
+    "target": "none",
+    "effects": [
+      {
+        "op": "self_damage_if_in_hand_at_turn_end",
+        "amount": 5
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "status"
+    ],
+    "art": "cards/status_toxic.webp"
+  },
+  {
+    "id": "status_void",
+    "name_key": "card.status_void.name",
+    "desc_key": "card.status_void.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [
+      {
+        "op": "lose_energy_if_in_hand_at_turn_end",
+        "amount": 1
+      }
+    ],
+    "keywords": [
+      "ethereal"
+    ],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_void.webp"
+  },
+  {
+    "id": "status_waste_away",
+    "name_key": "card.status_waste_away.name",
+    "desc_key": "card.status_waste_away.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_waste_away.webp"
+  },
+  {
+    "id": "status_mind_rot",
+    "name_key": "card.status_mind_rot.name",
+    "desc_key": "card.status_mind_rot.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_mind_rot.webp"
+  },
+  {
+    "id": "status_sloth",
+    "name_key": "card.status_sloth.name",
+    "desc_key": "card.status_sloth.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_sloth.webp"
+  },
+  {
+    "id": "status_wound",
+    "name_key": "card.status_wound.name",
+    "desc_key": "card.status_wound.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_wound.webp"
+  },
+  {
+    "id": "status_disintegration",
+    "name_key": "card.status_disintegration.name",
+    "desc_key": "card.status_disintegration.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [
+      {
+        "op": "self_damage_if_in_hand_at_turn_end",
+        "amount": 6
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_disintegration.webp"
+  },
+  {
+    "id": "status_debris",
+    "name_key": "card.status_debris.name",
+    "desc_key": "card.status_debris.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 1,
+    "target": "none",
+    "effects": [
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "status"
+    ],
+    "art": "cards/status_debris.webp"
+  },
+  {
+    "id": "status_beckon",
+    "name_key": "card.status_beckon.name",
+    "desc_key": "card.status_beckon.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 1,
+    "target": "none",
+    "effects": [
+      {
+        "op": "self_damage_if_in_hand_at_turn_end",
+        "amount": 6
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "status"
+    ],
+    "unplayable": true,
+    "art": "cards/status_beckon.webp"
+  },
+  {
+    "id": "status_slimed",
+    "name_key": "card.status_slimed.name",
+    "desc_key": "card.status_slimed.desc",
+    "class": "special",
+    "type": "status",
+    "rarity": "special",
+    "cost": 1,
+    "target": "none",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "status"
+    ],
+    "art": "cards/status_slimed.webp"
+  },
+  {
+    "id": "curse_ascender_bane",
+    "name_key": "card.curse_ascender_bane.name",
+    "desc_key": "card.curse_ascender_bane.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [
+      "ethereal"
+    ],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "flags": {
+      "cannot_remove": true
+    },
+    "art": "cards/curse_ascender_bane.webp"
+  },
+  {
+    "id": "curse_bad_luck",
+    "name_key": "card.curse_bad_luck.name",
+    "desc_key": "card.curse_bad_luck.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [
+      {
+        "op": "self_damage_if_in_hand_at_turn_end",
+        "amount": 13
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "flags": {
+      "cannot_remove": true
+    },
+    "art": "cards/curse_bad_luck.webp"
+  },
+  {
+    "id": "curse_clumsy",
+    "name_key": "card.curse_clumsy.name",
+    "desc_key": "card.curse_clumsy.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [
+      "ethereal"
+    ],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_clumsy.webp"
+  },
+  {
+    "id": "curse_bell",
+    "name_key": "card.curse_bell.name",
+    "desc_key": "card.curse_bell.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "flags": {
+      "cannot_remove": true
+    },
+    "art": "cards/curse_bell.webp"
+  },
+  {
+    "id": "curse_debt",
+    "name_key": "card.curse_debt.name",
+    "desc_key": "card.curse_debt.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_debt.webp"
+  },
+  {
+    "id": "curse_decay",
+    "name_key": "card.curse_decay.name",
+    "desc_key": "card.curse_decay.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [
+      {
+        "op": "self_damage_if_in_hand_at_turn_end",
+        "amount": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_decay.webp"
+  },
+  {
+    "id": "curse_doubt",
+    "name_key": "card.curse_doubt.name",
+    "desc_key": "card.curse_doubt.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [
+      {
+        "op": "status_if_in_hand_at_turn_end",
+        "status": "weak",
+        "stacks": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_doubt.webp"
+  },
+  {
+    "id": "curse_enthralled",
+    "name_key": "card.curse_enthralled.name",
+    "desc_key": "card.curse_enthralled.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 2,
+    "target": "none",
+    "effects": [
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "flags": {
+      "cannot_remove": true
+    },
+    "art": "cards/curse_enthralled.webp"
+  },
+  {
+    "id": "curse_folly",
+    "name_key": "card.curse_folly.name",
+    "desc_key": "card.curse_folly.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [
+      "innate",
+      "ethereal"
+    ],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "flags": {
+      "cannot_remove": true
+    },
+    "art": "cards/curse_folly.webp"
+  },
+  {
+    "id": "curse_greed",
+    "name_key": "card.curse_greed.name",
+    "desc_key": "card.curse_greed.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "flags": {
+      "cannot_remove": true
+    },
+    "art": "cards/curse_greed.webp"
+  },
+  {
+    "id": "curse_guilty",
+    "name_key": "card.curse_guilty.name",
+    "desc_key": "card.curse_guilty.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_guilty.webp"
+  },
+  {
+    "id": "curse_pain",
+    "name_key": "card.curse_pain.name",
+    "desc_key": "card.curse_pain.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_pain.webp"
+  },
+  {
+    "id": "curse_normality",
+    "name_key": "card.curse_normality.name",
+    "desc_key": "card.curse_normality.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_normality.webp"
+  },
+  {
+    "id": "curse_poor_sleep",
+    "name_key": "card.curse_poor_sleep.name",
+    "desc_key": "card.curse_poor_sleep.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [
+      "retain"
+    ],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_poor_sleep.webp"
+  },
+  {
+    "id": "curse_regret",
+    "name_key": "card.curse_regret.name",
+    "desc_key": "card.curse_regret.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [
+      {
+        "op": "damage_per_hand_at_turn_end",
+        "amount": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_regret.webp"
+  },
+  {
+    "id": "curse_shame",
+    "name_key": "card.curse_shame.name",
+    "desc_key": "card.curse_shame.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [
+      {
+        "op": "status_if_in_hand_at_turn_end",
+        "status": "frail",
+        "stacks": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_shame.webp"
+  },
+  {
+    "id": "curse_spore_mind",
+    "name_key": "card.curse_spore_mind.name",
+    "desc_key": "card.curse_spore_mind.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 1,
+    "target": "none",
+    "effects": [
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "curse"
+    ],
+    "art": "cards/curse_spore_mind.webp"
+  },
+  {
+    "id": "curse_writhe",
+    "name_key": "card.curse_writhe.name",
+    "desc_key": "card.curse_writhe.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [
+      "innate"
+    ],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "art": "cards/curse_writhe.webp"
+  },
+  {
+    "id": "curse_obsession",
+    "name_key": "card.curse_obsession.name",
+    "desc_key": "card.curse_obsession.desc",
+    "class": "special",
+    "type": "curse",
+    "rarity": "special",
+    "cost": 0,
+    "target": "none",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "curse"
+    ],
+    "unplayable": true,
+    "flags": {
+      "cannot_exhaust": true
+    },
+    "art": "cards/curse_obsession.webp"
+  }
+]

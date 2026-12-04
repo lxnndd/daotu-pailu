@@ -1,0 +1,547 @@
+[
+  {
+    "id": "body_thornspike",
+    "name_key": "card.body_thornspike.name",
+    "desc_key": "card.body_thornspike.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 6,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "thorns",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "thorns"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "thorns",
+          "stacks": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_thornspike.webp"
+  },
+  {
+    "id": "body_breathe",
+    "name_key": "card.body_breathe.name",
+    "desc_key": "card.body_breathe.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "heal"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "heal",
+          "amount": 8,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/body_breathe.webp"
+  },
+  {
+    "id": "body_posture",
+    "name_key": "card.body_posture.name",
+    "desc_key": "card.body_posture.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 10,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "posture",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 13,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "posture",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_posture.webp"
+  },
+  {
+    "id": "body_counter",
+    "name_key": "card.body_counter.name",
+    "desc_key": "card.body_counter.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "lost_hp_last_turn",
+          "min": 1
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 16,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 10,
+            "target": "target"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "lost_hp_last_turn",
+            "min": 1
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 20,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 13,
+              "target": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/body_counter.webp"
+  },
+  {
+    "id": "body_greatwall",
+    "name_key": "card.body_greatwall.name",
+    "desc_key": "card.body_greatwall.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 16,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 21,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_greatwall.webp"
+  },
+  {
+    "id": "body_rockfall",
+    "name_key": "card.body_rockfall.name",
+    "desc_key": "card.body_rockfall.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "block_at_least",
+          "value": 10
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 24,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 12,
+            "target": "target"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "block_at_least",
+            "value": 10
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 30,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 15,
+              "target": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/body_rockfall.webp"
+  },
+  {
+    "id": "body_quake",
+    "name_key": "card.body_quake.name",
+    "desc_key": "card.body_quake.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 8,
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks": 2,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "art": "cards/body_quake.webp"
+  },
+  {
+    "id": "body_nurture",
+    "name_key": "card.body_nurture.name",
+    "desc_key": "card.body_nurture.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 2
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "heal"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "max_hp",
+          "amount": 3
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_nurture.webp"
+  },
+  {
+    "id": "body_fossil",
+    "name_key": "card.body_fossil.name",
+    "desc_key": "card.body_fossil.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 8,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 11,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "dexterity",
+          "stacks": 1,
+          "target": "self"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_fossil.webp"
+  },
+  {
+    "id": "body_bonestrength",
+    "name_key": "card.body_bonestrength.name",
+    "desc_key": "card.body_bonestrength.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "strength_from_block"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "cost": 1
+    },
+    "art": "cards/body_bonestrength.webp"
+  },
+  {
+    "id": "body_ascetic",
+    "name_key": "card.body_ascetic.name",
+    "desc_key": "card.body_ascetic.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 3,
+        "target": "self",
+        "ignore_block": true
+      },
+      {
+        "op": "apply_status",
+        "status": "thorns",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "thorns"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "lose_hp",
+          "amount": 3,
+          "target": "self",
+          "ignore_block": true
+        },
+        {
+          "op": "apply_status",
+          "status": "thorns",
+          "stacks": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_ascetic.webp"
+  },
+  {
+    "id": "body_mountain",
+    "name_key": "card.body_mountain.name",
+    "desc_key": "card.body_mountain.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 12,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 16,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 2
+        }
+      ]
+    },
+    "art": "cards/body_mountain.webp"
+  },
+  {
+    "id": "body_protect",
+    "name_key": "card.body_protect.name",
+    "desc_key": "card.body_protect.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 16,
+        "target": "self"
+      },
+      {
+        "op": "lose_hp",
+        "amount": 4,
+        "target": "self",
+        "ignore_block": true
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 21,
+          "target": "self"
+        },
+        {
+          "op": "lose_hp",
+          "amount": 4,
+          "target": "self",
+          "ignore_block": true
+        }
+      ]
+    },
+    "art": "cards/body_protect.webp"
+  }
+]

@@ -1,0 +1,2055 @@
+[
+  {
+    "id": "neutral_automation",
+    "name_key": "card.neutral_automation.name",
+    "desc_key": "card.neutral_automation.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "energy_per_10_draws",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "energy",
+      "engine"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "energy_per_10_draws",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 0
+    },
+    "art": "cards/neutral_automation.webp"
+  },
+  {
+    "id": "neutral_catastrophe",
+    "name_key": "card.neutral_catastrophe.name",
+    "desc_key": "card.neutral_catastrophe.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "none",
+    "effects": [
+      {
+        "op": "play_random_drawpile",
+        "count": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "random",
+      "play"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "play_random_drawpile",
+          "count": 3
+        }
+      ]
+    },
+    "art": "cards/neutral_catastrophe.webp"
+  },
+  {
+    "id": "neutral_dark_shackles",
+    "name_key": "card.neutral_dark_shackles.name",
+    "desc_key": "card.neutral_dark_shackles.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "temp_strength_down",
+        "stacks": 9,
+        "target": "target"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "debuff",
+      "strength"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "temp_strength_down",
+          "stacks": 15,
+          "target": "target"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_dark_shackles.webp"
+  },
+  {
+    "id": "neutral_discovery",
+    "name_key": "card.neutral_discovery.name",
+    "desc_key": "card.neutral_discovery.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "discover",
+        "choose": true,
+        "count": 3,
+        "free": true
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "discover"
+    ],
+    "upgrade": {
+      "keywords": []
+    },
+    "art": "cards/neutral_discovery.webp"
+  },
+  {
+    "id": "neutral_dramatic_entrance",
+    "name_key": "card.neutral_dramatic_entrance.name",
+    "desc_key": "card.neutral_dramatic_entrance.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 11,
+        "target": "all_enemies"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "innate"
+    ],
+    "tags": [
+      "aoe",
+      "exhaust",
+      "innate"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 15,
+          "target": "all_enemies"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_dramatic_entrance.webp"
+  },
+  {
+    "id": "neutral_equilibrium",
+    "name_key": "card.neutral_equilibrium.name",
+    "desc_key": "card.neutral_equilibrium.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 13,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "retain_this_turn",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "block",
+      "hand_retain"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 16,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "retain_this_turn",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_equilibrium.webp"
+  },
+  {
+    "id": "neutral_fasten",
+    "name_key": "card.neutral_fasten.name",
+    "desc_key": "card.neutral_fasten.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "defense_block_bonus",
+        "stacks": 4,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "block"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "defense_block_bonus",
+          "stacks": 6,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_fasten.webp"
+  },
+  {
+    "id": "neutral_finesse",
+    "name_key": "card.neutral_finesse.name",
+    "desc_key": "card.neutral_finesse.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "block",
+      "draw"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 7,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/neutral_finesse.webp"
+  },
+  {
+    "id": "neutral_fisticuffs",
+    "name_key": "card.neutral_fisticuffs.name",
+    "desc_key": "card.neutral_fisticuffs.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_then_block",
+        "amount": 7,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "block"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_then_block",
+          "amount": 9,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/neutral_fisticuffs.webp"
+  },
+  {
+    "id": "neutral_flash_of_steel",
+    "name_key": "card.neutral_flash_of_steel.name",
+    "desc_key": "card.neutral_flash_of_steel.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "target"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "draw"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 8,
+          "target": "target"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/neutral_flash_of_steel.webp"
+  },
+  {
+    "id": "neutral_impatience",
+    "name_key": "card.neutral_impatience.name",
+    "desc_key": "card.neutral_impatience.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "no_attack_in_hand"
+        },
+        "then": [
+          {
+            "op": "draw",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "draw"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "no_attack_in_hand"
+          },
+          "then": [
+            {
+              "op": "draw",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/neutral_impatience.webp"
+  },
+  {
+    "id": "neutral_jack_of_all_trades",
+    "name_key": "card.neutral_jack_of_all_trades.name",
+    "desc_key": "card.neutral_jack_of_all_trades.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "add_random_card",
+        "rarity": "uncommon",
+        "class_filter": "neutral",
+        "count": 1,
+        "to": "hand"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "random"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "add_random_card",
+          "rarity": "uncommon",
+          "class_filter": "neutral",
+          "count": 2,
+          "to": "hand"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_jack_of_all_trades.webp"
+  },
+  {
+    "id": "neutral_mind_blast",
+    "name_key": "card.neutral_mind_blast.name",
+    "desc_key": "card.neutral_mind_blast.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount_from": "draw_pile",
+        "target": "target"
+      }
+    ],
+    "keywords": [
+      "innate"
+    ],
+    "tags": [
+      "innate",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "draw_pile",
+          "target": "target"
+        }
+      ],
+      "cost": 0
+    },
+    "art": "cards/neutral_mind_blast.webp"
+  },
+  {
+    "id": "neutral_omnislice",
+    "name_key": "card.neutral_omnislice.name",
+    "desc_key": "card.neutral_omnislice.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "attack_damage_aoe",
+        "amount": 8,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "attack_damage_aoe",
+          "amount": 11,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/neutral_omnislice.webp"
+  },
+  {
+    "id": "neutral_panache",
+    "name_key": "card.neutral_panache.name",
+    "desc_key": "card.neutral_panache.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "panache",
+        "stacks": 10,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "engine"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "panache",
+          "stacks": 14,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_panache.webp"
+  },
+  {
+    "id": "neutral_panic_button",
+    "name_key": "card.neutral_panic_button.name",
+    "desc_key": "card.neutral_panic_button.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 30,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "no_card_block",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "block",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 40,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "no_card_block",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_panic_button.webp"
+  },
+  {
+    "id": "neutral_prep_time",
+    "name_key": "card.neutral_prep_time.name",
+    "desc_key": "card.neutral_prep_time.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "prep_time",
+        "stacks": 4,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "strength",
+      "engine"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "prep_time",
+          "stacks": 6,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_prep_time.webp"
+  },
+  {
+    "id": "neutral_production",
+    "name_key": "card.neutral_production.name",
+    "desc_key": "card.neutral_production.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 2
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "energy",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "gain_energy",
+          "amount": 3
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_production.webp"
+  },
+  {
+    "id": "neutral_prolong",
+    "name_key": "card.neutral_prolong.name",
+    "desc_key": "card.neutral_prolong.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block_next_turn",
+        "from_current_block": true
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "block",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block_next_turn",
+          "from_current_block": true
+        }
+      ],
+      "keywords": []
+    },
+    "art": "cards/neutral_prolong.webp"
+  },
+  {
+    "id": "neutral_prowess",
+    "name_key": "card.neutral_prowess.name",
+    "desc_key": "card.neutral_prowess.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "strength",
+      "dexterity"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 2,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "dexterity",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_prowess.webp"
+  },
+  {
+    "id": "neutral_purity",
+    "name_key": "card.neutral_purity.name",
+    "desc_key": "card.neutral_purity.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "exhaust",
+        "target": "hand",
+        "count": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "retain"
+    ],
+    "tags": [
+      "exhaust",
+      "retain"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "exhaust",
+          "target": "hand",
+          "count": 5
+        }
+      ]
+    },
+    "art": "cards/neutral_purity.webp"
+  },
+  {
+    "id": "neutral_restlessness",
+    "name_key": "card.neutral_restlessness.name",
+    "desc_key": "card.neutral_restlessness.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "hand_empty"
+        },
+        "then": [
+          {
+            "op": "draw",
+            "count": 2
+          },
+          {
+            "op": "gain_energy",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "retain"
+    ],
+    "tags": [
+      "draw",
+      "energy",
+      "retain"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "hand_empty"
+          },
+          "then": [
+            {
+              "op": "draw",
+              "count": 3
+            },
+            {
+              "op": "gain_energy",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/neutral_restlessness.webp"
+  },
+  {
+    "id": "neutral_seeker_strike",
+    "name_key": "card.neutral_seeker_strike.name",
+    "desc_key": "card.neutral_seeker_strike.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 9,
+        "target": "target"
+      },
+      {
+        "op": "search_drawpile_choose",
+        "count": 3,
+        "card_type": "any"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "draw"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 12,
+          "target": "target"
+        },
+        {
+          "op": "search_drawpile_choose",
+          "count": 3,
+          "card_type": "any"
+        }
+      ]
+    },
+    "art": "cards/neutral_seeker_strike.webp"
+  },
+  {
+    "id": "neutral_shockwave",
+    "name_key": "card.neutral_shockwave.name",
+    "desc_key": "card.neutral_shockwave.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 3,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 3,
+        "target": "all_enemies"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "aoe",
+      "debuff",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks": 5,
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 5,
+          "target": "all_enemies"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_shockwave.webp"
+  },
+  {
+    "id": "neutral_splash",
+    "name_key": "card.neutral_splash.name",
+    "desc_key": "card.neutral_splash.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "discover",
+        "choose": true,
+        "count": 3,
+        "card_type": "attack",
+        "class_filter": "other",
+        "free": true
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "discover",
+      "random"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "discover",
+          "choose": true,
+          "count": 3,
+          "card_type": "attack",
+          "class_filter": "other",
+          "free": true,
+          "upgraded": true
+        }
+      ]
+    },
+    "art": "cards/neutral_splash.webp"
+  },
+  {
+    "id": "neutral_stratagem",
+    "name_key": "card.neutral_stratagem.name",
+    "desc_key": "card.neutral_stratagem.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "stratagem",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "draw",
+      "engine"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "stratagem",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 0
+    },
+    "art": "cards/neutral_stratagem.webp"
+  },
+  {
+    "id": "neutral_the_bomb",
+    "name_key": "card.neutral_the_bomb.name",
+    "desc_key": "card.neutral_the_bomb.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "delay_damage",
+        "turns": 3,
+        "amount": 40,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "delayed"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "delay_damage",
+          "turns": 3,
+          "amount": 50,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "art": "cards/neutral_the_bomb.webp"
+  },
+  {
+    "id": "neutral_thinking_ahead",
+    "name_key": "card.neutral_thinking_ahead.name",
+    "desc_key": "card.neutral_thinking_ahead.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      },
+      {
+        "op": "return_hand_to_top"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "draw",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "draw",
+          "count": 2
+        },
+        {
+          "op": "return_hand_to_top"
+        }
+      ],
+      "keywords": []
+    },
+    "art": "cards/neutral_thinking_ahead.webp"
+  },
+  {
+    "id": "neutral_thrumming_hatchet",
+    "name_key": "card.neutral_thrumming_hatchet.name",
+    "desc_key": "card.neutral_thrumming_hatchet.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 11,
+        "target": "target"
+      },
+      {
+        "op": "return_next_turn"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "recurring"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 14,
+          "target": "target"
+        },
+        {
+          "op": "return_next_turn"
+        }
+      ]
+    },
+    "art": "cards/neutral_thrumming_hatchet.webp"
+  },
+  {
+    "id": "neutral_ultimate_defend",
+    "name_key": "card.neutral_ultimate_defend.name",
+    "desc_key": "card.neutral_ultimate_defend.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 11,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "block"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 15,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_ultimate_defend.webp"
+  },
+  {
+    "id": "neutral_ultimate_strike",
+    "name_key": "card.neutral_ultimate_strike.name",
+    "desc_key": "card.neutral_ultimate_strike.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 14,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 20,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/neutral_ultimate_strike.webp"
+  },
+  {
+    "id": "neutral_volley",
+    "name_key": "card.neutral_volley.name",
+    "desc_key": "card.neutral_volley.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": "X",
+    "target": "none",
+    "effects": [
+      {
+        "op": "repeat",
+        "times_from": {
+          "type": "per_energy"
+        },
+        "effects": [
+          {
+            "op": "damage",
+            "amount": 10,
+            "target": "random_enemy"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "x_cost",
+      "random"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "repeat",
+          "times_from": {
+            "type": "per_energy"
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 14,
+              "target": "random_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/neutral_volley.webp"
+  },
+  {
+    "id": "neutral_alchemize",
+    "name_key": "card.neutral_alchemize.name",
+    "desc_key": "card.neutral_alchemize.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "grant_potion_battle"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "potion"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "grant_potion_battle"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "cost": 0
+    },
+    "art": "cards/neutral_alchemize.webp"
+  },
+  {
+    "id": "neutral_anointed",
+    "name_key": "card.neutral_anointed.name",
+    "desc_key": "card.neutral_anointed.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "search_rare_from_draw"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "draw"
+    ],
+    "upgrade": {
+      "keywords": [
+        "exhaust",
+        "retain"
+      ]
+    },
+    "art": "cards/neutral_anointed.webp"
+  },
+  {
+    "id": "neutral_beat_down",
+    "name_key": "card.neutral_beat_down.name",
+    "desc_key": "card.neutral_beat_down.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "none",
+    "effects": [
+      {
+        "op": "play_random_discard_attacks",
+        "count": 3
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "random",
+      "play"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "play_random_discard_attacks",
+          "count": 4
+        }
+      ]
+    },
+    "art": "cards/neutral_beat_down.webp"
+  },
+  {
+    "id": "neutral_bolas",
+    "name_key": "card.neutral_bolas.name",
+    "desc_key": "card.neutral_bolas.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 3,
+        "target": "target"
+      },
+      {
+        "op": "return_next_turn"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "recurring"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "target"
+        },
+        {
+          "op": "return_next_turn"
+        }
+      ]
+    },
+    "art": "cards/neutral_bolas.webp"
+  },
+  {
+    "id": "neutral_calamity",
+    "name_key": "card.neutral_calamity.name",
+    "desc_key": "card.neutral_calamity.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "calamity",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "random",
+      "engine"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "calamity",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 2
+    },
+    "art": "cards/neutral_calamity.webp"
+  },
+  {
+    "id": "neutral_entropy",
+    "name_key": "card.neutral_entropy.name",
+    "desc_key": "card.neutral_entropy.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "entropy",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "random",
+      "engine"
+    ],
+    "upgrade": {
+      "keywords": [
+        "innate"
+      ]
+    },
+    "art": "cards/neutral_entropy.webp"
+  },
+  {
+    "id": "neutral_eternal_armor",
+    "name_key": "card.neutral_eternal_armor.name",
+    "desc_key": "card.neutral_eternal_armor.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "plating",
+        "stacks": 9,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "block",
+      "engine"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "plating",
+          "stacks": 12,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_eternal_armor.webp"
+  },
+  {
+    "id": "neutral_gold_axe",
+    "name_key": "card.neutral_gold_axe.name",
+    "desc_key": "card.neutral_gold_axe.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_per_cards_played",
+        "amount": 1,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "scaling"
+    ],
+    "upgrade": {
+      "keywords": [
+        "retain"
+      ]
+    },
+    "art": "cards/neutral_gold_axe.webp"
+  },
+  {
+    "id": "neutral_hand_of_greed",
+    "name_key": "card.neutral_hand_of_greed.name",
+    "desc_key": "card.neutral_hand_of_greed.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 20,
+        "target": "target"
+      },
+      {
+        "op": "kill_gold",
+        "amount": 20
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "gold"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 25,
+          "target": "target"
+        },
+        {
+          "op": "kill_gold",
+          "amount": 25
+        }
+      ]
+    },
+    "art": "cards/neutral_hand_of_greed.webp"
+  },
+  {
+    "id": "neutral_hidden_gem",
+    "name_key": "card.neutral_hidden_gem.name",
+    "desc_key": "card.neutral_hidden_gem.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "enchant_random_drawpile",
+        "enchant_type": "replay",
+        "value": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "enchant",
+      "random"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "enchant_random_drawpile",
+          "enchant_type": "replay",
+          "value": 3
+        }
+      ]
+    },
+    "art": "cards/neutral_hidden_gem.webp"
+  },
+  {
+    "id": "neutral_jackpot",
+    "name_key": "card.neutral_jackpot.name",
+    "desc_key": "card.neutral_jackpot.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 25,
+        "target": "target"
+      },
+      {
+        "op": "add_random_card",
+        "class_filter": "neutral",
+        "cost_max": 0,
+        "count": 3,
+        "to": "hand"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "random"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 30,
+          "target": "target"
+        },
+        {
+          "op": "add_random_card",
+          "class_filter": "neutral",
+          "cost_max": 0,
+          "count": 3,
+          "to": "hand",
+          "upgraded": true
+        }
+      ]
+    },
+    "art": "cards/neutral_jackpot.webp"
+  },
+  {
+    "id": "neutral_master_of_strategy",
+    "name_key": "card.neutral_master_of_strategy.name",
+    "desc_key": "card.neutral_master_of_strategy.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 3
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "draw",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "draw",
+          "count": 4
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_master_of_strategy.webp"
+  },
+  {
+    "id": "neutral_mayhem",
+    "name_key": "card.neutral_mayhem.name",
+    "desc_key": "card.neutral_mayhem.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "mayhem",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "random",
+      "engine"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "mayhem",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 1
+    },
+    "art": "cards/neutral_mayhem.webp"
+  },
+  {
+    "id": "neutral_nostalgia",
+    "name_key": "card.neutral_nostalgia.name",
+    "desc_key": "card.neutral_nostalgia.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "nostalgia",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "draw",
+      "engine"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "nostalgia",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 0
+    },
+    "art": "cards/neutral_nostalgia.webp"
+  },
+  {
+    "id": "neutral_rend",
+    "name_key": "card.neutral_rend.name",
+    "desc_key": "card.neutral_rend.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_per_debuff",
+        "amount": 15,
+        "bonus": 5,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "scaling",
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_per_debuff",
+          "amount": 15,
+          "bonus": 8,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/neutral_rend.webp"
+  },
+  {
+    "id": "neutral_rolling_boulder",
+    "name_key": "card.neutral_rolling_boulder.name",
+    "desc_key": "card.neutral_rolling_boulder.desc",
+    "class": "neutral",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "rolling_boulder",
+        "stacks": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "engine"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "rolling_boulder",
+          "stacks": 10,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_rolling_boulder.webp"
+  },
+  {
+    "id": "neutral_salvo",
+    "name_key": "card.neutral_salvo.name",
+    "desc_key": "card.neutral_salvo.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 12,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "retain_this_turn",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "hand_retain"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 16,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "retain_this_turn",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_salvo.webp"
+  },
+  {
+    "id": "neutral_scrawl",
+    "name_key": "card.neutral_scrawl.name",
+    "desc_key": "card.neutral_scrawl.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw_to_full"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "draw",
+      "exhaust"
+    ],
+    "upgrade": {
+      "keywords": [
+        "exhaust",
+        "retain"
+      ]
+    },
+    "art": "cards/neutral_scrawl.webp"
+  },
+  {
+    "id": "neutral_secret_technique",
+    "name_key": "card.neutral_secret_technique.name",
+    "desc_key": "card.neutral_secret_technique.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "search_drawpile_choose",
+        "count": 3,
+        "card_type": "skill"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "search"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "search_drawpile_choose",
+          "count": 3,
+          "card_type": "skill"
+        }
+      ],
+      "keywords": []
+    },
+    "art": "cards/neutral_secret_technique.webp"
+  },
+  {
+    "id": "neutral_secret_weapon",
+    "name_key": "card.neutral_secret_weapon.name",
+    "desc_key": "card.neutral_secret_weapon.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "search_drawpile_choose",
+        "count": 3,
+        "card_type": "attack"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "search"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "search_drawpile_choose",
+          "count": 3,
+          "card_type": "attack"
+        }
+      ],
+      "keywords": []
+    },
+    "art": "cards/neutral_secret_weapon.webp"
+  },
+  {
+    "id": "neutral_the_gambit",
+    "name_key": "card.neutral_the_gambit.name",
+    "desc_key": "card.neutral_the_gambit.desc",
+    "class": "neutral",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 50,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "gambit",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "block",
+      "risk"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 75,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "gambit",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_the_gambit.webp"
+  },
+  {
+    "id": "neutral_maul",
+    "name_key": "card.neutral_maul.name",
+    "desc_key": "card.neutral_maul.desc",
+    "class": "neutral",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "times": 2,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "maul_bonus",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "ancient",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "times": 2,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "maul_bonus",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/neutral_maul.webp"
+  }
+]

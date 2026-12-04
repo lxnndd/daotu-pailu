@@ -1,0 +1,418 @@
+[
+  {
+    "id": "body_ram",
+    "name_key": "card.body_ram.name",
+    "desc_key": "card.body_ram.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "block_at_least",
+          "value": 1
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 7,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 5,
+            "target": "target"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "block_at_least",
+            "value": 1
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 10,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 7,
+              "target": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/body_ram.webp"
+  },
+  {
+    "id": "body_taunt",
+    "name_key": "card.body_taunt.name",
+    "desc_key": "card.body_taunt.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 7,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 1,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "art": "cards/body_taunt.webp"
+  },
+  {
+    "id": "body_bonebreak",
+    "name_key": "card.body_bonebreak.name",
+    "desc_key": "card.body_bonebreak.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 12,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 16,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/body_bonebreak.webp"
+  },
+  {
+    "id": "body_ironarm",
+    "name_key": "card.body_ironarm.name",
+    "desc_key": "card.body_ironarm.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "attack_bonus_turn",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 6,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "attack_bonus_turn",
+          "stacks": 3,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_ironarm.webp"
+  },
+  {
+    "id": "body_buffer",
+    "name_key": "card.body_buffer.name",
+    "desc_key": "card.body_buffer.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 5,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_buffer.webp"
+  },
+  {
+    "id": "body_charge",
+    "name_key": "card.body_charge.name",
+    "desc_key": "card.body_charge.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 8,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 11,
+          "target": "self"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_charge.webp"
+  },
+  {
+    "id": "body_rebound",
+    "name_key": "card.body_rebound.name",
+    "desc_key": "card.body_rebound.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "retaliate_on_hurt",
+        "amount": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "thorns"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 7,
+          "target": "self"
+        },
+        {
+          "op": "retaliate_on_hurt",
+          "amount": 3
+        }
+      ]
+    },
+    "art": "cards/body_rebound.webp"
+  },
+  {
+    "id": "body_ironwill",
+    "name_key": "card.body_ironwill.name",
+    "desc_key": "card.body_ironwill.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "thorns",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "thorns"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 6,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "thorns",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_ironwill.webp"
+  },
+  {
+    "id": "body_ironskin",
+    "name_key": "card.body_ironskin.name",
+    "desc_key": "card.body_ironskin.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "cards_played_this_turn",
+          "card_type": "attack",
+          "min": 0,
+          "max": 0
+        },
+        "then": [
+          {
+            "op": "block",
+            "amount": 8,
+            "target": "self"
+          }
+        ],
+        "else": [
+          {
+            "op": "block",
+            "amount": 5,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "cards_played_this_turn",
+            "card_type": "attack",
+            "min": 0,
+            "max": 0
+          },
+          "then": [
+            {
+              "op": "block",
+              "amount": 11,
+              "target": "self"
+            }
+          ],
+          "else": [
+            {
+              "op": "block",
+              "amount": 7,
+              "target": "self"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/body_ironskin.webp"
+  },
+  {
+    "id": "body_bearhug",
+    "name_key": "card.body_bearhug.name",
+    "desc_key": "card.body_bearhug.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "target"
+      },
+      {
+        "op": "block",
+        "amount": 6,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target"
+        },
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_bearhug.webp"
+  }
+]

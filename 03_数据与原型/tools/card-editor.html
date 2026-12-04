@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡牌数据可视化编辑器 · 东方修仙 PVE 卡牌对战</title>
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   主题变量（深色 / 浅色）
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #12161c;
+  --bg2: #181d25;
+  --panel: #1e242e;
+  --panel2: #232a35;
+  --line: #2f3945;
+  --line2: #3b4757;
+  --fg: #e6ebf2;
+  --fg2: #a7b2c0;
+  --fg3: #6f7b8a;
+  --accent: #d4a24c;
+  --accent2: #7fb3d5;
+  --jade: #56b39b;
+  --danger: #e06c6c;
+  --warn: #e0b04c;
+  --ok: #56b39b;
+  --radius: 8px;
+  --mono: ui-monospace, Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+:root[data-theme="light"] {
+  --bg: #eef1f5;
+  --bg2: #e4e8ee;
+  --panel: #ffffff;
+  --panel2: #f4f6f9;
+  --line: #d3d9e2;
+  --line2: #bcc5d2;
+  --fg: #1d2530;
+  --fg2: #4a5666;
+  --fg3: #7b8798;
+  --accent: #a9781f;
+  --accent2: #2f6f9f;
+  --jade: #26795f;
+  --danger: #c0392b;
+  --warn: #9a6b10;
+  --ok: #26795f;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.55 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  overflow: hidden;
+}
+button, input, select, textarea { font-family: inherit; font-size: 12px; color: inherit; }
+button {
+  background: var(--panel2); border: 1px solid var(--line2); color: var(--fg);
+  padding: 5px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+}
+button:hover { border-color: var(--accent); color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #1a1206; font-weight: 700; }
+button.primary:hover { filter: brightness(1.12); color: #1a1206; }
+button.ghost { background: transparent; }
+button.tiny { padding: 1px 6px; font-size: 11px; border-radius: 4px; }
+button.danger:hover { border-color: var(--danger); color: var(--danger); }
+input[type="text"], input[type="number"], select, textarea {
+  background: var(--bg2); border: 1px solid var(--line2); border-radius: 5px;
+  padding: 3px 6px; min-width: 0; outline: none;
+}
+input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 2px rgba(212,162,76,.15);
+}
+input[type="number"] { width: 74px; font-family: var(--mono); }
+a { color: var(--accent2); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ══════════════════════════════════════════════════════════════════
+   顶栏
+   ══════════════════════════════════════════════════════════════════ */
+#topbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 7px 12px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+#topbar h1 { font-size: 14px; margin: 0 10px 0 0; letter-spacing: .5px; white-space: nowrap; }
+#topbar h1 span { color: var(--accent); }
+.tbgroup { display: flex; align-items: center; gap: 6px; padding-right: 8px; border-right: 1px solid var(--line); }
+.tbgroup:last-child { border-right: none; }
+.tbgroup > label { color: var(--fg3); font-size: 11px; }
+#stats { color: var(--fg2); font-size: 11.5px; }
+#stats b { color: var(--accent); }
+
+/* ══════════════════════════════════════════════════════════════════
+   主体三栏
+   ══════════════════════════════════════════════════════════════════ */
+#main {
+  display: grid; grid-template-columns: 180px minmax(300px, 1fr) minmax(360px, 460px);
+  gap: 10px; padding: 10px; height: calc(100vh - 47px);
+}
+/* 窄窗口（≤980px）改为单栏堆叠，避免横向溢出与文案裁切 */
+@media (max-width: 980px) {
+  #main { grid-template-columns: 1fr; height: auto; }
+  .pane { max-height: 72vh; }
+}
+.pane {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+}
+.pane > header {
+  padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--panel2);
+  font-size: 12px; font-weight: 700; color: var(--fg2); display: flex; align-items: center;
+  justify-content: space-between; gap: 6px; flex: 0 0 auto;
+}
+.pane > .body { overflow: auto; padding: 8px 10px; flex: 1 1 auto; min-height: 0; }
+
+/* 筛选栏 */
+.fgroup { margin-bottom: 10px; }
+.fgroup > .ftitle { font-size: 11px; color: var(--fg3); margin-bottom: 4px; }
+.fgroup .opts { display: flex; flex-wrap: wrap; gap: 3px; }
+.fgroup .opts button { padding: 2px 7px; font-size: 11px; border-radius: 11px; }
+.fgroup .opts button.on { background: var(--accent); border-color: var(--accent); color: #1a1206; font-weight: 700; }
+#searchbox { width: 100%; }
+
+/* 表格 */
+table#pool { width: 100%; border-collapse: collapse; }
+table#pool th {
+  position: sticky; top: 0; z-index: 2; background: var(--panel2); color: var(--fg2);
+  text-align: left; font-size: 11.5px; padding: 5px 7px; border-bottom: 1px solid var(--line2);
+  cursor: default; white-space: nowrap;
+}
+table#pool td { padding: 4px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table#pool tr.row { cursor: pointer; }
+table#pool tr.row:hover { background: var(--panel2); }
+table#pool tr.row.sel { background: rgba(212,162,76,.14); box-shadow: inset 3px 0 0 var(--accent); }
+td.c-cost { font-family: var(--mono); font-weight: 700; text-align: center; color: var(--accent); width: 34px; }
+td.c-name { min-width: 96px; }
+td.c-name .nm { font-weight: 700; }
+td.c-name .id { font-size: 10.5px; color: var(--fg3); font-family: var(--mono); }
+td.c-desc { color: var(--fg2); font-size: 11.5px; min-width: 170px; }
+td.c-desc.up { color: var(--jade); }
+td.c-tags { text-align: right; white-space: nowrap; }
+.pill {
+  display: inline-block; padding: 0 6px; border-radius: 9px; font-size: 10.5px;
+  border: 1px solid var(--line2); color: var(--fg2); margin-right: 3px;
+}
+.pill.attack { color: #e08a6c; border-color: #7a4636; }
+.pill.skill { color: #7fb3d5; border-color: #3a5c74; }
+.pill.power { color: #c9a0dc; border-color: #5b3f6b; }
+.pill.status { color: #9aa5b1; }
+.pill.curse { color: #b07fd0; border-color: #5b3f6b; }
+.pill.r-basic { color: #8fb0c9; }
+.pill.r-common { color: #a7b2c0; }
+.pill.r-uncommon { color: #56b39b; border-color: #2f6b5c; }
+.pill.r-rare { color: #d4a24c; border-color: #7a6329; }
+.pill.r-special { color: #e06c6c; border-color: #7a3b3b; }
+.warn-icon { color: var(--warn); cursor: help; }
+
+/* 编辑面板 */
+#editor .body { padding: 0; }
+.edit-head { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.edit-head .title { display: flex; align-items: center; gap: 8px; }
+.edit-head .title .nm { font-size: 15px; font-weight: 700; }
+.edit-head .title .id { font-family: var(--mono); font-size: 11px; color: var(--fg3); }
+.subtabs { display: flex; gap: 4px; margin-top: 8px; border-bottom: 1px solid var(--line); }
+.subtabs button { border: none; background: transparent; border-radius: 6px 6px 0 0; padding: 4px 12px; color: var(--fg3); }
+.subtabs button.on { background: var(--panel2); color: var(--accent); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); }
+.fieldgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 7px 10px; }
+.field { display: flex; flex-direction: column; gap: 2px; }
+.field > label { font-size: 10.5px; color: var(--fg3); }
+.field input, .field select { width: 100%; }
+.field.wide { grid-column: span 2; }
+
+/* 效果树 */
+.eff-node {
+  border: 1px solid var(--line); border-left: 3px solid var(--line2);
+  border-radius: 6px; margin-bottom: 6px; background: var(--bg2);
+}
+.eff-node.depth1 { border-left-color: var(--accent2); }
+.eff-node.depth2 { border-left-color: var(--jade); }
+.eff-node > .eff-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 7px;
+  background: var(--panel2); border-radius: 5px 5px 0 0;
+}
+.eff-head .opname { font-weight: 700; font-size: 12px; }
+.eff-head .oppath { font-family: var(--mono); font-size: 10.5px; color: var(--fg3); }
+.eff-head .spacer { flex: 1 1 auto; }
+.eff-body { padding: 5px 7px 6px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: flex-end; }
+.param { display: flex; align-items: center; gap: 4px; }
+.param > label { font-size: 11px; color: var(--fg2); }
+.param > label .k { font-family: var(--mono); font-size: 10px; color: var(--fg3); }
+.eff-plain { font-size: 11px; color: var(--fg3); font-family: var(--mono); }
+.eff-children { padding: 2px 6px 4px 10px; border-top: 1px dashed var(--line); }
+.eff-children > .branch-title { font-size: 10.5px; color: var(--fg3); margin: 4px 0 3px; }
+.branch { border-left: 2px solid var(--line2); padding-left: 7px; margin-bottom: 4px; }
+.branch > .branch-title { font-size: 10.5px; color: var(--accent2); margin-bottom: 3px; }
+.branch.alt > .branch-title { color: var(--accent); }
+.addbtn { font-size: 11px; color: var(--fg3); }
+.addbtn:hover { color: var(--accent); }
+
+/* 校验 */
+#valbox { border-top: 1px solid var(--line); background: var(--panel2); flex: 0 0 auto; max-height: 27%; overflow: auto; }
+#valbox .vh { padding: 4px 10px; font-size: 11px; color: var(--fg2); display: flex; justify-content: space-between; }
+#valbox ul { margin: 0; padding: 0 10px 8px 24px; }
+#valbox li { font-size: 11.5px; margin-bottom: 2px; }
+#valbox li.err { color: var(--danger); }
+#valbox li.warn { color: var(--warn); }
+#valbox li.ok { color: var(--ok); list-style: none; margin-left: -14px; }
+.issue-click { cursor: pointer; text-decoration: underline dotted; }
+
+/* 卡面预览 */
+#previewPane .body { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; }
+#cardPreview {
+  width: 268px; height: 396px; border-radius: 14px; position: relative; flex: 0 0 auto;
+  background: linear-gradient(170deg, #2a2216 0%, #1b1a20 55%, #14161c 100%);
+  border: 2px solid #6b552a; box-shadow: 0 10px 26px rgba(0,0,0,.55), inset 0 0 40px rgba(212,162,76,.07);
+  padding: 9px; display: flex; flex-direction: column; overflow: hidden;
+}
+:root[data-theme="light"] #cardPreview { background: linear-gradient(170deg, #fdf6e6 0%, #f0ece2 55%, #e6e2d8 100%); border-color: #b79a5a; }
+#cardPreview.t-attack { border-color: #8a4a35; }
+#cardPreview.t-skill { border-color: #35617e; }
+#cardPreview.t-power { border-color: #6a4a86; }
+#cardPreview.t-status, #cardPreview.t-curse { border-color: #4a4a4a; }
+.cp-name {
+  text-align: center; font-weight: 700; font-size: 15px; letter-spacing: .5px;
+  padding: 2px 30px 3px; border-bottom: 1px solid rgba(212,162,76,.35); color: #f2e6cd;
+}
+:root[data-theme="light"] .cp-name { color: #2a2113; }
+.cp-cost {
+  position: absolute; left: 8px; top: 8px; width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3f6fa8, #1d3454); border: 2px solid #9dbde0;
+  color: #fff; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.5); z-index: 3;
+}
+.cp-art {
+  flex: 1 1 44%; margin: 7px 0; border-radius: 8px; border: 1px solid rgba(212,162,76,.28);
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 8px, transparent 8px 16px), radial-gradient(circle at 50% 40%, #2c3550, #171a24 70%);
+  display: flex; align-items: center; justify-content: center; color: rgba(230,235,242,.35);
+  font-size: 30px; font-weight: 700; letter-spacing: 4px; overflow: hidden;
+}
+:root[data-theme="light"] .cp-art { background: repeating-linear-gradient(45deg, rgba(0,0,0,.03) 0 8px, transparent 8px 16px), radial-gradient(circle at 50% 40%, #d8dde8, #b7bfcd 70%); color: rgba(30,40,55,.35); }
+.cp-text {
+  flex: 0 0 auto; min-height: 82px; max-height: 44%; overflow: auto; font-size: 12.5px; line-height: 1.5;
+  padding: 6px 8px; border-radius: 7px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.06);
+  color: #ded4bd; text-align: center;
+}
+:root[data-theme="light"] .cp-text { background: rgba(255,255,255,.72); border-color: rgba(0,0,0,.08); color: #33302a; }
+.cp-text .num { color: #ffd479; font-weight: 700; }
+:root[data-theme="light"] .cp-text .num { color: #94630a; }
+.cp-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; font-size: 11px; color: rgba(230,235,242,.6); }
+:root[data-theme="light"] .cp-foot { color: #6b6355; }
+.cp-rarity { padding: 1px 8px; border-radius: 9px; border: 1px solid currentColor; }
+.cp-kw { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.cp-kw span { font-size: 10.5px; padding: 1px 6px; border-radius: 8px; background: rgba(212,162,76,.14); border: 1px solid rgba(212,162,76,.4); color: #e8cf9b; }
+:root[data-theme="light"] .cp-kw span { color: #7a5a12; }
+.prev-toggles { display: flex; gap: 6px; align-items: center; }
+.prev-toggles button.on { background: var(--accent); border-color: var(--accent); color: #1a1206; font-weight: 700; }
+#cardPrevNote { font-size: 11px; color: var(--fg3); text-align: center; max-width: 300px; }
+
+/* JSON 区 */
+#jsonPane textarea {
+  width: 100%; height: 100%; min-height: 120px; resize: vertical; font-family: var(--mono);
+  font-size: 11px; line-height: 1.45; white-space: pre; overflow: auto;
+}
+#jsonPane .body { display: flex; flex-direction: column; }
+#jsonPane .barbtn { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+
+/* 模态 / 提示 */
+#modalWrap {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; z-index: 100;
+  align-items: center; justify-content: center; padding: 30px;
+}
+#modalWrap.on { display: flex; }
+#modal {
+  background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; width: min(860px, 100%);
+  max-height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+#modal header { padding: 8px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+#modal .mbody { padding: 10px 12px; overflow: auto; }
+#modal textarea { width: 100%; min-height: 320px; font-family: var(--mono); font-size: 11.5px; white-space: pre; }
+#toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+  background: var(--panel2); border: 1px solid var(--accent); color: var(--fg);
+  padding: 7px 16px; border-radius: 20px; font-size: 12.5px; opacity: 0; pointer-events: none;
+  transition: opacity .18s, transform .18s; z-index: 200; box-shadow: 0 6px 20px rgba(0,0,0,.5);
+}
+#toast.on { opacity: 1; transform: translateX(-50%) translateY(-6px); }
+#dropHint {
+  position: fixed; inset: 0; border: 3px dashed var(--accent); background: rgba(212,162,76,.07);
+  display: none; align-items: center; justify-content: center; font-size: 18px; color: var(--accent);
+  z-index: 150; pointer-events: none;
+}
+#dropHint.on { display: flex; }
+.hint { color: var(--fg3); font-size: 11.5px; line-height: 1.6; }
+.hint code { font-family: var(--mono); color: var(--accent2); }
+kbd { font-family: var(--mono); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 10.5px; }
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <h1>卡牌数据编辑器 <span>· 东方修仙 PVE</span></h1>
+
+  <div class="tbgroup">
+    <button class="primary" id="btnPick">📂 加载 JSON 文件</button>
+    <input type="file" id="fileInput" multiple accept=".json" style="display:none">
+    <button id="btnClear" class="ghost" title="清空当前内存中的卡池">清空</button>
+  </div>
+
+  <div class="tbgroup">
+    <label>导出</label>
+    <button id="btnExpFiles">按文件名导出 JSON</button>
+    <button id="btnExpMerged">合并导出 JSON</button>
+    <button id="btnExpSrc" class="primary">导出源表片段 .mjs</button>
+    <button id="btnExpCsv">导出 CSV</button>
+    <button id="btnExpI18n">导出 i18n 文案</button>
+  </div>
+
+  <div class="tbgroup">
+    <button id="btnAddCard">＋ 新增卡牌</button>
+    <button id="btnTheme">🌗 主题</button>
+    <button id="btnDemo">演示卡</button>
+    <button id="btnWipe" class="ghost danger" title="清除 localStorage 中的编辑缓存">清缓存</button>
+  </div>
+
+  <div id="stats">未加载数据</div>
+</div>
+
+<div id="main">
+
+  <!-- ── 左：筛选 ───────────────────────────────────────── -->
+  <section class="pane" id="filterPane">
+    <header>筛选</header>
+    <div class="body">
+      <div class="fgroup">
+        <div class="ftitle">搜索（卡名 / id / key）</div>
+        <input type="text" id="searchbox" placeholder="如：剑击 / sword_cleave">
+      </div>
+      <div class="fgroup" data-facet="cls"><div class="ftitle">职业</div><div class="opts"></div></div>
+      <div class="fgroup" data-facet="type"><div class="ftitle">类型</div><div class="opts"></div></div>
+      <div class="fgroup" data-facet="rarity"><div class="ftitle">稀有度</div><div class="opts"></div></div>
+      <div class="fgroup" data-facet="cost"><div class="ftitle">费用</div><div class="opts"></div></div>
+      <div class="fgroup" data-facet="file"><div class="ftitle">来源文件</div><div class="opts"></div></div>
+      <div class="fgroup">
+        <div class="ftitle">其它</div>
+        <div class="opts">
+          <button data-flag="dirty">仅已修改</button>
+          <button data-flag="issue">仅有问题</button>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--line);margin:8px 0 6px"></div>
+      <div class="hint">
+        数值字段采用<span style="color:var(--accent)">启发式</span>识别：常见效果原语的数值参数全部可编辑；
+        其它参数以只读文本展示。
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 中：卡池表 ─────────────────────────────────────── -->
+  <section class="pane" id="tablePane">
+    <header>
+      <span>卡池表格</span>
+      <span id="tableCount" style="font-weight:400;color:var(--fg3)"></span>
+    </header>
+    <div class="body" style="padding:0">
+      <table id="pool">
+        <thead>
+          <tr>
+            <th title="费用">费</th>
+            <th>卡名 / id</th>
+            <th>类型 / 稀有度</th>
+            <th>效果描述（基础）</th>
+            <th>升级后描述</th>
+            <th style="text-align:right">操作</th>
+          </tr>
+        </thead>
+        <tbody id="poolBody"></tbody>
+      </table>
+      <div id="emptyHint" class="hint" style="padding:24px 16px;text-align:center;display:none">
+        还没有数据。<br><br>
+        点击左上角 <b>加载 JSON 文件</b>，选择<br>
+        <code>03_数据与原型/data/cards/*.json</code>（可多选 / 全选）<br>
+        以及 <code>i18n/zh-CN.json</code>、<code>data/statuses.json</code>、<code>data/keywords.json</code>、<code>data/summons/summons.json</code><br>
+        以获得中文文案与中文状态名。<br><br>
+        也可以直接把文件<b>拖拽</b>到本页面任意位置。
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 右：编辑 + 预览 ────────────────────────────────── -->
+  <section class="pane" id="rightPane" style="overflow:auto">
+    <div id="editor">
+      <header>
+        <span>编辑面板</span>
+        <span id="editorCardLabel" style="font-weight:400;color:var(--fg3)">未选择卡牌</span>
+      </header>
+      <div class="body" id="editorBody"></div>
+      <div id="valbox">
+        <div class="vh"><span>校验提示</span><span id="valCount"></span></div>
+        <ul id="valList"><li class="ok">加载数据后自动校验。</li></ul>
+      </div>
+    </div>
+    <div id="previewPane" style="border-top:1px solid var(--line)">
+      <header>
+        <span>卡面预览</span>
+        <span class="prev-toggles">
+          <button id="btnBase" class="on">基础</button>
+          <button id="btnUp">升级后</button>
+        </span>
+      </header>
+      <div class="body">
+        <div id="cardPreview"></div>
+        <div id="cardPrevNote"></div>
+      </div>
+    </div>
+    <div id="jsonPane" style="border-top:1px solid var(--line);padding:8px 10px">
+      <div class="barbtn">
+        <button id="btnJsonApply" class="tiny">应用 JSON 修改</button>
+        <button id="btnJsonRefresh" class="tiny">刷新快照</button>
+        <span class="hint" style="margin-left:auto">当前卡牌 JSON（可直接编辑后点“应用 JSON 修改”）</span>
+      </div>
+      <textarea id="jsonArea" spellcheck="false" placeholder="选中一张卡后，这里显示它的 JSON。"></textarea>
+    </div>
+  </section>
+</div>
+
+<div id="dropHint">松开鼠标即可加载 JSON 文件</div>
+<div id="toast"></div>
+<div id="modalWrap"><div id="modal">
+  <header><span id="modalTitle">导出</span><button id="modalClose" class="tiny">关闭</button></header>
+  <div class="mbody">
+    <div id="modalTip" class="hint" style="margin-bottom:6px"></div>
+    <textarea id="modalText" spellcheck="false"></textarea>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="primary" id="modalCopy">复制到剪贴板</button>
+      <button id="modalDownload">下载为文件</button>
+      <span class="hint" id="modalNote" style="margin-left:auto"></span>
+    </div>
+  </div>
+</div></div>
+
+<script>
+"use strict";
+/* ════════════════════════════════════════════════════════════════════════════
+   卡牌数据可视化编辑器（单文件，零依赖）
+   —— 面向《卡牌对战游戏 / 03_数据与原型》的 data/cards/*.json
+
+   数据流：
+     文件(DOM File) → 解析 → S.cardPool（内存中可改） + S.i18n / S.statuses / S.summons
+     编辑数值 → 直接改对象 → 重渲染表格 + 卡面 + 校验
+     导出 → ① 按文件名分组 JSON ② 合并 JSON ③ 紧凑源表 .mjs 片段 ④ CSV ⑤ i18n 文案
+
+   数据规范要点（见 00_数据规范.md）：
+     · 卡牌 id 前缀表职业：sword_/talisman_/alchemy_/body_/demon_/neutral_/status_/curse_
+     · effects 是效果原语数组，可嵌套 conditional.then/else、repeat.effects、scale.effects、
+       for_each.effects、on_kill.effects；apply_status 在真实数据里用 status 字段（规范写作 status_id）
+     · 升级差异写在 upgrade:{ cost?, effects?, keywords? }
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────── 常量表 ─────────────── */
+const TYPES = ['attack', 'skill', 'power', 'status', 'curse'];
+const RARITIES = ['basic', 'common', 'uncommon', 'rare', 'special'];
+const CLASSES = ['sword', 'talisman', 'alchemy', 'body', 'demon', 'neutral', 'special'];
+const TARGETS = ['none', 'self', 'single_enemy', 'all_enemies', 'random_enemy', 'single_ally_summon', 'target', 'attacker', 'hand', 'all'];
+
+const TYPE_ZH = { attack: '攻击', skill: '技能', power: '能力', status: '状态', curse: '诅咒' };
+const RARITY_ZH = { basic: '起始', common: '普通', uncommon: '罕见', rare: '稀有', special: '特殊' };
+const CLASS_ZH = { sword: '剑修', talisman: '符修', alchemy: '丹修', body: '体修', demon: '魔修', neutral: '中立', special: '状态/诅咒', other: '其它' };
+const TARGET_ZH = {
+  none: '无', self: '自身', single_enemy: '单体敌人', all_enemies: '所有敌人', random_enemy: '随机敌人',
+  single_ally_summon: '己方召唤物', target: '当前目标', attacker: '攻击者', hand: '手牌', all: '全部'
+};
+const CLASS_PREFIX = { sword: 'sword_', talisman: 'talisman_', alchemy: 'alchemy_', body: 'body_', demon: 'demon_', neutral: 'neutral_' };
+
+/** 效果原语的界面名 */
+const OP_ZH = {
+  damage: '造成伤害', damage_random_range: '随机范围伤害', damage_per_summon: '按召唤物数量伤害',
+  damage_per_status: '按状态层数伤害', damage_from_block: '按格挡值伤害', damage_from_status: '按自身状态层数伤害',
+  damage_per_block: '按格挡数增伤', damage_from_curse_count: '按诅咒数伤害', lose_hp: '失去生命',
+  lose_half_current_hp: '失去一半当前生命', heal: '回复生命', heal_pct_hp_lost: '按已损失生命回复',
+  set_hp: '设为固定生命', max_hp: '提升生命上限', block: '获得格挡', block_from_stat: '按属性获得格挡',
+  block_from_hp_lost: '按已损失生命获得格挡', double_block: '格挡翻倍', gain_energy: '获得能量', draw: '抽牌',
+  discard: '弃牌', exhaust: '消耗', exhaust_hand_deal_damage: '消耗手牌造成伤害', exhaust_hand_of_type_block: '消耗手牌获得格挡',
+  reclaim: '取回消耗牌', add_random_card: '加入随机卡', add_card: '加入指定卡', add_copy_of_self: '复制自身',
+  copy_card_in_hand: '复制手牌', upgrade_card: '升级卡牌', discover: '发现', gain_gold: '获得金币',
+  apply_status: '施加状态', remove_status: '移除状态', cleanse: '净化减益', double_status: '状态层数翻倍',
+  summon: '召唤', summon_random: '随机召唤', sacrifice_summon: '献祭召唤物', summons_act_now: '召唤物立即行动',
+  buff_summons: '强化召唤物', heal_summons: '治疗召唤物', repeat: '重复执行', conditional: '条件分支',
+  choose: '选择其一', scale: '按条件缩放', for_each: '遍历目标', on_kill: '击杀触发', custom: '自定义',
+  turn_end_self_damage: '回合结束自伤', discard_self_at_turn_end: '回合结束弃置',
+  lose_energy_if_in_hand_at_turn_end: '手中则失去能量', self_damage_if_in_hand_at_turn_end: '手中则受伤',
+  reduce_draw_this_combat: '本场减少抽牌', cost_zero_if_only_card: '唯一手牌费用为 0', cost_reduction_if_no_summons: '无召唤物减费'
+};
+const COND_ZH = {
+  self_hp_below_pct: '自身生命低于百分比', target_hp_below_pct: '目标生命低于百分比', cards_in_hand: '手牌数量',
+  cards_played_this_turn: '本回合已打出数量', cards_in_deck_with_tag: '牌组含标签卡数', has_status: '持有状态',
+  summon_count: '召唤物数量', energy_left: '剩余能量', is_first_turn: '是否首回合',
+  target_is_elite_or_boss: '目标为精英或 Boss', turn_number_at_most: '回合数上限', enemy_is_elite: '是否精英战',
+  block_at_least: '格挡不低于', hp_below_pct: '生命低于百分比'
+};
+/** 各 op 里「应当作为可编辑数值」的字段 */
+const OP_NUM_FIELDS = {
+  damage: ['amount', 'times', 'amount_from_hp_lost', 'cap'], damage_random_range: ['min', 'max'],
+  damage_per_summon: ['amount'], damage_per_status: ['multiplier', 'amount'], damage_from_block: ['multiplier', 'amount'],
+  damage_from_status: ['multiplier', 'amount'], damage_per_block: ['per', 'amount'], damage_from_curse_count: ['amount'],
+  lose_hp: ['amount'], heal: ['amount'], heal_pct_hp_lost: ['pct'], set_hp: ['amount'], max_hp: ['amount'],
+  block: ['amount'], block_from_stat: ['multiplier', 'flat'], block_from_hp_lost: ['ratio'], double_block: [],
+  gain_energy: ['amount'], gain_gold: ['amount'], draw: ['count'], discard: ['count'], exhaust: ['count'],
+  exhaust_hand_deal_damage: ['damage_per_card'], exhaust_hand_of_type_block: ['block_per_card'],
+  reclaim: ['count'], add_random_card: ['count'], add_card: ['count'], copy_card_in_hand: ['count'],
+  upgrade_card: ['count'], discover: ['count', 'pick'], apply_status: ['stacks', 'min_stacks'],
+  remove_status: ['stacks'], double_status: [], summon: ['count'], summon_random: ['count'],
+  buff_summons: ['stacks'], heal_summons: ['amount'], repeat: ['times'], choose: ['pick'],
+  scale: ['add', 'multiply'], on_kill: [], custom: [], cleanse: [], sacrifice_summon: [],
+  summons_act_now: [], turn_end_self_damage: ['amount'], discard_self_at_turn_end: [],
+  lose_energy_if_in_hand_at_turn_end: ['amount'], self_damage_if_in_hand_at_turn_end: ['amount'],
+  reduce_draw_this_combat: ['amount'], cost_zero_if_only_card: [], cost_reduction_if_no_summons: ['amount']
+};
+/** 嵌套容器：字段名 → 子效果所在位置 */
+const NESTED = [
+  { key: '', kind: 'array' },            // effects / then / else 本身是数组
+  { key: 'effects', kind: 'array' },
+  { key: 'then', kind: 'array' },
+  { key: 'else', kind: 'array' },
+  { key: 'options', kind: 'array' }
+];
+const NUM_KEY_HINT = /^(amount|stacks|count|times|cap|flat|multiplier|value|ratio|min|max|pick|per|pct|damage_per_card|block_per_card|hp|turns|damage|min_stacks|amount_from_hp_lost)$/;
+/** 字段中文名（用于参数标签） */
+const FIELD_ZH = {
+  amount: '数值', stacks: '层数', count: '张数/次数', times: '次数', cap: '上限', flat: '固定加成',
+  multiplier: '倍率', value: '阈值', ratio: '比例', min: '最小', max: '最大', pick: '选择数', per: '每',
+  pct: '百分比', damage_per_card: '每张伤害', block_per_card: '每张格挡', min_stacks: '最少层数',
+  amount_from_hp_lost: '已损失生命系数', target: '目标', status: '状态', status_id: '状态',
+  unit: '召唤物', card_id: '卡牌', mode: '模式', scope: '范围', to: '去处', from: '来源',
+  random_from: '随机来源', rarity: '稀有度', type: '类型', stat: '属性', key: '自定义键', per_energy: '按能量'
+};
+const NO_NUM_OPS = new Set(['cleanse', 'discard_self_at_turn_end', 'summons_act_now', 'on_kill', 'custom', 'cost_zero_if_only_card', 'double_block', 'double_status', 'exhaust']);
+
+/* ─────────────── 全局状态 ─────────────── */
+const S = {
+  cards: {},        // id -> card（内存中的唯一权威副本）
+  order: [],        // 稳定顺序
+  original: {},     // id -> 原始 JSON 字符串（判断"已修改"）
+  fileOf: {},       // id -> 来源文件名
+  i18n: {},         // zh-CN 文案
+  i18nEn: {},       // en 文案
+  statuses: {},     // id -> 定义
+  keywords: {},
+  summons: {},
+  enemyCards: {},   // 敌人技能里引用到的 card_id（仅作提示，不算未定义）
+  selected: null,
+  mode: 'base',     // base | up
+  dirty: false,
+  hasI18n: false,
+  facet: { cls: new Set(), type: new Set(), rarity: new Set(), cost: new Set(), file: new Set() },
+  flag: { dirty: false, issue: false },
+  query: '',
+  theme: 'dark'
+};
+
+/* ─────────────── 小工具 ─────────────── */
+const $ = (id) => document.getElementById(id);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const isNum = (v) => typeof v === 'number' && isFinite(v);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+function toast(msg, ms) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms || 2200);
+}
+function classOf(id) {
+  const i = String(id || '');
+  if (i.startsWith('sword_')) return 'sword';
+  if (i.startsWith('talisman_')) return 'talisman';
+  if (i.startsWith('alchemy_')) return 'alchemy';
+  if (i.startsWith('body_')) return 'body';
+  if (i.startsWith('demon_')) return 'demon';
+  if (i.startsWith('neutral_')) return 'neutral';
+  if (i.startsWith('status_') || i.startsWith('curse_')) return 'special';
+  return 'other';
+}
+function guessFileName(card) {
+  const cls = classOf(card.id);
+  if (card.rarity === 'basic') return 'starter.json';
+  if (cls === 'special') return 'status.json';
+  if (cls === 'neutral') return 'neutral.json';
+  return cls + '_' + (card.rarity || 'common') + '.json';
+}
+/** 规范化后的效果数组（upgrade 里缺省字段表示"沿用基础"） */
+function effectsOf(card, mode) {
+  if (mode === 'up' && card.upgrade && Array.isArray(card.upgrade.effects)) return card.upgrade.effects;
+  return card.effects || [];
+}
+function upgradeHasDiff(card) {
+  if (!card.upgrade) return false;
+  const hasEff = Array.isArray(card.upgrade.effects)
+    && JSON.stringify(card.upgrade.effects) !== JSON.stringify(card.effects || []);
+  const hasCost = card.upgrade.cost !== undefined && card.upgrade.cost !== card.cost;
+  const hasKw = card.upgrade.keywords && JSON.stringify(card.upgrade.keywords) !== JSON.stringify(card.keywords || []);
+  return !!(hasEff || hasCost || hasKw);
+}
+
+/* ─────────────── 文案 / 描述 ─────────────── */
+function t(key, fallback) { return S.i18n[key] !== undefined ? S.i18n[key] : (fallback !== undefined ? fallback : key); }
+function statusZh(id) {
+  if (!id) return '';
+  return S.statuses[id] ? (S.statuses[id].zh || id) : (S.i18n['status.' + id + '.name'] || id + '（未定义状态）');
+}
+function keywordZh(id) { return S.keywords[id] ? (S.keywords[id].zh || id) : (S.i18n['kw.' + id + '.name'] || id); }
+function summonZh(id) { return S.summons[id] ? (S.summons[id].zh || id) : (S.i18n['summon.' + id + '.name'] || id); }
+function cardName(card) { return card ? t('card.' + card.id + '.name', card.id) : ''; }
+function cardNameEn(card) { return S.i18nEn['card.' + card.id + '.name'] || ''; }
+function rawDesc(card, mode) {
+  if (mode === 'up') {
+    const k = 'card.' + card.id + '.desc_upgraded';
+    if (S.i18n[k]) return S.i18n[k];
+  }
+  return S.i18n['card.' + card.id + '.desc'] || '';
+}
+function descOf(card, mode) {
+  if (!card) return '';
+  const base = rawDesc(card, mode);
+  if (card.desc_override) return base;
+  const syn = S.descSync && S.descSync[card.id] ? S.descSync[card.id][mode] : null;
+  if (syn) return syn;
+  return base || '（缺少 i18n 文案：' + (mode === 'up' ? 'card.' + card.id + '.desc_upgraded' : 'card.' + card.id + '.desc') + '）';
+}
+
+/* ─────────────── 效果描述生成（用于数值改动后同步文本 / 无文案兜底） ─────────────── */
+const TGT_ZH = { target: '', all_enemies: '对所有敌人', random_enemy: '对随机敌人', attacker: '对攻击者', self: '' };
+function condZh(c) {
+  if (!c || !c.type) return '条件满足';
+  switch (c.type) {
+    case 'cards_played_this_turn': return '本回合已打出过攻击牌';
+    case 'target_hp_below_pct': return '目标生命低于 ' + c.value + '%';
+    case 'self_hp_below_pct': return '你的生命低于 ' + c.value + '%';
+    case 'hp_below_pct': return '生命低于 ' + c.value + '%';
+    case 'cards_in_hand': return '手牌中有 ' + (c.min !== undefined ? c.min : c.value) + ' 张牌';
+    case 'cards_in_deck_with_tag': return '牌组中含「' + c.tag + '」的牌';
+    case 'has_status': return '目标持有至少 ' + c.min_stacks + ' 层' + statusZh(c.status_id || c.status);
+    case 'summon_count': return '召唤物数量不少于 ' + c.min;
+    case 'energy_left': return '剩余能量不少于 ' + c.min;
+    case 'is_first_turn': return '这是第一回合';
+    case 'target_is_elite_or_boss': return '目标为精英或 Boss';
+    case 'turn_number_at_most': return '回合数不超过 ' + c.value;
+    case 'enemy_is_elite': return '这是精英战';
+    case 'block_at_least': return '格挡不低于 ' + c.value;
+    default: return '【' + c.type + '】';
+  }
+}
+function descOne(e) {
+  if (!e || typeof e !== 'object') return '';
+  const tg = TGT_ZH[e.target] !== undefined ? TGT_ZH[e.target] : '';
+  const unit = (id) => ['strength', 'dexterity'].indexOf(id) >= 0 ? '点' : '层';
+  switch (e.op) {
+    case 'damage': {
+      if (e.amount_from_hp_lost !== undefined) return '造成（已损失生命 × ' + e.amount_from_hp_lost + '，上限 ' + e.cap + '）点伤害';
+      if (e.per_energy) return '每点能量造成 ' + e.amount + ' 点伤害';
+      return (e.target === 'all_enemies' ? '对所有敌人造成 ' : '造成 ') + e.amount + ' 点伤害'
+        + (e.times > 1 ? '，共 ' + e.times + ' 次' : '') + (e.lifesteal ? '，并回复等量生命' : '');
+    }
+    case 'damage_random_range': return '造成 ' + e.min + '~' + e.max + ' 点随机伤害';
+    case 'damage_per_summon': return (e.target === 'all_enemies' ? '每有 1 个召唤物，对所有敌人造成 ' : '每有 1 个召唤物，造成 ') + e.amount + ' 点伤害';
+    case 'damage_per_status': return '造成等同于目标' + statusZh(e.status) + '层数的伤害';
+    case 'damage_from_block': return (e.target === 'all_enemies' ? '对所有敌人造成' : '造成') + '等同于你格挡值的伤害';
+    case 'damage_from_status': return (e.target === 'all_enemies' ? '对所有敌人造成' : '造成') + '等同于你' + statusZh(e.status) + '层数的伤害';
+    case 'damage_per_block': return '每 ' + e.per + ' 点格挡额外造成 ' + e.amount + ' 点伤害';
+    case 'damage_from_curse_count': return '造成（你牌组中的诅咒数 × ' + e.amount + '）点伤害';
+    case 'lose_hp': return '失去 ' + e.amount + ' 点生命';
+    case 'lose_half_current_hp': return '失去一半当前生命';
+    case 'heal': return '回复 ' + e.amount + ' 点生命';
+    case 'heal_pct_hp_lost': return '回复已损失生命的 ' + e.pct + '%';
+    case 'set_hp': return '将生命设为 ' + e.amount;
+    case 'max_hp': return '最大生命 +' + e.amount;
+    case 'block': return '获得 ' + e.amount + ' 点格挡';
+    case 'block_from_stat': return '获得（当前格挡 × ' + e.multiplier + ' + ' + e.flat + '）点格挡';
+    case 'block_from_hp_lost': return '获得等同于已损失生命 ' + (e.ratio * 100) + '% 的格挡';
+    case 'double_block': return '你的格挡翻倍';
+    case 'gain_energy': return '获得 ' + e.amount + ' 点能量';
+    case 'gain_gold': return '获得 ' + e.amount + ' 金币';
+    case 'draw': return e.count_from_discarded ? '抽等量的牌' : '抽 ' + e.count + ' 张牌';
+    case 'discard': return e.count === 'all' ? '弃掉所有手牌' : '弃 ' + e.count + ' 张牌';
+    case 'exhaust':
+      if (e.target === 'hand') return e.mode === 'all' ? '消耗手中所有牌' : '消耗手中 ' + (e.count || 1) + ' 张牌';
+      return '消耗';
+    case 'exhaust_hand_deal_damage': return '消耗手中所有牌，每张对所有敌人造成 ' + e.damage_per_card + ' 点伤害';
+    case 'exhaust_hand_of_type_block': return '消耗手中所有非攻击牌，每张获得 ' + e.block_per_card + ' 点格挡';
+    case 'reclaim': return '从消耗堆取回 ' + e.count + ' 张牌';
+    case 'add_random_card': return '获得 ' + e.count + ' 张随机卡';
+    case 'add_card': return '获得 ' + e.count + ' 张' + (e.card_id ? t('card.' + e.card_id + '.name', e.card_id) : '卡牌');
+    case 'copy_card_in_hand': return '复制手中 ' + e.count + ' 张牌';
+    case 'upgrade_card': return e.scope === 'all' ? '本场战斗中升级手中所有牌' : '升级一张牌';
+    case 'discover': return '发现：从 ' + e.count + ' 张牌中选 ' + e.pick + ' 张';
+    case 'apply_status': {
+      const nm = statusZh(e.status || e.status_id);
+      const st = S.statuses[e.status || e.status_id];
+      const tpl = st && st.power_template_zh;
+      if (tpl && (e.target === 'self' || e.target === 'target')) {
+        return tpl.replace(/\{stacks\}/g, e.stacks).replace(/[。.]\s*$/, '');
+      }
+      const u = unit(e.status || e.status_id);
+      if (e.target === 'self' && st && !st.is_debuff) return '获得 ' + e.stacks + ' ' + u + nm;
+      if (e.target === 'all_enemies') return '对所有敌人施加 ' + e.stacks + ' ' + u + nm;
+      return '施加 ' + e.stacks + ' ' + u + nm;
+    }
+    case 'remove_status': return '移除' + (e.any_debuff ? '全部减益' : statusZh(e.status || e.status_id));
+    case 'cleanse': return '移除自身所有减益';
+    case 'double_status': return '使目标的' + statusZh(e.status) + '层数翻倍';
+    case 'summon': return '召唤 ' + e.count + ' 个' + summonZh(e.unit);
+    case 'summon_random': return '召唤 ' + e.count + ' 个随机召唤物';
+    case 'sacrifice_summon': return e.damage_from_hp ? '消灭 1 个召唤物，对所有敌人造成等同于其生命值的伤害' : '消灭 1 个召唤物';
+    case 'summons_act_now': return '你的召唤物立即行动一次';
+    case 'buff_summons': return '你的召唤物获得 ' + e.stacks + ' 层' + statusZh(e.status);
+    case 'heal_summons': return '你的召唤物回复 ' + e.amount + ' 点生命';
+    case 'repeat': {
+      const inner = (e.effects || []).map(descOne).join('，');
+      if (e.times_from) {
+        const tf = e.times_from;
+        const what = tf.card_type === 'attack' ? '攻击牌' : (tf.type || '牌');
+        return '本回合每打出 1 张' + what + '就重复 1 次（上限 ' + tf.max + ' 次）：' + inner;
+      }
+      return '重复 ' + e.times + ' 次：' + inner;
+    }
+    case 'conditional': {
+      const th = (e.then || []).map(descOne).join('，');
+      if (e.else && e.else.length) return '若' + condZh(e.if) + '，则' + th + '；否则' + e.else.map(descOne).join('，');
+      return '若' + condZh(e.if) + '，额外' + th;
+    }
+    case 'scale': return '每' + condZh(e.per) + '，' + (e.effects || []).map(descOne).join('，');
+    case 'for_each': return '对每个目标：' + (e.effects || []).map(descOne).join('，');
+    case 'choose': return '选择其一：' + (e.options || []).map((o) => (o.effects || []).map(descOne).join('，')).join(' / ');
+    case 'on_kill': return '若击杀目标，' + (e.effects || []).map(descOne).join('，');
+    case 'turn_end_self_damage': return '回合结束时受到 ' + e.amount + ' 点伤害';
+    case 'discard_self_at_turn_end': return '回合结束时弃掉';
+    case 'lose_energy_if_in_hand_at_turn_end': return '回合结束时若在手中，失去 ' + e.amount + ' 点能量';
+    case 'self_damage_if_in_hand_at_turn_end': return '回合结束时若在手中，受到 ' + e.amount + ' 点伤害';
+    case 'reduce_draw_this_combat': return '战斗开始时抽牌 -' + e.amount + '（本场战斗）';
+    case 'cost_zero_if_only_card': return '若它是你手中唯一的一张牌，费用变为 0';
+    case 'cost_reduction_if_no_summons': return '若你没有召唤物，费用 -' + e.amount;
+    case 'custom': return '【自定义：' + e.key + '】';
+    default: return '【未实现描述：' + e.op + '】' + tg;
+  }
+}
+function genDesc(card, mode) {
+  if (!card) return '';
+  if (card.desc_override) return rawDesc(card, 'base') || '';
+  const effs = effectsOf(card, mode);
+  if (card.unplayable && (!effs || !effs.length)) return '不可打出。';
+  let text = (effs || []).map(descOne).filter(Boolean).join('，').replace(/。\s*，/g, '，');
+  if (text && !/[。.]$/.test(text)) text += '。';
+  const kws = (mode === 'up' && card.upgrade && card.upgrade.keywords) ? card.upgrade.keywords : (card.keywords || []);
+  if (kws.length) text += '（' + kws.map(keywordZh).join('、') + '）';
+  if (card.unplayable) text = '不可打出。' + (text === '。' ? '' : text);
+  return text;
+}
+/** 数值改动后，用启发式替换同步文案中的数字。
+    收集顺序与 descOne 生成描述时数值出现的顺序保持一致：条件阈值 → 效果数值 → 子效果。 */
+function syncDescText(oldText, card, mode) {
+  if (!oldText || card.desc_override) return null;
+  const nums = [];
+  walkOrdered(effectsOf(card, mode), (e, inCond) => {
+    for (const k in e) {
+      if (!Object.prototype.hasOwnProperty.call(e, k)) continue;
+      const v = e[k];
+      if (typeof v === 'object' && v !== null) continue;
+      const isTxt = typeof v === 'number' || (typeof v === 'string' && /^-?\d+(\.\d+)?$/.test(v));
+      if (!isTxt) continue;
+      if (inCond) { if (k === 'value' || k === 'min' || k === 'max' || k === 'min_stacks' || k === 'pct') nums.push(v); }
+      else if (NUM_KEY_HINT.test(k)) nums.push(v);
+    }
+  });
+  if (!nums.length) return null;
+  let i = 0;
+  return oldText.replace(/\d+(?:\.\d+)?/g, (m) => (i < nums.length ? String(nums[i++]) : m));
+}
+
+/* ─────────────── 效果树遍历 ─────────────── */
+/** 遍历效果数组：cb(effect, ctx)。条件对象（if / per / times_from / selector）也会回调，
+    但 ctx.inCond = true，用于把它们与「效果节点」区分开。 */
+function walkEffects(list, cb, parent, inCond) {
+  if (!Array.isArray(list)) return;
+  list.forEach((e, idx) => {
+    if (!e || typeof e !== 'object') return;
+    cb(e, { parent: parent || null, index: idx, inCond: !!inCond });
+    if (e.if && typeof e.if === 'object') cb(e.if, { parent: null, index: -1, inCond: true });
+    if (e.per && typeof e.per === 'object') cb(e.per, { parent: null, index: -1, inCond: true });
+    if (e.times_from && typeof e.times_from === 'object') cb(e.times_from, { parent: null, index: -1, inCond: true });
+    if (e.selector && typeof e.selector === 'object') cb(e.selector, { parent: null, index: -1, inCond: true });
+    walkEffects(e.then, cb, e, false);
+    walkEffects(e.else, cb, e, false);
+    walkEffects(e.effects, cb, e, false);
+    walkEffects(e.options, cb, e, false);
+  });
+}
+/** 按「描述文本里数值出现的顺序」遍历：条件对象先于效果节点自身的数值，再进入子效果。
+    用于数值改动后同步文案。 */
+function walkOrdered(list, cb) {
+  if (!Array.isArray(list)) return;
+  list.forEach((e) => {
+    if (!e || typeof e !== 'object') return;
+    if (e.if && typeof e.if === 'object') cb(e.if, true);
+    if (e.per && typeof e.per === 'object') cb(e.per, true);
+    if (e.times_from && typeof e.times_from === 'object') cb(e.times_from, true);
+    if (e.selector && typeof e.selector === 'object') cb(e.selector, true);
+    cb(e, false);
+    walkOrdered(e.then, cb);
+    walkOrdered(e.else, cb);
+    walkOrdered(e.effects, cb);
+    walkOrdered(e.options, cb);
+  });
+}
+function effectsAt(card, mode, path) {
+  let arr = effectsOf(card, mode);
+  for (const seg of path) { if (!arr || !arr[seg]) return null; arr = arr[seg]; }
+  return arr;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   1. 文件加载
+   ════════════════════════════════════════════════════════════════════════════ */
+function pickFiles() { $('fileInput').click(); }
+function handleFiles(fileList) {
+  const files = Array.prototype.slice.call(fileList || []);
+  if (!files.length) return;
+  let pending = files.length, okCards = 0, okI18n = 0, okOther = 0;
+  files.forEach((f) => {
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const txt = String(rd.result);
+        const data = JSON.parse(txt.replace(/^\uFEFF/, ''));
+        const kind = ingest(data, f.name, txt);
+        if (kind === 'cards') okCards++;
+        else if (kind === 'i18n') okI18n++;
+        else if (kind) okOther++;
+      } catch (err) {
+        toast('解析失败：' + f.name + ' —— ' + err.message, 3600);
+      }
+      if (--pending === 0) afterLoad(okCards, okI18n, okOther);
+    };
+    rd.onerror = () => { toast('读取失败：' + f.name); if (--pending === 0) afterLoad(okCards, okI18n, okOther); };
+    rd.readAsText(f, 'utf-8');
+  });
+}
+/** 判断文件类型并合并进内存 */
+function ingest(data, fname, rawText) {
+  // ① 文案表：扁平对象，key 形如 card.xxx.name
+  if (data && !Array.isArray(data) && typeof data === 'object') {
+    const keys = Object.keys(data);
+    if (keys.length && keys.every((k) => typeof data[k] === 'string') && keys.some((k) => /^(card|kw|status|summon|relic|enemy)\./.test(k))) {
+      const isEn = /(^|[._-])en\.json$/i.test(fname) || keys.some((k) => /^(card|kw|status)\./.test(k) && /[A-Za-z]/.test(data[k]));
+      if (isEn && !/zh/i.test(fname)) { Object.assign(S.i18nEn, data); return 'i18n-en'; }
+      Object.assign(S.i18n, data); S.hasI18n = true; return 'i18n';
+    }
+    if (data.enemies && Array.isArray(data.enemies)) {
+      for (const en of data.enemies) for (const mv of en.moves || []) for (const e of mv.effects || []) if (e.card_id) S.enemyCards[e.card_id] = 1;
+      return 'enemies';
+    }
+    return 'unknown';
+  }
+  if (!Array.isArray(data) || !data.length) return 'unknown';
+  const first = data[0] || {};
+  // ② 状态定义（stacking 是状态独有的字段）
+  if (first.stacking !== undefined) {
+    for (const s of data) if (s && s.id) S.statuses[s.id] = s;
+    return 'statuses';
+  }
+  // ③ 关键词（zh/en/zh_desc，且不含 status 与 summon 的特征字段）
+  if (first.id && first.zh !== undefined && first.zh_desc !== undefined
+    && first.stacking === undefined && first.op === undefined
+    && first.hp === undefined && first.action === undefined && first.trigger === undefined) {
+    for (const k of data) if (k && k.id) S.keywords[k.id] = k;
+    return 'keywords';
+  }
+  // ④ 召唤物
+  if (first.hp !== undefined && first.action !== undefined) {
+    for (const u of data) if (u && u.id) S.summons[u.id] = u;
+    return 'summons';
+  }
+  // ⑤ 卡牌
+  if (first.id && (first.type !== undefined || first.effects !== undefined || first.name_key !== undefined)) {
+    let added = 0;
+    for (const c of data) {
+      if (!c || !c.id) continue;
+      const sig = JSON.stringify(c);
+      if (S.cards[c.id] && S.original[c.id] !== undefined && S.original[c.id] !== sig && !confirmOverwrite(c.id)) continue;
+      S.cards[c.id] = clone(c);
+      S.original[c.id] = sig;
+      if (!S.fileOf[c.id]) S.fileOf[c.id] = fname;
+      added++;
+    }
+    return 'cards';
+  }
+  return 'unknown';
+}
+const _skipOverwrite = {};
+function confirmOverwrite(id) {
+  if (_skipOverwrite[id]) return false;
+  const hasLocal = S.original[id] !== undefined && JSON.stringify(S.cards[id]) !== S.original[id];
+  if (!hasLocal) return true;
+  const yes = window.confirm('卡牌 ' + id + ' 在内存中已被修改。\n\n点「确定」用新加载的文件覆盖修改；点「取消」保留当前修改。');
+  if (!yes) _skipOverwrite[id] = 1;
+  return yes;
+}
+function afterLoad(nCards, nI18n, nOther) {
+  S.order = Object.keys(S.cards);
+  if (nCards) toast('已加载 ' + nCards + ' 个卡牌文件（卡池 ' + S.order.length + ' 张）');
+  if (nI18n) toast('已加载文案表 ' + nI18n + ' 个');
+  if (!nCards && !nI18n && !nOther) toast('没有识别到可用的数据文件', 3200);
+  if (!S.selected && S.order.length) S.selected = S.order[0];
+  rebuildFacets();
+  renderAll();
+  saveLocal();
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   2. 渲染：统计 / 筛选 / 表格
+   ════════════════════════════════════════════════════════════════════════════ */
+function renderStats() {
+  const ids = S.order;
+  const byCls = {}, byRar = {};
+  ids.forEach((id) => {
+    const c = S.cards[id]; if (!c) return;
+    const cl = classOf(id); byCls[cl] = (byCls[cl] || 0) + 1;
+    byRar[c.rarity] = (byRar[c.rarity] || 0) + 1;
+  });
+  const parts = Object.keys(byCls).sort().map((k) => CLASS_ZH[k] + ' ' + byCls[k]);
+  $('stats').innerHTML = S.hasI18n
+    ? '<b>' + ids.length + '</b> 张 · ' + esc(parts.join(' / ')) + ' · 文案表已加载'
+    : '<b>' + ids.length + '</b> 张 · ' + esc(parts.join(' / ')) + ' · <span style="color:var(--warn)">未加载文案表（显示 key）</span>';
+}
+function rebuildFacets() {
+  const sets = { cls: {}, type: {}, rarity: {}, cost: {}, file: {} };
+  S.order.forEach((id) => {
+    const c = S.cards[id]; if (!c) return;
+    sets.cls[classOf(id)] = 1;
+    sets.type[c.type] = 1;
+    sets.rarity[c.rarity] = 1;
+    sets.cost[String(c.cost)] = 1;
+    sets.file[S.fileOf[id] || guessFileName(c)] = 1;
+  });
+  const order = { cls: CLASSES, type: TYPES, rarity: RARITIES, cost: ['0', '1', '2', '3', 'X'], file: null };
+  Object.keys(sets).forEach((facet) => {
+    /* 清掉已经不复存在的筛选条件，避免"隐形的筛选"导致表格空白 */
+    Array.from(S.facet[facet]).forEach((k) => { if (!sets[facet][k]) S.facet[facet].delete(k); });
+  });
+  document.querySelectorAll('.fgroup[data-facet]').forEach((g) => {
+    const facet = g.getAttribute('data-facet');
+    const box = g.querySelector('.opts');
+    let keys = Object.keys(sets[facet]);
+    if (order[facet]) keys.sort((a, b) => order[facet].indexOf(a) - order[facet].indexOf(b));
+    else keys.sort();
+    box.innerHTML = '';
+    keys.forEach((k) => {
+      if (S.facet[facet].has(k)) { /* 保留已选项 */ }
+      const b = document.createElement('button');
+      b.textContent = facet === 'cls' ? (CLASS_ZH[k] || k)
+        : facet === 'type' ? (TYPE_ZH[k] || k)
+          : facet === 'rarity' ? (RARITY_ZH[k] || k)
+            : facet === 'cost' ? (k === 'X' ? 'X' : k + ' 费')
+              : k.replace(/\.json$/, '');
+      if (S.facet[facet].has(k)) b.classList.add('on');
+      b.onclick = () => {
+        if (S.facet[facet].has(k)) S.facet[facet].delete(k); else S.facet[facet].add(k);
+        b.classList.toggle('on');
+        renderTable();
+      };
+      box.appendChild(b);
+    });
+  });
+  document.querySelectorAll('.fgroup .opts button[data-flag]').forEach((b) => {
+    b.classList.toggle('on', !!S.flag[b.getAttribute('data-flag')]);
+  });
+}
+/** 校验结果缓存（表格行内提示与校验面板共用） */
+let ISSUES = [];
+function computeIssues() {
+  ISSUES.length = 0;
+  const seen = {};
+  S.order.forEach((id) => {
+    const c = S.cards[id];
+    if (!c) return;
+    const add = (level, msg) => ISSUES.push({ id: id, level: level, msg: msg });
+    if (seen[id]) add('err', '卡牌 id 重复：' + id); seen[id] = 1;
+    if (!/^[a-z0-9_]+$/.test(id)) add('err', 'id 不符合 snake_case 规范：' + id);
+    const effs = c.effects || [];
+    if (!c.unplayable && !effs.length) add('err', '可打出的卡但 effects 为空');
+    if (!TYPES.includes(c.type)) add('err', '未知类型 type = ' + c.type);
+    if (!RARITIES.includes(c.rarity)) add('err', '未知稀有度 rarity = ' + c.rarity);
+    if (c.cost !== 'X' && !(typeof c.cost === 'number' && c.cost >= 0 && c.cost <= 3)) add('warn', '费用 cost = ' + c.cost + '（规范为 0–3 或 "X"）');
+    if (!TARGETS.includes(c.target)) add('warn', '未知目标 target = ' + c.target);
+    if (c.keywords === undefined && c.upgrade && c.upgrade.keywords) add('warn', 'upgrade 里有关键词但基础没有 keywords 字段 (upgrade 的 keywords 会整体替换)');
+    if (!S.i18n['card.' + id + '.name']) add('warn', '缺少文案 key：card.' + id + '.name');
+    if (!S.i18n['card.' + id + '.desc']) add('warn', '缺少文案 key：card.' + id + '.desc');
+    if (c.upgrade && upgradeHasDiff(c) && !S.i18n['card.' + id + '.desc_upgraded'] && !(c.upgrade && c.upgrade.desc_override))
+      add('warn', '升级有差异但缺少 card.' + id + '.desc_upgraded 文案');
+    checkEffects(c, id, effs, 'effects', add);
+    if (c.upgrade && Array.isArray(c.upgrade.effects)) checkEffects(c, id, c.upgrade.effects, 'upgrade.effects', add);
+  });
+  renderValbox();
+}
+function checkEffects(card, id, list, where, add) {
+  walkEffects(list, (e, ctx) => {
+    if (ctx.inCond) return;   /* 条件对象不是效果节点，不按 op 校验 */
+    const op = e.op;
+    if (!op) { add('err', where + ' 中存在没有 op 的效果节点'); return; }
+    if (!OP_ZH[op] && !/^[a-z_]+$/.test(op)) add('warn', where + ' 中 op 名称异常：' + op);
+    if (op === 'apply_status') {
+      const sid = e.status || e.status_id;
+      if (!sid) add('err', 'apply_status 缺少 status 字段');
+      else if (!S.statuses[sid] && !S.i18n['status.' + sid + '.name']) add('err', 'apply_status 引用了未定义状态：' + sid);
+    }
+    if (op === 'remove_status' || op === 'double_status' || op === 'damage_from_status') {
+      const sid = e.status || e.status_id;
+      if (sid && !S.statuses[sid] && !S.i18n['status.' + sid + '.name']) add('warn', op + ' 引用了未定义状态：' + sid);
+    }
+    if (op === 'summon' || op === 'buff_summons') {
+      if (!e.unit) add('err', 'summon 缺少 unit 字段');
+      else if (!S.summons[e.unit] && !S.i18n['summon.' + e.unit + '.name']) add('err', 'summon 引用了未定义召唤物：' + e.unit);
+    }
+    if (op === 'add_card' && e.card_id && !S.cards[e.card_id] && !S.enemyCards[e.card_id]) add('warn', 'add_card 引用了未定义卡牌：' + e.card_id);
+    if (op === 'damage' && !isNum(e.amount) && e.amount_from_hp_lost === undefined) add('err', 'damage 缺少数值 amount');
+    if (op === 'block' && !isNum(e.amount)) add('err', 'block 缺少数值 amount');
+    if (op === 'draw' && !isNum(e.count) && e.count_from_discarded === undefined) add('warn', 'draw 缺少 count');
+    if (isNum(e.amount) && e.amount < 0) add('warn', '存在负数数值 amount = ' + e.amount + '（' + op + '）');
+  });
+}
+function issueLevel(id) {
+  const list = ISSUES.filter((x) => x.id === id);
+  if (list.some((x) => x.level === 'err')) return 'err';
+  if (list.length) return 'warn';
+  return '';
+}
+function renderValbox() {
+  const list = $('valList');
+  const errs = ISSUES.filter((x) => x.level === 'err'), warns = ISSUES.filter((x) => x.level === 'warn');
+  $('valCount').textContent = errs.length + ' 错误 / ' + warns.length + ' 警告';
+  if (!ISSUES.length) {
+    list.innerHTML = '<li class="ok">' + (S.order.length ? '✔ 未发现明显问题。' : '加载数据后自动校验。') + '</li>';
+    return;
+  }
+  list.innerHTML = ISSUES.slice(0, 200).map((x) =>
+    '<li class="' + x.level + '"><span class="issue-click" data-goto="' + esc(x.id) + '">' + esc(x.id) + '</span>：' + esc(x.msg) + '</li>'
+  ).join('') + (ISSUES.length > 200 ? '<li class="warn">…共 ' + ISSUES.length + ' 条</li>' : '');
+  list.querySelectorAll('[data-goto]').forEach((el) => {
+    el.onclick = () => selectCard(el.getAttribute('data-goto'));
+  });
+}
+function isDirty(id) { return S.original[id] !== undefined && JSON.stringify(S.cards[id]) !== S.original[id]; }
+function filteredIds() {
+  const q = S.query.trim().toLowerCase();
+  return S.order.filter((id) => {
+    const c = S.cards[id]; if (!c) return false;
+    if (S.facet.cls.size && !S.facet.cls.has(classOf(id))) return false;
+    if (S.facet.type.size && !S.facet.type.has(c.type)) return false;
+    if (S.facet.rarity.size && !S.facet.rarity.has(c.rarity)) return false;
+    if (S.facet.cost.size && !S.facet.cost.has(String(c.cost))) return false;
+    if (S.facet.file.size && !S.facet.file.has(S.fileOf[id] || guessFileName(c))) return false;
+    if (S.flag.dirty && !isDirty(id)) return false;
+    if (S.flag.issue && !issueLevel(id)) return false;
+    if (q) {
+      const hay = (id + ' ' + cardName(c) + ' ' + cardNameEn(c) + ' ' + (c.name_key || '') + ' ' + (c.desc_key || '') + ' ' + (c.tags || []).join(' ')).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+function renderTable() {
+  const ids = filteredIds();
+  $('tableCount').textContent = ids.length + ' / ' + S.order.length + ' 张';
+  $('emptyHint').style.display = S.order.length ? 'none' : 'block';
+  const tb = $('poolBody');
+  if (!ids.length) { tb.innerHTML = S.order.length ? '<tr><td colspan="6" class="hint" style="padding:16px">没有符合筛选条件的卡牌。</td></tr>' : ''; return; }
+  const q = S.query.trim();
+  const hl = (s) => {
+    const e = esc(s);
+    if (!q) return e;
+    try { return e.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark style="background:rgba(212,162,76,.35);color:inherit">$1</mark>'); } catch (x) { return e; }
+  };
+  tb.innerHTML = ids.map((id) => {
+    const c = S.cards[id];
+    const lv = issueLevel(id);
+    const dirty = isDirty(id);
+    const upTxt = upgradeHasDiff(c) ? descOf(c, 'up') : '—';
+    return '<tr class="row' + (S.selected === id ? ' sel' : '') + '" data-id="' + esc(id) + '">'
+      + '<td class="c-cost">' + esc(String(c.cost)) + '</td>'
+      + '<td class="c-name"><div class="nm">' + hl(cardName(c)) + (dirty ? ' <span style="color:var(--accent)" title="已修改">✎</span>' : '')
+      + (lv ? ' <span class="warn-icon" title="' + (lv === 'err' ? '有错误' : '有警告') + '">' + (lv === 'err' ? '⛔' : '⚠') + '</span>' : '')
+      + '</div><div class="id">' + hl(id) + '</div></td>'
+      + '<td><span class="pill ' + esc(c.type) + '">' + esc(TYPE_ZH[c.type] || c.type) + '</span><br><span class="pill r-' + esc(c.rarity) + '">' + esc(RARITY_ZH[c.rarity] || c.rarity) + '</span></td>'
+      + '<td class="c-desc">' + esc(descOf(c, 'base')) + '</td>'
+      + '<td class="c-desc up">' + esc(upTxt) + '</td>'
+      + '<td class="c-tags"><button class="tiny" data-dup="' + esc(id) + '" title="复制卡牌">复制</button> '
+      + '<button class="tiny danger" data-del="' + esc(id) + '" title="删除卡牌">删</button></td>'
+      + '</tr>';
+  }).join('');
+  tb.querySelectorAll('tr.row').forEach((tr) => {
+    tr.onclick = (ev) => {
+      const dup = ev.target.getAttribute && ev.target.getAttribute('data-dup');
+      const del = ev.target.getAttribute && ev.target.getAttribute('data-del');
+      if (dup) { duplicateCard(dup); ev.stopPropagation(); return; }
+      if (del) { deleteCard(del); ev.stopPropagation(); return; }
+      selectCard(tr.getAttribute('data-id'));
+    };
+  });
+}
+function renderAll() {
+  computeIssues();
+  renderStats();
+  renderTable();
+  renderEditor();
+  renderPreview();
+  renderJson();
+}
+function refreshAfterEdit() {
+  computeIssues();
+  renderStats();
+  renderTable();
+  renderPreview();
+  renderJson();
+  saveLocal();
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   3. 编辑面板
+   ════════════════════════════════════════════════════════════════════════════ */
+function selectCard(id) {
+  if (!S.cards[id]) return;
+  S.selected = id; S.mode = 'base';
+  updateModeBtns();
+  renderEditor(); renderPreview(); renderJson(); renderTable();
+}
+function updateModeBtns() {
+  $('btnBase').classList.toggle('on', S.mode === 'base');
+  $('btnUp').classList.toggle('on', S.mode === 'up');
+}
+function field(label, html, wide) {
+  return '<div class="field' + (wide ? ' wide' : '') + '"><label>' + esc(label) + '</label>' + html + '</div>';
+}
+function selectHtml(options, value, onchange, allowCustom) {
+  let html = '<select>';
+  const vals = options.slice();
+  if (allowCustom && vals.indexOf(value) < 0 && value !== undefined && value !== null) vals.push(value);
+  vals.forEach((v) => {
+    html += '<option value="' + esc(v) + '"' + (String(v) === String(value) ? ' selected' : '') + '>' + esc(v) + '</option>';
+  });
+  html += '</select>';
+  const id = 'sel_' + Math.random().toString(36).slice(2, 8);
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.onchange = function () { onchange(this.value); };
+  }, 0);
+  return html.replace('<select>', '<select id="' + id + '">');
+}
+function renderEditor() {
+  const box = $('editorBody');
+  const card = S.selected ? S.cards[S.selected] : null;
+  $('editorCardLabel').textContent = card ? (card.id + ' · ' + (S.mode === 'up' ? '查看升级差异' : '基础版')) : '未选择卡牌';
+  if (!card) {
+    box.innerHTML = '<div class="hint" style="padding:16px">在中间的表格里点一张卡，即可在此编辑其字段与效果数值。</div>';
+    return;
+  }
+  const cls = classOf(card.id);
+  const baseEffs = card.effects || [];
+  const upEffs = card.upgrade && Array.isArray(card.upgrade.effects) ? card.upgrade.effects : null;
+
+  let h = '';
+  /* —— 头部 —— */
+  h += '<div class="edit-head">'
+    + '<div class="title"><span class="nm">' + esc(cardName(card)) + '</span><span class="id">' + esc(card.id) + '</span>'
+    + (isDirty(card.id) ? '<span class="pill" style="color:var(--accent)">已修改</span>' : '')
+    + '<button class="tiny" id="btnRevert" style="margin-left:auto">还原此卡</button>'
+    + '<button class="tiny" id="btnRegenDesc">按数值重算描述</button>'
+    + '</div>'
+    + '<div class="hint" style="margin-top:4px">职业（由 id 前缀推断）：<b style="color:var(--accent)">' + esc(CLASS_ZH[cls] || cls) + '</b>'
+    + '　来源文件：<code>' + esc(S.fileOf[card.id] || guessFileName(card)) + '</code></div>'
+    + '</div>';
+
+  /* —— 基础字段 —— */
+  h += '<div style="padding:8px 10px">';
+  h += '<div class="fieldgrid">'
+    + field('id', '<input type="text" id="f_id" value="' + esc(card.id) + '">', true)
+    + field('费用 cost（0-3 或 X）', '<input type="text" id="f_cost" value="' + esc(String(card.cost)) + '">')
+    + field('类型 type', selectHtml(TYPES, card.type, (v) => { card.type = v; refreshAfterEdit(); renderEditor(); }, true))
+    + field('稀有度 rarity', selectHtml(RARITIES, card.rarity, (v) => { card.rarity = v; refreshAfterEdit(); renderEditor(); }, true))
+    + field('目标 target', selectHtml(TARGETS, card.target, (v) => { card.target = v; refreshAfterEdit(); renderEditor(); }, true))
+    + field('职业 class', selectHtml(CLASSES, card.class || cls, (v) => { card.class = v; refreshAfterEdit(); }, true))
+    + field('关键词 keywords（逗号分隔）', '<input type="text" id="f_keywords" value="' + esc((card.keywords || []).join(',')) + '">', true)
+    + field('标签 tags（逗号分隔）', '<input type="text" id="f_tags" value="' + esc((card.tags || []).join(',')) + '">', true)
+    + field('不可打出 unplayable', '<select id="f_unplayable"><option value="0"' + (card.unplayable ? '' : ' selected') + '>否</option><option value="1"' + (card.unplayable ? ' selected' : '') + '>是</option></select>')
+    + field('卡图 art', '<input type="text" id="f_art" value="' + esc(card.art || '') + '">')
+    + '</div>';
+  h += '<div class="hint" style="margin-top:6px">name_key / desc_key 由工具在导出时按 <code>card.{id}.{name|desc}</code> 规则重建。</div>';
+  /* 子页签 */
+  h += '<div class="subtabs">'
+    + '<button data-mode="base" class="' + (S.mode === 'base' ? 'on' : '') + '">基础效果 effects（' + baseEffs.length + '）</button>'
+    + '<button data-mode="up" class="' + (S.mode === 'up' ? 'on' : '') + '">升级差异 upgrade' + (upEffs ? '（' + upEffs.length + '）' : '') + '</button>'
+    + '</div>';
+  h += '</div>';
+
+  /* —— 效果树 —— */
+  h += '<div style="padding:8px 10px;border-bottom:1px solid var(--line)">';
+  if (S.mode === 'base') {
+    if (!card.effects) card.effects = [];
+    h += renderEffectList(card, 'base', []);
+  } else {
+    if (!card.upgrade) card.upgrade = {};
+    if (!Array.isArray(card.upgrade.effects)) {
+      h += '<div class="hint" style="margin-bottom:6px">此卡暂无升级差异（upgrade 缺省表示升级后与基础完全相同）。</div>'
+        + '<button class="tiny" id="btnMakeUp">从基础效果复制一份作为升级效果</button>';
+    } else {
+      if (card.upgrade.cost === undefined) card.upgrade.cost = '';
+      h += '<div class="fieldgrid" style="margin-bottom:8px">'
+        + field('升级后费用 upgrade.cost（留空=不变）',
+          '<input type="text" id="f_upcost" value="' + esc(card.upgrade.cost === undefined || card.upgrade.cost === null ? '' : String(card.upgrade.cost)) + '">')
+        + field('升级后关键词 upgrade.keywords（留空=不变）',
+          '<input type="text" id="f_upkeywords" value="' + esc((card.upgrade.keywords || []).join(',')) + '">', true)
+        + field('描述人工撰写 desc_override',
+          '<select id="f_updescov"><option value="0"' + (card.upgrade.desc_override ? '' : ' selected') + '>否</option><option value="1"' + (card.upgrade.desc_override ? ' selected' : '') + '>是</option></select>')
+        + '</div>';
+      h += renderEffectList(card, 'up', []);
+    }
+  }
+  h += '</div>';
+
+  /* —— 描述对照 —— */
+  h += '<div style="padding:8px 10px">'
+    + '<div style="font-size:11.5px;color:var(--fg3);margin-bottom:4px">'
+    + '基础描述（i18n：card.' + esc(card.id) + '.desc）'
+    + (card.desc_override ? ' <span style="color:var(--warn)">· 有 desc_override，导出源表时不会被自动重算</span>' : '')
+    + '</div>'
+    + '<textarea id="f_desc" style="width:100%;min-height:52px;white-space:pre-wrap">' + esc(rawDesc(card, 'base')) + '</textarea>'
+    + '<div style="font-size:11.5px;color:var(--fg3);margin:8px 0 4px">升级后描述（i18n：card.' + esc(card.id) + '.desc_upgraded）</div>'
+    + '<textarea id="f_descup" style="width:100%;min-height:52px;white-space:pre-wrap">' + esc(rawDesc(card, 'up')) + '</textarea>'
+    + '<div class="hint" style="margin-top:4px">直接改这里可覆盖文案；点「按数值重算描述」会从 effects 反推文本（覆盖当前文案）。</div>'
+    + '</div>';
+
+  box.innerHTML = h;
+  bindEditor(card);
+}
+/** 递归渲染效果树 */
+function renderEffectList(card, mode, path) {
+  const arr = effectsAt(card, mode, path);
+  if (!Array.isArray(arr)) return '<div class="hint">该位置不是效果数组。</div>';
+  const depth = path.length ? path.length - 1 : 0;
+  let h = '';
+  arr.forEach((e, i) => { h += renderEffectNode(card, mode, path.concat(i), e, depth, i); });
+  h += '<button class="tiny addbtn" data-add=\'' + JSON.stringify(path) + '\' data-when="' + mode + '#' + 'add" data-mode="' + mode + '">＋ 在此处添加效果</button>';
+  return h;
+}
+function renderEffectNode(card, mode, path, e, depth, nodeIdx) {
+  const op = e.op || '(无 op)';
+  let h = '<div class="eff-node depth' + Math.min(depth, 2) + '">';
+  h += '<div class="eff-head"><span class="opname">' + esc(OP_ZH[op] || op) + '</span>'
+    + '<span class="oppath">' + esc(op) + ' · ' + esc(path.join('.')) + '</span>'
+    + '<span class="spacer"></span>'
+    + '<button class="tiny" data-addchild=\'' + JSON.stringify(path) + '\' data-when="' + mode + '#' + nodeIdx + '" data-mode="' + mode + '" title="在该效果的子效果数组里追加一项">＋子效果</button>'
+    + '<button class="tiny" data-moveup=\'' + JSON.stringify(path) + '\' data-when="' + mode + '#' + nodeIdx + '" data-mode="' + mode + '">↑</button>'
+    + '<button class="tiny" data-movedn=\'' + JSON.stringify(path) + '\' data-when="' + mode + '#' + nodeIdx + '" data-mode="' + mode + '">↓</button>'
+    + '<button class="tiny danger" data-del=\'' + JSON.stringify(path) + '\' data-when="' + mode + '#' + nodeIdx + '" data-mode="' + mode + '">删除</button>'
+    + '</div>';
+  h += '<div class="eff-body">' + renderParams(card, mode, path, e, op, nodeIdx) + '</div>';
+
+  /* 条件对象 */
+  const conds = [];
+  if (e.if && typeof e.if === 'object') conds.push(['if', e.if]);
+  if (e.per && typeof e.per === 'object') conds.push(['per', e.per]);
+  if (e.times_from && typeof e.times_from === 'object') conds.push(['times_from', e.times_from]);
+  if (e.selector && typeof e.selector === 'object') conds.push(['selector', e.selector]);
+  /* 子效果分支 */
+  const branches = [];
+  if (Array.isArray(e.then)) branches.push(['then', '则（then）']);
+  if (Array.isArray(e.else)) branches.push(['else', '否则（else）']);
+  if (Array.isArray(e.effects)) branches.push(['effects', '子效果（effects）']);
+  if (Array.isArray(e.options)) e.options.forEach((o, oi) => { if (Array.isArray(o.effects)) branches.push([oi, '选项 ' + (oi + 1)]); });
+
+  if (conds.length || branches.length) {
+    h += '<div class="eff-children">';
+    conds.forEach(([k, obj]) => {
+      h += '<div class="branch' + (k === 'if' ? '' : ' alt') + '"><div class="branch-title">条件 ' + esc(k) + '：' + esc(COND_ZH[obj.type] || obj.type || '（无 type）') + '</div>'
+        + '<div class="eff-body">' + renderParams(card, mode, path.concat('@' + k), obj, null, nodeIdx) + '</div></div>';
+    });
+    branches.forEach(([k, title]) => {
+      const sub = (typeof k === 'number') ? path.concat('options', k, 'effects') : path.concat(k);
+      h += '<div class="branch' + (k === 'else' ? ' alt' : '') + '"><div class="branch-title">' + esc(title) + '</div>'
+        + renderEffectList(card, mode, sub) + '</div>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+/** 参数区：可编辑数值 + 只读文本参数 */
+function renderParams(card, mode, path, obj, op, nodeIdx) {
+  const known = (op && OP_NUM_FIELDS[op]) ? OP_NUM_FIELDS[op].slice() : null;
+  const isCondNode = op === null;
+  const skip = { op: 1, then: 1, else: 1, effects: 1, options: 1, if: 1, per: 1, times_from: 1, selector: 1, type: 1 };
+  let h = '';
+  const numericKeys = [];
+  const textPairs = [];
+
+  for (const k in obj) {
+    if (!Object.prototype.hasOwnProperty.call(obj, k)) continue;
+    const v = obj[k];
+    if (skip[k]) continue;
+    if (Array.isArray(v) || (v && typeof v === 'object')) continue;
+    let editable;
+    if (isCondNode) {
+      editable = (k === 'value' || k === 'min' || k === 'max' || k === 'min_stacks' || k === 'pct');
+    } else if (known) {
+      editable = known.indexOf(k) >= 0;
+    } else {
+      editable = (isNum(v) || (typeof v === 'string' && /^-?\d+(\.\d+)?$/.test(v)));
+    }
+    if (editable && (isNum(v) || (typeof v === 'string' && /^-?\d+(\.\d+)?$/.test(v)))) numericKeys.push([k, v]);
+    else textPairs.push([k, v]);
+  }
+  numericKeys.forEach(([k, v]) => {
+    const label = (FIELD_ZH[k] || k) + ' <span class="k">' + k + '</span>';
+    h += '<div class="param"><label>' + label + '</label>'
+      + '<input type="number" step="any" data-num="' + esc(k) + '" data-path=\'' + JSON.stringify(path) + '\' data-mode="' + mode + '" data-when="' + mode + '#' + (nodeIdx === undefined ? 'x' : nodeIdx) + '" value="' + esc(String(v)) + '"></div>';
+  });
+  const readOnlyPairs = textPairs.filter(([k]) => k !== 'type');
+  if (op === null && obj.type) readOnlyPairs.unshift(['type', obj.type]);
+  if (readOnlyPairs.length) {
+    h += '<div class="eff-plain">' + readOnlyPairs.map(([k, v]) => esc(k) + '=' + esc(JSON.stringify(v))).join('　') + '</div>';
+  }
+  return h || '<div class="eff-plain">（无参数）</div>';
+}
+/** 绑定编辑事件 */
+function bindEditor(card) {
+  const on = (id, ev, fn) => { const el = $(id); if (el) el[ev] = fn; };
+  on('f_id', 'onchange', function () {
+    const nv = this.value.trim();
+    if (!nv || nv === card.id) { this.value = card.id; return; }
+    if (S.cards[nv]) { toast('id 已存在：' + nv); this.value = card.id; return; }
+    const old = card.id;
+    const idx = S.order.indexOf(old);
+    card.id = nv;
+    if (card.name_key) card.name_key = 'card.' + nv + '.name';
+    if (card.desc_key) card.desc_key = 'card.' + nv + '.desc';
+    const i18n = {};
+    Object.keys(S.i18n).forEach((k) => {
+      i18n[k.replace(new RegExp('^card\\.' + old.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\.'), 'card.' + nv + '.')] = S.i18n[k];
+    });
+    S.i18n = i18n;
+    delete S.cards[old]; S.cards[nv] = card;
+    S.original[nv] = S.original[old]; delete S.original[old];
+    S.fileOf[nv] = S.fileOf[old]; delete S.fileOf[old];
+    if (idx >= 0) S.order[idx] = nv;
+    S.selected = nv;
+    rebuildFacets(); renderAll();
+  });
+  on('f_cost', 'onchange', function () {
+    const v = this.value.trim();
+    card.cost = /^-?\d+$/.test(v) ? parseInt(v, 10) : v;
+    refreshAfterEdit(); renderEditor();
+  });
+  on('f_keywords', 'onchange', function () {
+    const arr = this.value.split(',').map((s) => s.trim()).filter(Boolean);
+    if (arr.length) card.keywords = arr; else delete card.keywords;
+    refreshAfterEdit(); renderEditor();
+  });
+  on('f_tags', 'onchange', function () {
+    const arr = this.value.split(',').map((s) => s.trim()).filter(Boolean);
+    if (arr.length) card.tags = arr; else delete card.tags;
+    refreshAfterEdit(); renderTable();
+  });
+  on('f_unplayable', 'onchange', function () {
+    if (this.value === '1') card.unplayable = true; else delete card.unplayable;
+    refreshAfterEdit();
+  });
+  on('f_art', 'onchange', function () { card.art = this.value.trim(); refreshAfterEdit(); });
+  on('f_upcost', 'onchange', function () {
+    const v = this.value.trim();
+    if (v === '') delete card.upgrade.cost;
+    else card.upgrade.cost = /^-?\d+$/.test(v) ? parseInt(v, 10) : v;
+    refreshAfterEdit(); renderEditor();
+  });
+  on('f_upkeywords', 'onchange', function () {
+    const arr = this.value.split(',').map((s) => s.trim()).filter(Boolean);
+    if (arr.length) card.upgrade.keywords = arr; else delete card.upgrade.keywords;
+    refreshAfterEdit();
+  });
+  on('f_updescov', 'onchange', function () {
+    if (this.value === '1') card.upgrade.desc_override = true; else delete card.upgrade.desc_override;
+    refreshAfterEdit();
+  });
+  on('f_desc', 'onchange', function () {
+    S.i18n['card.' + card.id + '.desc'] = this.value;
+    S.i18nTouched = true; refreshAfterEdit();
+  });
+  on('f_descup', 'onchange', function () {
+    if (this.value) S.i18n['card.' + card.id + '.desc_upgraded'] = this.value;
+    else delete S.i18n['card.' + card.id + '.desc_upgraded'];
+    S.i18nTouched = true; refreshAfterEdit();
+  });
+  on('btnMakeUp', 'click', function () {
+    card.upgrade = card.upgrade || {};
+    card.upgrade.effects = clone(card.effects || []);
+    refreshAfterEdit(); renderEditor();
+  });
+  on('btnRevert', 'click', function () {
+    if (S.original[card.id] === undefined) { toast('没有可还原的原始数据'); return; }
+    S.cards[card.id] = JSON.parse(S.original[card.id]);
+    if (S.descSync) delete S.descSync[card.id];
+    toast('已还原 ' + card.id);
+    renderAll();
+  });
+  on('btnRegenDesc', 'click', function () {
+    S.descSync = S.descSync || {};
+    S.descSync[card.id] = { base: genDesc(card, 'base'), up: upgradeHasDiff(card) ? genDesc(card, 'up') : '' };
+    S.i18n['card.' + card.id + '.desc'] = S.descSync[card.id].base;
+    if (S.descSync[card.id].up) S.i18n['card.' + card.id + '.desc_upgraded'] = S.descSync[card.id].up;
+    else delete S.i18n['card.' + card.id + '.desc_upgraded'];
+    S.i18nTouched = true;
+    toast('已按当前数值重算描述');
+    refreshAfterEdit(); renderEditor();
+  });
+  document.querySelectorAll('.subtabs button[data-mode]').forEach((b) => {
+    b.onclick = () => { S.mode = b.getAttribute('data-mode'); updateModeBtns(); renderEditor(); renderPreview(); };
+  });
+  /* 数值输入 */
+  document.querySelectorAll('#editorBody input[data-num]').forEach((inp) => {
+    inp.onchange = function () {
+      const p = JSON.parse(this.getAttribute('data-path'));
+      const key = this.getAttribute('data-num');
+      const md = this.getAttribute('data-mode');
+      const raw = this.value;
+      if (raw === '') { toast('数值不能为空（如需删除该参数，可编辑下方 JSON）'); this.value = ''; return; }
+      const num = Number(raw);
+      /* 定位目标对象：条件节点用 @key 标记 */
+      const obj = resolveTarget(card, md, p);
+      if (!obj) { toast('定位失败，请刷新页面重试'); return; }
+      const before = obj[key];
+      obj[key] = isFinite(num) ? num : raw;
+      if (String(before) === String(obj[key])) return;
+      /* 同步描述文本 */
+      const oldBase = rawDesc(card, 'base');
+      const nb = syncDescText(oldBase, card, 'base');
+      if (nb !== null) { S.i18n['card.' + card.id + '.desc'] = nb; S.i18nTouched = true; }
+      if (upgradeHasDiff(card)) {
+        const oldUp = rawDesc(card, 'up');
+        const nu = syncDescText(oldUp, card, 'up');
+        if (nu !== null && oldUp) { S.i18n['card.' + card.id + '.desc_upgraded'] = nu; S.i18nTouched = true; }
+      }
+      refreshAfterEdit();
+    };
+  });
+  /* 结构操作 */
+  document.querySelectorAll('#editorBody [data-del]').forEach((b) => {
+    b.onclick = () => {
+      const md = b.getAttribute('data-mode');
+      const p = JSON.parse(b.getAttribute('data-del'));
+      const parent = effectsAt(card, md, p.slice(0, -1));
+      if (!Array.isArray(parent)) return;
+      parent.splice(p[p.length - 1], 1);
+      refreshAfterEdit(); renderEditor();
+    };
+  });
+  document.querySelectorAll('#editorBody [data-moveup]').forEach((b) => {
+    b.onclick = () => {
+      const p = JSON.parse(b.getAttribute('data-moveup')), md = b.getAttribute('data-mode');
+      const parent = effectsAt(card, md, p.slice(0, -1)), i = p[p.length - 1];
+      if (!Array.isArray(parent) || i <= 0) return;
+      const t = parent[i - 1]; parent[i - 1] = parent[i]; parent[i] = t;
+      refreshAfterEdit(); renderEditor();
+    };
+  });
+  document.querySelectorAll('#editorBody [data-movedn]').forEach((b) => {
+    b.onclick = () => {
+      const p = JSON.parse(b.getAttribute('data-movedn')), md = b.getAttribute('data-mode');
+      const parent = effectsAt(card, md, p.slice(0, -1)), i = p[p.length - 1];
+      if (!Array.isArray(parent) || i >= parent.length - 1) return;
+      const t = parent[i + 1]; parent[i + 1] = parent[i]; parent[i] = t;
+      refreshAfterEdit(); renderEditor();
+    };
+  });
+  document.querySelectorAll('#editorBody [data-add]').forEach((b) => {
+    b.onclick = () => {
+      const md = b.getAttribute('data-mode');
+      const p = JSON.parse(b.getAttribute('data-add'));
+      const arr = effectsAt(card, md, p);
+      if (!Array.isArray(arr)) return;
+      const op = prompt('新效果的 op（如 damage / block / apply_status / draw / repeat / conditional）：', 'damage');
+      if (!op) return;
+      arr.push(skeletonFor(op.trim()));
+      refreshAfterEdit(); renderEditor();
+    };
+  });
+  document.querySelectorAll('#editorBody [data-addchild]').forEach((b) => {
+    b.onclick = () => {
+      const md = b.getAttribute('data-mode');
+      const p = JSON.parse(b.getAttribute('data-addchild'));
+      const obj = resolveTarget(card, md, p);
+      if (!obj) return;
+      const op = prompt('子效果的 op：', 'damage');
+      if (!op) return;
+      const key = Array.isArray(obj.then) ? (Array.isArray(obj.effects) ? 'effects' : 'then') : (Array.isArray(obj.effects) ? 'effects' : 'then');
+      if (!Array.isArray(obj[key])) obj[key] = [];
+      obj[key].push(skeletonFor(op.trim()));
+      refreshAfterEdit(); renderEditor();
+    };
+  });
+}
+/** 路径段：数字 = 数组下标；'@xxx' = 条件对象本身作为末端；其余字符串 = 子效果数组字段名 */
+function isCondSeg(seg) { return typeof seg === 'string' && seg.charAt(0) === '@'; }
+/** 定位路径指向的对象：效果节点或条件对象（用于写回编辑值） */
+function resolvePath(card, mode, path) {
+  let list = effectsOf(card, mode);
+  for (let i = 0; i < path.length; i++) {
+    if (!Array.isArray(list)) return null;
+    const seg = path[i];
+    const last = i === path.length - 1;
+    const node = isCondSeg(seg) ? list[seg.slice(1)] : list[seg];
+    if (node === undefined || node === null) return null;
+    if (last) return { list: list, node: node };
+    const next = path[++i];
+    if (next === undefined) return null;
+    if (isCondSeg(next)) {
+      /* '@if' 这类条件段一定是路径末端（渲染时就放在最后），兜底再处理一次 */
+      const cond = node[next.slice(1)];
+      if (cond === undefined || cond === null) return null;
+      if (i === path.length - 1) return { list: null, node: cond };
+      return null;
+    }
+    if (!Array.isArray(node[next])) return null;
+    list = node[next];
+  }
+  return null;
+}
+/** 路径末端的可编辑对象（效果节点或条件对象） */
+function resolveTarget(card, mode, path) {
+  const r = resolvePath(card, mode, path);
+  return r ? r.node : null;
+}
+function skeletonFor(op) {
+  switch (op) {
+    case 'damage': return { op: 'damage', amount: 6, target: 'target' };
+    case 'damage_random_range': return { op: 'damage_random_range', min: 3, max: 6, target: 'target' };
+    case 'lose_hp': return { op: 'lose_hp', amount: 2, target: 'self' };
+    case 'heal': return { op: 'heal', amount: 5, target: 'self' };
+    case 'block': return { op: 'block', amount: 5, target: 'self' };
+    case 'block_from_stat': return { op: 'block_from_stat', stat: 'current_block', multiplier: 0.5, flat: 5, target: 'self' };
+    case 'gain_energy': return { op: 'gain_energy', amount: 1 };
+    case 'draw': return { op: 'draw', count: 1 };
+    case 'discard': return { op: 'discard', count: 1, mode: 'choose' };
+    case 'exhaust': return { op: 'exhaust', target: 'self' };
+    case 'apply_status': return { op: 'apply_status', status: 'vulnerable', stacks: 1, target: 'target' };
+    case 'remove_status': return { op: 'remove_status', status: 'weak', target: 'self' };
+    case 'cleanse': return { op: 'cleanse', target: 'self' };
+    case 'summon': return { op: 'summon', unit: 'summon_paper_soldier', count: 1 };
+    case 'heal_summons': return { op: 'heal_summons', amount: 3 };
+    case 'repeat': return { op: 'repeat', times: 2, effects: [{ op: 'damage', amount: 4, target: 'target' }] };
+    case 'conditional': return { op: 'conditional', if: { type: 'target_hp_below_pct', value: 50 }, then: [{ op: 'damage', amount: 10, target: 'target' }], else: [{ op: 'damage', amount: 5, target: 'target' }] };
+    case 'scale': return { op: 'scale', per: { type: 'cards_in_hand', type_filter: 'attack', min: 1 }, add: 2, effects: [{ op: 'damage', amount: 2, target: 'target' }] };
+    case 'for_each': return { op: 'for_each', selector: { type: 'all_enemies' }, effects: [{ op: 'apply_status', status: 'vulnerable', stacks: 1, target: 'target' }] };
+    case 'on_kill': return { op: 'on_kill', effects: [{ op: 'draw', count: 1 }] };
+    case 'discover': return { op: 'discover', count: 3, pick: 1 };
+    case 'upgrade_card': return { op: 'upgrade_card', target: 'hand', scope: 'hand' };
+    case 'add_random_card': return { op: 'add_random_card', count: 1, to: 'hand', rarity: 'common' };
+    case 'reclaim': return { op: 'reclaim', from: 'exhaust_pile', count: 1 };
+    default: return { op: op };
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   4. 卡面预览
+   ════════════════════════════════════════════════════════════════════════════ */
+function renderPreview() {
+  const el = $('cardPreview');
+  const card = S.selected ? S.cards[S.selected] : null;
+  if (!card) {
+    el.innerHTML = '<div class="hint" style="margin:auto;text-align:center">选择一张卡牌<br>即可预览卡面</div>';
+    el.className = '';
+    $('cardPrevNote').textContent = '';
+    return;
+  }
+  const mode = S.mode === 'up' && card.upgrade && Array.isArray(card.upgrade.effects) ? 'up' : 'base';
+  const cost = (mode === 'up' && card.upgrade && card.upgrade.cost !== undefined) ? card.upgrade.cost : card.cost;
+  const desc = descOf(card, mode);
+  const kws = ((mode === 'up' && card.upgrade && card.upgrade.keywords) ? card.upgrade.keywords : (card.keywords || []));
+  el.className = 't-' + (card.type || 'skill');
+  const marks = desc.replace(/\d+(?:\.\d+)?/g, '<span class="num">$&</span>');
+  el.innerHTML =
+    '<div class="cp-cost">' + esc(String(cost)) + '</div>'
+    + '<div class="cp-name">' + esc(cardName(card) + (mode === 'up' ? '+' : '')) + '</div>'
+    + '<div class="cp-art">' + esc(String(cardName(card)).slice(0, 2)) + '</div>'
+    + '<div class="cp-text">' + marks + '</div>'
+    + '<div class="cp-foot">'
+    + '<span>' + esc(TYPE_ZH[card.type] || card.type) + '</span>'
+    + '<span class="cp-rarity">' + esc(RARITY_ZH[card.rarity] || card.rarity) + '</span>'
+    + '</div>'
+    + (kws.length ? '<div class="cp-kw" style="margin-top:5px">' + kws.map((k) => '<span>' + esc(keywordZh(k)) + '</span>').join('') + '</div>' : '');
+  const notes = [];
+  notes.push(mode === 'up' ? '预览：升级后' : '预览：基础版');
+  notes.push('费用来源：' + (mode === 'up' && card.upgrade && card.upgrade.cost !== undefined ? 'upgrade.cost' : '基础 cost'));
+  if (!S.hasI18n) notes.push('未加载 i18n，名称显示为 id；效果文本由 effects 反推');
+  if (!card.art) notes.push('art 为空，显示占位图');
+  $('cardPrevNote').textContent = notes.join(' ｜ ');
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   5. 卡牌增删 / JSON 编辑
+   ════════════════════════════════════════════════════════════════════════════ */
+function nextId(prefix) { let i = 1; while (S.cards[prefix + '_new' + i]) i++; return prefix + '_new' + i; }
+function addCard() {
+  const id = window.prompt('新卡牌 id（snake_case，前缀决定职业，如 sword_xxx / neutral_xxx）：', nextId('sword'));
+  if (!id) return;
+  const cid = id.trim();
+  if (S.cards[cid]) { toast('id 已存在：' + cid); return; }
+  const card = {
+    id: cid, name_key: 'card.' + cid + '.name', desc_key: 'card.' + cid + '.desc',
+    class: classOf(cid) === 'other' ? 'neutral' : classOf(cid),
+    type: 'attack', rarity: 'common', cost: 1, target: 'single_enemy',
+    effects: [{ op: 'damage', amount: 6, target: 'target' }],
+    upgrade: { effects: [{ op: 'damage', amount: 9, target: 'target' }] },
+    tags: [], art: 'cards/' + cid + '.webp'
+  };
+  S.cards[cid] = card; S.order.push(cid);
+  S.fileOf[cid] = guessFileName(card);
+  S.i18n['card.' + cid + '.name'] = '新卡牌';
+  S.i18n['card.' + cid + '.desc'] = genDesc(card, 'base');
+  S.i18n['card.' + cid + '.desc_upgraded'] = genDesc(card, 'up');
+  toast('已新增 ' + cid + '（记得改卡名文案）');
+  rebuildFacets(); selectCard(cid); renderAll();
+}
+function duplicateCard(id) {
+  const src = S.cards[id]; if (!src) return;
+  const nid = nextId(id.replace(/_copy\d*$/, ''));
+  const c = clone(src);
+  c.id = nid;
+  c.name_key = 'card.' + nid + '.name';
+  c.desc_key = 'card.' + nid + '.desc';
+  c.art = 'cards/' + nid + '.webp';
+  S.cards[nid] = c; S.order.push(nid);
+  S.fileOf[nid] = S.fileOf[id] || guessFileName(c);
+  S.i18n['card.' + nid + '.name'] = (S.i18n['card.' + id + '.name'] || id) + '（副本）';
+  S.i18n['card.' + nid + '.desc'] = rawDesc(src, 'base');
+  if (S.i18n['card.' + id + '.desc_upgraded']) S.i18n['card.' + nid + '.desc_upgraded'] = S.i18n['card.' + id + '.desc_upgraded'];
+  toast('已复制为 ' + nid);
+  rebuildFacets(); selectCard(nid); renderAll();
+}
+function deleteCard(id) {
+  if (!S.cards[id]) return;
+  if (!window.confirm('确认删除卡牌 ' + id + '？\n（只影响本编辑器的内存数据，不会改动磁盘文件）')) return;
+  delete S.cards[id];
+  S.order = S.order.filter((x) => x !== id);
+  if (S.selected === id) S.selected = S.order[0] || null;
+  rebuildFacets(); renderAll();
+}
+function renderJson() {
+  const card = S.selected ? S.cards[S.selected] : null;
+  $('jsonArea').value = card ? JSON.stringify(card, null, 2) : '';
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   6. 导出
+   ════════════════════════════════════════════════════════════════════════════ */
+function download(name, text, mime) {
+  const blob = new Blob([text], { type: mime || 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function normalized(card) {
+  const cls = card.class || classOf(card.id);
+  const out = {
+    id: card.id, name_key: 'card.' + card.id + '.name', desc_key: 'card.' + card.id + '.desc',
+    class: cls, type: card.type, rarity: card.rarity, cost: card.cost, target: card.target,
+    effects: card.effects || []
+  };
+  /* 保持与 build-data.mjs 一致：keywords / tags / unplayable / flags / upgrade 按存在与否输出 */
+  if (card.keywords) out.keywords = card.keywords;
+  if (card.tags) out.tags = card.tags;
+  if (card.unplayable) out.unplayable = true;
+  if (card.flags) out.flags = card.flags;
+  /* 升级差异：只要原数据里有 upgrade 就保留（去掉与基础相同的冗余 effects/cost），
+     避免导出结果凭空少一个字段。 */
+  if (card.upgrade) {
+    const up = {};
+    if (Array.isArray(card.upgrade.effects) && JSON.stringify(card.upgrade.effects) !== JSON.stringify(card.effects || [])) up.effects = card.upgrade.effects;
+    if (card.upgrade.cost !== undefined && card.upgrade.cost !== card.cost) up.cost = card.upgrade.cost;
+    if (card.upgrade.keywords) up.keywords = card.upgrade.keywords;
+    if (card.upgrade.desc_override) up.desc_override = true;
+    out.upgrade = up;
+  }
+  out.art = card.art || ('cards/' + card.id + '.webp');
+  return out;
+}
+function groupByFile() {
+  const groups = {};
+  S.order.forEach((id) => {
+    const c = S.cards[id]; if (!c) return;
+    const f = (S.fileOf[id] && !/^(demo|localStorage)/.test(S.fileOf[id])) ? S.fileOf[id] : guessFileName(c);
+    (groups[f] = groups[f] || []).push(normalized(c));
+  });
+  /* 若内存里有原始文件名分组但某组变空则忽略 */
+  return groups;
+}
+function exportByFiles() {
+  if (!S.order.length) { toast('没有可导出的数据'); return; }
+  const groups = groupByFile();
+  const names = Object.keys(groups).sort();
+  const onlyDirty = window.confirm('点「确定」= 只导出被修改过的卡牌文件；\n点「取消」= 导出全部文件。');
+  let n = 0;
+  names.forEach((name, i) => {
+    let list = groups[name];
+    if (onlyDirty) {
+      const keep = list.filter((c) => isDirty(c.id));
+      if (!keep.length) return;
+      list = keep;
+    }
+    setTimeout(() => download(name, JSON.stringify(list, null, 2) + '\n'), i * 260);
+    n++;
+  });
+  toast(n ? ('正在下载 ' + n + ' 个文件…') : '没有被修改的卡牌', 3000);
+}
+function exportMerged() {
+  const all = S.order.map((id) => normalized(S.cards[id])).filter(Boolean);
+  const text = JSON.stringify({ generated_by: 'card-editor.html', count: all.length, cards: all }, null, 2);
+  showModal('合并导出（全部卡牌，单文件 JSON）', text, 'cards-all.json',
+    '结构为 { generated_by, count, cards:[...] }。若要直接覆盖 data/cards/*.json，请改用「按文件名导出 JSON」。');
+}
+function showModal(title, text, fname, tip) {
+  $('modalTitle').textContent = title;
+  $('modalTip').textContent = tip || '';
+  $('modalText').value = text;
+  $('modalNote').textContent = text.length + ' 字符 · ' + fname;
+  $('modalDownload').onclick = () => download(fname, text, /\.csv$/.test(fname) ? 'text/csv;charset=utf-8' : undefined);
+  $('modalWrap').classList.add('on');
+}
+/* ── 源表片段生成 ── */
+function q(s) { return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"; }
+function jnum(v) { return typeof v === 'number' ? String(v) : q(v); }
+function objBody(o, indent) {
+  const pad = ' '.repeat(indent);
+  const parts = Object.keys(o).map((k) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : q(k)) + ': ' + valSrc(o[k], indent + 2));
+  if (!parts.length) return '{}';
+  const inline = '{ ' + parts.join(', ') + ' }';
+  if (inline.length <= 108) return inline;
+  return '{\n' + parts.map((p) => pad + '  ' + p).join(',\n') + '\n' + pad + '}';
+}
+function valSrc(v, indent) {
+  if (v === null) return 'null';
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  if (typeof v === 'string') return q(v);
+  if (Array.isArray(v)) {
+    if (!v.length) return '[]';
+    const inline = '[' + v.map((x) => valSrc(x, indent)).join(', ') + ']';
+    if (inline.length <= 108) return inline;
+    return '[\n' + v.map((x) => ' '.repeat(indent + 2) + valSrc(x, indent + 2)).join(',\n') + '\n' + ' '.repeat(indent) + ']';
+  }
+  return objBody(v, indent);
+}
+const SRC_DECLS = {
+  D: "const D = (amount, target = 'target', extra = {}) => ({ op: 'damage', amount, target, ...extra });",
+  DR: 'const DR = (count) => ({ op: \'draw\', count });',
+  B: "const B = (amount, extra = {}) => ({ op: 'block', amount, target: 'self', ...extra });",
+  ST: "const ST = (status, stacks, target = 'target') => ({ op: 'apply_status', status, stacks, target });",
+  EN: 'const EN = (amount) => ({ op: \'gain_energy\', amount });',
+  HEAL: "const HEAL = (amount) => ({ op: 'heal', amount, target: 'self' });",
+  EXH: "const EXH = () => ({ op: 'exhaust', target: 'self' });",
+  COND: 'const COND = (cond, thenE, elseE) => ({ op: \'conditional\', if: cond, then: thenE, else: elseE });',
+  REP: 'const REP = (times, effects) => ({ op: \'repeat\', times, effects });',
+  SUMMON: 'const SUMMON = (unit, count = 1) => ({ op: \'summon\', unit, count });'
+};
+function keysExact(o, keys) {
+  const ks = Object.keys(o).sort();
+  return ks.length === keys.length && ks.join(',') === keys.slice().sort().join(',');
+}
+/** 尽量用源表里的简写函数表达（往返等价才用） */
+function srcShort(e, used) {
+  const use = (k) => { used[k] = 1; };
+  if (e.op === 'damage') {
+    const extra = {};
+    Object.keys(e).forEach((k) => { if (['op', 'amount', 'target'].indexOf(k) < 0) extra[k] = e[k]; });
+    const parts = [];
+    if (e.amount === undefined) {
+      /* damage 用 amount_from_hp_lost 之类派生数值时源表不写 amount，这里用 undefined 占位 */
+      parts.push('undefined');
+    } else {
+      parts.push(jnum(e.amount));
+    }
+    if (e.target !== 'target' || Object.keys(extra).length) parts.push(e.target === undefined ? 'undefined' : q(e.target));
+    if (Object.keys(extra).length) parts.push(objBody(extra, 0));
+    use('D');
+    return 'D(' + parts.join(', ') + ')';
+  }
+  if (e.op === 'draw' && keysExact(e, ['op', 'count'])) { use('DR'); return 'DR(' + jnum(e.count) + ')'; }
+  if (e.op === 'block' && e.target === 'self') {
+    const extra = {};
+    Object.keys(e).forEach((k) => { if (['op', 'amount', 'target'].indexOf(k) < 0) extra[k] = e[k]; });
+    use('B');
+    return Object.keys(extra).length ? 'B(' + jnum(e.amount) + ', ' + objBody(extra, 0) + ')' : 'B(' + jnum(e.amount) + ')';
+  }
+  if (e.op === 'apply_status') {
+    const keys = ['op', 'status', 'stacks', 'target'];
+    if (keysExact(e, keys) || keysExact(e, ['op', 'status', 'stacks'])) {
+      use('ST');
+      const tgt = e.target === undefined ? 'target' : e.target;
+      return tgt === 'target' ? 'ST(' + q(e.status) + ', ' + jnum(e.stacks) + ')' : 'ST(' + q(e.status) + ', ' + jnum(e.stacks) + ', ' + q(tgt) + ')';
+    }
+  }
+  if (e.op === 'gain_energy' && keysExact(e, ['op', 'amount'])) { use('EN'); return 'EN(' + jnum(e.amount) + ')'; }
+  if (e.op === 'heal' && e.target === 'self' && keysExact(e, ['op', 'amount', 'target'])) { use('HEAL'); return 'HEAL(' + jnum(e.amount) + ')'; }
+  if (e.op === 'exhaust' && e.target === 'self' && keysExact(e, ['op', 'target'])) { use('EXH'); return 'EXH()'; }
+  if (e.op === 'summon' && keysExact(e, ['op', 'unit', 'count'])) {
+    use('SUMMON');
+    return e.count === 1 ? 'SUMMON(' + q(e.unit) + ')' : 'SUMMON(' + q(e.unit) + ', ' + jnum(e.count) + ')';
+  }
+  if (e.op === 'conditional' && e.if && Array.isArray(e.then)) {
+    if (!e.else || !e.else.length) {
+      use('COND');
+      return 'COND(' + valSrc(e.if, 0) + ', [' + e.then.map((x) => srcShort(x, used)).join(', ') + '], [])';
+    }
+    use('COND');
+    return 'COND(' + valSrc(e.if, 0) + ', [' + e.then.map((x) => srcShort(x, used)).join(', ') + '], [' + e.else.map((x) => srcShort(x, used)).join(', ') + '])';
+  }
+  if (e.op === 'repeat' && keysExact(e, ['op', 'times', 'effects'])) {
+    use('REP');
+    return 'REP(' + jnum(e.times) + ', [' + e.effects.map((x) => srcShort(x, used)).join(', ') + '])';
+  }
+  return null;
+}
+function effectsSrc(list, used) {
+  if (!Array.isArray(list) || !list.length) return '[]';
+  return '[' + list.map((e) => {
+    const s = srcShort(e, used);
+    return s !== null ? s : valSrc(e, 2);
+  }).join(', ') + ']';
+}
+/** 生成单张卡的源表条目 */
+function cardSrc(card, indentPad) {
+  const used = {};
+  const cls = classOf(card.id);
+  const lines = [];
+  const zh = t('card.' + card.id + '.name', '');
+  const en = cardNameEn(card);
+  lines.push('{');
+  lines.push('  id: ' + q(card.id) + ', zh: ' + q(zh || card.id) + (en ? ', en: ' + q(en) : '') + ',');
+  const upParts = [];
+  if (card.upgrade) {
+    const up = {};
+    if (Array.isArray(card.upgrade.effects) && JSON.stringify(card.upgrade.effects) !== JSON.stringify(card.effects || []))
+      up.effects = card.upgrade.effects;
+    if (card.upgrade.cost !== undefined && card.upgrade.cost !== card.cost) up.cost = card.upgrade.cost;
+    if (card.upgrade.keywords) up.keywords = card.upgrade.keywords;
+    if (card.upgrade.desc_override) up.desc_override = true;
+    if (Object.keys(up).length) {
+      const inner = Object.keys(up).map((k) => {
+        if (k === 'effects') return 'effects: ' + effectsSrc(up.effects, used);
+        return k + ': ' + valSrc(up[k], 4);
+      });
+      upParts.push('upgrade: { ' + inner.join(', ') + ' }');
+    }
+  }
+  lines.push('  type: ' + q(card.type) + ', rarity: ' + q(card.rarity) + ', cost: ' + jnum(card.cost) + ', target: ' + q(card.target) + ',');
+  lines.push('  effects: ' + effectsSrc(card.effects, used) + (upParts.length ? ', ' + upParts.join(', ') : '') + ',');
+  const extra = [];
+  if (card.keywords) extra.push('keywords: ' + valSrc(card.keywords, 2));
+  if (card.tags && card.tags.length) extra.push('tags: ' + valSrc(card.tags, 2));
+  if (card.unplayable) extra.push('unplayable: true');
+  if (card.flags) extra.push('flags: ' + valSrc(card.flags, 2));
+  if (card.zh_desc) extra.push('zh_desc: ' + q(card.zh_desc));
+  if (extra.length) lines.push('  ' + extra.join(', ') + ',');
+  lines.push('},');
+  let out = lines.join('\n');
+  if (indentPad) out = out.split('\n').map((l) => indentPad + l).join('\n');
+  return { text: out, used: used, cls: cls };
+}
+function exportSource() {
+  if (!S.order.length) { toast('没有可导出的数据'); return; }
+  const byCls = {};
+  const usedAll = {};
+  S.order.forEach((id) => {
+    const c = S.cards[id]; if (!c) return;
+    const r = cardSrc(c, '  ');
+    Object.keys(r.used).forEach((k) => { usedAll[k] = 1; });
+    (byCls[r.cls] = byCls[r.cls] || []).push(r.text);
+  });
+  const clsFile = { sword: 'cards.sword.mjs', talisman: 'cards.talisman.mjs', alchemy: 'cards.alchemy.mjs', body: 'cards.body.mjs', demon: 'cards.demon.mjs', neutral: 'cards.neutral.mjs', special: 'cards.neutral.mjs', other: 'cards.misc.mjs' };
+  const exportVar = { sword: 'swordCards', talisman: 'talismanCards', alchemy: 'alchemyCards', body: 'bodyCards', demon: 'demonCards', neutral: 'neutralCards', special: 'statusCards', other: 'miscCards' };
+  let text = '';
+  text += '// ══════════════════════════════════════════════════════════════\n';
+  text += '// 由 card-editor.html 生成的源表片段（' + new Date().toLocaleString('zh-CN') + '）\n';
+  text += '//\n';
+  text += '// 用法（二选一）：\n';
+  text += '//   A. 整段替换：把下面那个 export const 数组整块替换 source/cards.<职业>.mjs 里的同名数组\n';
+  text += '//   B. 局部粘贴：只复制数组内部的条目（{ id: ... }, 那几行），粘到已有数组里对应卡的位置\n';
+  text += '//      ⚠ 不要重复粘贴 export const 行，否则会重复声明报错。\n';
+  text += '//\n';
+  text += '// 若目标文件顶部已有这些简写函数（D/B/ST/...），可忽略本文件顶部的函数定义。\n';
+  text += '// 改完重跑：node tools/build-data.mjs（描述文本会自动重算）\n';
+  text += '// 有 desc_override 的卡，其描述不会被自动重算，请自行维护 zh_desc / en_desc。\n';
+  text += '// ══════════════════════════════════════════════════════════════\n\n';
+  text += '// ── 用到的效果原语简写（与新文件顶部的定义保持一致）──\n';
+  Object.keys(SRC_DECLS).forEach((k) => { if (usedAll[k]) text += SRC_DECLS[k] + '\n'; });
+  text += '\n';
+  Object.keys(byCls).sort().forEach((cls) => {
+    text += '// ═══════════ ' + (CLASS_ZH[cls] || cls) + '（' + byCls[cls].length + ' 张）═══════════  → ' + (clsFile[cls] || 'cards.misc.mjs') + '\n';
+    text += '// 对应变量：' + (exportVar[cls] || 'miscCards') + '　（局部粘贴时不要复制下面这行 export）\n';
+    text += 'export const ' + (exportVar[cls] || 'miscCards') + ' = [\n';
+    text += byCls[cls].join('\n') + '\n';
+    text += '];\n\n';
+  });
+  showModal('导出源表片段（.mjs）', text, 'cards-edited.mjs',
+    '可直接粘回 source/cards.*.mjs。按职业分组，各段对应 export const 变量；顶部只列出实际用到的简写函数定义。');
+}
+/* ── CSV ── */
+function exportCsv() {
+  if (!S.order.length) { toast('没有可导出的数据'); return; }
+  const rows = [['id', 'zh', 'en', 'class', 'type', 'rarity', 'cost', 'cost_upgraded', 'target', '基础数值', '升级数值', '描述', '升级后描述', 'tags', 'keywords', '已修改']];
+  const numPairs = (list) => {
+    const out = [];
+    walkEffects(list, (e) => {
+      for (const k in e) {
+        if (!Object.prototype.hasOwnProperty.call(e, k)) continue;
+        const v = e[k];
+        if (NUM_KEY_HINT.test(k) && (isNum(v) || typeof v === 'string')) out.push(e.op + '.' + k + '=' + v);
+      }
+    });
+    return out.join(' ');
+  };
+  S.order.forEach((id) => {
+    const c = S.cards[id]; if (!c) return;
+    rows.push([
+      c.id, cardName(c), cardNameEn(c), c.class || classOf(c.id), TYPE_ZH[c.type] || c.type, RARITY_ZH[c.rarity] || c.rarity,
+      String(c.cost), c.upgrade && c.upgrade.cost !== undefined ? String(c.upgrade.cost) : '',
+      TARGET_ZH[c.target] || c.target || '',
+      numPairs(c.effects), numPairs(c.upgrade && c.upgrade.effects),
+      descOf(c, 'base'), upgradeHasDiff(c) ? descOf(c, 'up') : '',
+      (c.tags || []).join('|'), (c.keywords || []).join('|'), isDirty(id) ? 'Y' : ''
+    ]);
+  });
+  const csv = '\uFEFF' + rows.map((r) => r.map((x) => {
+    const s = String(x === undefined || x === null ? '' : x);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }).join(',')).join('\r\n') + '\r\n';
+  showModal('导出 CSV（Excel 可直接打开）', csv, 'cards.csv', '含 UTF-8 BOM，Excel 双击不乱码；「基础数值 / 升级数值」列把 op.字段=值 摊平，便于批量调数值。');
+}
+/* ── i18n ── */
+function exportI18n(which) {
+  const out = {};
+  S.order.forEach((id) => {
+    const c = S.cards[id]; if (!c) return;
+    const nk = 'card.' + id + '.name', dk = 'card.' + id + '.desc', uk = 'card.' + id + '.desc_upgraded';
+    if (which === 'en') {
+      if (S.i18nEn[nk]) out[nk] = S.i18nEn[nk];
+    } else {
+      if (S.i18n[nk] !== undefined) out[nk] = S.i18n[nk];
+      if (S.i18n[dk] !== undefined) out[dk] = S.i18n[dk];
+      if (S.i18n[uk] !== undefined && upgradeHasDiff(c)) out[uk] = S.i18n[uk];
+    }
+  });
+  const name = which === 'en' ? 'en.cards.json' : 'zh-CN.cards.json';
+  showModal('导出 ' + (which === 'en' ? '英文' : '中文') + '文案（仅卡牌相关 key）', JSON.stringify(out, null, 2) + '\n', name,
+    '只包含 card.* 键，可合并回 i18n/zh-CN.json（英文同理）。注：若用 build-data.mjs 重新构建，描述会被自动重算。');
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   7. localStorage 持久化
+   ════════════════════════════════════════════════════════════════════════════ */
+const LS_KEY = 'card-editor:v1';
+let saveTimer = null;
+function saveLocal() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      const payload = {
+        v: 1, ts: Date.now(),
+        order: S.order, cards: S.cards, original: S.original, fileOf: S.fileOf,
+        i18n: S.i18n, i18nEn: S.i18nEn, i18nTouched: !!S.i18nTouched,
+        statuses: S.statuses, keywords: S.keywords, summons: S.summons,
+        descSync: S.descSync || {}, theme: S.theme, selected: S.selected
+      };
+      localStorage.setItem(LS_KEY, JSON.stringify(payload));
+    } catch (e) {
+      /* 超配额时静默失败（例如卡池巨大） */
+    }
+  }, 350);
+}
+function loadLocal() {
+  let raw = null;
+  try { raw = localStorage.getItem(LS_KEY); } catch (e) { return false; }
+  if (!raw) return false;
+  try {
+    const p = JSON.parse(raw);
+    if (!p || !p.cards) return false;
+    S.cards = p.cards; S.order = p.order || Object.keys(p.cards);
+    S.original = p.original || {}; S.fileOf = p.fileOf || {};
+    S.i18n = p.i18n || {}; S.i18nEn = p.i18nEn || {};
+    S.i18nTouched = !!p.i18nTouched;
+    S.statuses = p.statuses || {}; S.keywords = p.keywords || {}; S.summons = p.summons || {};
+    S.descSync = p.descSync || {};
+    S.selected = p.selected && p.cards[p.selected] ? p.selected : (S.order[0] || null);
+    S.hasI18n = Object.keys(S.i18n).length > 0;
+    if (p.theme) applyTheme(p.theme);
+    return S.order.length > 0;
+  } catch (e) { return false; }
+}
+function wipeLocal() {
+  if (!window.confirm('清空浏览器本地缓存（localStorage）中的编辑数据？\n磁盘上的项目文件不受影响。')) return;
+  try { localStorage.removeItem(LS_KEY); } catch (e) { }
+  toast('已清除本地缓存');
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   8. 主题 / 演示数据 / 初始化
+   ════════════════════════════════════════════════════════════════════════════ */
+function applyTheme(t) {
+  S.theme = t;
+  document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+}
+function loadDemo() {
+  const demo = [
+    {
+      id: 'sword_cleave', name_key: 'card.sword_cleave.name', desc_key: 'card.sword_cleave.desc',
+      class: 'sword', type: 'attack', rarity: 'common', cost: 1, target: 'all_enemies',
+      effects: [{ op: 'damage', amount: 8, target: 'all_enemies' }],
+      upgrade: { effects: [{ op: 'damage', amount: 11, target: 'all_enemies' }] },
+      tags: ['aoe'], art: 'cards/sword_cleave.webp'
+    },
+    {
+      id: 'sword_execute', name_key: 'card.sword_execute.name', desc_key: 'card.sword_execute.desc',
+      class: 'sword', type: 'attack', rarity: 'uncommon', cost: 2, target: 'single_enemy',
+      effects: [{
+        op: 'conditional', if: { type: 'target_hp_below_pct', value: 25 },
+        then: [{ op: 'damage', amount: 30, target: 'target' }],
+        else: [{ op: 'damage', amount: 10, target: 'target' }]
+      }],
+      upgrade: {
+        effects: [{
+          op: 'conditional', if: { type: 'target_hp_below_pct', value: 30 },
+          then: [{ op: 'damage', amount: 35, target: 'target' }],
+          else: [{ op: 'damage', amount: 10, target: 'target' }]
+        }]
+      },
+      tags: ['conditional', 'finisher'], art: 'cards/sword_execute.webp'
+    },
+    {
+      id: 'talisman_call', name_key: 'card.talisman_call.name', desc_key: 'card.talisman_call.desc',
+      class: 'talisman', type: 'skill', rarity: 'basic', cost: 1, target: 'self',
+      effects: [{ op: 'summon', unit: 'summon_paper_soldier', count: 1 }],
+      upgrade: { effects: [{ op: 'summon', unit: 'summon_paper_soldier', count: 1 }, { op: 'block', amount: 4, target: 'self' }] },
+      tags: ['summon', 'signature'], art: 'cards/talisman_call.webp'
+    }
+  ];
+  const i18n = {
+    'card.sword_cleave.name': '横扫千军', 'card.sword_cleave.desc': '对所有敌人造成 8 点伤害。', 'card.sword_cleave.desc_upgraded': '对所有敌人造成 11 点伤害。',
+    'card.sword_execute.name': '问斩', 'card.sword_execute.desc': '若目标生命低于 25%，则造成 30 点伤害；否则造成 10 点伤害。', 'card.sword_execute.desc_upgraded': '若目标生命低于 30%，则造成 35 点伤害；否则造成 10 点伤害。',
+    'card.talisman_call.name': '召符', 'card.talisman_call.desc': '召唤 1 个纸符兵。', 'card.talisman_call.desc_upgraded': '召唤 1 个纸符兵，获得 4 点格挡。',
+    'status.vulnerable.name': '易伤', 'status.strength.name': '力量', 'status.poison.name': '中毒',
+    'summon.summon_paper_soldier.name': '纸符兵'
+  };
+  demo.forEach((c) => { S.cards[c.id] = clone(c); S.original[c.id] = JSON.stringify(c); S.fileOf[c.id] = 'demo'; });
+  S.order = Object.keys(S.cards);
+  Object.assign(S.i18n, i18n);
+  S.hasI18n = true;
+  S.selected = S.order[0];
+  rebuildFacets(); renderAll();
+  toast('已载入 3 张演示卡（仅用于展示界面；真实使用请加载 data/cards/*.json）', 3800);
+}
+function init() {
+  /* 主题 */
+  applyTheme('dark');
+  /* 事件绑定 */
+  $('btnPick').onclick = pickFiles;
+  $('fileInput').onchange = function () { handleFiles(this.files); this.value = ''; };
+  $('btnClear').onclick = () => {
+    if (!window.confirm('清空内存中的卡池（不影响 localStorage，可刷新恢复）？')) return;
+    S.cards = {}; S.order = []; S.original = {}; S.fileOf = {}; S.selected = null;
+    S.descSync = {};
+    rebuildFacets(); renderAll();
+  };
+  $('btnAddCard').onclick = addCard;
+  $('btnDemo').onclick = loadDemo;
+  $('btnWipe').onclick = wipeLocal;
+  $('btnTheme').onclick = () => { applyTheme(S.theme === 'light' ? 'dark' : 'light'); saveLocal(); };
+  $('btnExpFiles').onclick = exportByFiles;
+  $('btnExpMerged').onclick = exportMerged;
+  $('btnExpSrc').onclick = exportSource;
+  $('btnExpCsv').onclick = exportCsv;
+  $('btnExpI18n').onclick = () => {
+    const which = window.confirm('点「确定」导出中文文案；点「取消」导出英文文案。') ? 'zh' : 'en';
+    exportI18n(which);
+  };
+  $('btnBase').onclick = () => { S.mode = 'base'; updateModeBtns(); renderEditor(); renderPreview(); };
+  $('btnUp').onclick = () => { S.mode = 'up'; updateModeBtns(); renderEditor(); renderPreview(); };
+  $('btnJsonRefresh').onclick = () => { renderJson(); toast('已刷新 JSON 快照'); };
+  $('btnJsonApply').onclick = () => {
+    if (!S.selected) { toast('先选一张卡'); return; }
+    let obj;
+    try { obj = JSON.parse($('jsonArea').value); } catch (e) { toast('JSON 解析失败：' + e.message, 3600); return; }
+    if (!obj || typeof obj !== 'object' || !obj.id) { toast('JSON 缺少 id 字段'); return; }
+    const old = S.selected;
+    if (obj.id !== old && S.cards[obj.id]) { toast('id 与其他卡牌冲突：' + obj.id); return; }
+    /* 同一张卡：直接替换内容（改 id 视为重命名，不删除任何卡） */
+    delete S.cards[old];
+    S.cards[obj.id] = obj;
+    S.order = S.order.map((x) => (x === old ? obj.id : x));
+    if (S.fileOf[old]) { S.fileOf[obj.id] = S.fileOf[old]; delete S.fileOf[old]; }
+    if (S.original[old] !== undefined) { S.original[obj.id] = S.original[old]; delete S.original[old]; }
+    S.selected = obj.id;
+    if (S.descSync && old !== obj.id) delete S.descSync[old];
+    toast(obj.id === old ? '已应用 JSON 修改' : ('已重命名：' + old + ' → ' + obj.id));
+    rebuildFacets(); renderAll();
+  };
+  $('modalClose').onclick = () => $('modalWrap').classList.remove('on');
+  $('modalWrap').onclick = (e) => { if (e.target === $('modalWrap')) $('modalWrap').classList.remove('on'); };
+  $('modalCopy').onclick = () => {
+    const ta = $('modalText');
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(() => toast('已复制到剪贴板')).catch(() => {
+        toast(ok ? '已复制到剪贴板' : '复制失败，请手动 Ctrl+C', 3000);
+      });
+    } else toast(ok ? '已复制到剪贴板' : '复制失败，请手动 Ctrl+C', 3000);
+  };
+  $('searchbox').oninput = function () { S.query = this.value; renderTable(); };
+  document.querySelectorAll('.fgroup .opts button[data-flag]').forEach((b) => {
+    b.onclick = () => {
+      const k = b.getAttribute('data-flag');
+      S.flag[k] = !S.flag[k];
+      b.classList.toggle('on', S.flag[k]);
+      renderTable();
+    };
+  });
+  /* 拖拽加载 */
+  let dragDepth = 0;
+  window.addEventListener('dragenter', (e) => { e.preventDefault(); dragDepth++; $('dropHint').classList.add('on'); });
+  window.addEventListener('dragover', (e) => { e.preventDefault(); });
+  window.addEventListener('dragleave', (e) => { e.preventDefault(); if (--dragDepth <= 0) { dragDepth = 0; $('dropHint').classList.remove('on'); } });
+  window.addEventListener('drop', (e) => {
+    e.preventDefault(); dragDepth = 0; $('dropHint').classList.remove('on');
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      /* 支持拖入文件夹（Chrome 的 webkitGetAsEntry） */
+      const items = e.dataTransfer.items;
+      if (items && items.length && items[0].webkitGetAsEntry) {
+        const files = [];
+        let pending = 0;
+        const walk = (entry) => {
+          if (entry.isFile) {
+            pending++;
+            entry.file((f) => { if (/\.json$/i.test(f.name)) files.push(f); if (--pending === 0) done(); }, () => { if (--pending === 0) done(); });
+          } else if (entry.isDirectory) {
+            const rd = entry.createReader();
+            pending++;
+            rd.readEntries((ents) => { ents.forEach(walk); if (--pending === 0) done(); }, () => { if (--pending === 0) done(); });
+          }
+        };
+        const done = () => { if (files.length) handleFiles(files); else toast('未发现 .json 文件'); };
+        for (let i = 0; i < items.length; i++) { const en = items[i].webkitGetAsEntry(); if (en) walk(en); }
+        if (pending === 0) done();
+      } else {
+        handleFiles(e.dataTransfer.files);
+      }
+    }
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') $('modalWrap').classList.remove('on');
+    if (e.ctrlKey && e.key === 's') { e.preventDefault(); saveLocal(); toast('已保存到浏览器本地缓存'); }
+  });
+  /* 尝试恢复本地缓存 */
+  const restored = loadLocal();
+  rebuildFacets();
+  renderAll();
+  if (restored) toast('已从浏览器本地缓存恢复上次编辑（' + S.order.length + ' 张）', 3200);
+  else {
+    $('editorBody').innerHTML = '<div class="hint" style="padding:16px">'
+      + '<b>第一次使用？</b><br><br>'
+      + '① 点左上角「加载 JSON 文件」，多选 <code>03_数据与原型/data/cards/</code> 下的全部 <code>*.json</code>；<br>'
+      + '② 再选 <code>i18n/zh-CN.json</code>、<code>data/statuses.json</code>、<code>data/keywords.json</code>、<code>data/summons/summons.json</code>；<br>'
+      + '③ 也可以直接把整个 <code>data</code> 文件夹拖进本页面。<br><br>'
+      + '加载后点表格里的任意一行即可编辑数值，右侧实时预览卡面。<br>'
+      + '编辑内容会自动存进浏览器 localStorage，刷新不丢（<kbd>Ctrl</kbd>+<kbd>S</kbd> 手动保存）。'
+      + '</div>';
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
