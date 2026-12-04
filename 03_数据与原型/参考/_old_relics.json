@@ -1,0 +1,4690 @@
+[
+  {
+    "id": "relic_circlet",
+    "zh": "头环",
+    "en": "Circlet",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 0,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：无效果占位遗物",
+    "zh_desc": "无任何效果（纯占位遗物）。"
+  },
+  {
+    "id": "relic_black_blood",
+    "zh": "黑暗之血",
+    "en": "Black Blood",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 12,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_burning_blood",
+    "zh": "燃烧之血",
+    "en": "Burning Blood",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 6,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_ring_of_the_drake",
+    "zh": "长蛇戒指",
+    "en": "Ring of the Drake",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "note": "忠实：前 3 个回合开始时各抽 2 张",
+    "condition": {
+      "type": "turn_number_at_most",
+      "value": 3
+    }
+  },
+  {
+    "id": "relic_ring_of_the_snake",
+    "zh": "蛇之戒指",
+    "en": "Ring of the Snake",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "relic_amethyst_aubergine",
+    "zh": "紫水晶茄子",
+    "en": "Amethyst Aubergine",
+    "rarity": "relic",
+    "trigger": "on_kill",
+    "effects": [
+      {
+        "op": "gain_gold",
+        "amount": 15
+      }
+    ],
+    "note": "忠实：敌人额外掉落 15 金币（击杀时获得）"
+  },
+  {
+    "id": "relic_anchor",
+    "zh": "锚",
+    "en": "Anchor",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 10,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_bag_of_marbles",
+    "zh": "弹珠袋",
+    "en": "Bag of Marbles",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "relic_bag_of_preparation",
+    "zh": "准备背包",
+    "en": "Bag of Preparation",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "relic_blood_vial",
+    "zh": "小血瓶",
+    "en": "Blood Vial",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 2,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_book_of_five_rings",
+    "zh": "五轮书",
+    "en": "Book of Five Rings",
+    "rarity": "relic",
+    "trigger": "card_added",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 20,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：每加入 5 张牌回复 20 点生命（计数在 run.ts 里）"
+  },
+  {
+    "id": "relic_bronze_scales",
+    "zh": "铜质鳞片",
+    "en": "Bronze Scales",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "thorns",
+        "stacks": 3,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_centennial_puzzle",
+    "zh": "百年积木",
+    "en": "Centennial Puzzle",
+    "rarity": "relic",
+    "trigger": "on_lose_hp",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 3
+      }
+    ],
+    "note": "忠实：每场战斗首次失去生命抽 3（limit.once_per_combat）",
+    "limit": {
+      "once_per_combat": true
+    },
+    "zh_desc": "每场战斗第一次失去生命时，抽 3 张牌。"
+  },
+  {
+    "id": "relic_festive_popper",
+    "zh": "节日拉炮",
+    "en": "Festive Popper",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 9,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "relic_gorget",
+    "zh": "护喉甲",
+    "en": "Gorget",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "plated",
+        "stacks": 4,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_happy_flower",
+    "zh": "开心小花",
+    "en": "Happy Flower",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：每 3 个回合获得 1 点能量",
+    "condition": {
+      "type": "turn_number_mod",
+      "value": 3
+    }
+  },
+  {
+    "id": "relic_juzu_bracelet",
+    "zh": "佛珠手链",
+    "en": "Juzu Bracelet",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：? 房间不再遭遇常规战斗（run.ts enterNode 特判）"
+  },
+  {
+    "id": "relic_lantern",
+    "zh": "灯笼",
+    "en": "Lantern",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "condition": {
+      "type": "turn_number",
+      "value": 1
+    },
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "zh_desc": "战斗第一回合额外获得 1 点能量。",
+    "note": "忠实：战斗第一回合 +1 能量（此前误做成每回合 +1）"
+  },
+  {
+    "id": "relic_meal_ticket",
+    "zh": "餐券",
+    "en": "Meal Ticket",
+    "rarity": "relic",
+    "trigger": "shop_enter",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 15,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_oddly_smooth_stone",
+    "zh": "意外光滑的石头",
+    "en": "Oddly Smooth Stone",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_pendulum",
+    "zh": "摆动球",
+    "en": "Pendulum",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "note": "忠实：每 3 个回合抽 1 张牌",
+    "condition": {
+      "type": "turn_number_mod",
+      "value": 3
+    }
+  },
+  {
+    "id": "relic_potion_belt",
+    "zh": "药水腰带",
+    "en": "Potion Belt",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "potion_slots",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "relic_red_mask",
+    "zh": "红面具",
+    "en": "Red Mask",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "relic_red_skull",
+    "zh": "红头骨",
+    "en": "Red Skull",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：生命 ≤50% 时常驻 +3 攻击伤害（damage.ts 特判）",
+    "condition": {
+      "type": "hp_below_pct",
+      "value": 50
+    },
+    "zh_desc": "生命值不高于 50% 时，攻击牌额外造成 3 点伤害。"
+  },
+  {
+    "id": "relic_regal_pillow",
+    "zh": "皇家枕头",
+    "en": "Regal Pillow",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "passives": {
+      "rest_heal_bonus": 15
+    },
+    "zh_desc": "休息时额外回复 15 点生命。",
+    "note": "忠实：休息额外回复 15（passives.rest_heal_bonus）"
+  },
+  {
+    "id": "relic_snecko_skull",
+    "zh": "异蛇头骨",
+    "en": "Snecko Skull",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：施加中毒时 +1 层（passives.envenom_bonus）",
+    "passives": {
+      "envenom_bonus": 1
+    },
+    "zh_desc": "每次对敌人施加中毒时，额外 +1 层。"
+  },
+  {
+    "id": "relic_strawberry",
+    "zh": "草莓",
+    "en": "Strawberry",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 7
+      }
+    ]
+  },
+  {
+    "id": "relic_strike_dummy",
+    "zh": "打击木偶",
+    "en": "Strike Dummy",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：打击类牌 +3 伤害（passives.strike_flat，按 tag:strike 判定）",
+    "passives": {
+      "strike_flat": 3
+    },
+    "zh_desc": "名称含「打击」的牌额外造成 3 点伤害。"
+  },
+  {
+    "id": "relic_vajra",
+    "zh": "金刚杵",
+    "en": "Vajra",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_venerable_tea_set",
+    "zh": "古茶具套装",
+    "en": "Venerable Tea Set",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "condition": {
+      "type": "after_rest"
+    },
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "note": "忠实：仅休息后的下一场战斗 +2 能量（after_rest 条件）",
+    "zh_desc": "休息后的下一场战斗开始时，额外获得 2 点能量。"
+  },
+  {
+    "id": "relic_war_paint",
+    "zh": "战纹涂料",
+    "en": "War Paint",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "upgrade_random_cards",
+        "count": 2,
+        "card_type": "skill"
+      }
+    ],
+    "note": "忠实：随机升级 2 张技能牌"
+  },
+  {
+    "id": "relic_whetstone",
+    "zh": "磨刀石",
+    "en": "Whetstone",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "upgrade_random_cards",
+        "count": 2,
+        "card_type": "attack"
+      }
+    ],
+    "note": "忠实：随机升级 2 张攻击牌"
+  },
+  {
+    "id": "relic_akabeko",
+    "zh": "赤牛",
+    "en": "Akabeko",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：本场下一张攻击牌 +8 伤害（damage.ts 特判「活力」）",
+    "zh_desc": "战斗开始时获得 8 点活力：下一张攻击牌额外造成 8 点伤害。"
+  },
+  {
+    "id": "relic_bowler_hat",
+    "zh": "圆顶礼帽",
+    "en": "Bowler Hat",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：金币获取 +25%（引擎 gainGold 统一倍率）",
+    "passives": {
+      "gold_mul": 1.25
+    },
+    "zh_desc": "获得的金币 +25%。"
+  },
+  {
+    "id": "relic_candelabra",
+    "zh": "烛台",
+    "en": "Candelabra",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "condition": {
+      "type": "turn_number",
+      "value": 2
+    },
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "zh_desc": "第 2 回合开始时获得 2 点能量。",
+    "note": "忠实：仅第 2 回合获得 2 能量（此前误做成每回合 +2）"
+  },
+  {
+    "id": "relic_eternal_feather",
+    "zh": "永恒羽毛",
+    "en": "Eternal Feather",
+    "rarity": "relic",
+    "trigger": "rest",
+    "effects": [],
+    "note": "忠实：休息时按牌组每 5 张回 3（run.ts restHeal 特判）",
+    "zh_desc": "休息时，牌组每 5 张牌额外回复 3 点生命。"
+  },
+  {
+    "id": "relic_gremlin_horn",
+    "zh": "地精之角",
+    "en": "Gremlin Horn",
+    "rarity": "relic",
+    "trigger": "on_kill",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "relic_horn_cleat",
+    "zh": "船夹板",
+    "en": "Horn Cleat",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "condition": {
+      "type": "turn_number",
+      "value": 2
+    },
+    "effects": [
+      {
+        "op": "block",
+        "amount": 14,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_joss_paper",
+    "zh": "金纸",
+    "en": "Joss Paper",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "note": "忠实：每消耗 5 张抽 1（count_trigger cards_exhausted）",
+    "count": {
+      "what": "cards_exhausted",
+      "every": 5
+    },
+    "zh_desc": "每消耗 5 张牌，抽 1 张牌。"
+  },
+  {
+    "id": "relic_kusarigama",
+    "zh": "锁镰",
+    "en": "Kusarigama",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "attacks_played",
+      "every": 3
+    },
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "random_enemy"
+      }
+    ]
+  },
+  {
+    "id": "relic_lasting_candy",
+    "zh": "吃不完的糖",
+    "en": "Lasting Candy",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "extra_card_reward",
+        "count": 1,
+        "type": "power"
+      }
+    ],
+    "note": "忠实：每两场战斗的卡牌奖励额外 +1 能力牌候选",
+    "condition": {
+      "type": "battle_count_mod",
+      "value": 2
+    },
+    "zh_desc": "每 2 场战斗，卡牌奖励额外多 1 张能力牌。"
+  },
+  {
+    "id": "relic_letter_opener",
+    "zh": "开信刀",
+    "en": "Letter Opener",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "skills_played",
+      "every": 3
+    },
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "relic_lucky_fysh",
+    "zh": "招财异鱼",
+    "en": "Lucky Fysh",
+    "rarity": "relic",
+    "trigger": "card_added",
+    "effects": [
+      {
+        "op": "gain_gold",
+        "amount": 15
+      }
+    ],
+    "note": "忠实：每加入 1 张牌获得 15 金币"
+  },
+  {
+    "id": "relic_mercury_hourglass",
+    "zh": "水银沙漏",
+    "en": "Mercury Hourglass",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 3,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "relic_miniature_cannon",
+    "zh": "微型大炮",
+    "en": "Miniature Cannon",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：已升级攻击牌 +3 伤害（passives.attack_flat_upgraded）",
+    "passives": {
+      "attack_flat_upgraded": 3
+    },
+    "zh_desc": "已升级的攻击牌额外造成 3 点伤害。"
+  },
+  {
+    "id": "relic_nunchaku",
+    "zh": "双截棍",
+    "en": "Nunchaku",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "attacks_played",
+      "every": 10
+    },
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "relic_orichalcum",
+    "zh": "奥利哈钢",
+    "en": "Orichalcum",
+    "rarity": "relic",
+    "trigger": "turn_end",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 6,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：回合结束时若没有格挡，获得 6 点格挡",
+    "condition": {
+      "type": "block_at_most",
+      "value": 0
+    }
+  },
+  {
+    "id": "relic_ornamental_fan",
+    "zh": "精致折扇",
+    "en": "Ornamental Fan",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "attacks_played",
+      "every": 3
+    },
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_pantograph",
+    "zh": "缩放仪",
+    "en": "Pantograph",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 25,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：Boss 战开始时回复 25 点生命（改为 Boss 战首次回合开始）",
+    "condition": {
+      "type": "enemy_is_boss"
+    }
+  },
+  {
+    "id": "relic_paper_phrog",
+    "zh": "纸蛙",
+    "en": "Paper Phrog",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：易伤敌人受到 75% 额外伤害（damage.ts 特判）",
+    "zh_desc": "易伤敌人受到的伤害增加 75%（而非 50%）。"
+  },
+  {
+    "id": "relic_parrying_shield",
+    "zh": "招架盾",
+    "en": "Parrying Shield",
+    "rarity": "relic",
+    "trigger": "turn_end",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "random_enemy"
+      }
+    ],
+    "note": "忠实：回合末格挡 ≥10 时对随机敌人 6 伤害",
+    "condition": {
+      "type": "block_at_least",
+      "value": 10
+    },
+    "zh_desc": "回合结束时若你有至少 10 点格挡，对随机敌人造成 6 点伤害。"
+  },
+  {
+    "id": "relic_pear",
+    "zh": "梨子",
+    "en": "Pear",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 10
+      }
+    ]
+  },
+  {
+    "id": "relic_pen_nib",
+    "zh": "钢笔尖",
+    "en": "Pen Nib",
+    "rarity": "relic",
+    "trigger": "passive",
+    "count": {
+      "what": "attacks_played",
+      "every": 10
+    },
+    "effects": [],
+    "note": "忠实：每 10 张攻击牌双倍伤害（passives.pen_nib）",
+    "passives": {
+      "pen_nib": true
+    },
+    "zh_desc": "每第 10 张攻击牌造成双倍伤害。"
+  },
+  {
+    "id": "relic_permafrost",
+    "zh": "永冻冰晶",
+    "en": "Permafrost",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：本场首次能力牌获得 7 格挡（extra_triggers + once_per_combat）",
+    "extra_triggers": [
+      {
+        "trigger": "on_play_power",
+        "limit": {
+          "once_per_combat": true
+        },
+        "effects": [
+          {
+            "op": "block",
+            "amount": 7,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每场战斗第一次打出能力牌时，获得 7 点格挡。"
+  },
+  {
+    "id": "relic_petrified_toad",
+    "zh": "石化蟾蜍",
+    "en": "Petrified Toad",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "grant_specific_potion",
+        "potion_id": "potion_stone_skin"
+      }
+    ],
+    "note": "忠实：获得专属药水「石肤药水」（+10 格挡；原版石头药水效果未公开，取同义石肤）",
+    "zh_desc": "拾取时，获得 1 瓶「石肤药水」。"
+  },
+  {
+    "id": "relic_planisphere",
+    "zh": "活动星图",
+    "en": "Planisphere",
+    "rarity": "relic",
+    "trigger": "event_enter",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 5
+      }
+    ],
+    "note": "忠实：进入问号房间回复 5 点",
+    "zh_desc": "进入「?」房间时，回复 5 点生命。"
+  },
+  {
+    "id": "relic_reptile_trinket",
+    "zh": "爬行动物饰品",
+    "en": "Reptile Trinket",
+    "rarity": "relic",
+    "trigger": "on_use_potion",
+    "effects": [
+      {
+        "op": "temp_strength",
+        "amount": 3,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：使用药水时本回合 +3 力量"
+  },
+  {
+    "id": "relic_ripple_basin",
+    "zh": "波纹水盆",
+    "en": "Ripple Basin",
+    "rarity": "relic",
+    "trigger": "turn_end",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：本回合未打出攻击牌则获得 4 点格挡",
+    "condition": {
+      "type": "no_attack_this_turn"
+    }
+  },
+  {
+    "id": "relic_self_forming_clay",
+    "zh": "自成型黏土",
+    "en": "Self-Forming Clay",
+    "rarity": "relic",
+    "trigger": "on_lose_hp",
+    "effects": [
+      {
+        "op": "block_next_turn",
+        "amount": 3
+      }
+    ],
+    "note": "忠实：每回合首次失血 → 下回合 3 格挡（block_next_turn）",
+    "limit": {
+      "per_turn": true
+    },
+    "zh_desc": "每回合第一次失去生命时，下回合获得 3 点格挡。"
+  },
+  {
+    "id": "relic_sparkling_rouge",
+    "zh": "闪亮口红",
+    "en": "Sparkling Rouge",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "condition": {
+      "type": "turn_number",
+      "value": 3
+    },
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_stone_cracker",
+    "zh": "碎石钻",
+    "en": "Stone Cracker",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "upgrade_draw_pile",
+        "count": 2
+      }
+    ],
+    "note": "忠实：战斗开始时升级抽牌堆 2 张牌"
+  },
+  {
+    "id": "relic_tingsha",
+    "zh": "铜钹",
+    "en": "Tingsha",
+    "rarity": "relic",
+    "trigger": "on_discard",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 3,
+        "target": "random_enemy"
+      }
+    ]
+  },
+  {
+    "id": "relic_tiny_mailbox",
+    "zh": "小邮箱",
+    "en": "Tiny Mailbox",
+    "rarity": "relic",
+    "trigger": "rest",
+    "effects": [
+      {
+        "op": "grant_potion",
+        "count": 2
+      }
+    ],
+    "note": "忠实：休息时获得 2 瓶随机药水",
+    "zh_desc": "在休息处休息时，获得 2 瓶随机药水。"
+  },
+  {
+    "id": "relic_tuning_fork",
+    "zh": "音叉",
+    "en": "Tuning Fork",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "skills_played",
+      "every": 10
+    },
+    "effects": [
+      {
+        "op": "block",
+        "amount": 7,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_twisted_funnel",
+    "zh": "扭曲漏斗",
+    "en": "Twisted Funnel",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 4,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "relic_vambrace",
+    "zh": "臂甲",
+    "en": "Vambrace",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：每场首次从卡牌获得格挡翻倍（passives.first_block_double）",
+    "passives": {
+      "first_block_double": true
+    },
+    "zh_desc": "每场战斗中第一次通过卡牌获得格挡时，数值翻倍。"
+  },
+  {
+    "id": "relic_art_of_war",
+    "zh": "孙子兵法",
+    "en": "Art of War",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：上回合未出攻击才 +1 能量（修复此前条件恒真的缺陷）",
+    "condition": {
+      "type": "last_turn_attacks_at_most",
+      "value": 0
+    },
+    "zh_desc": "若你上回合没有打出攻击牌，本回合额外获得 1 点能量。"
+  },
+  {
+    "id": "relic_beating_remnant",
+    "zh": "律动残余",
+    "en": "Beating Remnant",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：单回合失去生命上限 20（passives.hp_loss_cap_turn）",
+    "passives": {
+      "hp_loss_cap_turn": 20
+    },
+    "zh_desc": "每回合你失去的生命值不超过 20 点。"
+  },
+  {
+    "id": "relic_bellows",
+    "zh": "风箱",
+    "en": "Bellows",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：起手全部升级（engine startPlayerTurn 特判）",
+    "zh_desc": "本场战斗中第一次抽到的手牌全部升级。"
+  },
+  {
+    "id": "relic_captains_wheel",
+    "zh": "舵盘",
+    "en": "Captain's Wheel",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "condition": {
+      "type": "turn_number",
+      "value": 3
+    },
+    "effects": [
+      {
+        "op": "block",
+        "amount": 18,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_chandelier",
+    "zh": "吊灯",
+    "en": "Chandelier",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "condition": {
+      "type": "turn_number",
+      "value": 3
+    },
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "relic_charons_ashes",
+    "zh": "卡戎之灰",
+    "en": "Charon's Ashes",
+    "rarity": "relic",
+    "trigger": "on_exhaust",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 3,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "relic_cloak_clasp",
+    "zh": "斗篷扣",
+    "en": "Cloak Clasp",
+    "rarity": "relic",
+    "trigger": "turn_end",
+    "effects": [
+      {
+        "op": "block_per_hand",
+        "amount": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_demon_tongue",
+    "zh": "恶魔之舌",
+    "en": "Demon Tongue",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：每回合首次失血回复等量（effects.onPlayerLosesHp 特判）",
+    "zh_desc": "每回合第一次失去生命时，回复等量生命。"
+  },
+  {
+    "id": "relic_frozen_egg",
+    "zh": "冻结之蛋",
+    "en": "Frozen Egg",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：获得能力牌时升级（run.ts addCardToRunDeck 特判）",
+    "zh_desc": "获得能力牌时，将其升级。"
+  },
+  {
+    "id": "relic_gambling_chip",
+    "zh": "赌博筹码",
+    "en": "Gambling Chip",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "discard_any_draw"
+      }
+    ],
+    "note": "忠实：战斗开始弃任意张、弃几张抽几张（界面「完成」结算）",
+    "zh_desc": "战斗开始时，弃掉任意数量的牌，然后抽等量的牌。"
+  },
+  {
+    "id": "relic_game_piece",
+    "zh": "棋子",
+    "en": "Game Piece",
+    "rarity": "relic",
+    "trigger": "on_play_power",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "note": "忠实：每打出能力牌抽 1 张",
+    "zh_desc": "每当你打出能力牌，抽 1 张牌。"
+  },
+  {
+    "id": "relic_girya",
+    "zh": "壶铃",
+    "en": "Girya",
+    "rarity": "relic",
+    "trigger": "rest",
+    "effects": [],
+    "note": "忠实：休息累计力量（最多 3 次），战斗开始注入",
+    "zh_desc": "在休息处最多可以累计获得 3 点力量。"
+  },
+  {
+    "id": "relic_helical_dart",
+    "zh": "螺线飞镖",
+    "en": "Helical Dart",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：打出小刀时本回合 +1 敏捷（on_card_played + card_id 条件）",
+    "extra_triggers": [
+      {
+        "trigger": "on_card_played",
+        "condition": {
+          "type": "card_id",
+          "value": "special_shiv"
+        },
+        "effects": [
+          {
+            "op": "apply_status",
+            "status": "dexterity",
+            "stacks": 1,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每当你打出「小刀」，本回合获得 1 点敏捷。"
+  },
+  {
+    "id": "relic_ice_cream",
+    "zh": "冰淇淋",
+    "en": "Ice Cream",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：能量可跨回合保留（passives.energy_retain）",
+    "passives": {
+      "energy_retain": true
+    },
+    "zh_desc": "能量可以跨回合保留。"
+  },
+  {
+    "id": "relic_intimidating_helmet",
+    "zh": "骇人头盔",
+    "en": "Intimidating Helmet",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：打出耗能 ≥2 的牌获得 4 格挡（on_card_played + card_cost_at_least）",
+    "extra_triggers": [
+      {
+        "trigger": "on_card_played",
+        "condition": {
+          "type": "card_cost_at_least",
+          "value": 2
+        },
+        "effects": [
+          {
+            "op": "block",
+            "amount": 4,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每当你打出耗能 ≥2 的牌，获得 4 点格挡。"
+  },
+  {
+    "id": "relic_kunai",
+    "zh": "苦无",
+    "en": "Kunai",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "attacks_played",
+      "every": 3
+    },
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_lizard_tail",
+    "zh": "蜥蜴尾巴",
+    "en": "Lizard Tail",
+    "rarity": "relic",
+    "trigger": "on_death",
+    "effects": [
+      {
+        "op": "revive",
+        "hp_pct": 50
+      }
+    ],
+    "note": "忠实：濒死以 50% 生命复活（每场一次）"
+  },
+  {
+    "id": "relic_mango",
+    "zh": "芒果",
+    "en": "Mango",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 14
+      }
+    ]
+  },
+  {
+    "id": "relic_meat_on_the_bone",
+    "zh": "带骨肉",
+    "en": "Meat on the Bone",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 12,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：战斗结束生命 ≤50% 时回复 12（run 层条件）",
+    "condition": {
+      "type": "hp_below_pct",
+      "value": 50
+    },
+    "zh_desc": "战斗结束时若你的生命值不高于 50%，回复 12 点生命。"
+  },
+  {
+    "id": "relic_molten_egg",
+    "zh": "熔火之蛋",
+    "en": "Molten Egg",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：获得攻击牌时升级（run.ts addCardToRunDeck 特判）",
+    "zh_desc": "获得攻击牌时，将其升级。"
+  },
+  {
+    "id": "relic_mummified_hand",
+    "zh": "干瘪之手",
+    "en": "Mummified Hand",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：能力牌 → 手牌随机 1 张本回合免费（cost_zero_random_hand）",
+    "extra_triggers": [
+      {
+        "trigger": "on_play_power",
+        "effects": [
+          {
+            "op": "cost_zero_random_hand"
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每当你打出能力牌，手牌中随机 1 张本回合费用变为 0。"
+  },
+  {
+    "id": "relic_old_coin",
+    "zh": "古钱币",
+    "en": "Old Coin",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "gain_gold",
+        "amount": 300
+      }
+    ]
+  },
+  {
+    "id": "relic_paper_krane",
+    "zh": "纸鹤",
+    "en": "Paper Krane",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：虚弱敌人造成 40% 更少伤害（damage.ts 特判）",
+    "zh_desc": "虚弱敌人造成的伤害减少 40%（而非 25%）。"
+  },
+  {
+    "id": "relic_pocketwatch",
+    "zh": "怀表",
+    "en": "Pocketwatch",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 3
+      }
+    ],
+    "note": "忠实：上回合 ≤3 张时本回合 +3 抽",
+    "condition": {
+      "type": "last_turn_cards_at_most",
+      "value": 3
+    },
+    "zh_desc": "若你上回合打出的牌不超过 3 张，本回合额外抽 3 张。"
+  },
+  {
+    "id": "relic_prayer_wheel",
+    "zh": "转经轮",
+    "en": "Prayer Wheel",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "extra_card_reward",
+        "count": 2
+      }
+    ],
+    "note": "忠实：普通战斗额外 1 次卡牌奖励（extra_card_reward）",
+    "condition": {
+      "type": "enemy_is_normal"
+    },
+    "zh_desc": "普通战斗额外掉落 1 次卡牌奖励。"
+  },
+  {
+    "id": "relic_rainbow_ring",
+    "zh": "彩虹戒指",
+    "en": "Rainbow Ring",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：每回合各类型首张牌 +1 力量 +1 敏捷（3 条 extra_triggers）",
+    "extra_triggers": [
+      {
+        "trigger": "on_card_played",
+        "condition": {
+          "type": "card_type_first_this_turn",
+          "value": "attack"
+        },
+        "effects": [
+          {
+            "op": "apply_status",
+            "status": "strength",
+            "stacks": 1,
+            "target": "self"
+          },
+          {
+            "op": "apply_status",
+            "status": "dexterity",
+            "stacks": 1,
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "trigger": "on_card_played",
+        "condition": {
+          "type": "card_type_first_this_turn",
+          "value": "skill"
+        },
+        "effects": [
+          {
+            "op": "apply_status",
+            "status": "strength",
+            "stacks": 1,
+            "target": "self"
+          },
+          {
+            "op": "apply_status",
+            "status": "dexterity",
+            "stacks": 1,
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "trigger": "on_card_played",
+        "condition": {
+          "type": "card_type_first_this_turn",
+          "value": "power"
+        },
+        "effects": [
+          {
+            "op": "apply_status",
+            "status": "strength",
+            "stacks": 1,
+            "target": "self"
+          },
+          {
+            "op": "apply_status",
+            "status": "dexterity",
+            "stacks": 1,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每回合首次各打出 1 张攻击/技能/能力牌时，获得 1 点力量和 1 点敏捷。"
+  },
+  {
+    "id": "relic_razor_tooth",
+    "zh": "剃刀牙",
+    "en": "Razor Tooth",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：打出的攻击/技能牌本场视为升级（playCard 特判）",
+    "zh_desc": "你打出的攻击牌与技能牌在本场战斗内被视为已升级。"
+  },
+  {
+    "id": "relic_ruined_helmet",
+    "zh": "损毁头盔",
+    "en": "Ruined Helmet",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：本场首次获得力量翻倍（effects.apply_status 特判）",
+    "zh_desc": "本场战斗中第一次获得力量时，数值翻倍。"
+  },
+  {
+    "id": "relic_shovel",
+    "zh": "铲子",
+    "en": "Shovel",
+    "rarity": "relic",
+    "trigger": "rest",
+    "effects": [
+      {
+        "op": "grant_relic"
+      }
+    ],
+    "note": "忠实：休息时挖掘获得随机遗物（grant_relic）",
+    "zh_desc": "在休息处可以挖掘，获得 1 件随机遗物。"
+  },
+  {
+    "id": "relic_shuriken",
+    "zh": "手里剑",
+    "en": "Shuriken",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "attacks_played",
+      "every": 3
+    },
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_stone_calendar",
+    "zh": "历石",
+    "en": "Stone Calendar",
+    "rarity": "relic",
+    "trigger": "turn_end",
+    "condition": {
+      "type": "turn_number",
+      "value": 7
+    },
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 52,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "relic_sturdy_clamp",
+    "zh": "坚固钳子",
+    "en": "Sturdy Clamp",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：最多 10 点格挡可跨回合保留（passives.block_retain）",
+    "passives": {
+      "block_retain": 10
+    },
+    "zh_desc": "回合结束时最多保留 10 点格挡。"
+  },
+  {
+    "id": "relic_the_courier",
+    "zh": "送货员",
+    "en": "The Courier",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：商店降价 20% 且购买后补货（passives.shop_discount / shop_restock）",
+    "passives": {
+      "shop_discount": 0.8,
+      "shop_restock": true
+    },
+    "zh_desc": "商店商品不再售罄，且所有商品降价 20%。"
+  },
+  {
+    "id": "relic_tough_bandages",
+    "zh": "结实绷带",
+    "en": "Tough Bandages",
+    "rarity": "relic",
+    "trigger": "on_discard",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 3,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_toxic_egg",
+    "zh": "毒素之蛋",
+    "en": "Toxic Egg",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：获得技能牌时升级（run.ts addCardToRunDeck 特判）",
+    "zh_desc": "获得技能牌时，将其升级。"
+  },
+  {
+    "id": "relic_tungsten_rod",
+    "zh": "钨合金棍",
+    "en": "Tungsten Rod",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：每次失去生命 -1（damage.ts 特判）",
+    "zh_desc": "每当你失去生命时，少失去 1 点。"
+  },
+  {
+    "id": "relic_unceasing_top",
+    "zh": "不休陀螺",
+    "en": "Unceasing Top",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：手牌为空时抽 1 张（on_card_played + hand_empty）",
+    "extra_triggers": [
+      {
+        "trigger": "on_card_played",
+        "condition": {
+          "type": "hand_empty"
+        },
+        "effects": [
+          {
+            "op": "draw",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每当你的手牌为空时，抽 1 张牌。"
+  },
+  {
+    "id": "relic_unsettling_lamp",
+    "zh": "不安油灯",
+    "en": "Unsettling Lamp",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：本场首次施加负面状态翻倍（effects.apply_status 特判）",
+    "zh_desc": "本场战斗中第一次施加负面状态时，效果翻倍。"
+  },
+  {
+    "id": "relic_vexing_puzzlebox",
+    "zh": "烦人机关盒",
+    "en": "Vexing Puzzlebox",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "add_random_card",
+        "count": 1,
+        "to": "hand",
+        "freeTurn": true
+      }
+    ],
+    "note": "忠实：随机 1 张牌加入手牌且本回合免费（freeTurn；下回合恢复费用）",
+    "zh_desc": "战斗开始时，将 1 张随机牌加入手牌，本回合可免费打出。"
+  },
+  {
+    "id": "relic_white_beast_statue",
+    "zh": "白兽雕像",
+    "en": "White Beast Statue",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：战斗奖励必定出现药水（run.ts finishBattle 特判）",
+    "zh_desc": "战斗奖励必定出现药水。"
+  },
+  {
+    "id": "relic_white_star",
+    "zh": "白星",
+    "en": "White Star",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "extra_card_reward",
+        "count": 2,
+        "rarity": "rare"
+      }
+    ],
+    "note": "忠实：精英战额外 1 次卡牌奖励（extra_card_reward）",
+    "condition": {
+      "type": "enemy_is_elite"
+    },
+    "zh_desc": "精英敌人额外掉落 1 次稀有卡牌奖励。"
+  },
+  {
+    "id": "relic_belt_buckle",
+    "zh": "腰带扣",
+    "en": "Belt Buckle",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：无药水时 +2 敏捷（passives.dex_when_no_potion）",
+    "condition": {
+      "type": "no_potion"
+    },
+    "passives": {
+      "dex_when_no_potion": 2
+    },
+    "zh_desc": "当你没有药水时，获得 2 点敏捷。"
+  },
+  {
+    "id": "relic_bread",
+    "zh": "面包",
+    "en": "Bread",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：每回合 +1 能量、第 1 回合额外 -2 能量",
+    "extra_triggers": [
+      {
+        "trigger": "turn_start",
+        "condition": {
+          "type": "turn_number",
+          "value": 1
+        },
+        "effects": [
+          {
+            "op": "gain_energy",
+            "amount": -2
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每回合 +1 能量，但第 1 回合会失去 2 点能量。"
+  },
+  {
+    "id": "relic_brimstone",
+    "zh": "硫磺",
+    "en": "Brimstone",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 2,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "relic_burning_sticks",
+    "zh": "燃烧木棍",
+    "en": "Burning Sticks",
+    "rarity": "relic",
+    "trigger": "on_exhaust",
+    "effects": [
+      {
+        "op": "copy_last_exhausted_card"
+      }
+    ],
+    "note": "忠实：本场首次消耗技能牌 → 复制入手",
+    "limit": {
+      "once_per_combat": true
+    },
+    "condition": {
+      "type": "card_type",
+      "value": "skill"
+    },
+    "zh_desc": "每场战斗第一次消耗技能牌时，将其复制品加入手牌。"
+  },
+  {
+    "id": "relic_cauldron",
+    "zh": "大锅",
+    "en": "Cauldron",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "grant_potion",
+        "count": 5
+      }
+    ],
+    "note": "忠实：拾取时获得 5 瓶随机药水",
+    "zh_desc": "拾取时，制作 5 瓶随机药水。"
+  },
+  {
+    "id": "relic_chemical_x",
+    "zh": "化学物 X",
+    "en": "Chemical X",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：X 费牌效果数值 +2（passives.x_cost_bonus，伤害/格挡）",
+    "passives": {
+      "x_cost_bonus": 2
+    },
+    "zh_desc": "X 费牌的效果数值 +2。"
+  },
+  {
+    "id": "relic_dingy_rug",
+    "zh": "肮脏地毯",
+    "en": "Dingy Rug",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：卡牌奖励池本就包含中立/无色牌（run.ts cardPoolOf）",
+    "zh_desc": "卡牌奖励可以包含无色牌。"
+  },
+  {
+    "id": "relic_dollys_mirror",
+    "zh": "多利之镜",
+    "en": "Dolly's Mirror",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "duplicate_card",
+        "count": 1
+      }
+    ],
+    "note": "忠实：通过选牌 UI 复制牌组中的牌（duplicate_card / fullRun 已消费该 pendingChoice）",
+    "zh_desc": "拾取时，复制牌组中 1 张牌。"
+  },
+  {
+    "id": "relic_dragon_fruit",
+    "zh": "火龙果",
+    "en": "Dragon Fruit",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：每获得一次金币最大生命 +1（passives.gold_to_maxhp）",
+    "passives": {
+      "gold_to_maxhp": 1
+    },
+    "zh_desc": "每当你获得金币，最大生命 +1。"
+  },
+  {
+    "id": "relic_ghost_seed",
+    "zh": "幽灵种子",
+    "en": "Ghost Seed",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：所有基础打击/防御每场战斗获得虚无（效果等价于永久改牌组）",
+    "passives": {
+      "ethereal_basics": true
+    },
+    "zh_desc": "打击与防御获得「虚无」。"
+  },
+  {
+    "id": "relic_gnarled_hammer",
+    "zh": "扭曲锤子",
+    "en": "Gnarled Hammer",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "attack",
+        "enchant": "sharp",
+        "value": 3,
+        "count": 3
+      }
+    ],
+    "note": "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔"
+  },
+  {
+    "id": "relic_kifuda",
+    "zh": "木札",
+    "en": "Kifuda",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "any",
+        "enchant": "nimble",
+        "value": 2,
+        "count": 3
+      }
+    ],
+    "note": "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔"
+  },
+  {
+    "id": "relic_lava_lamp",
+    "zh": "熔岩灯",
+    "en": "Lava Lamp",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "upgrade_next_reward"
+      }
+    ],
+    "note": "忠实：未受伤则本次卡牌奖励全部升级（upgrade_next_reward）",
+    "condition": {
+      "type": "no_damage_taken"
+    },
+    "zh_desc": "若本场战斗未受到伤害，卡牌奖励中的牌全部已升级。"
+  },
+  {
+    "id": "relic_lees_waffle",
+    "zh": "李家华夫饼",
+    "en": "Lee's Waffle",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 7
+      },
+      {
+        "op": "heal",
+        "amount": 999,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：最大生命 +7 并回满",
+    "zh_desc": "拾取时，最大生命 +7 并回满生命。"
+  },
+  {
+    "id": "relic_membership_card",
+    "zh": "会员卡",
+    "en": "Membership Card",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：商店 5 折（passives.shop_discount）",
+    "passives": {
+      "shop_discount": 0.5
+    },
+    "zh_desc": "所有商店商品半价。"
+  },
+  {
+    "id": "relic_miniature_tent",
+    "zh": "微型帐篷",
+    "en": "Miniature Tent",
+    "rarity": "relic",
+    "trigger": "rest",
+    "effects": [],
+    "note": "忠实：休息面板可连续做「回血 / 升级」，做完任意数量再离开",
+    "zh_desc": "在休息处可以选择任意数量的选项。"
+  },
+  {
+    "id": "relic_mystic_lighter",
+    "zh": "神秘打火机",
+    "en": "Mystic Lighter",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "attack",
+        "enchant": "sharp",
+        "value": 9,
+        "count": 1
+      }
+    ],
+    "note": "忠实：攻击牌额外造成 9 点伤害（战斗开始随机附魔）"
+  },
+  {
+    "id": "relic_ninja_scroll",
+    "zh": "忍术卷轴",
+    "en": "Ninja Scroll",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "special_shiv",
+        "count": 3,
+        "to": "hand"
+      }
+    ],
+    "note": "忠实：战斗开始加入 3 张小刀（0 费 4 伤、消耗）",
+    "zh_desc": "战斗开始时，将 3 张「小刀」加入手牌。"
+  },
+  {
+    "id": "relic_orrery",
+    "zh": "星系仪",
+    "en": "Orrery",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "any",
+          "any",
+          "any",
+          "any",
+          "any"
+        ],
+        "title": "星系仪"
+      }
+    ],
+    "note": "忠实：5 次三选一卡牌奖励（挂起队列，界面逐组选择）",
+    "zh_desc": "拾取时，获得 5 次卡牌奖励（每次三选一，选 1 张加入牌组）。"
+  },
+  {
+    "id": "relic_punch_dagger",
+    "zh": "拳刃",
+    "en": "Punch Dagger",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "attack",
+        "enchant": "sharp",
+        "value": 5,
+        "count": 1
+      }
+    ],
+    "note": "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔"
+  },
+  {
+    "id": "relic_ringing_triangle",
+    "zh": "三角铃鼓",
+    "en": "Ringing Triangle",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "condition": {
+      "type": "turn_number",
+      "value": 1
+    },
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "retain_hand",
+        "stacks": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_royal_stamp",
+    "zh": "王室印章",
+    "en": "Royal Stamp",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "any",
+        "enchant": "sharp",
+        "value": 2,
+        "count": 1
+      }
+    ],
+    "note": "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔"
+  },
+  {
+    "id": "relic_screaming_flagon",
+    "zh": "尖叫酒壶",
+    "en": "Screaming Flagon",
+    "rarity": "relic",
+    "trigger": "turn_end",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 20,
+        "target": "all_enemies"
+      }
+    ],
+    "note": "忠实：回合末无手牌时全体 20 伤害",
+    "condition": {
+      "type": "hand_empty"
+    },
+    "zh_desc": "回合结束时若你的手牌为空，对所有敌人造成 20 点伤害。"
+  },
+  {
+    "id": "relic_sling_of_courage",
+    "zh": "勇气投石索",
+    "en": "Sling of Courage",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：仅精英战开始 +2 力量",
+    "condition": {
+      "type": "enemy_is_elite"
+    },
+    "zh_desc": "仅精英战开始时，获得 2 点力量。"
+  },
+  {
+    "id": "relic_the_abacus",
+    "zh": "算盘",
+    "en": "The Abacus",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：每次洗牌获得 6 格挡（engine 回合末特判）",
+    "zh_desc": "每当你洗牌时，获得 6 点格挡。"
+  },
+  {
+    "id": "relic_toolbox",
+    "zh": "工具箱",
+    "en": "Toolbox",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "card_choose",
+        "kind": "colorless",
+        "count": 3
+      }
+    ],
+    "note": "忠实：战斗内 3 张无色牌三选一加入手牌（pendingCardChoose）",
+    "zh_desc": "战斗开始时，从 3 张随机无色牌中选择 1 张加入手牌。"
+  },
+  {
+    "id": "relic_wing_charm",
+    "zh": "羽翼护符",
+    "en": "Wing Charm",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "count": 1,
+        "type": "nimble",
+        "value": 1
+      }
+    ],
+    "note": "近似：每次奖励附魔 1 张牌（原版为「迅捷 1」，本作无迅捷附魔，映射为伶俐 1）",
+    "zh_desc": "每场战斗结束后，随机 1 张牌获得附魔「伶俐 1」。"
+  },
+  {
+    "id": "relic_anchor_fake",
+    "zh": "锚？？？",
+    "en": "Anchor???",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_big_mushroom",
+    "zh": "大蘑菇",
+    "en": "Big Mushroom",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 20
+      }
+    ],
+    "note": "忠实：最大生命 +20 且每场少抽 2 张（passives.draw_per_combat_minus）",
+    "passives": {
+      "draw_per_combat_minus": 2
+    },
+    "zh_desc": "拾取时最大生命 +20；每场战斗开始时少抽 2 张牌。"
+  },
+  {
+    "id": "relic_bing_bong",
+    "zh": "宾邦",
+    "en": "Bing Bong",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：加牌时额外复制 1 张（passives.card_added_copy）",
+    "passives": {
+      "card_added_copy": true
+    },
+    "zh_desc": "每当你往牌组中加入 1 张牌，额外加入 1 张相同的牌。"
+  },
+  {
+    "id": "relic_blood_vial_fake",
+    "zh": "小血瓶？？？",
+    "en": "Blood Vial???",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_bone_tea",
+    "zh": "骨茶",
+    "en": "Bone Tea",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：仅下一场战斗升级起手（run.flags 一次性注入）",
+    "zh_desc": "仅下一场战斗开始时，升级你的初始手牌。"
+  },
+  {
+    "id": "relic_byrdpip",
+    "zh": "异鸟宝宝",
+    "en": "Byrdpip",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "special_byrd_swoop"
+      }
+    ],
+    "note": "近似：加入「异鸟扑击」（0 费 14 伤）忠实；「幼年异鸟在战斗中陪伴」无对应机制",
+    "zh_desc": "拾取时，将 1 张「异鸟扑击」加入牌组。"
+  },
+  {
+    "id": "relic_darkstone_periapt",
+    "zh": "黑石护符",
+    "en": "Darkstone Periapt",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：获得诅咒时最大生命 +6（run.ts card_added 特判）",
+    "zh_desc": "每当你获得 1 张诅咒，最大生命 +6。"
+  },
+  {
+    "id": "relic_daughter_of_the_wind",
+    "zh": "风的女儿",
+    "en": "Daughter of the Wind",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "attacks_played",
+      "every": 1
+    },
+    "effects": [
+      {
+        "op": "block",
+        "amount": 1,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_dream_catcher",
+    "zh": "捕梦网",
+    "en": "Dream Catcher",
+    "rarity": "relic",
+    "trigger": "rest",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "any"
+        ],
+        "title": "捕梦网"
+      }
+    ],
+    "note": "近似：休息时挂起 1 次三选一（原版从全部牌中自选 1 张）",
+    "zh_desc": "在休息处休息时，可以选择 1 张牌加入牌组。"
+  },
+  {
+    "id": "relic_ember_tea",
+    "zh": "余烬茶",
+    "en": "Ember Tea",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：5 场战斗内每场开始 +2 力量（run.ts flags 计时，用完移除）",
+    "zh_desc": "接下来 5 场战斗开始时获得 2 点力量。"
+  },
+  {
+    "id": "relic_forgotten_soul",
+    "zh": "遗忘之魂",
+    "en": "Forgotten Soul",
+    "rarity": "relic",
+    "trigger": "on_exhaust",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 1,
+        "target": "random_enemy"
+      }
+    ]
+  },
+  {
+    "id": "relic_fragrant_mushroom",
+    "zh": "芳香蘑菇",
+    "en": "Fragrant Mushroom",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 15
+      },
+      {
+        "op": "upgrade_random_cards",
+        "count": 2
+      }
+    ],
+    "note": "忠实：拾取时失去 15 生命 + 随机升级 2 张",
+    "zh_desc": "拾取时，失去 15 点生命，随机升级 2 张牌。"
+  },
+  {
+    "id": "relic_fresnel_lens",
+    "zh": "菲涅耳透镜",
+    "en": "Fresnel Lens",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "skill",
+        "enchant": "nimble",
+        "value": 2,
+        "count": 1
+      }
+    ],
+    "note": "忠实：格挡牌附魔「灵巧 2」（战斗开始随机附魔）"
+  },
+  {
+    "id": "relic_hand_drill",
+    "zh": "手钻",
+    "en": "Hand Drill",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：破格挡时给 2 层易伤（damage.ts 特判）",
+    "zh_desc": "每当你突破敌人格挡时，给予其 2 层易伤。"
+  },
+  {
+    "id": "relic_happy_flower_fake",
+    "zh": "开心小花？？？",
+    "en": "Happy Flower???",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：每 5 回合 +1 能量",
+    "condition": {
+      "type": "turn_number_mod",
+      "value": 5
+    },
+    "zh_desc": "每 5 个回合获得 1 点能量。"
+  },
+  {
+    "id": "relic_history_course",
+    "zh": "历史课",
+    "en": "History Course",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "copy_last_played_card"
+      }
+    ],
+    "note": "忠实：复制上回合最后打出的攻击/技能牌",
+    "zh_desc": "回合开始时，将上回合最后打出的攻击/技能牌的复制品加入手牌。"
+  },
+  {
+    "id": "relic_lees_waffle_fake",
+    "zh": "李家华夫饼？？？",
+    "en": "Lee's Waffle???",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "heal_pct",
+        "pct": 10
+      }
+    ],
+    "note": "忠实：回复 10% 最大生命",
+    "zh_desc": "拾取时，回复 10% 生命。"
+  },
+  {
+    "id": "relic_lost_wisp",
+    "zh": "迷失鬼火",
+    "en": "Lost Wisp",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：每打出能力牌全体 8 伤害（extra_triggers on_play_power）",
+    "extra_triggers": [
+      {
+        "trigger": "on_play_power",
+        "effects": [
+          {
+            "op": "damage",
+            "amount": 8,
+            "target": "all_enemies"
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每当你打出能力牌，对所有敌人造成 8 点伤害。"
+  },
+  {
+    "id": "relic_mango_fake",
+    "zh": "芒果？？？",
+    "en": "Mango???",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "relic_maw_bank",
+    "zh": "巨口储蓄罐",
+    "en": "Maw Bank",
+    "rarity": "relic",
+    "trigger": "floor_climb",
+    "effects": [
+      {
+        "op": "gain_gold",
+        "amount": 12
+      }
+    ],
+    "note": "忠实：每层 +12 金币，商店消费后失效（run.ts 特判）",
+    "zh_desc": "每攀爬 1 层获得 12 金币；一旦在商店消费，此效果永久失效。"
+  },
+  {
+    "id": "relic_mr_struggles",
+    "zh": "抱抱先生",
+    "en": "Mr. Struggles",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 0,
+        "amount_from_turn": true,
+        "target": "all_enemies"
+      }
+    ],
+    "note": "忠实：伤害等于当前回合数（amount_from_turn）",
+    "zh_desc": "回合开始时，对所有敌人造成等于当前回合数的伤害。"
+  },
+  {
+    "id": "relic_orichalcum_fake",
+    "zh": "奥利哈钢？？？",
+    "en": "Orichalcum???",
+    "rarity": "relic",
+    "trigger": "turn_end",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 3,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：无格挡时回合末获得 3 格挡",
+    "condition": {
+      "type": "block_at_most",
+      "value": 0
+    },
+    "zh_desc": "回合结束时若你没有格挡，获得 3 点格挡。"
+  },
+  {
+    "id": "relic_pollinous_core",
+    "zh": "花粉核心",
+    "en": "Pollinous Core",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "note": "忠实：每 4 回合抽 2",
+    "condition": {
+      "type": "turn_number_mod",
+      "value": 4
+    },
+    "zh_desc": "每 4 个回合额外抽 2 张牌。"
+  },
+  {
+    "id": "relic_royal_poison",
+    "zh": "王室猛毒",
+    "en": "Royal Poison",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 4,
+        "target": "self",
+        "ignore_block": true
+      }
+    ],
+    "note": "忠实：每场战斗开始失去 4 点生命",
+    "zh_desc": "每场战斗开始时失去 4 点生命。"
+  },
+  {
+    "id": "relic_snecko_eye_fake",
+    "zh": "异蛇之眼？？？",
+    "en": "Snecko Eye???",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "add_random_card",
+        "count": 1,
+        "to": "hand"
+      }
+    ],
+    "note": "忠实：战斗开始获得混乱",
+    "passives": {
+      "confused": true
+    },
+    "zh_desc": "战斗开始时获得混乱（抽到的牌费用随机）。"
+  },
+  {
+    "id": "relic_strike_dummy_fake",
+    "zh": "打击木偶？？？",
+    "en": "Strike Dummy???",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：打击类牌 +1 伤害（passives.strike_flat）",
+    "passives": {
+      "strike_flat": 1
+    },
+    "zh_desc": "名称含「打击」的牌额外造成 1 点伤害。"
+  },
+  {
+    "id": "relic_sword_of_jade",
+    "zh": "玉之剑",
+    "en": "Sword of Jade",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 3,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "relic_sword_of_stone",
+    "zh": "石之剑",
+    "en": "Sword of Stone",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "remove_self_relic"
+      },
+      {
+        "op": "grant_relic",
+        "count": 1
+      }
+    ],
+    "note": "近似：达成条件后移除自身并给 1 件随机遗物（原版是固定的强力遗物）",
+    "condition": {
+      "type": "elite_count_mod",
+      "value": 5
+    },
+    "zh_desc": "击败 5 名精英后，此遗物变化为一件强力遗物。"
+  },
+  {
+    "id": "relic_tea_of_discourtesy",
+    "zh": "无礼之茶",
+    "en": "Tea of Discourtesy",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：仅下一场战斗洗入 2 张晕眩（run.flags 一次性注入）",
+    "zh_desc": "下一场战斗开始时，将 2 张「晕眩」洗入抽牌堆。"
+  },
+  {
+    "id": "relic_the_boot",
+    "zh": "发条靴",
+    "en": "The Boot",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：未被格挡伤害 ≤4 时提升到 5（passives.boot_min）",
+    "passives": {
+      "boot_min": 5
+    },
+    "zh_desc": "你造成的未被格挡的攻击伤害不会低于 5 点。"
+  },
+  {
+    "id": "relic_the_chosen_cheese",
+    "zh": "天选芝士",
+    "en": "The Chosen Cheese",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "relic_the_merchants_rug_fake",
+    "zh": "商人的地毯？？？",
+    "en": "The Merchant's Rug???",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 0,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：劣质仿制品，无效果",
+    "zh_desc": "劣质仿制品，无任何作用。"
+  },
+  {
+    "id": "relic_venerable_tea_set_fake",
+    "zh": "古茶具套装？？？",
+    "en": "Venerable Tea Set???",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "condition": {
+      "type": "after_rest"
+    },
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：仅休息后的下一场战斗 +1 能量（after_rest 条件）",
+    "zh_desc": "休息后的下一场战斗开始时，额外获得 1 点能量。"
+  },
+  {
+    "id": "relic_wongo_customer_appreciation_badge",
+    "zh": "旺购客户感恩徽章",
+    "en": "Wongo Customer Appreciation Badge",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 0,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：无效果",
+    "zh_desc": "无任何效果。"
+  },
+  {
+    "id": "relic_wongos_mystery_ticket",
+    "zh": "旺购神秘券",
+    "en": "Wongo's Mystery Ticket",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "grant_relic",
+        "count": 3
+      }
+    ],
+    "note": "忠实：5 场战斗后获得 3 件随机遗物",
+    "condition": {
+      "type": "battle_count_mod",
+      "value": 5
+    },
+    "zh_desc": "每 5 场战斗后，获得 3 件随机遗物。"
+  },
+  {
+    "id": "relic_alchemical_coffer",
+    "zh": "炼金箱",
+    "en": "Alchemical Coffer",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "potion_slots",
+        "amount": 4
+      },
+      {
+        "op": "fill_potions"
+      }
+    ],
+    "note": "忠实：+4 药水栏并立即用随机药水填满",
+    "zh_desc": "拾取时，获得 4 个装满随机药水的药水栏位。",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_arcane_scroll",
+    "zh": "奥术卷轴",
+    "en": "Arcane Scroll",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_random_card",
+        "count": 1,
+        "rarity": "rare"
+      }
+    ],
+    "note": "忠实：随机 1 张稀有牌加入牌组",
+    "zh_desc": "拾取时，获得 1 张随机稀有牌加入牌组。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_archaic_tooth",
+    "zh": "古老牙齿",
+    "en": "Archaic Tooth",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "transform_cards",
+        "count": 1
+      }
+    ],
+    "note": "忠实：变化 1 张基础牌",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_astrolabe",
+    "zh": "星盘",
+    "en": "Astrolabe",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "transform_cards",
+        "count": 3,
+        "upgrade": true
+      }
+    ],
+    "note": "忠实：变化 3 张牌并升级",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_beautiful_bracelet",
+    "zh": "华美手镯",
+    "en": "Beautiful Bracelet",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "any",
+        "enchant": "sharp",
+        "value": 3,
+        "count": 3
+      }
+    ],
+    "note": "忠实：3 张牌附魔「迅捷 3」（以锋利 3 近似迅捷）",
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_biiig_hug",
+    "zh": "大～抱抱",
+    "en": "Biiig Hug",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "remove_cards",
+        "count": 4
+      }
+    ],
+    "note": "拾取时移除 4 张牌（原版的洗牌加煤灰部分改为直接移除）",
+    "ancient_group": "tezcatara",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_black_star",
+    "zh": "黑星",
+    "en": "Black Star",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "grant_relic",
+        "count": 1
+      }
+    ],
+    "note": "忠实：精英战额外掉落 1 件遗物",
+    "condition": {
+      "type": "enemy_is_elite"
+    },
+    "zh_desc": "精英敌人被击败时额外掉落 1 件遗物。",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_blessed_antler",
+    "zh": "赐福鹿角",
+    "en": "Blessed Antler",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：每回合 +1 能量与战斗开始洗入 3 张「晕眩」均已表达",
+    "extra_triggers": [
+      {
+        "trigger": "combat_start",
+        "effects": [
+          {
+            "op": "add_card",
+            "card_id": "status_dazed",
+            "count": 3,
+            "to": "draw_pile"
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每回合获得 1 点能量；战斗开始时将 3 张「晕眩」洗入抽牌堆。",
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_blood_soaked_rose",
+    "zh": "血染玫瑰",
+    "en": "Blood-Soaked Rose",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：「执迷」诅咒与每回合 +1 能量均已表达",
+    "extra_triggers": [
+      {
+        "trigger": "pick_up",
+        "effects": [
+          {
+            "op": "add_card",
+            "card_id": "curse_enthralled",
+            "to": "deck"
+          }
+        ]
+      }
+    ],
+    "zh_desc": "拾取时，加入 1 张「执迷」；每回合开始时获得 1 点能量。",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_booming_conch",
+    "zh": "轰鸣海螺",
+    "en": "Booming Conch",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      },
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：仅精英战开始 +2 抽 +1 能量",
+    "condition": {
+      "type": "enemy_is_elite"
+    },
+    "zh_desc": "仅精英战开始时，额外抽 2 张牌并获得 1 点能量。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_brilliant_scarf",
+    "zh": "艳丽围巾",
+    "en": "Brilliant Scarf",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：每回合第 5 张牌免费（passives.nth_card_free）",
+    "passives": {
+      "nth_card_free": 5
+    },
+    "zh_desc": "每回合从手牌打出的第 5 张牌费用为 0。",
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_calling_bell",
+    "zh": "召唤铃铛",
+    "en": "Calling Bell",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "curse_bell",
+        "to": "deck"
+      },
+      {
+        "op": "grant_relic",
+        "count": 3
+      }
+    ],
+    "note": "忠实：独特诅咒用卡池中为此预留的「铃铛的诅咒」+ 3 件随机遗物",
+    "zh_desc": "拾取时，获得 1 个独特诅咒「铃铛的诅咒」和 3 件遗物。",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_choices_paradox",
+    "zh": "选择悖论",
+    "en": "Choices Paradox",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "card_choose",
+        "kind": "any",
+        "count": 5,
+        "retain": true
+      }
+    ],
+    "note": "忠实：5 张随机牌选 1 加入手牌且带保留（CardInstance.retain）",
+    "zh_desc": "战斗开始时，从 5 张随机牌中选择 1 张加入手牌，该牌获得「保留」。",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_claws",
+    "zh": "利爪",
+    "en": "Claws",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "transform_cards",
+        "count": 6
+      }
+    ],
+    "note": "忠实：变化至多 6 张牌（原版变为「撕咬」，此处随机变化）",
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_crossbow",
+    "zh": "十字弓",
+    "en": "Crossbow",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "add_random_card",
+        "rarity": "common",
+        "type": "attack",
+        "to": "hand",
+        "free": true
+      }
+    ],
+    "note": "忠实：随机攻击牌入手且免费（free 参数）",
+    "zh_desc": "回合开始时，将 1 张随机攻击牌加入手牌，本回合可免费打出。",
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_cursed_pearl",
+    "zh": "诅咒珍珠",
+    "en": "Cursed Pearl",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "curse_greed",
+        "to": "deck"
+      },
+      {
+        "op": "gain_gold",
+        "amount": 333
+      }
+    ],
+    "note": "忠实：加入 STS2 同名诅咒「贪婪」+ 333 金币",
+    "zh_desc": "拾取时，获得卡牌「贪婪」，并获得 333 金币。",
+    "ancient_group": "neow_curse",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_delicate_frond",
+    "zh": "娇嫩蕨草",
+    "en": "Delicate Frond",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "fill_potions"
+      }
+    ],
+    "note": "忠实：填满所有空药水栏位",
+    "zh_desc": "拾取时，用随机药水填满所有空药水栏位。",
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_diamond_diadem",
+    "zh": "钻石头冠",
+    "en": "Diamond Diadem",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 20,
+        "target": "self"
+      }
+    ],
+    "note": "忠实：开局 20 点格挡保留到第 2 回合（passives.block_retain）",
+    "passives": {
+      "block_retain": 20
+    },
+    "zh_desc": "战斗开始时获得 20 点格挡，该格挡在第 2 回合开始前不被移除。",
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_distinguished_cape",
+    "zh": "卓越斗篷",
+    "en": "Distinguished Cape",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": -9
+      },
+      {
+        "op": "add_specific_card",
+        "card_ids": [
+          "special_apparition"
+        ],
+        "count": 3
+      }
+    ],
+    "note": "忠实：最大生命 -9 + 3 张「灵体」（1 费获得无相、消耗）",
+    "zh_desc": "拾取时，失去 9 点最大生命，并将 3 张「灵体」加入牌组。",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_dowsing_rod",
+    "zh": "寻龙尺",
+    "en": "Dowsing Rod",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "neutral_the_bomb",
+        "to": "deck"
+      }
+    ],
+    "note": "近似：「探寻」是 0 费不可打出的任务牌（再进 5 个 ? 房间后变为「丰饶」），本项目没有任务牌/变身机制，映射为同样「延迟兑现」的「炸弹」（3 回合后 40 点全体伤害）",
+    "zh_desc": "拾取时，将 1 张「探寻」加入牌组。"
+  },
+  {
+    "id": "relic_driftwood",
+    "zh": "浮木",
+    "en": "Driftwood",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：每场战斗的卡牌奖励可重掷 1 次（奖励面板「重掷」按钮）",
+    "zh_desc": "每次卡牌奖励可以重掷 1 次。",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_dusty_tome",
+    "zh": "尘封魔典",
+    "en": "Dusty Tome",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_specific_card",
+        "card_ids": [
+          "special_apotheosis",
+          "special_apparition",
+          "special_chrysalis",
+          "special_metamorphosis"
+        ],
+        "count": 1
+      }
+    ],
+    "note": "忠实：从 4 张先古牌中随机获得 1 张",
+    "zh_desc": "拾取时，获得 1 张随机先古牌。",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_ectoplasm",
+    "zh": "灵体外质",
+    "en": "Ectoplasm",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：每回合 +1 能量且不能再获得金币（passives.no_gold）",
+    "passives": {
+      "no_gold": true
+    },
+    "zh_desc": "每回合 +1 能量，但不能再获得金币。",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_electric_shrymp",
+    "zh": "放电异虾",
+    "en": "Electric Shrymp",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "skill",
+        "enchant": "nimble",
+        "value": 2,
+        "count": 1
+      }
+    ],
+    "note": "忠实：技能牌附魔（战斗开始随机附魔）",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_empty_cage",
+    "zh": "空鸟笼",
+    "en": "Empty Cage",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "remove_cards",
+        "count": 2
+      }
+    ],
+    "note": "忠实：拾取时移除 2 张牌",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_fiddle",
+    "zh": "小提琴",
+    "en": "Fiddle",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "note": "忠实：每回合额外抽 2 张，但回合进行中不能再抽牌（passives.no_draw_mid_turn）",
+    "passives": {
+      "no_draw_mid_turn": true
+    },
+    "zh_desc": "每回合额外抽 2 张牌，但回合开始后不能再抽牌。",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_fishing_rod",
+    "zh": "钓鱼竿",
+    "en": "Fishing Rod",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "upgrade_random_cards",
+        "count": 1
+      }
+    ],
+    "note": "忠实：每 3 场普通战斗随机升级 1 张（run 层组合条件）",
+    "condition": {
+      "type": "all",
+      "of": [
+        {
+          "type": "enemy_is_normal"
+        },
+        {
+          "type": "battle_count_mod",
+          "value": 3
+        }
+      ]
+    },
+    "zh_desc": "每 3 场普通战斗后，随机升级 1 张牌。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_glass_eye",
+    "zh": "玻璃眼珠",
+    "en": "Glass Eye",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "common",
+          "common",
+          "uncommon",
+          "uncommon",
+          "rare"
+        ],
+        "title": "玻璃眼珠"
+      }
+    ],
+    "note": "忠实：2 普 + 2 罕 + 1 稀共 5 次三选一",
+    "zh_desc": "拾取时，获得 5 次卡牌奖励：2 组普通、2 组罕见、1 组稀有。",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_glitter",
+    "zh": "亮片",
+    "en": "Glitter",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "count": 1,
+        "type": "sharp",
+        "value": 2
+      }
+    ],
+    "note": "近似：原版为「所有卡牌奖励附魔华彩」；本作无华彩附魔，映射为锋利 2 / 每场 1 张",
+    "zh_desc": "每场战斗结束后，随机 1 张牌获得附魔「锋利 2」。",
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_golden_pearl",
+    "zh": "金色珍珠",
+    "en": "Golden Pearl",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "gain_gold",
+        "amount": 150
+      }
+    ],
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_hefty_tablet",
+    "zh": "沉重石板",
+    "en": "Hefty Tablet",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "grant_rare_card_choice",
+        "count": 3
+      },
+      {
+        "op": "add_card",
+        "card_id": "curse_pain",
+        "to": "deck"
+      }
+    ],
+    "note": "忠实：稀有牌三选一（pendingRareChoice）+ 受伤诅咒",
+    "zh_desc": "拾取时，从 3 张稀有牌中选择 1 张加入牌组，并加入 1 张「受伤」。",
+    "ancient_group": "neow_curse",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_iron_club",
+    "zh": "铁棒",
+    "en": "Iron Club",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "cards_played",
+      "every": 4
+    },
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_jeweled_mask",
+    "zh": "宝石面具",
+    "en": "Jeweled Mask",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "search_draw_pile",
+        "card_type": "power",
+        "free": true
+      }
+    ],
+    "note": "忠实：抽牌堆随机能力牌入手且免费（free 参数）",
+    "zh_desc": "战斗开始时，将抽牌堆中 1 张随机能力牌加入手牌，本场可免费打出。",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_jewelry_box",
+    "zh": "珠宝盒",
+    "en": "Jewelry Box",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "special_apotheosis"
+      }
+    ],
+    "note": "忠实：加入先古牌「神化」（2 费升级本场所有牌）",
+    "zh_desc": "拾取时，将 1 张「神化」加入牌组。",
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_kaleidoscope",
+    "zh": "万花筒",
+    "en": "Kaleidoscope",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "any",
+          "any"
+        ],
+        "title": "万花筒"
+      }
+    ],
+    "note": "近似：无跨职业奖励池，改为 2 次三选一",
+    "zh_desc": "拾取时，获得 2 次来自其他角色的卡牌奖励（这里改为 2 次三选一）。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_large_capsule",
+    "zh": "巨大扭蛋",
+    "en": "Large Capsule",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "grant_relic",
+        "count": 2
+      },
+      {
+        "op": "add_card",
+        "basic_attack": true
+      },
+      {
+        "op": "add_card",
+        "basic_defense": true
+      }
+    ],
+    "note": "忠实：2 件遗物 + 当前职业基础打击/防御各 1 张",
+    "zh_desc": "拾取时，获得 2 件随机遗物，并加入 1 张「打击」与 1 张「防御」。",
+    "ancient_group": "neow_curse",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_lava_rock",
+    "zh": "熔岩石",
+    "en": "Lava Rock",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "grant_relic",
+        "count": 2
+      }
+    ],
+    "note": "忠实：第一阶段 Boss 额外 2 件遗物",
+    "condition": {
+      "type": "all",
+      "of": [
+        {
+          "type": "enemy_is_boss"
+        },
+        {
+          "type": "act_number",
+          "value": 1
+        }
+      ]
+    },
+    "zh_desc": "第一阶段 Boss 额外掉落 2 件遗物。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_lead_paperweight",
+    "zh": "铅制镇纸",
+    "en": "Lead Paperweight",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "colorless"
+        ],
+        "choices": 2,
+        "title": "铅制镇纸"
+      }
+    ],
+    "note": "忠实：2 张无色牌二选一加入牌组（choices=2）",
+    "zh_desc": "拾取时，从 2 张无色牌中选择 1 张加入牌组。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_leafy_poultice",
+    "zh": "树叶药膏",
+    "en": "Leafy Poultice",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "transform_cards",
+        "count": 2
+      },
+      {
+        "op": "max_hp",
+        "amount": -12
+      }
+    ],
+    "note": "忠实：变化 2 张牌并失去 12 点最大生命",
+    "ancient_group": "neow_curse",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_looming_fruit",
+    "zh": "布质果实",
+    "en": "Looming Fruit",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 31
+      }
+    ],
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_lords_parasol",
+    "zh": "领主阳伞",
+    "en": "Lord's Parasol",
+    "rarity": "relic",
+    "trigger": "shop_enter",
+    "effects": [],
+    "note": "忠实：进入商店直接获得全部商品（不扣金币，删卡服务除外）",
+    "zh_desc": "遇到商人时，立即获得他出售的全部物品。",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_lost_coffer",
+    "zh": "失物盒",
+    "en": "Lost Coffer",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "any"
+        ],
+        "title": "失物盒"
+      },
+      {
+        "op": "grant_potion",
+        "count": 1
+      }
+    ],
+    "note": "忠实：1 次三选一卡牌奖励 + 1 瓶随机药水",
+    "zh_desc": "拾取时，获得 1 次卡牌奖励和 1 瓶随机药水。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_massive_scroll",
+    "zh": "巨大卷轴",
+    "en": "Massive Scroll",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "any"
+        ],
+        "title": "巨大卷轴"
+      }
+    ],
+    "note": "近似：本项目为单人，无「多人游戏牌」池，改为 1 次三选一",
+    "zh_desc": "拾取时，获得 1 张牌加入牌组（单人版：三选一）。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_meat_cleaver",
+    "zh": "切肉刀",
+    "en": "Meat Cleaver",
+    "rarity": "relic",
+    "trigger": "rest",
+    "effects": [],
+    "note": "忠实：每休息处 1 次，删除 2 张牌并永久 +5 最大生命（用户口径）",
+    "zh_desc": "在休息处可以进行「烹饪」（每个休息处限 1 次）：删除 2 张牌，永久 +5 最大生命。",
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_music_box",
+    "zh": "音乐盒",
+    "en": "Music Box",
+    "rarity": "relic",
+    "trigger": "on_attack_played",
+    "effects": [
+      {
+        "op": "copy_played_card_ethereal"
+      }
+    ],
+    "note": "忠实：每回合首张攻击牌的虚无复制品入手",
+    "limit": {
+      "per_turn": true
+    },
+    "zh_desc": "本回合打出第 1 张攻击牌时，将其「虚无」复制品加入手牌。",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_neows_bones",
+    "zh": "涅奥骨骰",
+    "en": "Neow's Bones",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "grant_relic",
+        "count": 2
+      },
+      {
+        "op": "add_random_curse",
+        "count": 1
+      }
+    ],
+    "note": "近似：遗物数据只有 relic/starter 两档稀有度，无法限定「涅奥」池，改为 2 件随机遗物；随机诅咒忠实",
+    "zh_desc": "拾取时，获得 2 件随机涅奥遗物，并将 1 张随机诅咒加入牌组。",
+    "ancient_group": "neow_curse",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_neows_sacrifice",
+    "zh": "涅奥的牺牲",
+    "en": "Neow's Sacrifice",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "grant_specific_potion",
+        "potion_id": "potion_ambergris"
+      },
+      {
+        "op": "add_card",
+        "card_id": "curse_guilty"
+      }
+    ],
+    "note": "忠实：专属药水「龙涎香」（回复 50% 最大生命；战斗中使用额外进行一个回合）+ 愧疚诅咒",
+    "zh_desc": "拾取时，获得 1 瓶「龙涎香」，并将 1 张「愧疚」加入牌组。"
+  },
+  {
+    "id": "relic_neows_talisman",
+    "zh": "涅奥的护符",
+    "en": "Neow's Talisman",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "upgrade_cards_with_tag",
+        "tag": "strike",
+        "count": 1
+      },
+      {
+        "op": "upgrade_cards_with_tag",
+        "tag": "defense",
+        "count": 1
+      }
+    ],
+    "note": "忠实：按 tag 升级 1 张打击 + 1 张防御（基础防御牌已补 tag:defense）",
+    "zh_desc": "拾取时，升级 1 张「打击」和 1 张「防御」。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_neows_torment",
+    "zh": "涅奥的苦痛",
+    "en": "Neow's Torment",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "special_neows_fury"
+      }
+    ],
+    "note": "忠实：加入「涅奥之怒」（1 费 10 伤 + 弃牌堆回收 2 张、消耗）",
+    "zh_desc": "拾取时，将 1 张「涅奥之怒」加入牌组。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_new_leaf",
+    "zh": "新叶",
+    "en": "New Leaf",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "transform_cards",
+        "count": 1
+      }
+    ],
+    "note": "忠实：变化 1 张牌",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_nutritious_oyster",
+    "zh": "营养牡蛎",
+    "en": "Nutritious Oyster",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 11
+      }
+    ],
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_nutritious_soup",
+    "zh": "营养汤",
+    "en": "Nutritious Soup",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "attack",
+        "enchant": "sharp",
+        "value": 2,
+        "count": 3
+      }
+    ],
+    "note": "忠实：打击牌附魔（战斗开始随机附魔攻击牌）",
+    "ancient_group": "tezcatara",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_blood",
+    "zh": "佩尔之血",
+    "en": "Pael's Blood",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_claw",
+    "zh": "佩尔之爪",
+    "en": "Pael's Claw",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "skill",
+        "enchant": "nimble",
+        "value": 2,
+        "count": 3
+      }
+    ],
+    "note": "忠实：防御牌附魔「黏糊」（战斗开始随机附魔技能牌）",
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_eye",
+    "zh": "佩尔之眼",
+    "en": "Pael's Eye",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：空过回合（未出牌就结束）消耗手牌并立刻再来一个回合（敌人不行动）",
+    "zh_desc": "每场战斗第一次空过回合时，消耗所有手牌并获得一个额外回合。",
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_flesh",
+    "zh": "佩尔之肉",
+    "en": "Pael's Flesh",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "condition": {
+      "type": "turn_number_at_least",
+      "value": 3
+    },
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：第 3 回合起每回合 +1 能量",
+    "zh_desc": "从第 3 回合开始，每回合额外获得 1 点能量。",
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_growth",
+    "zh": "佩尔的增生组织",
+    "en": "Pael's Growth",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "any",
+        "enchant": "sharp",
+        "value": 3,
+        "count": 1
+      }
+    ],
+    "note": "忠实：1 张牌附魔（战斗开始随机附魔）",
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_horn",
+    "zh": "佩尔之角",
+    "en": "Pael's Horn",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_specific_card",
+        "card_ids": [
+          "special_relax"
+        ],
+        "count": 2
+      }
+    ],
+    "note": "忠实：加入 2 张「放松」（3 费 15 格挡 + 下回合抽 2）",
+    "zh_desc": "拾取时，将 2 张「放松」加入牌组。",
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_legion",
+    "zh": "佩尔的士兵",
+    "en": "Pael's Legion",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：就绪时下一张牌格挡翻倍，随后休眠 2 回合",
+    "zh_desc": "你从一张牌中获得的格挡翻倍，然后休眠 2 回合。",
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_tears",
+    "zh": "佩尔之泪",
+    "en": "Pael's Tears",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "note": "忠实：上回合有剩余能量则本回合 +2 能量",
+    "condition": {
+      "type": "last_turn_energy_at_least",
+      "value": 1
+    },
+    "zh_desc": "若你上回合结束时还有未花费的能量，本回合额外获得 2 点能量。",
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_tooth",
+    "zh": "佩尔之牙",
+    "en": "Pael's Tooth",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "remove_cards",
+        "count": 5
+      }
+    ],
+    "note": "忠实：移除 5 张并记录；每场战斗后返还 1 张已升级",
+    "zh_desc": "拾取时移除 5 张牌；每场战斗结束后，随机返还其中 1 张（已升级）。",
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_paels_wing",
+    "zh": "佩尔之翼",
+    "en": "Pael's Wing",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：奖励面板「献祭」按钮，献祭 2 次换 1 件随机遗物",
+    "zh_desc": "可以把卡牌奖励献祭给佩尔，每献祭 2 次获得 1 件遗物。",
+    "ancient_group": "pael",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_pandoras_box",
+    "zh": "潘多拉魔盒",
+    "en": "Pandora's Box",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "transform_cards",
+        "count": 99,
+        "scope": "basic"
+      }
+    ],
+    "note": "忠实：变化所有基础牌（打击/防御）",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_phial_holster",
+    "zh": "药瓶皮套",
+    "en": "Phial Holster",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "potion_slots",
+        "amount": 1
+      },
+      {
+        "op": "grant_potion",
+        "count": 2
+      }
+    ],
+    "note": "忠实：+1 药水栏 + 2 瓶随机药水",
+    "zh_desc": "拾取时，获得 1 个药水栏位和 2 瓶随机药水。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_philosophers_stone",
+    "zh": "贤者之石",
+    "en": "Philosopher's Stone",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：每回合 +1 能量且所有敌人开局 +1 力量",
+    "extra_triggers": [
+      {
+        "trigger": "combat_start",
+        "effects": [
+          {
+            "op": "apply_status",
+            "status": "strength",
+            "stacks": 1,
+            "target": "all_enemies"
+          }
+        ]
+      }
+    ],
+    "zh_desc": "每回合 +1 能量，所有敌人开局 +1 力量。",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_pomander",
+    "zh": "橙型香盒",
+    "en": "Pomander",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "upgrade_card_choose",
+        "count": 1
+      }
+    ],
+    "note": "忠实：拾取时升级 1 张牌（玩家自选）",
+    "zh_desc": "拾取时，升级任意 1 张牌。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_precarious_shears",
+    "zh": "松动羊毛剪",
+    "en": "Precarious Shears",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "remove_cards",
+        "count": 2
+      },
+      {
+        "op": "max_hp",
+        "amount": -16
+      }
+    ],
+    "note": "忠实：移除 2 张牌并失去 16 点最大生命",
+    "ancient_group": "neow_curse",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_precise_scissors",
+    "zh": "精准剪刀",
+    "en": "Precise Scissors",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "remove_cards",
+        "count": 1
+      }
+    ],
+    "note": "忠实：拾取时移除 1 张牌",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_preserved_fog",
+    "zh": "腌制活雾",
+    "en": "Preserved Fog",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "remove_cards",
+        "count": 3
+      },
+      {
+        "op": "add_card",
+        "card_id": "curse_folly",
+        "to": "deck",
+        "count": 1
+      }
+    ],
+    "note": "忠实：移除 3 张牌并加入 1 张「愚行」",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_prismatic_gem",
+    "zh": "棱彩宝石",
+    "en": "Prismatic Gem",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "近似：每回合 +1 能量已实现；「奖励包含其他颜色」需要卡牌颜色体系，未实现",
+    "zh_desc": "每回合 +1 能量，卡牌奖励可以包含其他角色的牌。",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_pumpkin_candle",
+    "zh": "南瓜蜡烛",
+    "en": "Pumpkin Candle",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "近似：每回合 +1 能量且 5 场后失效；「休息处添火」未实现",
+    "zh_desc": "每回合 +1 能量；5 场战斗后熄灭。",
+    "ancient_group": "tezcatara",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_radiant_pearl",
+    "zh": "发光珍珠",
+    "en": "Radiant Pearl",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "special_cold_light"
+      }
+    ],
+    "note": "忠实：加入「冷光」（0 费 +2 能量、保留、消耗）",
+    "zh_desc": "拾取时，将 1 张「冷光」加入牌组。",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_runic_pyramid",
+    "zh": "符文金字塔",
+    "en": "Runic Pyramid",
+    "rarity": "relic",
+    "trigger": "turn_end",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "retain_hand",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_sai",
+    "zh": "钗",
+    "en": "Sai",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 7,
+        "target": "self"
+      }
+    ],
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_sand_castle",
+    "zh": "沙堡",
+    "en": "Sand Castle",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "upgrade_random_cards",
+        "count": 6
+      }
+    ],
+    "note": "忠实：随机升级 6 张",
+    "zh_desc": "拾取时，随机升级 6 张牌。",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_scroll_boxes",
+    "zh": "卷轴箱",
+    "en": "Scroll Boxes",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "common",
+          "uncommon"
+        ],
+        "title": "卷轴箱"
+      }
+    ],
+    "note": "近似：2 个卡牌包 → 2 次三选一奖励（普通 + 罕见各一组）",
+    "zh_desc": "拾取时，从 2 个卡牌包中选择（这里改为 2 次三选一奖励）。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_sea_glass",
+    "zh": "海玻璃",
+    "en": "Sea Glass",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "any",
+          "any",
+          "any"
+        ],
+        "title": "海玻璃"
+      }
+    ],
+    "note": "近似：15 张任选 → 3 次三选一；无跨职业牌池",
+    "zh_desc": "拾取时，查看来自其他角色的牌并任选加入牌组（这里改为 3 次三选一）。",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_seal_of_gold",
+    "zh": "黄金印",
+    "en": "Seal of Gold",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "exchange_gold_for_energy",
+        "gold": 5,
+        "energy": 1
+      }
+    ],
+    "note": "忠实：回合开始花 5 金币换 1 能量，战斗结束把金币带回 run",
+    "zh_desc": "回合开始时，花费 5 金币获得 1 点能量（金币不足则不触发）。",
+    "ancient_group": "tezcatara",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_sere_talon",
+    "zh": "原初之爪",
+    "en": "Sere Talon",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_random_curse",
+        "count": 2
+      },
+      {
+        "op": "add_specific_card",
+        "card_ids": [
+          "special_wish"
+        ],
+        "count": 3
+      }
+    ],
+    "note": "忠实：2 张随机诅咒 + 3 张「许愿」（0 费检索抽牌堆 1 张、消耗）",
+    "zh_desc": "拾取时，将 2 张随机诅咒和 3 张「许愿」加入牌组。",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_signet_ring",
+    "zh": "图章戒指",
+    "en": "Signet Ring",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "gain_gold",
+        "amount": 999
+      }
+    ],
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_silken_tress",
+    "zh": "华美发束",
+    "en": "Silken Tress",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "clear_gold"
+      },
+      {
+        "op": "enchant_random",
+        "count": 3,
+        "type": "sharp",
+        "value": 2
+      }
+    ],
+    "note": "近似：失去全部金币忠实；「第一次卡牌奖励全部附魔华彩」映射为随机 3 张锋利 2",
+    "zh_desc": "拾取时失去所有金币，随机 3 张牌获得附魔「锋利 2」。",
+    "ancient_group": "neow_curse",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_silver_crucible",
+    "zh": "白银熔炉",
+    "en": "Silver Crucible",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：前 3 次奖励升级 + 首个宝箱为空（run.flags 计数）",
+    "zh_desc": "前 3 次卡牌奖励中的牌全部已升级，且第一个宝箱为空。",
+    "ancient_group": "neow_curse",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_small_capsule",
+    "zh": "小型扭蛋",
+    "en": "Small Capsule",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "grant_relic",
+        "count": 1
+      }
+    ],
+    "note": "忠实：拾取时获得 1 件随机遗物",
+    "zh_desc": "拾取时，获得 1 件随机遗物。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_snecko_eye",
+    "zh": "异蛇之眼",
+    "en": "Snecko Eye",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "note": "忠实：每回合额外抽 2 张且战斗开始获得混乱（passives.confused）",
+    "passives": {
+      "confused": true
+    },
+    "zh_desc": "每回合额外抽 2 张牌，战斗开始时获得混乱（抽到的牌费用随机）。",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_sozu",
+    "zh": "添水",
+    "en": "Sozu",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：每回合 +1 能量且不能再获得药水（passives.no_potion）",
+    "passives": {
+      "no_potion": true
+    },
+    "zh_desc": "每回合 +1 能量，但不能再获得药水。",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_spiked_gauntlets",
+    "zh": "带刺手甲",
+    "en": "Spiked Gauntlets",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：每回合 +1 能量且能力牌耗能 +1（passives.power_cost_plus）",
+    "passives": {
+      "power_cost_plus": 1
+    },
+    "zh_desc": "每回合 +1 能量，能力牌耗能 +1。",
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_stone_humidifier",
+    "zh": "石炉加湿器",
+    "en": "Stone Humidifier",
+    "rarity": "relic",
+    "trigger": "rest",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 5
+      }
+    ],
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_storybook",
+    "zh": "故事书",
+    "en": "Storybook",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "special_brightest_flame"
+      }
+    ],
+    "note": "忠实：加入先古牌「至亮之焰」（抽 2、+2 能量、失去 1 最大生命）",
+    "zh_desc": "拾取时，将 1 张「至亮之焰」加入牌组。",
+    "ancient_group": "tezcatara",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_tanxs_whistle",
+    "zh": "坦克斯的哨子",
+    "en": "Tanx's Whistle",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "special_whistle"
+      }
+    ],
+    "note": "忠实：加入「吹哨」（2 费 33 伤 + 1 层眩晕、消耗）；眩晕已做成状态（敌人跳过下回合行动）",
+    "zh_desc": "拾取时，将 1 张「吹哨」加入牌组。",
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_throwing_axe",
+    "zh": "投斧",
+    "en": "Throwing Axe",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：本场第一张牌额外结算一次（passives.multihit_first_card）",
+    "passives": {
+      "multihit_first_card": true
+    },
+    "zh_desc": "每场战斗中你打出的第一张牌会额外结算一次。",
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_toasty_mittens",
+    "zh": "烘焙手套",
+    "en": "Toasty Mittens",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "exhaust_draw_top",
+        "strength": 1
+      }
+    ],
+    "note": "忠实：回合开始消耗牌堆顶 + 1 力量",
+    "zh_desc": "回合开始时，消耗抽牌堆顶 1 张牌并获得 1 点力量。",
+    "ancient_group": "tezcatara",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_touch_of_orobas",
+    "zh": "欧洛巴斯之触",
+    "en": "Touch of Orobas",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "upgrade_random_cards",
+        "count": 1
+      }
+    ],
+    "note": "近似：原效果是将初始遗物替换为先古版本，以随机升级 1 张近似",
+    "ancient_group": "orobas",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_toy_box",
+    "zh": "玩具盒",
+    "en": "Toy Box",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "grant_wax_relics",
+        "count": 4
+      }
+    ],
+    "note": "近似：4 件遗物 + 每 3 场融化最左一件已实现；蜡制遗物的特殊属性未实现",
+    "zh_desc": "拾取时获得 4 件蜡制遗物；每 3 场战斗，最左侧的蜡制遗物融化。",
+    "ancient_group": "tezcatara",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_tri_boomerang",
+    "zh": "三刃回旋镖",
+    "en": "Tri-Boomerang",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "enchant_random",
+        "card_type": "attack",
+        "enchant": "sharp",
+        "value": 2,
+        "count": 3
+      }
+    ],
+    "note": "忠实：3 张攻击牌附魔「本能」（战斗开始随机附魔攻击牌）",
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_velvet_choker",
+    "zh": "天鹅绒颈圈",
+    "en": "Velvet Choker",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "忠实：每回合 +1 能量且每回合最多打出 6 张牌（passives.max_cards_per_turn）",
+    "passives": {
+      "max_cards_per_turn": 6
+    },
+    "zh_desc": "每回合 +1 能量，但每回合最多打出 6 张牌。",
+    "ancient_group": "darv",
+    "ancient_act": 0
+  },
+  {
+    "id": "relic_very_hot_cocoa",
+    "zh": "烫嘴可可",
+    "en": "Very Hot Cocoa",
+    "rarity": "relic",
+    "trigger": "combat_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 4
+      }
+    ],
+    "ancient_group": "tezcatara",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_war_hammer",
+    "zh": "战锤",
+    "en": "War Hammer",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [
+      {
+        "op": "upgrade_random_cards",
+        "count": 4
+      }
+    ],
+    "note": "忠实：每击败精英随机升级 4 张",
+    "condition": {
+      "type": "enemy_is_elite"
+    },
+    "zh_desc": "每击败 1 名精英，随机升级 4 张牌。",
+    "ancient_group": "tanx",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_whispering_earring",
+    "zh": "低语耳环",
+    "en": "Whispering Earring",
+    "rarity": "relic",
+    "trigger": "turn_start",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      }
+    ],
+    "note": "近似：第一回合跳过（不发能量/不抽牌）；瓦库行为未模拟",
+    "passives": {
+      "first_turn_skip": true
+    },
+    "zh_desc": "每回合 +1 能量，但第一回合会被瓦库接管。",
+    "ancient_group": "vakuu",
+    "ancient_act": 3
+  },
+  {
+    "id": "relic_winged_boots",
+    "zh": "羽翼之靴",
+    "en": "Winged Boots",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：3 次无视路线（run.ts flags.wingedBoots）",
+    "zh_desc": "获得 3 次无视路线限制的机会。",
+    "ancient_group": "neow_positive",
+    "ancient_act": 1
+  },
+  {
+    "id": "relic_yummy_cookie",
+    "zh": "美味饼干",
+    "en": "Yummy Cookie",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "upgrade_card_choose",
+        "count": 4
+      }
+    ],
+    "note": "忠实：自选升级 4 张（pendingChoice upgrade 4）",
+    "zh_desc": "拾取时，升级牌组中任意 4 张牌。",
+    "ancient_group": "tezcatara",
+    "ancient_act": 2
+  },
+  {
+    "id": "relic_cursed_kettle",
+    "zh": "诅咒水壶",
+    "en": "Cursed Kettle",
+    "rarity": "relic",
+    "trigger": "combat_win",
+    "effects": [],
+    "note": "忠实：精英战后本幕精英 +3 力量（run.flags 注入）",
+    "condition": {
+      "type": "enemy_is_elite"
+    },
+    "zh_desc": "每击败 1 名精英后，本幕其余精英战斗开始时获得 3 点力量。"
+  },
+  {
+    "id": "relic_demon_glass",
+    "zh": "恶魔玻璃",
+    "en": "Demon Glass",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "card_reward_pick",
+        "kinds": [
+          "any",
+          "any",
+          "any"
+        ],
+        "title": "恶魔玻璃"
+      }
+    ],
+    "note": "近似：15 张任选 → 3 次三选一；铁甲战士以体修牌池近似",
+    "zh_desc": "拾取时，查看 15 张铁甲战士的牌并任选加入牌组（这里改为 3 次三选一）。"
+  },
+  {
+    "id": "relic_ink_bottle",
+    "zh": "墨水瓶",
+    "en": "Ink Bottle",
+    "rarity": "relic",
+    "trigger": "count_trigger",
+    "count": {
+      "what": "cards_played",
+      "every": 10
+    },
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "relic_medical_kit",
+    "zh": "医疗包",
+    "en": "Medical Kit",
+    "rarity": "relic",
+    "trigger": "passive",
+    "effects": [],
+    "note": "忠实：状态牌可打出并消耗（passives.playable_status）",
+    "passives": {
+      "playable_status": true
+    },
+    "zh_desc": "状态牌可以打出，打出后会被消耗。"
+  },
+  {
+    "id": "relic_mysterious_cocoon",
+    "zh": "神秘茧",
+    "en": "Mysterious Cocoon",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [
+      {
+        "op": "transform_cards",
+        "count": 1
+      }
+    ],
+    "note": "忠实：变化 1 张牌"
+  },
+  {
+    "id": "relic_fur_coat",
+    "zh": "皮草大衣",
+    "en": "Fur Coat",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [],
+    "ancient_group": "nonupeipe",
+    "ancient_act": 3,
+    "zh_desc": "拾取时，随机标记 7 处战斗：这些战斗中的敌人只有 1 点生命。",
+    "en_desc": "On pickup, mark 7 random combats. Enemies in those combats have 1 HP.",
+    "note": "近似：官方效果为「随机标记 7 处战斗，这些战斗敌人只有 1 点生命」；标记战斗机制尚未实现（待还原）"
+  },
+  {
+    "id": "relic_golden_compass",
+    "zh": "黄金罗盘",
+    "en": "Golden Compass",
+    "rarity": "relic",
+    "trigger": "pick_up",
+    "effects": [],
+    "ancient_group": "tezcatara",
+    "ancient_act": 2,
+    "zh_desc": "拾取时，将第 2 阶段的地图替换为一条特殊的直道。",
+    "en_desc": "On pickup, replace the Act 2 map with a special straight path.",
+    "note": "近似：官方效果为「将第 2 阶段地图替换为直道」；地图改造机制尚未实现（待还原）"
+  }
+]

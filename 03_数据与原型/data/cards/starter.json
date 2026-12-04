@@ -1,0 +1,519 @@
+[
+  {
+    "id": "sword_strike",
+    "name_key": "card.sword_strike.name",
+    "desc_key": "card.sword_strike.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/sword_strike.webp"
+  },
+  {
+    "id": "sword_guard",
+    "name_key": "card.sword_guard.name",
+    "desc_key": "card.sword_guard.desc",
+    "class": "sword",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_guard.webp"
+  },
+  {
+    "id": "sword_thrust",
+    "name_key": "card.sword_thrust.name",
+    "desc_key": "card.sword_thrust.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 8,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 2,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 10,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 3,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/sword_thrust.webp"
+  },
+  {
+    "id": "talisman_strike",
+    "name_key": "card.talisman_strike.name",
+    "desc_key": "card.talisman_strike.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/talisman_strike.webp"
+  },
+  {
+    "id": "talisman_ward",
+    "name_key": "card.talisman_ward.name",
+    "desc_key": "card.talisman_ward.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_ward.webp"
+  },
+  {
+    "id": "talisman_call",
+    "name_key": "card.talisman_call.name",
+    "desc_key": "card.talisman_call.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "refresh_rune"
+      },
+      {
+        "op": "trigger_rune"
+      },
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "refresh_rune"
+        },
+        {
+          "op": "trigger_rune"
+        },
+        {
+          "op": "block",
+          "amount": 7,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_call.webp"
+  },
+  {
+    "id": "alchemy_toss",
+    "name_key": "card.alchemy_toss.name",
+    "desc_key": "card.alchemy_toss.desc",
+    "class": "alchemy",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/alchemy_toss.webp"
+  },
+  {
+    "id": "alchemy_brew",
+    "name_key": "card.alchemy_brew.name",
+    "desc_key": "card.alchemy_brew.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/alchemy_brew.webp"
+  },
+  {
+    "id": "alchemy_fume",
+    "name_key": "card.alchemy_fume.name",
+    "desc_key": "card.alchemy_fume.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 2,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "poison",
+          "stacks": 3,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "art": "cards/alchemy_fume.webp"
+  },
+  {
+    "id": "body_punch",
+    "name_key": "card.body_punch.name",
+    "desc_key": "card.body_punch.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/body_punch.webp"
+  },
+  {
+    "id": "body_guard",
+    "name_key": "card.body_guard.name",
+    "desc_key": "card.body_guard.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_guard.webp"
+  },
+  {
+    "id": "body_stance",
+    "name_key": "card.body_stance.name",
+    "desc_key": "card.body_stance.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 3,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "thorns",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "thorns"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 5,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "thorns",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/body_stance.webp"
+  },
+  {
+    "id": "demon_claw",
+    "name_key": "card.demon_claw.name",
+    "desc_key": "card.demon_claw.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "strike"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/demon_claw.webp"
+  },
+  {
+    "id": "demon_shroud",
+    "name_key": "card.demon_shroud.name",
+    "desc_key": "card.demon_shroud.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/demon_shroud.webp"
+  },
+  {
+    "id": "demon_bloodrite",
+    "name_key": "card.demon_bloodrite.name",
+    "desc_key": "card.demon_bloodrite.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "basic",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 2,
+        "target": "self",
+        "ignore_block": true
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "drawback"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "lose_hp",
+          "amount": 2,
+          "target": "self",
+          "ignore_block": true
+        },
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/demon_bloodrite.webp"
+  }
+]

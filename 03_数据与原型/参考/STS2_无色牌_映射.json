@@ -1,0 +1,2011 @@
+[
+  {
+    "id": "neutral_automation",
+    "zh": "自动化",
+    "en": "Automation",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "energy_per_10_draws",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "energy_per_10_draws",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 0
+    },
+    "tags": [
+      "energy",
+      "engine"
+    ],
+    "note": "忠实：每抽 10 张牌获得 1 点能量（升级：费用 1→0）"
+  },
+  {
+    "id": "neutral_catastrophe",
+    "zh": "横祸",
+    "en": "Catastrophe",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "none",
+    "effects": [
+      {
+        "op": "play_random_drawpile",
+        "count": 2
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "play_random_drawpile",
+          "count": 3
+        }
+      ]
+    },
+    "tags": [
+      "random",
+      "play"
+    ],
+    "note": "忠实：从抽牌堆中随机打出 2 张牌（升级 3 张）"
+  },
+  {
+    "id": "neutral_dark_shackles",
+    "zh": "黑暗镣铐",
+    "en": "Dark Shackles",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "temp_strength_down",
+        "stacks": 9,
+        "target": "target"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "temp_strength_down",
+          "stacks": 15,
+          "target": "target"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "exhaust",
+      "debuff",
+      "strength"
+    ],
+    "note": "忠实：本回合内目标失去 9 点力量（升级 15），仅本回合",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_discovery",
+    "zh": "发现",
+    "en": "Discovery",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "discover",
+        "choose": true,
+        "count": 3,
+        "free": true
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "discover",
+          "choose": true,
+          "count": 3,
+          "free": true
+        }
+      ],
+      "keywords": []
+    },
+    "tags": [
+      "exhaust",
+      "discover"
+    ],
+    "note": "忠实：从 3 张随机牌中选 1 张加入手牌，这张牌本回合可免费打出（升级移除消耗）",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_dramatic_entrance",
+    "zh": "闪亮登场",
+    "en": "Dramatic Entrance",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 11,
+        "target": "all_enemies"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 15,
+          "target": "all_enemies"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "aoe",
+      "exhaust",
+      "innate"
+    ]
+  },
+  {
+    "id": "neutral_equilibrium",
+    "zh": "均衡",
+    "en": "Equilibrium",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 13,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "retain_this_turn",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 16,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "retain_this_turn",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "block",
+      "retain"
+    ],
+    "note": "忠实：获得 13 点格挡；在本回合保留你的手牌（升级 16）",
+    "keywords": []
+  },
+  {
+    "id": "neutral_fasten",
+    "zh": "勒紧",
+    "en": "Fasten",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "defense_block_bonus",
+        "stacks": 4,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "defense_block_bonus",
+          "stacks": 6,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "block"
+    ],
+    "note": "忠实：本场战斗中所有「防御」牌额外获得 4 点格挡（升级 6）",
+    "zh_desc": "本场战斗中，你的所有「防御」牌额外获得 4 点格挡（升级 6）。"
+  },
+  {
+    "id": "neutral_finesse",
+    "zh": "妙计",
+    "en": "Finesse",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 7,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "tags": [
+      "block",
+      "draw"
+    ]
+  },
+  {
+    "id": "neutral_fisticuffs",
+    "zh": "拳斗",
+    "en": "Fisticuffs",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_then_block",
+        "amount": 7,
+        "target": "target"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_then_block",
+          "amount": 9,
+          "target": "target"
+        }
+      ]
+    },
+    "tags": [
+      "block"
+    ]
+  },
+  {
+    "id": "neutral_flash_of_steel",
+    "zh": "亮剑",
+    "en": "Flash of Steel",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "target"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 8,
+          "target": "target"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "tags": [
+      "draw"
+    ]
+  },
+  {
+    "id": "neutral_impatience",
+    "zh": "急躁",
+    "en": "Impatience",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "no_attack_in_hand"
+        },
+        "then": [
+          {
+            "op": "draw",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "no_attack_in_hand"
+          },
+          "then": [
+            {
+              "op": "draw",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    "tags": [
+      "draw"
+    ],
+    "note": "忠实：手中没有攻击牌时抽 2 张（升级 3 张）"
+  },
+  {
+    "id": "neutral_jack_of_all_trades",
+    "zh": "花样百出",
+    "en": "Jack of All Trades",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "add_random_card",
+        "rarity": "uncommon",
+        "class_filter": "neutral",
+        "count": 1,
+        "to": "hand"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "add_random_card",
+          "rarity": "uncommon",
+          "class_filter": "neutral",
+          "count": 2,
+          "to": "hand"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "exhaust",
+      "random"
+    ],
+    "note": "忠实：将 1 张随机无色牌加入手牌，消耗（升级 2 张）",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_mind_blast",
+    "zh": "心灵震慑",
+    "en": "Mind Blast",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount_from": "draw_pile",
+        "target": "target"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "draw_pile",
+          "target": "target"
+        }
+      ],
+      "cost": 0
+    },
+    "tags": [
+      "innate",
+      "scaling"
+    ],
+    "note": "忠实：伤害 = 抽牌堆剩余张数（升级：费用 1→0）",
+    "keywords": [
+      "innate"
+    ]
+  },
+  {
+    "id": "neutral_omnislice",
+    "zh": "万向斩",
+    "en": "Omnislice",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "attack_damage_aoe",
+        "amount": 8,
+        "target": "target"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "attack_damage_aoe",
+          "amount": 11,
+          "target": "target"
+        }
+      ]
+    },
+    "tags": [
+      "aoe"
+    ]
+  },
+  {
+    "id": "neutral_panache",
+    "zh": "神气制胜",
+    "en": "Panache",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "panache",
+        "stacks": 10,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "panache",
+          "stacks": 14,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "aoe",
+      "engine"
+    ],
+    "note": "忠实：每当你在一回合内打出 5 张牌，对所有敌人造成 10 点伤害（升级 14）",
+    "zh_desc": "每当你在一回合内打出 5 张牌，对所有敌人造成 10 点伤害（每回合可多次触发，升级 14）。"
+  },
+  {
+    "id": "neutral_panic_button",
+    "zh": "应急按钮",
+    "en": "Panic Button",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 30,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "no_card_block",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 40,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "no_card_block",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "block",
+      "exhaust"
+    ],
+    "note": "忠实：获得 30 点格挡；你在接下来的 2 回合内无法再从卡牌中获得格挡（升级 40）"
+  },
+  {
+    "id": "neutral_prep_time",
+    "zh": "准备时间",
+    "en": "Prep Time",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "prep_time",
+        "stacks": 4,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "prep_time",
+          "stacks": 6,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "strength",
+      "engine"
+    ],
+    "note": "忠实：每回合开始时获得 4 点活力（升级 6）",
+    "zh_desc": "每回合开始时获得 4 点活力；活力让你的下一张攻击牌额外造成等量伤害（升级 6 点活力）。"
+  },
+  {
+    "id": "neutral_production",
+    "zh": "生产制造",
+    "en": "Production",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 2
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "gain_energy",
+          "amount": 3
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "energy",
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_prolong",
+    "zh": "延伸",
+    "en": "Prolong",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "block_at_least",
+          "amount": 10
+        },
+        "then": [
+          {
+            "op": "block",
+            "amount": 10,
+            "target": "self"
+          }
+        ],
+        "else": []
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "block_at_least",
+            "amount": 10
+          },
+          "then": [
+            {
+              "op": "block",
+              "amount": 10,
+              "target": "self"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "tags": [
+      "block"
+    ],
+    "note": "近似：原效果是下回合获得等于当前格挡值的格挡，项目无「延迟/复制格挡」op，此处近似为当前格挡 ≥10 时再获得 10 格挡；升级为移除消耗。"
+  },
+  {
+    "id": "neutral_prowess",
+    "zh": "非凡技艺",
+    "en": "Prowess",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 2,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "dexterity",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "strength",
+      "dexterity"
+    ]
+  },
+  {
+    "id": "neutral_purity",
+    "zh": "净化",
+    "en": "Purity",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "exhaust",
+        "target": "hand",
+        "count": 3
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "exhaust",
+          "target": "hand",
+          "count": 5
+        }
+      ]
+    },
+    "tags": [
+      "exhaust",
+      "retain"
+    ],
+    "note": "忠实：选择最多 3 张手牌消耗（升级 5 张）",
+    "keywords": [
+      "exhaust",
+      "retain"
+    ]
+  },
+  {
+    "id": "neutral_restlessness",
+    "zh": "心神不宁",
+    "en": "Restlessness",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "hand_empty"
+        },
+        "then": [
+          {
+            "op": "draw",
+            "count": 2
+          },
+          {
+            "op": "gain_energy",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "hand_empty"
+          },
+          "then": [
+            {
+              "op": "draw",
+              "count": 3
+            },
+            {
+              "op": "gain_energy",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    "tags": [
+      "draw",
+      "energy",
+      "retain"
+    ],
+    "note": "忠实：手牌为空时抽 2 张并获得 2 点能量（升级 3/3）"
+  },
+  {
+    "id": "neutral_seeker_strike",
+    "zh": "探寻打击",
+    "en": "Seeker Strike",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 9,
+        "target": "target"
+      },
+      {
+        "op": "search_drawpile_choose",
+        "count": 3,
+        "card_type": "any"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 12,
+          "target": "target"
+        },
+        {
+          "op": "search_drawpile_choose",
+          "count": 3,
+          "card_type": "any"
+        }
+      ]
+    },
+    "tags": [
+      "draw"
+    ],
+    "note": "忠实：造成 9 点伤害；从抽牌堆随机 3 张中选 1 张加入手牌（升级 12）"
+  },
+  {
+    "id": "neutral_shockwave",
+    "zh": "震荡波",
+    "en": "Shockwave",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 3,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 3,
+        "target": "all_enemies"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks": 5,
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 5,
+          "target": "all_enemies"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "aoe",
+      "debuff",
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_splash",
+    "zh": "飞溅",
+    "en": "Splash",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "discover",
+        "choose": true,
+        "count": 3,
+        "card_type": "attack",
+        "class_filter": "other",
+        "free": true
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "discover",
+          "choose": true,
+          "count": 3,
+          "card_type": "attack",
+          "class_filter": "other",
+          "free": true,
+          "upgraded": true
+        }
+      ],
+      "keywords": []
+    },
+    "tags": [
+      "discover",
+      "random"
+    ],
+    "note": "忠实：从 3 张其他角色的攻击牌中选 1 张加入手牌，本回合免费打出（升级为已升级的攻击牌）",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_stratagem",
+    "zh": "计策",
+    "en": "Stratagem",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "stratagem",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "stratagem",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 0
+    },
+    "tags": [
+      "draw",
+      "engine"
+    ],
+    "note": "忠实：每当你洗牌时，从抽牌堆随机 3 张中选 1 张加入手牌（升级费用 1→0）",
+    "zh_desc": "每当你洗牌时，从抽牌堆随机 3 张中选 1 张加入你的手牌。"
+  },
+  {
+    "id": "neutral_the_bomb",
+    "zh": "炸弹",
+    "en": "The Bomb",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "delay_damage",
+        "turns": 3,
+        "amount": 40,
+        "target": "all_enemies"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "delay_damage",
+          "turns": 3,
+          "amount": 50,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "tags": [
+      "aoe",
+      "delayed"
+    ],
+    "note": "忠实：3 回合后对所有敌人造成 40 点伤害"
+  },
+  {
+    "id": "neutral_thinking_ahead",
+    "zh": "深谋远虑",
+    "en": "Thinking Ahead",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      },
+      {
+        "op": "return_hand_to_top"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "draw",
+          "count": 2
+        },
+        {
+          "op": "return_hand_to_top"
+        }
+      ],
+      "keywords": []
+    },
+    "tags": [
+      "draw",
+      "exhaust"
+    ],
+    "note": "忠实：抽 2 张牌，将 1 张手牌放到抽牌堆顶端，消耗（升级移除消耗）",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_thrumming_hatchet",
+    "zh": "无休手斧",
+    "en": "Thrumming Hatchet",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 11,
+        "target": "target"
+      },
+      {
+        "op": "return_next_turn"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 14,
+          "target": "target"
+        },
+        {
+          "op": "return_next_turn"
+        }
+      ]
+    },
+    "tags": [
+      "recurring"
+    ],
+    "note": "忠实：造成 11 点伤害；在你的下个回合开始时，将此卡返回你的手牌（升级 14）"
+  },
+  {
+    "id": "neutral_ultimate_defend",
+    "zh": "究极防御",
+    "en": "Ultimate Defend",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 11,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 15,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "block"
+    ]
+  },
+  {
+    "id": "neutral_ultimate_strike",
+    "zh": "究极打击",
+    "en": "Ultimate Strike",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 14,
+        "target": "target"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 20,
+          "target": "target"
+        }
+      ]
+    },
+    "tags": []
+  },
+  {
+    "id": "neutral_volley",
+    "zh": "连射",
+    "en": "Volley",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": "X",
+    "target": "none",
+    "effects": [
+      {
+        "op": "repeat",
+        "times_from": {
+          "type": "per_energy"
+        },
+        "effects": [
+          {
+            "op": "damage",
+            "amount": 10,
+            "target": "random_enemy"
+          }
+        ]
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "repeat",
+          "times_from": {
+            "type": "per_energy"
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 14,
+              "target": "random_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    "tags": [
+      "x_cost",
+      "random"
+    ],
+    "note": "忠实：X 费，随机对敌人造成 10 点伤害 X 次（升级 14）"
+  },
+  {
+    "id": "neutral_alchemize",
+    "zh": "炼制药水",
+    "en": "Alchemize",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "grant_potion_battle"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "grant_potion_battle"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "cost": 0
+    },
+    "tags": [
+      "exhaust",
+      "potion"
+    ],
+    "note": "忠实：获得 1 瓶随机药水，消耗（升级费用 1→0）",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_anointed",
+    "zh": "天选",
+    "en": "Anointed",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "search_rare_from_draw"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "search_rare_from_draw"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "keywords": [
+        "retain"
+      ]
+    },
+    "tags": [
+      "exhaust",
+      "draw"
+    ],
+    "note": "忠实：将抽牌堆所有稀有牌放入手牌（升级：获得保留）",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_beat_down",
+    "zh": "狠揍",
+    "en": "Beat Down",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "none",
+    "effects": [
+      {
+        "op": "play_random_discard_attacks",
+        "count": 3
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "play_random_discard_attacks",
+          "count": 4
+        }
+      ]
+    },
+    "tags": [
+      "random",
+      "play"
+    ],
+    "note": "忠实：打出你弃牌堆中的 3 张随机攻击牌（升级 4）"
+  },
+  {
+    "id": "neutral_bolas",
+    "zh": "流星锤",
+    "en": "Bolas",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 3,
+        "target": "target"
+      },
+      {
+        "op": "return_next_turn"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 4,
+          "target": "target"
+        },
+        {
+          "op": "return_next_turn"
+        }
+      ]
+    },
+    "tags": [
+      "recurring"
+    ],
+    "note": "忠实：造成 3 点伤害；在你的下个回合开始时，将此卡返回你的手牌（升级 4）"
+  },
+  {
+    "id": "neutral_calamity",
+    "zh": "劫难",
+    "en": "Calamity",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "calamity",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "calamity",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 2
+    },
+    "tags": [
+      "random",
+      "engine"
+    ],
+    "note": "忠实：每当你打出攻击牌，将一张随机攻击牌加入手牌（升级费用 3→2）",
+    "zh_desc": "每当你打出一张攻击牌，将一张随机攻击牌加入你的手牌（本场战斗有效）。"
+  },
+  {
+    "id": "neutral_entropy",
+    "zh": "熵",
+    "en": "Entropy",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "entropy",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "entropy",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 0
+    },
+    "tags": [
+      "random",
+      "engine"
+    ],
+    "note": "忠实：在你的回合开始时，变化你手牌中的 1 张牌（升级：固有 + 降费）",
+    "zh_desc": "在你的回合开始时，将你手牌中的 1 张随机牌变化为另一张随机牌。"
+  },
+  {
+    "id": "neutral_eternal_armor",
+    "zh": "永恒铠甲",
+    "en": "Eternal Armor",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "plating",
+        "stacks": 9,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "plating",
+          "stacks": 12,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "block",
+      "engine"
+    ],
+    "note": "忠实：获得 9 层覆甲（回合结束获得格挡并递减，升级 12）",
+    "zh_desc": "获得 9 层覆甲：每回合结束时获得等量格挡，然后覆甲减少 1 层（升级 12 层）。"
+  },
+  {
+    "id": "neutral_gold_axe",
+    "zh": "金斧",
+    "en": "Gold Axe",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_per_cards_played",
+        "amount": 1,
+        "target": "target"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_per_cards_played",
+          "amount": 1,
+          "target": "target"
+        }
+      ],
+      "keywords": [
+        "retain"
+      ]
+    },
+    "tags": [
+      "scaling",
+      "retain"
+    ],
+    "note": "升级为获得保留（Retain），效果不变。",
+    "keywords": []
+  },
+  {
+    "id": "neutral_hand_of_greed",
+    "zh": "贪婪之手",
+    "en": "Hand of Greed",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 20,
+        "target": "target"
+      },
+      {
+        "op": "kill_gold",
+        "amount": 20
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 25,
+          "target": "target"
+        },
+        {
+          "op": "kill_gold",
+          "amount": 25
+        }
+      ]
+    },
+    "tags": [
+      "gold"
+    ],
+    "note": "忠实：造成 20 点伤害；斩杀时获得 20 金币（升级 25/25）"
+  },
+  {
+    "id": "neutral_hidden_gem",
+    "zh": "未掘宝石",
+    "en": "Hidden Gem",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "enchant_random_drawpile",
+        "enchant_type": "replay",
+        "value": 2
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "enchant_random_drawpile",
+          "enchant_type": "replay",
+          "value": 3
+        }
+      ]
+    },
+    "tags": [
+      "enchant",
+      "random"
+    ],
+    "note": "忠实：你抽牌堆中的一张没有重放的随机牌获得 2 层重放（升级 3）"
+  },
+  {
+    "id": "neutral_jackpot",
+    "zh": "大奖",
+    "en": "Jackpot",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 25,
+        "target": "target"
+      },
+      {
+        "op": "add_random_card",
+        "class_filter": "neutral",
+        "cost_max": 0,
+        "count": 3,
+        "to": "hand"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 30,
+          "target": "target"
+        },
+        {
+          "op": "add_random_card",
+          "class_filter": "neutral",
+          "cost_max": 0,
+          "count": 3,
+          "to": "hand",
+          "upgraded": true
+        }
+      ]
+    },
+    "tags": [
+      "random"
+    ],
+    "note": "忠实：造成 25 点伤害；将 3 张随机 0 费无色牌加入手牌（升级：已升级）"
+  },
+  {
+    "id": "neutral_master_of_strategy",
+    "zh": "战略大师",
+    "en": "Master of Strategy",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 3
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "draw",
+          "count": 4
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "draw",
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_mayhem",
+    "zh": "乱战",
+    "en": "Mayhem",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "mayhem",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "mayhem",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 1
+    },
+    "tags": [
+      "random",
+      "engine"
+    ],
+    "note": "忠实：在你的回合开始时，打出你抽牌堆顶部的牌（升级费用 2→1）",
+    "zh_desc": "在你的回合开始时，打出你抽牌堆顶部的牌（不消耗能量，按正常规则结算并进入弃牌堆）。"
+  },
+  {
+    "id": "neutral_nostalgia",
+    "zh": "怀旧",
+    "en": "Nostalgia",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "nostalgia",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "nostalgia",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "cost": 0
+    },
+    "tags": [
+      "draw",
+      "engine"
+    ],
+    "note": "忠实：每回合首次打出攻击或技能牌时，将其置于抽牌堆顶部（升级费用 1→0）",
+    "zh_desc": "每回合首次打出攻击或技能牌时，将其置于你的抽牌堆顶部（下回合会再次抽到）。"
+  },
+  {
+    "id": "neutral_rend",
+    "zh": "撕碎",
+    "en": "Rend",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_per_debuff",
+        "amount": 15,
+        "bonus": 5,
+        "target": "target"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_per_debuff",
+          "amount": 15,
+          "bonus": 8,
+          "target": "target"
+        }
+      ]
+    },
+    "tags": [
+      "scaling",
+      "debuff"
+    ]
+  },
+  {
+    "id": "neutral_rolling_boulder",
+    "zh": "滚石",
+    "en": "Rolling Boulder",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "rolling_boulder",
+        "stacks": 5,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "rolling_boulder",
+          "stacks": 10,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "aoe",
+      "engine"
+    ],
+    "note": "忠实：每回合开始时对所有敌人造成 5 点伤害，然后递增 5（升级起始 10）",
+    "zh_desc": "在你的回合开始时，对所有敌人造成 5 点伤害，然后该伤害每回合 +5（升级起始 10）。"
+  },
+  {
+    "id": "neutral_salvo",
+    "zh": "箭雨",
+    "en": "Salvo",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "target",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 12,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "retain_this_turn",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 16,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "retain_this_turn",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "retain"
+    ],
+    "note": "忠实：造成 12 点伤害；在本回合保留你的手牌（升级 16）",
+    "keywords": []
+  },
+  {
+    "id": "neutral_scrawl",
+    "zh": "潦草急就",
+    "en": "Scrawl",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw_to_full"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "draw_to_full"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "keywords": [
+        "retain"
+      ]
+    },
+    "tags": [
+      "draw",
+      "exhaust",
+      "retain"
+    ],
+    "note": "升级为获得保留（Retain），效果不变。",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_secret_technique",
+    "zh": "秘密技法",
+    "en": "Secret Technique",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "search_drawpile_choose",
+        "count": 3,
+        "card_type": "skill"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "search_drawpile_choose",
+          "count": 3,
+          "card_type": "skill"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "keywords": []
+    },
+    "tags": [
+      "exhaust",
+      "search"
+    ],
+    "note": "忠实：从抽牌堆中随机 3 张技能牌里选 1 张加入手牌，消耗（升级移除消耗）",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_secret_weapon",
+    "zh": "秘密武器",
+    "en": "Secret Weapon",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "search_drawpile_choose",
+        "count": 3,
+        "card_type": "attack"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "search_drawpile_choose",
+          "count": 3,
+          "card_type": "attack"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "keywords": []
+    },
+    "tags": [
+      "exhaust",
+      "search"
+    ],
+    "note": "忠实：从抽牌堆中随机 3 张攻击牌里选 1 张加入手牌，消耗（升级移除消耗）",
+    "keywords": [
+      "exhaust"
+    ]
+  },
+  {
+    "id": "neutral_the_gambit",
+    "zh": "孤注一掷",
+    "en": "The Gambit",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 50,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "gambit",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 75,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "gambit",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "block",
+      "risk"
+    ],
+    "note": "忠实：获得 50 点格挡；如果你在本场战斗中受到未被格挡的攻击伤害，则立刻死亡（升级 75）"
+  },
+  {
+    "id": "neutral_maul",
+    "zh": "撕咬",
+    "en": "Maul",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "times": 2,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "maul_bonus",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "times": 2,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "maul_bonus",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "tags": [
+      "ancient",
+      "scaling"
+    ],
+    "note": "忠实：造成 5 点伤害两次；本场战斗中所有「撕咬」伤害 +1（升级 6 伤两次、+2）"
+  }
+]

@@ -1,0 +1,432 @@
+[
+  {
+    "id": "talisman_return",
+    "name_key": "card.talisman_return.name",
+    "desc_key": "card.talisman_return.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      },
+      {
+        "op": "discard",
+        "count": 1,
+        "mode": "choose"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "draw",
+          "count": 3
+        },
+        {
+          "op": "discard",
+          "count": 1,
+          "mode": "choose"
+        }
+      ]
+    },
+    "art": "cards/talisman_return.webp"
+  },
+  {
+    "id": "talisman_wall",
+    "name_key": "card.talisman_wall.name",
+    "desc_key": "card.talisman_wall.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 9,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 13,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_wall.webp"
+  },
+  {
+    "id": "talisman_frost",
+    "name_key": "card.talisman_frost.name",
+    "desc_key": "card.talisman_frost.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "summon",
+        "unit": "summon_frost_rune",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "summon",
+          "unit": "summon_frost_rune",
+          "count": 1
+        },
+        {
+          "op": "block",
+          "amount": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_frost.webp"
+  },
+  {
+    "id": "talisman_blood",
+    "name_key": "card.talisman_blood.name",
+    "desc_key": "card.talisman_blood.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "summon",
+        "unit": "summon_blood_rune",
+        "count": 1
+      },
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "summon",
+          "unit": "summon_blood_rune",
+          "count": 1
+        },
+        {
+          "op": "block",
+          "amount": 6,
+          "target": "self"
+        },
+        {
+          "op": "heal",
+          "amount": 3,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_blood.webp"
+  },
+  {
+    "id": "talisman_command",
+    "name_key": "card.talisman_command.name",
+    "desc_key": "card.talisman_command.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "trigger_rune"
+      },
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "trigger_rune"
+        },
+        {
+          "op": "block",
+          "amount": 6,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/talisman_command.webp"
+  },
+  {
+    "id": "talisman_force",
+    "name_key": "card.talisman_force.name",
+    "desc_key": "card.talisman_force.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "summon",
+        "unit": "summon_rune_totem",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "summon",
+          "unit": "summon_rune_totem",
+          "count": 1
+        },
+        {
+          "op": "block",
+          "amount": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_force.webp"
+  },
+  {
+    "id": "talisman_bolt",
+    "name_key": "card.talisman_bolt.name",
+    "desc_key": "card.talisman_bolt.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "summon_count",
+          "min": 1
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 13,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 6,
+            "target": "target"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "summon_count",
+            "min": 1
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 18,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 8,
+              "target": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/talisman_bolt.webp"
+  },
+  {
+    "id": "talisman_fury",
+    "name_key": "card.talisman_fury.name",
+    "desc_key": "card.talisman_fury.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "rune_damage_bonus",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "rune_damage_bonus",
+          "stacks": 5,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_fury.webp"
+  },
+  {
+    "id": "talisman_bind",
+    "name_key": "card.talisman_bind.name",
+    "desc_key": "card.talisman_bind.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "summon_count",
+          "min": 0,
+          "max": 0
+        },
+        "then": [
+          {
+            "op": "apply_status",
+            "status": "vulnerable",
+            "stacks": 1,
+            "target": "all_enemies"
+          },
+          {
+            "op": "apply_status",
+            "status": "weak",
+            "stacks": 1,
+            "target": "all_enemies"
+          }
+        ],
+        "else": []
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "summon_count",
+            "min": 0,
+            "max": 0
+          },
+          "then": [
+            {
+              "op": "apply_status",
+              "status": "vulnerable",
+              "stacks": 2,
+              "target": "all_enemies"
+            },
+            {
+              "op": "apply_status",
+              "status": "weak",
+              "stacks": 2,
+              "target": "all_enemies"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "art": "cards/talisman_bind.webp"
+  },
+  {
+    "id": "talisman_sacrifice_slot",
+    "name_key": "card.talisman_sacrifice_slot.name",
+    "desc_key": "card.talisman_sacrifice_slot.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "reduce_summon_slot",
+        "amount": 1
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "reduce_summon_slot",
+          "amount": 1
+        },
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 2,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "dexterity",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_sacrifice_slot.webp"
+  }
+]

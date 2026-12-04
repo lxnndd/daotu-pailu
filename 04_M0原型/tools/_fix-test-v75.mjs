@@ -1,0 +1,20 @@
+// 修 v75 测试：takeRelicChoice 需要先有 relicChoices 候选
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+const p = join(ROOT, 'tests', 'relicFaithful.test.ts');
+let s = readFileSync(p, 'utf8');
+const a = `  const before = [...run.upgraded];
+  takeRelicChoice(data, run, rng, 'relic_fishing_rod');
+  assert.ok(run.relics.includes('relic_fishing_rod'), '应获得钓鱼竿');`;
+const b = `  const before = [...run.upgraded];
+  run.relicChoices = ['relic_fishing_rod'];
+  const ok = takeRelicChoice(data, run, rng, 'relic_fishing_rod');
+  assert.ok(ok, '应成功选择钓鱼竿');
+  assert.ok(run.relics.includes('relic_fishing_rod'), '应获得钓鱼竿');`;
+if (!s.includes(a)) throw new Error('test anchor not found');
+s = s.replace(a, b);
+writeFileSync(p, s, 'utf8');
+console.log('v75 测试已修正');

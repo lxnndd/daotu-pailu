@@ -1,0 +1,340 @@
+{
+  "relic_jewelry_box": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "add_card", "card_id": "sword_insight", "to": "deck" }],
+    "zh_desc": "拾取时，将 1 张「神化」加入牌组。",
+    "note": "近似：卡池里没有「神化」（STS2 先古牌，2 费升级本场所有牌），映射为同为「瞬间升华」的 0 费技能「顿悟」（+2 力量，消耗）"
+  },
+  "relic_dowsing_rod": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "add_card", "card_id": "neutral_the_bomb", "to": "deck" }],
+    "zh_desc": "拾取时，将 1 张「探寻」加入牌组。",
+    "note": "近似：「探寻」是 0 费不可打出的任务牌（再进 5 个 ? 房间后变为「丰饶」），本项目没有任务牌/变身机制，映射为同样「延迟兑现」的「炸弹」（3 回合后 40 点全体伤害）"
+  },
+  "relic_dusty_tome": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "add_random_card", "count": 1, "rarity": "rare" }],
+    "zh_desc": "拾取时，获得 1 张先古牌。",
+    "note": "近似：卡池没有「先古牌」这一稀有度，改为随机 1 张稀有（最强档）牌"
+  },
+  "relic_storybook": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "add_card", "card_id": "neutral_restlessness", "to": "deck" }],
+    "zh_desc": "拾取时，将 1 张「至亮之焰」加入牌组。",
+    "note": "近似：「至亮之焰」为 0 费先古技能（抽 2、+2 能量、失去 1 最大生命），映射为 0 费「心神不宁」（抽 2、+2 能量、保留）；「失去 1 最大生命」负面未表达"
+  },
+  "relic_tanxs_whistle": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "add_card", "card_id": "sword_heaven", "to": "deck" }],
+    "zh_desc": "拾取时，将 1 张「吹哨」加入牌组。",
+    "note": "近似：「吹哨」为 2 费 33 伤并眩晕、消耗；本项目无眩晕状态，映射为 2 费高伤攻击「开天」（20 伤，击杀回能并 +2 力量）"
+  },
+  "relic_neows_torment": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "add_card", "card_id": "neutral_maul", "to": "deck" }],
+    "zh_desc": "拾取时，将 1 张「涅奥之怒」加入牌组。",
+    "note": "近似：「涅奥之怒」为 1 费 10 伤 + 从弃牌堆回收最多 2 张、消耗；无「回收弃牌堆」op，映射为同为 1 费共 10 伤、且带先古标签的「撕咬」"
+  },
+  "relic_paels_horn": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "add_specific_card", "card_ids": ["body_mountain"], "count": 2 }],
+    "zh_desc": "拾取时，将 2 张「放松」加入牌组。",
+    "note": "近似：「放松」为 3 费 15 格挡并在下回合抽 2；无「下回合抽牌」整句表达，映射为 3 费 12 格挡 + 抽 2 的「山岳」"
+  },
+  "relic_sere_talon": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "add_random_curse", "count": 2 },
+      { "op": "add_specific_card", "card_ids": ["neutral_secret_technique"], "count": 3 }
+    ],
+    "zh_desc": "拾取时，将 2 张随机诅咒和 3 张「许愿」加入牌组。",
+    "note": "近似：诅咒部分忠实；「许愿」是从抽牌堆取 1 张牌入手（消耗），映射为可检索抽牌堆的 0 费「秘密技法」（只能检索技能牌）"
+  },
+  "relic_neows_sacrifice": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "grant_potion", "count": 1 },
+      { "op": "add_card", "card_id": "curse_guilty", "to": "deck" }
+    ],
+    "zh_desc": "拾取时，获得 1 瓶龙涎香，并将 1 张「愧疚」加入牌组。",
+    "note": "近似：无「龙涎香」专属药水，改为 1 瓶随机药水；诅咒牌忠实为「愧疚」"
+  },
+  "relic_cursed_pearl": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "add_card", "card_id": "curse_greed", "to": "deck" },
+      { "op": "gain_gold", "amount": 333 }
+    ],
+    "zh_desc": "拾取时，获得卡牌「贪婪」，并获得 333 金币。",
+    "note": "忠实：加入 STS2 同名诅咒「贪婪」+ 333 金币"
+  },
+  "relic_calling_bell": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "add_card", "card_id": "curse_bell", "to": "deck" },
+      { "op": "grant_relic", "count": 3 }
+    ],
+    "zh_desc": "拾取时，获得 1 个独特诅咒「铃铛的诅咒」和 3 件遗物。",
+    "note": "忠实：独特诅咒用卡池中为此预留的「铃铛的诅咒」+ 3 件随机遗物"
+  },
+  "relic_neows_bones": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "grant_relic", "count": 2 },
+      { "op": "add_random_curse", "count": 1 }
+    ],
+    "zh_desc": "拾取时，获得 2 件随机涅奥遗物，并将 1 张随机诅咒加入牌组。",
+    "note": "近似：遗物数据只有 relic/starter 两档稀有度，无法限定「涅奥」池，改为 2 件随机遗物；随机诅咒忠实"
+  },
+  "relic_distinguished_cape": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "max_hp", "amount": -9 },
+      { "op": "add_specific_card", "card_ids": ["body_posture"], "count": 3 }
+    ],
+    "zh_desc": "拾取时，失去 9 点最大生命，将 3 张「灵体」加入牌组。",
+    "note": "近似：「灵体」是 1 费虚无技能（获得 1 层「无相」），卡池里没有能施加「无相」的牌，映射为 2 费「架势」（10 格挡且回合开始不清空，近似持续减伤）"
+  },
+  "relic_byrdpip": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "add_card", "card_id": "neutral_volley", "to": "deck" }],
+    "zh_desc": "拾取时，获得卡牌「异鸟扑击」。",
+    "note": "近似：「异鸟扑击」为 0 费 14 伤，映射为 0 费 10 伤的「连射」；「幼年异鸟在战斗中陪伴」无对应机制，未表达"
+  },
+  "relic_hefty_tablet": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "grant_rare_card_choice", "count": 3 },
+      { "op": "add_card", "card_id": "curse_pain", "to": "deck" }
+    ],
+    "zh_desc": "拾取时，从 3 张稀有牌中选 1 张加入牌组，同时加入 1 张「受伤」。",
+    "note": "近似：选牌通过 pendingRareChoice 实现（3 张稀有牌三选一）；「受伤」牌忠实"
+  },
+  "relic_large_capsule": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "grant_relic", "count": 2 },
+      { "op": "add_card", "card_id": "sword_strike", "to": "deck" },
+      { "op": "add_card", "card_id": "sword_guard", "to": "deck" }
+    ],
+    "zh_desc": "拾取时，获得 2 件随机遗物，并额外加入 1 张「打击」和 1 张「防御」。",
+    "note": "近似：打击/防御以剑修初始牌「剑击/凝神」代表（各职业基础攻防牌同构，add_card 无法按职业动态取）"
+  },
+  "relic_lead_paperweight": {
+    "trigger": "pick_up",
+    "effects": [{
+      "op": "add_specific_card",
+      "card_ids": ["neutral_alchemize", "neutral_anointed", "neutral_automation", "neutral_beat_down", "neutral_bolas", "neutral_calamity", "neutral_catastrophe", "neutral_dark_shackles", "neutral_discovery", "neutral_dramatic_entrance", "neutral_entropy", "neutral_equilibrium", "neutral_eternal_armor", "neutral_fasten", "neutral_finesse", "neutral_fisticuffs", "neutral_flash_of_steel", "neutral_gold_axe", "neutral_hand_of_greed", "neutral_hidden_gem", "neutral_impatience", "neutral_jack_of_all_trades", "neutral_jackpot", "neutral_master_of_strategy", "neutral_maul", "neutral_mayhem", "neutral_mind_blast", "neutral_nostalgia", "neutral_omnislice", "neutral_panache", "neutral_panic_button", "neutral_prep_time", "neutral_production", "neutral_prolong", "neutral_prowess", "neutral_purity", "neutral_rend", "neutral_restlessness", "neutral_rolling_boulder", "neutral_salvo", "neutral_scrawl", "neutral_secret_technique", "neutral_secret_weapon", "neutral_seeker_strike", "neutral_shockwave", "neutral_splash", "neutral_stratagem", "neutral_the_bomb", "neutral_the_gambit", "neutral_thinking_ahead", "neutral_thrumming_hatchet", "neutral_ultimate_defend", "neutral_ultimate_strike", "neutral_volley"],
+      "count": 1
+    }],
+    "zh_desc": "拾取时，从 2 张无色牌中选 1 张加入牌组。",
+    "note": "近似：无「2 选 1」选牌 op，改为从全部无色（中立）牌中随机抽 1 张加入牌组"
+  },
+  "relic_massive_scroll": {
+    "trigger": "pick_up",
+    "effects": [{
+      "op": "add_specific_card",
+      "card_ids": ["neutral_alchemize", "neutral_anointed", "neutral_automation", "neutral_beat_down", "neutral_bolas", "neutral_calamity", "neutral_catastrophe", "neutral_dark_shackles", "neutral_discovery", "neutral_dramatic_entrance", "neutral_entropy", "neutral_equilibrium", "neutral_eternal_armor", "neutral_fasten", "neutral_finesse", "neutral_fisticuffs", "neutral_flash_of_steel", "neutral_gold_axe", "neutral_hand_of_greed", "neutral_hidden_gem", "neutral_impatience", "neutral_jack_of_all_trades", "neutral_jackpot", "neutral_master_of_strategy", "neutral_maul", "neutral_mayhem", "neutral_mind_blast", "neutral_nostalgia", "neutral_omnislice", "neutral_panache", "neutral_panic_button", "neutral_prep_time", "neutral_production", "neutral_prolong", "neutral_prowess", "neutral_purity", "neutral_rend", "neutral_restlessness", "neutral_rolling_boulder", "neutral_salvo", "neutral_scrawl", "neutral_secret_technique", "neutral_secret_weapon", "neutral_seeker_strike", "neutral_shockwave", "neutral_splash", "neutral_stratagem", "neutral_the_bomb", "neutral_the_gambit", "neutral_thinking_ahead", "neutral_thrumming_hatchet", "neutral_ultimate_defend", "neutral_ultimate_strike", "neutral_volley"],
+      "count": 1
+    }],
+    "zh_desc": "拾取时，从 3 张多人游戏牌中选 1 张加入牌组。",
+    "note": "近似：本项目为单人，无「多人游戏牌」池，以随机 1 张无色（中立）牌代替"
+  },
+  "relic_scroll_boxes": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "add_random_card", "count": 2, "rarity": "common" },
+      { "op": "add_random_card", "count": 1, "rarity": "uncommon" }
+    ],
+    "zh_desc": "拾取时，从 2 个卡牌包中选择 1 包加入牌组。",
+    "note": "近似：无「卡牌包」概念与选包 UI，改为 3 张随机牌（2 普通 + 1 罕见）"
+  },
+  "relic_sea_glass": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "add_random_card", "count": 2, "rarity": "common" },
+      { "op": "add_random_card", "count": 1, "rarity": "uncommon" }
+    ],
+    "zh_desc": "拾取时，查看 15 张来自其他角色的牌，任选数量加入牌组。",
+    "note": "近似：卡池按职业隔离、无跨职业查看/任选 UI，改为 3 张随机牌（2 普通 + 1 罕见）"
+  },
+  "relic_demon_glass": {
+    "trigger": "pick_up",
+    "effects": [{
+      "op": "add_specific_card",
+      "card_ids": ["body_ascetic", "body_avalanche", "body_bearhug", "body_bonebreak", "body_bonestrength", "body_breathe", "body_buffer", "body_charge", "body_counter", "body_diamond", "body_fossil", "body_greatwall", "body_immovable", "body_invincible", "body_ironarm", "body_ironskin", "body_ironwill", "body_mountain", "body_nurture", "body_perfection", "body_posture", "body_protect", "body_quake", "body_ram", "body_rebound", "body_rockfall", "body_taunt", "body_thornking", "body_thornspike", "body_titan", "body_undying", "body_unmoving"],
+      "count": 3
+    }],
+    "zh_desc": "拾取时，查看 15 张铁甲战士的牌，任选数量加入牌组。",
+    "note": "近似：「铁甲战士」以体修（body）牌池近似，改为随机 3 张加入牌组；无「任选数量」UI"
+  },
+  "relic_arcane_scroll": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "add_random_card", "count": 1, "rarity": "rare" }],
+    "zh_desc": "拾取时，获得 1 张随机稀有牌加入牌组。",
+    "note": "忠实：随机 1 张稀有牌加入牌组"
+  },
+  "relic_glass_eye": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "add_random_card", "count": 2, "rarity": "common" },
+      { "op": "add_random_card", "count": 2, "rarity": "uncommon" },
+      { "op": "add_random_card", "count": 1, "rarity": "rare" }
+    ],
+    "zh_desc": "拾取时，获得 2 组普通、2 组罕见、1 组稀有卡牌奖励。",
+    "note": "近似：卡牌奖励需要「3 选 1」UI，改为按稀有度分布直接加入 5 张牌"
+  },
+  "relic_kaleidoscope": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "add_random_card", "count": 1, "rarity": "common" },
+      { "op": "add_random_card", "count": 1, "rarity": "uncommon" }
+    ],
+    "zh_desc": "拾取时，获得 2 次来自其他角色的卡牌奖励。",
+    "note": "近似：无跨职业奖励池，改为 2 张随机牌（1 普通 + 1 罕见）"
+  },
+  "relic_orrery": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "add_random_card", "count": 2, "rarity": "common" },
+      { "op": "add_random_card", "count": 2, "rarity": "uncommon" },
+      { "op": "add_random_card", "count": 1, "rarity": "rare" }
+    ],
+    "zh_desc": "拾取时，获得 5 次卡牌奖励。",
+    "note": "近似：卡牌奖励需要「3 选 1」UI，改为按常规稀有度分布加入 5 张牌"
+  },
+  "relic_lost_coffer": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "add_random_card", "count": 1, "rarity": "common" },
+      { "op": "grant_potion", "count": 1 }
+    ],
+    "zh_desc": "拾取时，获得 1 次卡牌奖励和 1 瓶随机药水。",
+    "note": "近似：卡牌奖励改为随机 1 张普通牌；药水忠实"
+  },
+  "relic_dollys_mirror": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "duplicate_card", "count": 1 }],
+    "zh_desc": "拾取时，复制牌组中 1 张牌。",
+    "note": "忠实：通过选牌 UI 复制牌组中的牌（duplicate_card / fullRun 已消费该 pendingChoice）"
+  },
+  "relic_neows_talisman": {
+    "trigger": "pick_up",
+    "effects": [
+      { "op": "upgrade_cards_with_tag", "tag": "strike", "count": 1 },
+      { "op": "upgrade_random_cards", "count": 1 }
+    ],
+    "zh_desc": "拾取时，升级 1 张「打击」和 1 张「防御」。",
+    "note": "近似：「打击」按 tag:strike 忠实；基础防御牌没有 tag:defend，第二条退化为随机升级 1 张（建议给基础防御牌补 tag，或加 upgrade_cards_by_id）"
+  },
+  "relic_dream_catcher": {
+    "trigger": "rest",
+    "effects": [{ "op": "add_random_card", "count": 1, "rarity": "common" }],
+    "zh_desc": "休息时，可以将 1 张牌加入牌组。",
+    "note": "近似：无「3 选 1」加牌 UI，改为休息时随机加入 1 张普通牌"
+  },
+  "relic_paels_tooth": {
+    "trigger": "pick_up",
+    "effects": [{ "op": "remove_cards", "count": 5 }],
+    "zh_desc": "拾取时，移除 5 张牌；每场战斗结束后随机返还其中 1 张（已升级）。",
+    "note": "近似：移除部分忠实；「每场战斗后返还 1 张已升级的移除牌」需要记录被移除牌并返还的 op（return_removed_card），引擎暂未支持，本补丁未表达"
+  },
+
+  "relic_ninja_scroll": {
+    "trigger": "combat_start",
+    "effects": [{ "op": "add_card", "card_id": "neutral_bolas", "count": 3, "to": "hand" }],
+    "zh_desc": "战斗开始时，将 3 张「小刀」加入手牌。",
+    "note": "近似：卡池无「小刀」（0 费轻攻击 token），映射为 0 费 3 伤的「流星锤」×3"
+  },
+  "relic_radiant_pearl": {
+    "trigger": "combat_start",
+    "effects": [{ "op": "add_card", "card_id": "neutral_production", "to": "hand" }],
+    "zh_desc": "战斗开始时，将 1 张「冷光」加入手牌。",
+    "note": "近似：「冷光」为 0 费获得 2 能量、保留、消耗，映射为 0 费 +2 能量的「生产制造」（缺保留）"
+  },
+  "relic_tea_of_discourtesy": {
+    "trigger": "combat_start",
+    "effects": [{ "op": "add_card", "card_id": "status_dazed", "count": 2, "to": "draw_pile" }],
+    "zh_desc": "下一场战斗开始时，将 2 张「晕眩」洗入抽牌堆。",
+    "note": "近似：晕眩牌忠实；「仅下一场」的时限未表达（每场战斗开始都会洗入 2 张晕眩）"
+  },
+  "relic_blessed_antler": {
+    "trigger": "turn_start",
+    "effects": [{ "op": "gain_energy", "amount": 1 }],
+    "extra_triggers": [
+      { "trigger": "combat_start", "effects": [{ "op": "add_card", "card_id": "status_dazed", "count": 3, "to": "draw_pile" }] }
+    ],
+    "zh_desc": "每回合获得 1 点能量；战斗开始时将 3 张「晕眩」洗入抽牌堆。",
+    "note": "忠实：每回合 +1 能量与战斗开始洗入 3 张「晕眩」均已表达"
+  },
+  "relic_blood_soaked_rose": {
+    "trigger": "turn_start",
+    "effects": [{ "op": "gain_energy", "amount": 1 }],
+    "extra_triggers": [
+      { "trigger": "pick_up", "effects": [{ "op": "add_card", "card_id": "curse_enthralled", "to": "deck" }] }
+    ],
+    "zh_desc": "拾取时，加入 1 张「执迷」；每回合开始时获得 1 点能量。",
+    "note": "忠实：「执迷」诅咒与每回合 +1 能量均已表达"
+  },
+  "relic_crossbow": {
+    "trigger": "turn_start",
+    "effects": [{ "op": "add_random_card", "type": "attack", "count": 1, "to": "hand", "free": true }],
+    "zh_desc": "回合开始时，将 1 张随机攻击牌加入手牌，本回合可免费打出。",
+    "note": "近似：需引擎支持 free（现有战斗层 add_random_card 只按 rarity 抽 1 张，无 type/count/free 参数）"
+  },
+  "relic_vexing_puzzlebox": {
+    "trigger": "combat_start",
+    "effects": [{ "op": "add_random_card", "count": 1, "to": "hand", "free": true }],
+    "zh_desc": "战斗开始时，随机 1 张牌加入手牌，本回合免费打出。",
+    "note": "近似：需引擎支持 free（现有战斗层 add_random_card 固定按 rarity 抽 1 张，且无 free）"
+  },
+  "relic_jeweled_mask": {
+    "trigger": "combat_start",
+    "effects": [{ "op": "search_draw_pile", "card_type": "power", "free": true }],
+    "zh_desc": "战斗开始时，将抽牌堆中 1 张随机能力牌放入手牌，本场战斗可免费打出。",
+    "note": "近似：检索抽牌堆能力牌的 op（search_draw_pile）已存在；「本场免费」需引擎支持 free"
+  },
+  "relic_choices_paradox": {
+    "trigger": "combat_start",
+    "effects": [{ "op": "discover" }],
+    "zh_desc": "战斗开始时，从 5 张随机牌中选 1 张加入手牌，该牌获得保留。",
+    "note": "近似：无「5 选 1 + 保留」UI，用现有 discover（随机 1 张牌入手）近似"
+  },
+  "relic_toolbox": {
+    "trigger": "combat_start",
+    "effects": [{
+      "op": "add_specific_card",
+      "card_ids": ["neutral_alchemize", "neutral_anointed", "neutral_automation", "neutral_beat_down", "neutral_bolas", "neutral_calamity", "neutral_catastrophe", "neutral_dark_shackles", "neutral_discovery", "neutral_dramatic_entrance", "neutral_entropy", "neutral_equilibrium", "neutral_eternal_armor", "neutral_fasten", "neutral_finesse", "neutral_fisticuffs", "neutral_flash_of_steel", "neutral_gold_axe", "neutral_hand_of_greed", "neutral_hidden_gem", "neutral_impatience", "neutral_jack_of_all_trades", "neutral_jackpot", "neutral_master_of_strategy", "neutral_maul", "neutral_mayhem", "neutral_mind_blast", "neutral_nostalgia", "neutral_omnislice", "neutral_panache", "neutral_panic_button", "neutral_prep_time", "neutral_production", "neutral_prolong", "neutral_prowess", "neutral_purity", "neutral_rend", "neutral_restlessness", "neutral_rolling_boulder", "neutral_salvo", "neutral_scrawl", "neutral_secret_technique", "neutral_secret_weapon", "neutral_seeker_strike", "neutral_shockwave", "neutral_splash", "neutral_stratagem", "neutral_the_bomb", "neutral_the_gambit", "neutral_thinking_ahead", "neutral_thrumming_hatchet", "neutral_ultimate_defend", "neutral_ultimate_strike", "neutral_volley"],
+      "to": "hand"
+    }],
+    "zh_desc": "战斗开始时，从 3 张随机无色牌中选 1 张加入手牌。",
+    "note": "近似：无「3 选 1」UI，改为从全部无色（中立）牌中随机抽 1 张加入手牌"
+  },
+  "relic_lasting_candy": {
+    "trigger": "combat_win",
+    "condition": { "type": "battle_count_mod", "value": 2 },
+    "effects": [{ "op": "extra_card_reward", "count": 1, "type": "power" }],
+    "zh_desc": "每 2 场战斗，卡牌奖励额外包含 1 张能力牌。",
+    "note": "近似：忠实于「每两场战斗 + 额外 1 张能力牌」，但「能力牌」由奖励池按类型补位实现（extra_card_reward.type=power），受奖励池可用性影响"
+  },
+  "relic_burning_sticks": {
+    "trigger": "on_exhaust",
+    "limit": { "once_per_combat": true },
+    "effects": [{ "op": "add_random_card", "rarity": "common" }],
+    "zh_desc": "每场战斗第一次消耗技能牌时，将其复制品加入手牌。",
+    "note": "近似：需「复制刚消耗的牌」op（copy_last_exhausted），引擎暂未支持；暂以每场首次消耗时随机加入 1 张普通牌近似，并用 once_per_combat 限流"
+  },
+  "relic_music_box": {
+    "trigger": "on_attack_played",
+    "limit": { "per_turn": true },
+    "effects": [{ "op": "add_random_card", "rarity": "common" }],
+    "zh_desc": "每回合打出的第一张攻击牌，其复制品（带虚无）加入手牌。",
+    "note": "近似：需「复制刚打出的牌 + 虚无」op（copy_last_played），引擎暂未支持；暂以每回合首次攻击时随机加入 1 张普通牌近似"
+  },
+  "relic_history_course": {
+    "trigger": "turn_start",
+    "effects": [{ "op": "add_random_card", "rarity": "common" }],
+    "zh_desc": "回合开始时，打出你上一回合最后打出的攻击/技能牌的复制品。",
+    "note": "近似：需记录并复制上回合末张牌的 op（copy_last_turn_card），引擎暂未支持；暂以每回合随机加入 1 张普通牌近似"
+  }
+}

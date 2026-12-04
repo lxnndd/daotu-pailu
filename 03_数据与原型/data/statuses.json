@@ -1,0 +1,1979 @@
+[
+  {
+    "id": "strength",
+    "zh": "力量",
+    "en": "Strength",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "modifier": {
+      "stage": "FLAT_ADD",
+      "applies_to": "outgoing_attack_damage",
+      "per_stack": 1
+    },
+    "zh_desc": "每层使你的攻击每次造成 +1 点伤害。",
+    "en_desc": "Each stack adds 1 damage per attack hit."
+  },
+  {
+    "id": "dexterity",
+    "zh": "敏捷",
+    "en": "Dexterity",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "modifier": {
+      "stage": "FLAT_ADD",
+      "applies_to": "outgoing_block_from_card",
+      "per_stack": 1
+    },
+    "zh_desc": "每层使你从卡牌获得的格挡 +1。",
+    "en_desc": "Each stack adds 1 Block gained from cards."
+  },
+  {
+    "id": "thorns",
+    "zh": "荆棘",
+    "en": "Thorns",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "受到攻击时，对攻击者造成等量伤害。",
+    "en_desc": "When hit by an attack, deal equal damage back."
+  },
+  {
+    "id": "metallicize",
+    "zh": "铁血",
+    "en": "Metallicize",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "block",
+          "amount_from": "self.metallicize",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "回合结束时获得等量格挡。",
+    "en_desc": "At end of turn, gain equal Block.",
+    "power_template_zh": "每回合结束时获得 {stacks} 点格挡。",
+    "power_template_en": "At the end of each turn, gain {stacks} Block."
+  },
+  {
+    "id": "plated",
+    "zh": "甲壳",
+    "en": "Plated Armor",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "on_hit_decrement",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "block",
+          "amount_from": "self.plated",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "回合结束时获得等量格挡；每次受击减少 1 层。",
+    "en_desc": "At end of turn gain equal Block; loses 1 stack when hit."
+  },
+  {
+    "id": "ritual",
+    "zh": "仪式",
+    "en": "Ritual",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.ritual",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "回合结束时获得等量力量。",
+    "en_desc": "At end of turn, gain equal Strength."
+  },
+  {
+    "id": "regen",
+    "zh": "再生",
+    "en": "Regeneration",
+    "is_debuff": false,
+    "stacking": "intensity_then_expire",
+    "decay": "turn_end_decrement",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "heal",
+          "amount_from": "self.regen",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "回合结束时回复等量生命，然后减少 1 层。",
+    "en_desc": "At end of turn, heal equal HP, then decrease by 1."
+  },
+  {
+    "id": "artifact",
+    "zh": "人工制品",
+    "en": "Artifact",
+    "is_debuff": false,
+    "stacking": "counter",
+    "decay": "none",
+    "zh_desc": "免疫下一次受到的负面效果。",
+    "en_desc": "Negates the next debuff applied to you."
+  },
+  {
+    "id": "intangible",
+    "zh": "无相",
+    "en": "Intangible",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "turn_end_decrement",
+    "zh_desc": "受到的所有伤害降为 1。",
+    "en_desc": "Reduce ALL damage taken to 1."
+  },
+  {
+    "id": "vulnerable",
+    "zh": "易伤",
+    "en": "Vulnerable",
+    "is_debuff": true,
+    "stacking": "intensity_then_expire",
+    "decay": "turn_end_decrement",
+    "modifier": {
+      "stage": "MULTIPLY",
+      "applies_to": "incoming_attack_damage",
+      "value": 1.5
+    },
+    "zh_desc": "受到的攻击伤害提高 50%，回合结束时减少 1 层。",
+    "en_desc": "Take 50% more attack damage. Decreases by 1 at end of turn."
+  },
+  {
+    "id": "weak",
+    "zh": "虚弱",
+    "en": "Weak",
+    "is_debuff": true,
+    "stacking": "intensity_then_expire",
+    "decay": "turn_end_decrement",
+    "modifier": {
+      "stage": "MULTIPLY",
+      "applies_to": "outgoing_attack_damage",
+      "value": 0.75
+    },
+    "zh_desc": "造成的攻击伤害降低 25%，回合结束时减少 1 层。",
+    "en_desc": "Deal 25% less attack damage. Decreases by 1 at end of turn."
+  },
+  {
+    "id": "frail",
+    "zh": "脆弱",
+    "en": "Frail",
+    "is_debuff": true,
+    "stacking": "intensity_then_expire",
+    "decay": "turn_end_decrement",
+    "modifier": {
+      "stage": "MULTIPLY",
+      "applies_to": "outgoing_block_from_card",
+      "value": 0.75
+    },
+    "zh_desc": "从卡牌获得的格挡降低 25%，回合结束时减少 1 层。",
+    "en_desc": "Gain 25% less Block from cards. Decreases by 1 at end of turn."
+  },
+  {
+    "id": "poison",
+    "zh": "中毒",
+    "en": "Poison",
+    "is_debuff": true,
+    "stacking": "intensity_then_expire",
+    "decay": "turn_end_decrement",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "lose_hp",
+          "amount_from": "self.poison",
+          "target": "self",
+          "ignore_block": true
+        }
+      ]
+    },
+    "zh_desc": "回合结束时受到等量伤害（无视格挡），然后减少 1 层。",
+    "en_desc": "At end of turn, lose equal HP (ignores Block), then decrease by 1."
+  },
+  {
+    "id": "bleed",
+    "zh": "流血",
+    "en": "Bleed",
+    "is_debuff": true,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "damaged_by_attack",
+      "effects": [
+        {
+          "op": "lose_hp",
+          "amount_from": "self.bleed",
+          "target": "self",
+          "ignore_block": true
+        },
+        {
+          "op": "apply_status",
+          "status": "bleed",
+          "stacks": 1,
+          "target": "self",
+          "negative": true
+        }
+      ]
+    },
+    "zh_desc": "被攻击时触发身上全部流血层数的伤害（无视格挡），然后层数 -1；多段攻击可多次触发。",
+    "en_desc": "When attacked, take damage equal to all Bleed stacks (ignores Block), then lose 1 stack. Multi-hits trigger it repeatedly."
+  },
+  {
+    "id": "burn",
+    "zh": "灼烧",
+    "en": "Burn",
+    "is_debuff": true,
+    "stacking": "intensity_then_expire",
+    "decay": "turn_end_decrement",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "self.burn",
+          "multiplier": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "回合结束时每层受到 2 点伤害，然后减少 1 层。",
+    "en_desc": "At end of turn, take 2 damage per stack, then decrease by 1."
+  },
+  {
+    "id": "entangle",
+    "zh": "缠绕",
+    "en": "Entangled",
+    "is_debuff": true,
+    "stacking": "duration_only",
+    "decay": "turn_end_clear",
+    "zh_desc": "本回合不能打出攻击牌。",
+    "en_desc": "Cannot play Attack cards this turn."
+  },
+  {
+    "id": "no_draw",
+    "zh": "封锁",
+    "en": "No Draw",
+    "is_debuff": true,
+    "stacking": "duration_only",
+    "decay": "turn_end_clear",
+    "zh_desc": "下回合少抽等量的牌。",
+    "en_desc": "Draw that many fewer cards next turn."
+  },
+  {
+    "id": "energy_down",
+    "zh": "枯竭",
+    "en": "Energy Down",
+    "is_debuff": true,
+    "stacking": "duration_only",
+    "decay": "turn_end_clear",
+    "zh_desc": "下回合少获得等量能量。",
+    "en_desc": "Gain that much less Energy next turn."
+  },
+  {
+    "id": "confusion",
+    "zh": "混乱",
+    "en": "Confusion",
+    "is_debuff": true,
+    "stacking": "duration_only",
+    "decay": "none",
+    "zh_desc": "你抽到的牌费用随机。",
+    "en_desc": "Cards you draw have random costs."
+  },
+  {
+    "id": "strength_down",
+    "zh": "力竭",
+    "en": "Strength Down",
+    "is_debuff": true,
+    "stacking": "duration_only",
+    "decay": "turn_end_clear",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.strength_down",
+          "target": "self",
+          "negative": true
+        }
+      ]
+    },
+    "zh_desc": "回合结束时失去等量力量。",
+    "en_desc": "At end of turn, lose that much Strength.",
+    "power_template_zh": "本回合结束时失去 {stacks} 点力量。",
+    "power_template_en": "At the end of this turn, lose {stacks} Strength."
+  },
+  {
+    "id": "mastery_strength",
+    "zh": "力道精通",
+    "en": "Strength Mastery",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.mastery_strength",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时获得等量力量。",
+    "en_desc": "At the start of each turn, gain equal Strength.",
+    "power_template_zh": "每回合开始时获得 {stacks} 点力量。",
+    "power_template_en": "At the start of each turn, gain {stacks} Strength."
+  },
+  {
+    "id": "mastery_thorns",
+    "zh": "荆棘精通",
+    "en": "Thorn Mastery",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "thorns",
+          "stacks_from": "self.mastery_thorns",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时获得等量荆棘。",
+    "en_desc": "At the start of each turn, gain equal Thorns.",
+    "power_template_zh": "每回合开始时获得 {stacks} 层荆棘。",
+    "power_template_en": "At the start of each turn, gain {stacks} Thorns."
+  },
+  {
+    "id": "rage_on_hurt",
+    "zh": "血怒",
+    "en": "Blood Rage",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_hurt",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.rage_on_hurt",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每次受到伤害时获得等量力量。",
+    "en_desc": "Whenever you take damage, gain equal Strength.",
+    "power_template_zh": "每次受到伤害时获得 {stacks} 点力量。",
+    "power_template_en": "Whenever you take damage, gain {stacks} Strength."
+  },
+  {
+    "id": "rage_on_hurt_turn",
+    "zh": "血怒（本回合）",
+    "en": "Blood Rage (this turn)",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "turn_end_clear",
+    "trigger": {
+      "on": "owner_hurt",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.rage_on_hurt_turn",
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "temp_strength",
+          "stacks_from": "self.rage_on_hurt_turn",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "本回合内每次受到伤害时获得等量力量。",
+    "en_desc": "This turn, whenever you take damage, gain equal Strength.",
+    "power_template_zh": "本回合内每次受到伤害时获得 {stacks} 点力量。",
+    "power_template_en": "This turn, whenever you take damage, gain {stacks} Strength."
+  },
+  {
+    "id": "draw_on_kill",
+    "zh": "杀意",
+    "en": "Killing Intent",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_kill",
+      "effects": [
+        {
+          "op": "draw",
+          "count_from": "self.draw_on_kill"
+        }
+      ]
+    },
+    "zh_desc": "每击杀 1 个敌人，抽等量的牌。",
+    "en_desc": "Whenever you kill an enemy, draw that many cards.",
+    "power_template_zh": "每击杀 1 个敌人，抽 {stacks} 张牌。",
+    "power_template_en": "Whenever you kill an enemy, draw {stacks} card(s)."
+  },
+  {
+    "id": "strength_on_attack",
+    "zh": "剑心通明",
+    "en": "Clear Sword Heart",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_plays_attack",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.strength_on_attack",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每打出一张攻击牌，获得等量力量。",
+    "en_desc": "Whenever you play an Attack, gain equal Strength.",
+    "power_template_zh": "每打出一张攻击牌，获得 {stacks} 点力量。",
+    "power_template_en": "Whenever you play an Attack, gain {stacks} Strength."
+  },
+  {
+    "id": "block_on_attack",
+    "zh": "剑意",
+    "en": "Sword Intent",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_plays_attack",
+      "effects": [
+        {
+          "op": "block",
+          "amount_from": "self.block_on_attack",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每打出一张攻击牌，获得等量格挡。",
+    "en_desc": "Whenever you play an Attack, gain equal Block.",
+    "power_template_zh": "每打出一张攻击牌，获得 {stacks} 点格挡。",
+    "power_template_en": "Whenever you play an Attack, gain {stacks} Block."
+  },
+  {
+    "id": "strength_per_turn",
+    "zh": "剑术修行",
+    "en": "Sword Practice",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.strength_per_turn",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时获得等量力量。",
+    "en_desc": "At the start of each turn, gain equal Strength.",
+    "power_template_zh": "每回合开始时获得 {stacks} 点力量。",
+    "power_template_en": "At the start of each turn, gain {stacks} Strength."
+  },
+  {
+    "id": "rune_damage_bonus",
+    "zh": "符怒",
+    "en": "Rune Fury",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你的符造成的伤害提高等量点数。",
+    "en_desc": "Your runes deal that much more damage.",
+    "power_template_zh": "你的符造成的伤害 +{stacks}。",
+    "power_template_en": "Your runes deal {stacks} more damage."
+  },
+  {
+    "id": "attack_bonus_turn",
+    "zh": "铁臂",
+    "en": "Iron Arm",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "turn_end_clear",
+    "zh_desc": "本回合你的攻击额外造成等量伤害。",
+    "en_desc": "This turn, your attacks deal that much more damage.",
+    "power_template_zh": "本回合你的攻击 +{stacks} 伤害。",
+    "power_template_en": "This turn, your attacks deal {stacks} more damage."
+  },
+  {
+    "id": "thorns_double",
+    "zh": "荆棘之王",
+    "en": "Thorn King",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "zh_desc": "你的荆棘伤害翻倍。",
+    "en_desc": "Your Thorns deal double damage.",
+    "power_template_zh": "你的荆棘伤害翻倍。",
+    "power_template_en": "Your Thorns deal double damage."
+  },
+  {
+    "id": "buffer",
+    "zh": "缓冲",
+    "en": "Buffer",
+    "is_debuff": false,
+    "stacking": "intensity_then_expire",
+    "decay": "none",
+    "zh_desc": "抵消下一次受到的伤害，然后减少 1 层。",
+    "en_desc": "Prevent the next damage you would take, then lose 1 stack.",
+    "power_template_zh": "抵消接下来 {stacks} 次伤害。",
+    "power_template_en": "Prevent the next {stacks} instance(s) of damage."
+  },
+  {
+    "id": "intangible",
+    "zh": "无相",
+    "en": "Intangible",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "turn_end_clear",
+    "zh_desc": "本回合内你受到的所有伤害降为 1 点。",
+    "en_desc": "All damage you take this turn is reduced to 1.",
+    "power_template_zh": "本回合受到的所有伤害降为 1 点。",
+    "power_template_en": "All damage taken this turn is reduced to 1."
+  },
+  {
+    "id": "stun",
+    "zh": "眩晕",
+    "en": "Stun",
+    "is_debuff": true,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "跳过下一次行动。",
+    "en_desc": "Skip the next action.",
+    "power_template_zh": "将跳过接下来 {stacks} 次行动。",
+    "power_template_en": "Will skip the next {stacks} action(s)."
+  },
+  {
+    "id": "energy_per_10_draws",
+    "zh": "自动化",
+    "en": "Automation",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每抽 10 张牌，获得 1 点能量。",
+    "en_desc": "Whenever you draw 10 cards, gain 1 Energy.",
+    "power_template_zh": "每抽 10 张牌获得 {stacks} 点能量。",
+    "power_template_en": "Gain {stacks} Energy per 10 cards drawn."
+  },
+  {
+    "id": "temp_strength_down",
+    "zh": "力量削弱",
+    "en": "Temporary Strength Down",
+    "is_debuff": true,
+    "stacking": "intensity_then_expire",
+    "decay": "turn_end_clear",
+    "zh_desc": "本回合内攻击伤害降低。",
+    "en_desc": "Reduces attack damage this turn.",
+    "power_template_zh": "本回合攻击伤害降低 {stacks} 点。",
+    "power_template_en": "Attack damage reduced by {stacks} this turn."
+  },
+  {
+    "id": "defense_block_bonus",
+    "zh": "防御强化",
+    "en": "Fasten",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "本场战斗中，防御牌额外获得等量格挡。",
+    "en_desc": "Defend cards grant this much extra Block this combat.",
+    "power_template_zh": "本场战斗中，你的所有「防御」牌额外获得 {stacks} 点格挡。",
+    "power_template_en": "Gain an additional {stacks} Block from Defend cards."
+  },
+  {
+    "id": "plating",
+    "zh": "覆甲",
+    "en": "Plating",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "回合结束时获得等量格挡，然后减少 1 层。",
+    "en_desc": "At end of turn, gain this much Block, then lose 1 stack.",
+    "power_template_zh": "获得 {stacks} 层覆甲（回合结束时获得等量格挡，然后减少 1 层）。",
+    "power_template_en": "Gain {stacks} Plating."
+  },
+  {
+    "id": "vigor",
+    "zh": "活力",
+    "en": "Vigor",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你的下一张攻击牌额外造成等量伤害。",
+    "en_desc": "Your next Attack deals this much extra damage."
+  },
+  {
+    "id": "prep_time",
+    "zh": "准备时间",
+    "en": "Prep Time",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每回合开始时获得等量活力。",
+    "en_desc": "At the start of each turn, gain this much Vigor.",
+    "power_template_zh": "每回合开始时获得 {stacks} 点活力。",
+    "power_template_en": "At the start of each turn, gain {stacks} Vigor."
+  },
+  {
+    "id": "panache",
+    "zh": "神气制胜",
+    "en": "Panache",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每当你在一回合内打出 5 张牌，对所有敌人造成等量伤害。",
+    "en_desc": "Whenever you play 5 cards in a turn, deal this much damage to ALL enemies.",
+    "power_template_zh": "每当你在一回合内打出 5 张牌，对所有敌人造成 {stacks} 点伤害。",
+    "power_template_en": "Every time you play 5 cards in a single turn, deal {stacks} damage to ALL enemies."
+  },
+  {
+    "id": "rolling_boulder",
+    "zh": "滚石",
+    "en": "Rolling Boulder",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每回合开始时对所有敌人造成等量伤害，然后该伤害 +5。",
+    "en_desc": "At the start of each turn, deal this much damage to ALL enemies, then increase by 5.",
+    "power_template_zh": "每回合开始时对所有敌人造成 {stacks} 点伤害，然后该伤害每回合 +5。",
+    "power_template_en": "At the start of your turn, deal {stacks} damage to ALL enemies and increase this damage by 5."
+  },
+  {
+    "id": "calamity",
+    "zh": "劫难",
+    "en": "Calamity",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每当你打出一张攻击牌，将一张随机攻击牌加入手牌。",
+    "en_desc": "Whenever you play an Attack, add a random Attack to your hand.",
+    "power_template_zh": "每当你打出一张攻击牌，将一张随机攻击牌加入手牌。",
+    "power_template_en": "Whenever you play an Attack, add a random Attack into your hand."
+  },
+  {
+    "id": "maul_bonus",
+    "zh": "撕咬强化",
+    "en": "Maul Bonus",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "本场战斗中「撕咬」额外造成等量伤害。",
+    "en_desc": "Your Mauls deal this much extra damage this combat."
+  },
+  {
+    "id": "mayhem",
+    "zh": "乱战",
+    "en": "Mayhem",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每回合开始时，打出你抽牌堆顶部的牌。",
+    "en_desc": "At the start of each turn, play the top card of your draw pile.",
+    "power_template_zh": "每回合开始时，打出你抽牌堆顶部的牌。",
+    "power_template_en": "At the start of your turn, play the top card of your draw pile."
+  },
+  {
+    "id": "retain_this_turn",
+    "zh": "手牌保留",
+    "en": "Retain Hand",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "turn_end_clear",
+    "zh_desc": "本回合结束时不再弃掉手牌。",
+    "en_desc": "You do not discard your hand this turn."
+  },
+  {
+    "id": "entropy",
+    "zh": "熵",
+    "en": "Entropy",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每回合开始时，变化你手牌中的 1 张牌。",
+    "en_desc": "At the start of each turn, transform a card in your hand.",
+    "power_template_zh": "每回合开始时，将手牌中的 1 张随机牌变化为另一张随机牌。",
+    "power_template_en": "At the start of your turn, transform 1 card in your hand."
+  },
+  {
+    "id": "stratagem",
+    "zh": "计策",
+    "en": "Stratagem",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每当你洗牌时，从抽牌堆随机 3 张中选 1 张加入手牌。",
+    "en_desc": "Whenever you shuffle your draw pile, choose 1 of 3 random cards to put into your hand.",
+    "power_template_zh": "每当你洗牌时，从抽牌堆随机 3 张中选 1 张加入手牌。",
+    "power_template_en": "Whenever you shuffle your draw pile, choose 1 of 3 cards from it to put into your hand."
+  },
+  {
+    "id": "nostalgia",
+    "zh": "怀旧",
+    "en": "Nostalgia",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每回合首次打出攻击或技能牌时，将其置于抽牌堆顶部。",
+    "en_desc": "The first Attack or Skill you play each turn is placed on top of your draw pile.",
+    "power_template_zh": "每回合首次打出攻击或技能牌时，将其置于抽牌堆顶部。",
+    "power_template_en": "The first Attack or Skill you play each turn is placed on top of your draw pile."
+  },
+  {
+    "id": "gambit",
+    "zh": "孤注一掷",
+    "en": "The Gambit",
+    "is_debuff": true,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "如果你在本场战斗中受到未被格挡的攻击伤害，则立刻死亡。",
+    "en_desc": "If you take unblocked attack damage this combat, you die."
+  },
+  {
+    "id": "no_card_block",
+    "zh": "禁格挡",
+    "en": "No Card Block",
+    "is_debuff": true,
+    "stacking": "intensity_then_expire",
+    "decay": "none",
+    "zh_desc": "在剩余回合内无法从卡牌获得格挡。",
+    "en_desc": "You cannot gain Block from cards for the remaining turns."
+  },
+  {
+    "id": "retain_hand",
+    "zh": "符文金字塔",
+    "en": "Runic Pyramid",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "zh_desc": "回合结束时不再弃掉手牌。",
+    "en_desc": "You no longer discard your hand at the end of your turn."
+  },
+  {
+    "id": "turn_start_damage_block",
+    "zh": "万夫莫敌",
+    "en": "Matchless",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "self.turn_start_damage_block",
+          "target": "all_enemies"
+        },
+        {
+          "op": "block",
+          "amount_from": "self.turn_start_damage_block",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时对所有敌人造成等量伤害，并获得等量格挡。",
+    "en_desc": "At the start of each turn, deal that much damage to ALL enemies and gain that much Block.",
+    "power_template_zh": "每回合开始时对所有敌人造成 {stacks} 点伤害，并获得 {stacks} 点格挡。",
+    "power_template_en": "At the start of each turn, deal {stacks} damage to ALL enemies and gain {stacks} Block."
+  },
+  {
+    "id": "hurt_to_strength",
+    "zh": "灵魂契约",
+    "en": "Soul Contract",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_hurt",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.hurt_to_strength",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每次受到伤害时获得等量力量。",
+    "en_desc": "Whenever you take damage, gain that much Strength.",
+    "power_template_zh": "每次受到伤害时获得 {stacks} 点力量。",
+    "power_template_en": "Whenever you take damage, gain {stacks} Strength."
+  },
+  {
+    "id": "heal_bonus",
+    "zh": "药王真经",
+    "en": "Pill King Canon",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你的治疗效果额外提高等量点。",
+    "en_desc": "Your healing is increased by that much.",
+    "power_template_zh": "你的治疗 +{stacks}。",
+    "power_template_en": "Your healing is increased by {stacks}."
+  },
+  {
+    "id": "dot_amp",
+    "zh": "丹霞炉",
+    "en": "Pill Furnace",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你造成的中毒与灼烧伤害提高等量百分比。",
+    "en_desc": "Your Poison and Burn deal that much more damage (%).",
+    "power_template_zh": "中毒与灼烧伤害 +{stacks}%。",
+    "power_template_en": "Poison and Burn damage +{stacks}%."
+  },
+  {
+    "id": "retaliate_next",
+    "zh": "蓄力",
+    "en": "Charged",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "self.retaliate_next",
+          "target": "random_enemy"
+        },
+        {
+          "op": "apply_status",
+          "status": "retaliate_next",
+          "stacks_from": "self.retaliate_next",
+          "target": "self",
+          "negative": true
+        }
+      ]
+    },
+    "zh_desc": "下回合开始时对随机敌人造成等量伤害，然后移除。",
+    "en_desc": "At the start of your next turn, deal that much damage to a random enemy, then remove."
+  },
+  {
+    "id": "temp_strength",
+    "zh": "临时力量",
+    "en": "Temporary Strength",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.temp_strength",
+          "target": "self",
+          "negative": true
+        },
+        {
+          "op": "apply_status",
+          "status": "temp_strength",
+          "stacks_from": "self.temp_strength",
+          "target": "self",
+          "negative": true
+        }
+      ]
+    },
+    "zh_desc": "回合结束时失去等量力量。",
+    "en_desc": "At end of turn, lose that much Strength."
+  },
+  {
+    "id": "half_damage_low_hp",
+    "zh": "不败",
+    "en": "Unbroken",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "modifier": {
+      "stage": "MULTIPLY",
+      "applies_to": "incoming_all_damage",
+      "value": 0.5,
+      "condition": {
+        "type": "self_hp_below_pct",
+        "value": 50
+      }
+    },
+    "zh_desc": "生命值低于 50% 时，受到的伤害减半。",
+    "en_desc": "While below 50% HP, take half damage.",
+    "power_template_zh": "生命值低于 50% 时，你受到的伤害减半。",
+    "power_template_en": "While below 50% HP, take half damage."
+  },
+  {
+    "id": "undying_rage",
+    "zh": "不败·怒",
+    "en": "Unbroken Wrath",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "modifier": {
+      "stage": "MULTIPLY",
+      "applies_to": "outgoing_attack_damage",
+      "value_per_stack_pct": 100,
+      "condition": {
+        "type": "self_hp_below_pct",
+        "value": 50
+      }
+    },
+    "zh_desc": "生命值低于 50% 时，你造成的伤害翻倍。",
+    "en_desc": "While below 50% HP, deal double damage.",
+    "power_template_zh": "生命值低于 50% 时，你造成的伤害翻倍。",
+    "power_template_en": "While below 50% HP, deal double damage."
+  },
+  {
+    "id": "first_attack_bonus",
+    "zh": "狂战之魂",
+    "en": "Berserker Soul",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每回合首次攻击额外造成等同于该数值百分比的伤害。",
+    "en_desc": "Your first Attack each turn deals that much more damage (%).",
+    "power_template_zh": "每回合首次攻击额外造成 {stacks}% 伤害。",
+    "power_template_en": "Your first Attack each turn deals {stacks}% more damage."
+  },
+  {
+    "id": "extra_draw_lose_hp",
+    "zh": "心魔",
+    "en": "Inner Demon",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "draw",
+          "count_from": "self.extra_draw_lose_hp"
+        },
+        {
+          "op": "lose_hp",
+          "amount_from": "self.extra_draw_lose_hp",
+          "target": "self",
+          "ignore_block": true
+        }
+      ]
+    },
+    "zh_desc": "每回合开始额外抽 1 张牌，但失去 1 点生命。",
+    "en_desc": "At the start of each turn, draw 1 extra card but lose 1 HP.",
+    "power_template_zh": "每回合开始时额外抽 {stacks} 张牌，但失去 {stacks} 点生命。",
+    "power_template_en": "At the start of each turn, draw {stacks} extra card(s) but lose {stacks} HP."
+  },
+  {
+    "id": "end_turn_aoe",
+    "zh": "万法归一",
+    "en": "Myriad Laws as One",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "self.end_turn_aoe",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时对所有敌人造成等量伤害。",
+    "en_desc": "At the start of each turn, deal equal damage to ALL enemies.",
+    "power_template_zh": "每回合开始时对所有敌人造成 {stacks} 点伤害。",
+    "power_template_en": "At the start of each turn, deal {stacks} damage to ALL enemies."
+  },
+  {
+    "id": "barricade",
+    "zh": "不坏金身",
+    "en": "Barricade",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "zh_desc": "格挡在回合开始时不再清空。",
+    "en_desc": "Block is no longer removed at the start of your turn.",
+    "power_template_zh": "你的格挡在回合开始时不再清空。",
+    "power_template_en": "Your Block is no longer removed at the start of your turn."
+  },
+  {
+    "id": "posture",
+    "zh": "架势",
+    "en": "Posture",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "turn_start_clear",
+    "zh_desc": "下次回合开始时你的格挡不清空（1 次）。",
+    "en_desc": "Your Block is not removed at the start of your next turn (1 time).",
+    "power_template_zh": "本回合结束时你的格挡不清空",
+    "power_template_en": "Your Block is not removed at the end of this turn"
+  },
+  {
+    "id": "energy_cap_up",
+    "zh": "能量上限提升",
+    "en": "Energy Cap Up",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每回合能量上限 +1（本场战斗）。",
+    "en_desc": "Gain 1 additional Energy each turn (this combat).",
+    "power_template_zh": "每回合能量上限 +{stacks}（本场战斗）。",
+    "power_template_en": "Gain {stacks} additional Energy each turn (this combat)."
+  },
+  {
+    "id": "summon_boost",
+    "zh": "御符术",
+    "en": "Talisman Empowerment",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你的随从造成的伤害 +X。",
+    "en_desc": "Your summons deal X more damage.",
+    "power_template_zh": "你的随从造成的伤害 +{stacks}。",
+    "power_template_en": "Your summons deal {stacks} more damage."
+  },
+  {
+    "id": "summon_regen",
+    "zh": "符护",
+    "en": "Talisman Ward",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "heal_summons",
+          "amount_from": "self.summon_regen"
+        }
+      ]
+    },
+    "zh_desc": "每回合结束时，你的随从回复等量生命。",
+    "en_desc": "At end of turn, your summons heal that much HP.",
+    "power_template_zh": "每回合结束时，你的随从回复 {stacks} 点生命。",
+    "power_template_en": "At the end of each turn, your summons heal {stacks} HP."
+  },
+  {
+    "id": "charge_faster",
+    "zh": "速成",
+    "en": "Hastened",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你的充能类随从所需回合数 -X。",
+    "en_desc": "Your charging summons need X fewer turns.",
+    "power_template_zh": "你的充能类随从所需回合数 -{stacks}。",
+    "power_template_en": "Your charging summons require {stacks} fewer turns."
+  },
+  {
+    "id": "on_summon_aoe",
+    "zh": "共鸣",
+    "en": "Resonance",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_summons",
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "self.on_summon_aoe",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每召唤 1 个单位，对所有敌人造成等量伤害。",
+    "en_desc": "Whenever you summon, deal that much damage to ALL enemies.",
+    "power_template_zh": "每召唤 1 个单位，对所有敌人造成 {stacks} 点伤害。",
+    "power_template_en": "Whenever you summon a unit, deal {stacks} damage to ALL enemies."
+  },
+  {
+    "id": "draw_if_summons",
+    "zh": "书符",
+    "en": "Scribing",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "draw",
+          "count_from": "self.draw_if_summons",
+          "condition": {
+            "type": "summon_count",
+            "min": 1
+          }
+        }
+      ]
+    },
+    "zh_desc": "若你有随从，每回合开始时抽等量的牌。",
+    "en_desc": "If you have a summon, draw that many cards at the start of each turn.",
+    "power_template_zh": "若你有随从，每回合开始时抽 {stacks} 张牌。",
+    "power_template_en": "If you have a summon, draw {stacks} card(s) at the start of each turn."
+  },
+  {
+    "id": "energy_if_summons",
+    "zh": "灵涌",
+    "en": "Spirit Surge",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "gain_energy",
+          "amount_from": "self.energy_if_summons",
+          "condition": {
+            "type": "summon_count",
+            "min": 1
+          }
+        }
+      ]
+    },
+    "zh_desc": "若你有随从，每回合开始时获得等量能量。",
+    "en_desc": "If you have a summon, gain that much Energy at the start of each turn.",
+    "power_template_zh": "若你有随从，每回合开始时获得 {stacks} 点能量。",
+    "power_template_en": "If you have a summon, gain {stacks} Energy at the start of each turn."
+  },
+  {
+    "id": "summon_death_aoe",
+    "zh": "舍身",
+    "en": "Martyrdom",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "summon_dies",
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "self.summon_death_aoe",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "你的随从死亡时，对所有敌人造成等量伤害。",
+    "en_desc": "When a summon dies, deal that much damage to ALL enemies.",
+    "power_template_zh": "你的随从死亡时，对所有敌人造成 {stacks} 点伤害。",
+    "power_template_en": "When one of your summons dies, deal {stacks} damage to ALL enemies."
+  },
+  {
+    "id": "summon_swift",
+    "zh": "疾符",
+    "en": "Swift Seal",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你的随从每回合首次攻击额外造成 X 点伤害。",
+    "en_desc": "Your summons deal X extra damage on their first attack each turn.",
+    "power_template_zh": "你的随从每回合首次攻击额外造成 {stacks} 点伤害。",
+    "power_template_en": "Your summons deal {stacks} extra damage on their first attack each turn."
+  },
+  {
+    "id": "summon_strength_up",
+    "zh": "飞升符",
+    "en": "Ascension",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "buff_summons",
+          "status": "strength",
+          "stacks_from": "self.summon_strength_up"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时，你的随从获得等量力量。",
+    "en_desc": "At the start of each turn, your summons gain that much Strength.",
+    "power_template_zh": "每回合开始时，你的随从获得 {stacks} 点力量。",
+    "power_template_en": "At the start of each turn, your summons gain {stacks} Strength."
+  },
+  {
+    "id": "summon_kind_bonus",
+    "zh": "万法同源",
+    "en": "Unity of Laws",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你每有 1 种不同的随从，所有随从 +X 力量。",
+    "en_desc": "For each different summon you control, all summons gain X Strength.",
+    "power_template_zh": "你每有 1 种不同的随从，所有随从 +{stacks} 点力量。",
+    "power_template_en": "For each different summon you control, all summons gain {stacks} Strength."
+  },
+  {
+    "id": "summon_lifesteal",
+    "zh": "命链",
+    "en": "Life Link",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你的随从造成伤害时，你回复等量生命。",
+    "en_desc": "Your summons heal you for the damage they deal.",
+    "power_template_zh": "你的随从造成伤害时，你回复等量生命。",
+    "power_template_en": "Your summons heal you for the damage they deal."
+  },
+  {
+    "id": "summon_limit_up",
+    "zh": "永符",
+    "en": "Eternal Talisman",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "随从上限 +X。",
+    "en_desc": "Summon limit +X.",
+    "power_template_zh": "随从上限 +{stacks}。",
+    "power_template_en": "Summon limit +{stacks}."
+  },
+  {
+    "id": "summon_revive",
+    "zh": "不朽符",
+    "en": "Immortal Talisman",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "zh_desc": "你的随从死亡时，以 1 点生命复活一次（每场战斗每个随从限 1 次）。",
+    "en_desc": "Your summons revive once with 1 HP (once per summon per combat).",
+    "power_template_zh": "你的随从死亡时，以 1 点生命复活一次（每场战斗每个随从限 1 次）。",
+    "power_template_en": "Your summons revive once with 1 HP (once per summon per combat)."
+  },
+  {
+    "id": "poison_amp",
+    "zh": "助毒",
+    "en": "Amplified Venom",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "modifier": {
+      "stage": "MULTIPLY",
+      "applies_to": "poison_damage",
+      "value_per_stack_pct": 1
+    },
+    "zh_desc": "中毒造成的伤害提高 X%。",
+    "en_desc": "Poison deals X% more damage.",
+    "power_template_zh": "中毒造成的伤害提高 {stacks}%。",
+    "power_template_en": "Poison deals {stacks}% more damage."
+  },
+  {
+    "id": "burn_amp",
+    "zh": "燃烬",
+    "en": "Embers",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "modifier": {
+      "stage": "FLAT_ADD",
+      "applies_to": "burn_damage",
+      "per_stack": 1
+    },
+    "zh_desc": "灼烧造成的伤害 +X。",
+    "en_desc": "Burn deals X more damage.",
+    "power_template_zh": "灼烧造成的伤害 +{stacks}。",
+    "power_template_en": "Burn deals {stacks} more damage."
+  },
+  {
+    "id": "exhaust_draw",
+    "zh": "丹引",
+    "en": "Pill Guide",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_exhausts",
+      "effects": [
+        {
+          "op": "draw",
+          "count_from": "self.exhaust_draw"
+        }
+      ]
+    },
+    "zh_desc": "每消耗 1 张牌，抽等量的牌。",
+    "en_desc": "Whenever you Exhaust a card, draw that many cards.",
+    "power_template_zh": "每消耗 1 张牌，抽 {stacks} 张牌。",
+    "power_template_en": "Whenever you Exhaust a card, draw {stacks} card(s)."
+  },
+  {
+    "id": "exhaust_block",
+    "zh": "药渣",
+    "en": "Dregs",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_exhausts",
+      "effects": [
+        {
+          "op": "block",
+          "amount_from": "self.exhaust_block",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每消耗 1 张牌，获得等量格挡。",
+    "en_desc": "Whenever you Exhaust a card, gain that much Block.",
+    "power_template_zh": "每消耗 1 张牌，获得 {stacks} 点格挡。",
+    "power_template_en": "Whenever you Exhaust a card, gain {stacks} Block."
+  },
+  {
+    "id": "exhaust_poison",
+    "zh": "毒引",
+    "en": "Venom Guide",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_exhausts",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "poison",
+          "stacks_from": "self.exhaust_poison",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每消耗 1 张牌，对所有敌人施加等量中毒。",
+    "en_desc": "Whenever you Exhaust a card, apply that much Poison to ALL enemies.",
+    "power_template_zh": "每消耗 1 张牌，对所有敌人施加 {stacks} 层中毒。",
+    "power_template_en": "Whenever you Exhaust a card, apply {stacks} Poison to ALL enemies."
+  },
+  {
+    "id": "exhaust_burn",
+    "zh": "借火",
+    "en": "Borrowed Fire",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_exhausts",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "burn",
+          "stacks_from": "self.exhaust_burn",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每消耗 1 张牌，对所有敌人施加等量灼烧。",
+    "en_desc": "Whenever you Exhaust a card, apply that much Burn to ALL enemies.",
+    "power_template_zh": "每消耗 1 张牌，对所有敌人施加 {stacks} 层灼烧。",
+    "power_template_en": "Whenever you Exhaust a card, apply {stacks} Burn to ALL enemies."
+  },
+  {
+    "id": "exhaust_energy",
+    "zh": "无尽丹",
+    "en": "Endless Pill",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_exhausts",
+      "effects": [
+        {
+          "op": "gain_energy",
+          "amount_from": "self.exhaust_energy",
+          "per_turn_cap": 2
+        }
+      ]
+    },
+    "zh_desc": "每消耗 1 张牌，获得等量能量（每回合上限 2 点）。",
+    "en_desc": "Whenever you Exhaust a card, gain that much Energy (max 2 per turn).",
+    "power_template_zh": "每消耗 1 张牌，获得 {stacks} 点能量（每回合上限 2 点）。",
+    "power_template_en": "Whenever you Exhaust a card, gain {stacks} Energy (max 2 per turn)."
+  },
+  {
+    "id": "poison_on_turn_start",
+    "zh": "瘴气",
+    "en": "Miasma",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "poison",
+          "stacks_from": "self.poison_on_turn_start",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时，对所有敌人施加等量中毒。",
+    "en_desc": "At the start of each turn, apply that much Poison to ALL enemies.",
+    "power_template_zh": "每回合开始时，对所有敌人施加 {stacks} 层中毒。",
+    "power_template_en": "At the start of each turn, apply {stacks} Poison to ALL enemies."
+  },
+  {
+    "id": "dot_on_turn_start",
+    "zh": "药王真经",
+    "en": "Scripture of the Pill King",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "poison",
+          "stacks_from": "self.dot_on_turn_start",
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "burn",
+          "stacks_from": "self.dot_on_turn_start",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时，对所有敌人施加等量中毒与灼烧。",
+    "en_desc": "At the start of each turn, apply that much Poison and Burn to ALL enemies.",
+    "power_template_zh": "每回合开始时，对所有敌人施加 {stacks} 层中毒与 {stacks} 层灼烧。",
+    "power_template_en": "At the start of each turn, apply {stacks} Poison and {stacks} Burn to ALL enemies."
+  },
+  {
+    "id": "low_hp_regen",
+    "zh": "延年",
+    "en": "Longevity",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "heal",
+          "amount_from": "self.low_hp_regen",
+          "target": "self",
+          "condition": {
+            "type": "self_hp_below_pct",
+            "value": 50
+          }
+        }
+      ]
+    },
+    "zh_desc": "回合结束时若你的生命低于 50%，回复等量生命。",
+    "en_desc": "At end of turn, if below 50% HP, heal that much.",
+    "power_template_zh": "回合结束时若你的生命低于 50%，回复 {stacks} 点生命。",
+    "power_template_en": "At the end of your turn, if below 50% HP, heal {stacks} HP."
+  },
+  {
+    "id": "regen_per_turn",
+    "zh": "不老丹",
+    "en": "Ageless Pill",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "heal",
+          "amount_from": "self.regen_per_turn",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时回复等量生命。",
+    "en_desc": "At the start of each turn, heal that much HP.",
+    "power_template_zh": "每回合开始时回复 {stacks} 点生命。",
+    "power_template_en": "At the start of each turn, heal {stacks} HP."
+  },
+  {
+    "id": "poison_death_spread",
+    "zh": "毒体",
+    "en": "Toxic Body",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "中毒的敌人死亡时，其中毒层数会施加给所有其他敌人。",
+    "en_desc": "When a poisoned enemy dies, its Poison is applied to all other enemies.",
+    "power_template_zh": "中毒的敌人死亡时，其中毒层数会施加给所有其他敌人。",
+    "power_template_en": "When a poisoned enemy dies, its Poison is applied to all other enemies."
+  },
+  {
+    "id": "poison_no_decay_double",
+    "zh": "腐蚀",
+    "en": "Corrode",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "zh_desc": "中毒层数在敌人回合结束时不再减少，但每次结算造成双倍伤害。",
+    "en_desc": "Poison no longer decreases at end of turn, but deals double damage.",
+    "power_template_zh": "中毒层数在敌人回合结束时不再减少，但每次结算造成双倍伤害。",
+    "power_template_en": "Poison no longer decreases at the end of turn, but deals double damage."
+  },
+  {
+    "id": "damage_on_block",
+    "zh": "反震",
+    "en": "Backlash",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_gains_block",
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "self.damage_on_block",
+          "target": "random_enemy"
+        }
+      ]
+    },
+    "zh_desc": "每当你获得格挡时，对随机敌人造成等量伤害。",
+    "en_desc": "Whenever you gain Block, deal that much damage to a random enemy.",
+    "power_template_zh": "每当你获得格挡时，对随机敌人造成 {stacks} 点伤害。",
+    "power_template_en": "Whenever you gain Block, deal {stacks} damage to a random enemy."
+  },
+  {
+    "id": "heal_on_block",
+    "zh": "养生",
+    "en": "Nurture",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_gains_block",
+      "effects": [
+        {
+          "op": "heal",
+          "amount_from": "self.heal_on_block",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每当你获得格挡时，回复等量生命。",
+    "en_desc": "Whenever you gain Block, heal that much HP.",
+    "power_template_zh": "每当你获得格挡时，回复 {stacks} 点生命。",
+    "power_template_en": "Whenever you gain Block, heal {stacks} HP."
+  },
+  {
+    "id": "block_on_turn_start",
+    "zh": "壁垒",
+    "en": "Bulwark",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "block",
+          "amount_from": "self.block_on_turn_start",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时获得等量格挡。",
+    "en_desc": "At the start of each turn, gain that much Block.",
+    "power_template_zh": "每回合开始时获得 {stacks} 点格挡。",
+    "power_template_en": "At the start of each turn, gain {stacks} Block."
+  },
+  {
+    "id": "strength_per_block",
+    "zh": "骨劲",
+    "en": "Bone Strength",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每累计获得 10 点格挡，获得 X 点力量。",
+    "en_desc": "For every 10 Block you gain, gain X Strength.",
+    "power_template_zh": "每累计获得 10 点格挡，获得 {stacks} 点力量。",
+    "power_template_en": "For every 10 Block gained, gain {stacks} Strength."
+  },
+  {
+    "id": "damage_reduction",
+    "zh": "铁铸",
+    "en": "Cast Iron",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "modifier": {
+      "stage": "POST_FLAT",
+      "applies_to": "incoming_all_damage",
+      "per_stack": -1
+    },
+    "zh_desc": "你受到的伤害减少 X 点。",
+    "en_desc": "Reduce all damage you take by X.",
+    "power_template_zh": "你受到的伤害减少 {stacks} 点。",
+    "power_template_en": "Reduce all damage you take by {stacks}."
+  },
+  {
+    "id": "strength_if_block",
+    "zh": "巨力",
+    "en": "Titan Strength",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks_from": "self.strength_if_block",
+          "target": "self",
+          "condition": {
+            "type": "block_at_least",
+            "value": 10
+          }
+        }
+      ]
+    },
+    "zh_desc": "回合结束时若你的格挡不低于 10 点，获得等量力量。",
+    "en_desc": "At end of turn, if you have 10+ Block, gain that much Strength.",
+    "power_template_zh": "回合结束时若你的格挡不低于 10 点，获得 {stacks} 点力量。",
+    "power_template_en": "At the end of your turn, if you have 10+ Block, gain {stacks} Strength."
+  },
+  {
+    "id": "block_bonus_first",
+    "zh": "铁意",
+    "en": "Iron Will",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每回合首次获得格挡时，额外获得 X 点格挡。",
+    "en_desc": "The first time you gain Block each turn, gain X additional Block.",
+    "power_template_zh": "每回合首次获得格挡时，额外获得 {stacks} 点格挡。",
+    "power_template_en": "The first time you gain Block each turn, gain {stacks} additional Block."
+  },
+  {
+    "id": "artifact_per_turn",
+    "zh": "金刚不灭",
+    "en": "Indestructible Vajra",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "artifact",
+          "stacks_from": "self.artifact_per_turn",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时获得等量人工制品。",
+    "en_desc": "At the start of each turn, gain that much Artifact.",
+    "power_template_zh": "每回合开始时获得 {stacks} 层人工制品。",
+    "power_template_en": "At the start of each turn, gain {stacks} Artifact."
+  },
+  {
+    "id": "strength_on_self_damage",
+    "zh": "疯狂",
+    "en": "Madness",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每当你失去 5 点生命，获得 X 点力量。",
+    "en_desc": "Whenever you lose 5 HP, gain X Strength.",
+    "power_template_zh": "每当你失去 5 点生命，获得 {stacks} 点力量。",
+    "power_template_en": "Whenever you lose 5 HP, gain {stacks} Strength."
+  },
+  {
+    "id": "damage_on_self_damage",
+    "zh": "血溅",
+    "en": "Blood Splash",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_loses_hp",
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "self.damage_on_self_damage",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每当你失去生命时，对所有敌人造成等量伤害。",
+    "en_desc": "Whenever you lose HP, deal that much damage to ALL enemies.",
+    "power_template_zh": "每当你失去生命时，对所有敌人造成 {stacks} 点伤害。",
+    "power_template_en": "Whenever you lose HP, deal {stacks} damage to ALL enemies."
+  },
+  {
+    "id": "damage_amp_low_hp",
+    "zh": "魔化",
+    "en": "Demon Form",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "modifier": {
+      "stage": "MULTIPLY",
+      "applies_to": "outgoing_attack_damage",
+      "value_per_stack_pct": 1,
+      "condition": {
+        "type": "self_hp_below_pct",
+        "value": 50
+      }
+    },
+    "zh_desc": "生命低于 50% 时，你造成的伤害提高 X%。",
+    "en_desc": "While below 50% HP, deal X% more damage.",
+    "power_template_zh": "生命低于 50% 时，你造成的伤害提高 {stacks}%。",
+    "power_template_en": "While below 50% HP, deal {stacks}% more damage."
+  },
+  {
+    "id": "strength_per_curse",
+    "zh": "魔障",
+    "en": "Demonic Hindrance",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你的牌组中每有 1 个诅咒，获得 X 点力量。",
+    "en_desc": "For each Curse in your deck, gain X Strength.",
+    "power_template_zh": "你的牌组中每有 1 个诅咒，获得 {stacks} 点力量。",
+    "power_template_en": "For each Curse in your deck, gain {stacks} Strength."
+  },
+  {
+    "id": "turn_start_self_damage_draw",
+    "zh": "梦魇",
+    "en": "Nightmare",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "lose_hp",
+          "amount_from": "self.turn_start_self_damage_draw",
+          "target": "self",
+          "ignore_block": true
+        },
+        {
+          "op": "draw",
+          "count_from": "self.turn_start_self_damage_draw"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时失去 X 点生命，并抽 X 张牌。",
+    "en_desc": "At the start of each turn, lose X HP and draw X cards.",
+    "power_template_zh": "每回合开始时失去 {stacks} 点生命，并抽 {stacks} 张牌。",
+    "power_template_en": "At the start of each turn, lose {stacks} HP and draw {stacks} card(s)."
+  },
+  {
+    "id": "retaliate_on_hurt",
+    "zh": "复仇",
+    "en": "Vengeance",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "turn_start_clear",
+    "trigger": {
+      "on": "owner_attacked",
+      "effects": [
+        {
+          "op": "damage",
+          "amount_from": "self.retaliate_on_hurt",
+          "target": "attacker"
+        },
+        {
+          "op": "apply_status",
+          "status": "retaliate_on_hurt",
+          "stacks_from": "self.retaliate_on_hurt",
+          "target": "self",
+          "negative": true
+        }
+      ]
+    },
+    "zh_desc": "本回合内第一次受到伤害时，对攻击者造成等量伤害，然后移除。",
+    "en_desc": "The first time you take damage this turn, deal that much damage back to the attacker, then remove.",
+    "power_template_zh": "本回合内第一次受到伤害时，对攻击者造成 {stacks} 点伤害。",
+    "power_template_en": "The first time you take damage this turn, deal {stacks} damage back."
+  },
+  {
+    "id": "heal_low_hp_turn_end",
+    "zh": "血月",
+    "en": "Blood Moon",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "heal",
+          "amount_from": "self.heal_low_hp_turn_end",
+          "target": "self",
+          "condition": {
+            "type": "self_hp_below_pct",
+            "value": 50
+          }
+        }
+      ]
+    },
+    "zh_desc": "回合结束时若你的生命低于 50%，回复等量生命。",
+    "en_desc": "At end of turn, if below 50% HP, heal that much.",
+    "power_template_zh": "回合结束时若你的生命低于 50%，回复 {stacks} 点生命。",
+    "power_template_en": "At the end of your turn, if below 50% HP, heal {stacks} HP."
+  },
+  {
+    "id": "revive_once",
+    "zh": "不死身",
+    "en": "Undying Body",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "zh_desc": "生命归零时以 X% 生命复活（每场战斗 1 次）。",
+    "en_desc": "When you would die, revive with X% HP (once per combat).",
+    "power_template_zh": "生命归零时以 {stacks}% 生命复活（每场战斗 1 次）。",
+    "power_template_en": "When you would die, revive with {stacks}% HP (once per combat)."
+  },
+  {
+    "id": "weaken_all_turn_start",
+    "zh": "万夫莫敌",
+    "en": "Unrivaled",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks_from": "self.weaken_all_turn_start",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时对所有敌人施加等量虚弱。",
+    "en_desc": "At the start of each turn, apply that much Weak to ALL enemies.",
+    "power_template_zh": "每回合开始时对所有敌人施加 {stacks} 层虚弱。",
+    "power_template_en": "At the start of each turn, apply {stacks} Weak to ALL enemies."
+  },
+  {
+    "id": "revive_with_strength",
+    "zh": "死愿",
+    "en": "Death Wish",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "zh_desc": "生命归零时以 X% 生命复活并获得 5 点力量（每局 1 次）。",
+    "en_desc": "When you would die, revive with X% HP and gain 5 Strength (once per run).",
+    "power_template_zh": "生命归零时以 {stacks}% 生命复活并获得 5 点力量（每局 1 次）。",
+    "power_template_en": "When you would die, revive with {stacks}% HP and gain 5 Strength (once per run)."
+  },
+  {
+    "id": "turn_start_self_damage_aoe",
+    "zh": "血神化身",
+    "en": "Blood God Incarnation",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "lose_hp",
+          "amount": 3,
+          "target": "self",
+          "ignore_block": true
+        },
+        {
+          "op": "damage",
+          "amount_from": "self.turn_start_self_damage_aoe",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时失去 3 点生命，并对所有敌人造成等量伤害。",
+    "en_desc": "At the start of each turn, lose 3 HP and deal that much damage to ALL enemies.",
+    "power_template_zh": "每回合开始时失去 3 点生命，并对所有敌人造成 {stacks} 点伤害。",
+    "power_template_en": "At the start of each turn, lose 3 HP and deal {stacks} damage to ALL enemies."
+  },
+  {
+    "id": "debuff_all_turn_start",
+    "zh": "永夜",
+    "en": "Eternal Night",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks_from": "self.debuff_all_turn_start",
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks_from": "self.debuff_all_turn_start",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时对所有敌人施加等量易伤与虚弱。",
+    "en_desc": "At the start of each turn, apply that much Vulnerable and Weak to ALL enemies.",
+    "power_template_zh": "每回合开始时对所有敌人施加 {stacks} 层易伤与 {stacks} 层虚弱。",
+    "power_template_en": "At the start of each turn, apply {stacks} Vulnerable and {stacks} Weak to ALL enemies."
+  },
+  {
+    "id": "first_attack_bonus_hp_cost",
+    "zh": "疯魔",
+    "en": "Mad God",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_plays_attack_first_each_turn",
+      "effects": [
+        {
+          "op": "lose_hp",
+          "amount": 3,
+          "target": "self",
+          "ignore_block": true
+        }
+      ]
+    },
+    "zh_desc": "每回合首次攻击额外造成 X% 伤害，但失去 3 点生命。",
+    "en_desc": "Your first Attack each turn deals X% more damage, but you lose 3 HP.",
+    "power_template_zh": "每回合首次攻击额外造成 {stacks}% 伤害，但失去 3 点生命。",
+    "power_template_en": "Your first Attack each turn deals {stacks}% more damage, but you lose 3 HP."
+  }
+]

@@ -1,0 +1,1064 @@
+{
+  "enemies": [
+    {
+      "id": "act1_ooze",
+      "zh": "灵液妖",
+      "en": "Spirit Ooze",
+      "kind": "normal",
+      "hp": [
+        39,
+        46
+      ],
+      "behavior": {
+        "type": "weighted",
+        "opener": [
+          "illusion",
+          "swipe"
+        ],
+        "max_consecutive": 1,
+        "max_uses": {
+          "split": 1
+        },
+        "initial": [
+          {
+            "move": "illusion",
+            "w": 100
+          }
+        ],
+        "transitions": {
+          "illusion": [
+            {
+              "move": "swipe",
+              "w": 100
+            }
+          ],
+          "swipe": [
+            {
+              "move": "swipe_random",
+              "w": 40
+            },
+            {
+              "move": "headbutt",
+              "w": 50
+            },
+            {
+              "move": "split",
+              "w": 10
+            }
+          ],
+          "swipe_random": [
+            {
+              "move": "headbutt",
+              "w": 65
+            },
+            {
+              "move": "swipe",
+              "w": 25
+            },
+            {
+              "move": "split",
+              "w": 10
+            }
+          ],
+          "headbutt": [
+            {
+              "move": "swipe",
+              "w": 55
+            },
+            {
+              "move": "swipe_random",
+              "w": 35
+            },
+            {
+              "move": "split",
+              "w": 10
+            }
+          ],
+          "split": [
+            {
+              "move": "swipe",
+              "w": 50
+            },
+            {
+              "move": "headbutt",
+              "w": 50
+            }
+          ]
+        }
+      },
+      "moves": [
+        {
+          "id": "illusion",
+          "zh": "幻影",
+          "en": "Illusory Spores",
+          "intent": "unknown",
+          "damage": 6
+        },
+        {
+          "id": "swipe",
+          "zh": "横扫",
+          "en": "Thwack",
+          "intent": "attack",
+          "damage": 8,
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "strength",
+              "stacks": 1,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "id": "swipe_random",
+          "zh": "横扫",
+          "en": "Swipe Random",
+          "intent": "attack",
+          "damage": 8,
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "strength",
+              "stacks": 1,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "id": "headbutt",
+          "zh": "头槌",
+          "en": "Headbutt",
+          "intent": "attack",
+          "damage": 14
+        },
+        {
+          "id": "split",
+          "zh": "分裂",
+          "en": "Split",
+          "intent": "unknown",
+          "effects": [
+            {
+              "op": "summon_enemy",
+              "enemy": "act1_ooze_small",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "zh_tip": "① 共 5 招、最高单回合 14 点伤害，它没有格挡招式，可以放心进攻。② 它会给自己叠力量，拖得越久越痛——尽早击杀，别打消耗战。"
+    },
+    {
+      "id": "act1_ooze_small",
+      "zh": "小灵液妖",
+      "en": "Lesser Ooze",
+      "kind": "normal",
+      "hp": [
+        14,
+        18
+      ],
+      "behavior": {
+        "type": "weighted",
+        "max_consecutive": 2,
+        "initial": [
+          {
+            "move": "tackle",
+            "w": 40
+          },
+          {
+            "move": "goop",
+            "w": 30
+          },
+          {
+            "move": "slam_weak",
+            "w": 30
+          }
+        ],
+        "transitions": {
+          "tackle": [
+            {
+              "move": "tackle",
+              "w": 40
+            },
+            {
+              "move": "goop",
+              "w": 30
+            },
+            {
+              "move": "slam_weak",
+              "w": 30
+            }
+          ],
+          "goop": [
+            {
+              "move": "tackle",
+              "w": 40
+            },
+            {
+              "move": "goop",
+              "w": 30
+            },
+            {
+              "move": "slam_weak",
+              "w": 30
+            }
+          ],
+          "slam_weak": [
+            {
+              "move": "tackle",
+              "w": 40
+            },
+            {
+              "move": "goop",
+              "w": 30
+            },
+            {
+              "move": "slam_weak",
+              "w": 30
+            }
+          ]
+        }
+      },
+      "moves": [
+        {
+          "id": "tackle",
+          "zh": "冲撞",
+          "en": "Tackle",
+          "intent": "attack",
+          "damage": 3
+        },
+        {
+          "id": "goop",
+          "zh": "黏液",
+          "en": "Goop",
+          "intent": "debuff",
+          "damage": 3
+        },
+        {
+          "id": "slam_weak",
+          "zh": "撞击",
+          "en": "Slam",
+          "intent": "attack",
+          "damage": 4
+        }
+      ],
+      "zh_tip": "① 共 3 招、最高单回合 4 点伤害，它没有格挡招式，可以放心进攻。② 伤害曲线平稳，按格挡阈值留牌即可，不必抢节奏。"
+    },
+    {
+      "id": "act1_bandit",
+      "zh": "山匪",
+      "en": "Bandit",
+      "kind": "normal",
+      "hp": [
+        49,
+        57
+      ],
+      "behavior": {
+        "type": "loop",
+        "seq": [
+          "gimme",
+          "double_smash",
+          "hehe"
+        ]
+      },
+      "moves": [
+        {
+          "id": "gimme",
+          "zh": "索要",
+          "en": "Gimme",
+          "intent": "attack",
+          "damage": 7,
+          "times": 2
+        },
+        {
+          "id": "double_smash",
+          "zh": "双重猛击",
+          "en": "Double Smash",
+          "intent": "attack",
+          "damage": 6,
+          "times": 2,
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "weak",
+              "stacks": 2,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "id": "hehe",
+          "zh": "窃笑",
+          "en": "Hehe",
+          "intent": "attack",
+          "damage": 8,
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "strength",
+              "stacks": 2,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "zh_tip": "① 共 3 招、最高单回合 14 点伤害，它没有格挡招式，可以放心进攻。② 它会给自己叠力量，拖得越久越痛——尽早击杀，别打消耗战。"
+    },
+    {
+      "id": "act1_wolf",
+      "zh": "灰狼妖",
+      "en": "Grey Wolf Spirit",
+      "kind": "normal",
+      "hp": [
+        43,
+        49
+      ],
+      "behavior": {
+        "type": "weighted",
+        "opener": [
+          "latch"
+        ],
+        "max_consecutive": 1,
+        "initial": [
+          {
+            "move": "latch",
+            "w": 100
+          }
+        ],
+        "transitions": {
+          "tackle": [
+            {
+              "move": "tackle",
+              "w": 35
+            },
+            {
+              "move": "latch",
+              "w": 35
+            },
+            {
+              "move": "lash",
+              "w": 30
+            }
+          ],
+          "latch": [
+            {
+              "move": "tackle",
+              "w": 35
+            },
+            {
+              "move": "latch",
+              "w": 35
+            },
+            {
+              "move": "lash",
+              "w": 30
+            }
+          ],
+          "lash": [
+            {
+              "move": "tackle",
+              "w": 35
+            },
+            {
+              "move": "latch",
+              "w": 35
+            },
+            {
+              "move": "lash",
+              "w": 30
+            }
+          ]
+        }
+      },
+      "moves": [
+        {
+          "id": "tackle",
+          "zh": "冲撞",
+          "en": "Tackle",
+          "intent": "attack",
+          "damage": 9,
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "frail",
+              "stacks": 1,
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "id": "latch",
+          "zh": "吸附",
+          "en": "Latch",
+          "intent": "attack",
+          "damage": 12
+        },
+        {
+          "id": "lash",
+          "zh": "鞭击",
+          "en": "Lash",
+          "intent": "attack",
+          "damage": 3,
+          "times": 2
+        }
+      ],
+      "zh_tip": "① 共 3 招、最高单回合 12 点伤害，它没有格挡招式，可以放心进攻。② 它会给你叠减益，先保住格挡与关键牌，再找输出窗口。"
+    },
+    {
+      "id": "act1_skeleton",
+      "zh": "骷髅兵",
+      "en": "Skeleton Soldier",
+      "kind": "normal",
+      "hp": [
+        46,
+        54
+      ],
+      "behavior": {
+        "type": "loop",
+        "opener": [
+          "incantation"
+        ],
+        "seq": [
+          "dark_strike",
+          "blade"
+        ]
+      },
+      "moves": [
+        {
+          "id": "incantation",
+          "zh": "咒唱",
+          "en": "Incantation",
+          "intent": "buff",
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "ritual",
+              "stacks": 4,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "id": "dark_strike",
+          "zh": "暗袭",
+          "en": "Dark Strike",
+          "intent": "attack",
+          "damage": 4
+        },
+        {
+          "id": "blade",
+          "zh": "骨刃",
+          "en": "Bone Blade",
+          "intent": "attack",
+          "damage": 8
+        }
+      ],
+      "zh_tip": "① 共 3 招、最高单回合 8 点伤害，它没有格挡招式，可以放心进攻。② 伤害曲线平稳，按格挡阈值留牌即可，不必抢节奏。"
+    },
+    {
+      "id": "act1_bat",
+      "zh": "洞蝠",
+      "en": "Cave Bat",
+      "kind": "normal",
+      "hp": [
+        32,
+        39
+      ],
+      "behavior": {
+        "type": "loop",
+        "seq": [
+          "butt",
+          "slice",
+          "hiss"
+        ]
+      },
+      "moves": [
+        {
+          "id": "butt",
+          "zh": "顶撞",
+          "en": "Butt",
+          "intent": "attack",
+          "damage": 12
+        },
+        {
+          "id": "slice",
+          "zh": "切割",
+          "en": "Slice",
+          "intent": "attack",
+          "damage": 6,
+          "block": 4
+        },
+        {
+          "id": "hiss",
+          "zh": "嘶鸣",
+          "en": "Hiss",
+          "intent": "buff",
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "strength",
+              "stacks": 2,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "zh_tip": "① 共 3 招、最高单回合 12 点伤害，它有格挡招式，别把伤害浪费在它的格挡上。② 它会给自己叠力量，拖得越久越痛——尽早击杀，别打消耗战。"
+    },
+    {
+      "id": "act1_gargoyle",
+      "zh": "石像鬼",
+      "en": "Gargoyle",
+      "kind": "normal",
+      "hp": [
+        61,
+        68
+      ],
+      "behavior": {
+        "type": "loop",
+        "opener": [
+          "haunt"
+        ],
+        "seq": [
+          "swipe",
+          "stomp"
+        ]
+      },
+      "moves": [
+        {
+          "id": "swipe",
+          "zh": "横扫",
+          "en": "Swipe",
+          "intent": "attack",
+          "damage": 13
+        },
+        {
+          "id": "stomp",
+          "zh": "践踏",
+          "en": "Stomp",
+          "intent": "attack",
+          "damage": 4,
+          "times": 3
+        },
+        {
+          "id": "haunt",
+          "zh": "缠魂",
+          "en": "Haunt",
+          "intent": "buff",
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "weak",
+              "stacks": 3,
+              "target": "player"
+            }
+          ]
+        }
+      ],
+      "zh_tip": "① 共 3 招、最高单回合 13 点伤害，它没有格挡招式，可以放心进攻。② 它会给你叠减益，先保住格挡与关键牌，再找输出窗口。"
+    },
+    {
+      "id": "act1_spider",
+      "zh": "毒蛛",
+      "en": "Venom Spider",
+      "kind": "normal",
+      "hp": [
+        39,
+        46
+      ],
+      "behavior": {
+        "type": "loop",
+        "opener": [
+          "shrinker"
+        ],
+        "seq": [
+          "chomp",
+          "stomp"
+        ]
+      },
+      "moves": [
+        {
+          "id": "shrinker",
+          "zh": "收缩",
+          "en": "Shrinker",
+          "intent": "buff",
+          "damage": 5
+        },
+        {
+          "id": "chomp",
+          "zh": "啃咬",
+          "en": "Chomp",
+          "intent": "attack",
+          "damage": 7
+        },
+        {
+          "id": "stomp",
+          "zh": "践踏",
+          "en": "Stomp",
+          "intent": "attack",
+          "damage": 13
+        }
+      ],
+      "zh_tip": "① 共 3 招、最高单回合 13 点伤害，它没有格挡招式，可以放心进攻。② 伤害曲线平稳，按格挡阈值留牌即可，不必抢节奏。"
+    },
+    {
+      "id": "act1_bandit_leader",
+      "zh": "山匪头目",
+      "en": "Bandit Leader",
+      "kind": "elite",
+      "hp": [
+        90,
+        90
+      ],
+      "behavior": {
+        "type": "weighted",
+        "opener": [
+          "peck"
+        ],
+        "max_consecutive": 1,
+        "max_uses": {
+          "call": 1
+        },
+        "initial": [
+          {
+            "move": "peck",
+            "w": 100
+          }
+        ],
+        "transitions": {
+          "peck": [
+            {
+              "move": "peck",
+              "w": 20
+            },
+            {
+              "move": "swoop",
+              "w": 55
+            },
+            {
+              "move": "call",
+              "w": 25
+            }
+          ],
+          "swoop": [
+            {
+              "move": "peck",
+              "w": 65
+            },
+            {
+              "move": "swoop",
+              "w": 10
+            },
+            {
+              "move": "call",
+              "w": 25
+            }
+          ],
+          "call": [
+            {
+              "move": "peck",
+              "w": 55
+            },
+            {
+              "move": "swoop",
+              "w": 45
+            }
+          ]
+        }
+      },
+      "moves": [
+        {
+          "id": "peck",
+          "zh": "啄击",
+          "en": "Peck",
+          "intent": "attack",
+          "damage": 3,
+          "times": 3
+        },
+        {
+          "id": "swoop",
+          "zh": "俯冲",
+          "en": "Swoop",
+          "intent": "attack",
+          "damage": 17
+        },
+        {
+          "id": "call",
+          "zh": "呼喝",
+          "en": "Call Allies",
+          "intent": "unknown",
+          "effects": [
+            {
+              "op": "summon_enemy",
+              "enemy": "act1_bandit",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "zh_tip": "① 共 3 招、最高单回合 17 点伤害，它没有格挡招式，可以放心进攻。② 伤害曲线平稳，按格挡阈值留牌即可，不必抢节奏。"
+    },
+    {
+      "id": "act1_iron_guard",
+      "zh": "铁甲卫",
+      "en": "Iron Guard",
+      "kind": "elite",
+      "hp": [
+        102,
+        102
+      ],
+      "behavior": {
+        "type": "loop",
+        "opener": [
+          "sleep",
+          "wake"
+        ],
+        "seq": [
+          "slashes"
+        ]
+      },
+      "moves": [
+        {
+          "id": "sleep",
+          "zh": "沉睡",
+          "en": "Sleep",
+          "intent": "unknown",
+          "damage": 8
+        },
+        {
+          "id": "wake",
+          "zh": "苏醒",
+          "en": "Wake",
+          "intent": "buff",
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "strength",
+              "stacks": 4,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "id": "sleep_move_2",
+          "zh": "沉睡",
+          "en": "Sleep Move 2",
+          "intent": "unknown",
+          "damage": 8
+        },
+        {
+          "id": "slashes",
+          "zh": "连斩",
+          "en": "Slashes",
+          "intent": "attack",
+          "damage": 13
+        }
+      ],
+      "zh_tip": "① 共 4 招、最高单回合 13 点伤害，它没有格挡招式，可以放心进攻。② 它会给自己叠力量，拖得越久越痛——尽早击杀，别打消耗战。"
+    },
+    {
+      "id": "act1_fallen_sword",
+      "zh": "堕剑仙",
+      "en": "Fallen Sword Immortal",
+      "kind": "boss",
+      "hp": [
+        176,
+        176
+      ],
+      "behavior": {
+        "type": "conditional",
+        "phases": [
+          {
+            "hp_above_pct": 66,
+            "seq": [
+              "ink_blot",
+              "inky_lance",
+              "dismember",
+              "prepare"
+            ]
+          },
+          {
+            "hp_above_pct": 33,
+            "seq": [
+              "inky_lance",
+              "dismember",
+              "prepare",
+              "ink_blot"
+            ]
+          },
+          {
+            "hp_above_pct": 0,
+            "seq": [
+              "prepare",
+              "dismember",
+              "inky_lance"
+            ]
+          }
+        ]
+      },
+      "moves": [
+        {
+          "id": "ink_blot",
+          "zh": "墨渍",
+          "en": "Ink Blot",
+          "intent": "attack",
+          "damage": 8
+        },
+        {
+          "id": "inky_lance",
+          "zh": "墨枪",
+          "en": "Inky Lance",
+          "intent": "attack",
+          "damage": 6,
+          "times": 2
+        },
+        {
+          "id": "dismember",
+          "zh": "肢解",
+          "en": "Dismember",
+          "intent": "attack",
+          "damage": 26,
+          "ignore_block": true
+        },
+        {
+          "id": "prepare",
+          "zh": "蓄势",
+          "en": "Prepare",
+          "intent": "buff",
+          "effects": [
+            {
+              "op": "apply_status",
+              "status": "strength",
+              "stacks": 2,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "zh_tip": "① 共 4 招、最高单回合 26 点伤害，它没有格挡招式，可以放心进攻。② 它会给自己叠力量，拖得越久越痛——尽早击杀，别打消耗战。"
+    },
+    {
+      "id": "event_dummy_75",
+      "zh": "训练假人·轻",
+      "en": "Training Dummy (Light)",
+      "kind": "normal",
+      "hp": [
+        75,
+        75
+      ],
+      "behavior": {
+        "type": "loop",
+        "seq": [
+          "jab",
+          "jab",
+          "brace"
+        ]
+      },
+      "moves": [
+        {
+          "id": "jab",
+          "zh": "木杖敲击",
+          "en": "Staff Jab",
+          "intent": "attack",
+          "damage": 6
+        },
+        {
+          "id": "brace",
+          "zh": "木架格挡",
+          "en": "Brace",
+          "intent": "defend",
+          "block": 5
+        }
+      ],
+      "zh_tip": "事件「战痕累累的训练假人」第 1 档：75 血，攻击 6。"
+    },
+    {
+      "id": "event_dummy_150",
+      "zh": "训练假人·中",
+      "en": "Training Dummy (Medium)",
+      "kind": "normal",
+      "hp": [
+        150,
+        150
+      ],
+      "behavior": {
+        "type": "loop",
+        "seq": [
+          "jab",
+          "sweep"
+        ]
+      },
+      "moves": [
+        {
+          "id": "jab",
+          "zh": "木杖敲击",
+          "en": "Staff Jab",
+          "intent": "attack",
+          "damage": 6
+        },
+        {
+          "id": "sweep",
+          "zh": "横扫木棍",
+          "en": "Sweeping Staff",
+          "intent": "attack",
+          "damage": 9
+        }
+      ],
+      "zh_tip": "事件「战痕累累的训练假人」第 2 档：150 血，攻击 6/9。"
+    },
+    {
+      "id": "event_dummy_300",
+      "zh": "训练假人·重",
+      "en": "Training Dummy (Heavy)",
+      "kind": "normal",
+      "hp": [
+        300,
+        300
+      ],
+      "behavior": {
+        "type": "loop",
+        "seq": [
+          "jab",
+          "sweep",
+          "brace"
+        ]
+      },
+      "moves": [
+        {
+          "id": "jab",
+          "zh": "木杖敲击",
+          "en": "Staff Jab",
+          "intent": "attack",
+          "damage": 6
+        },
+        {
+          "id": "sweep",
+          "zh": "横扫木棍",
+          "en": "Sweeping Staff",
+          "intent": "attack",
+          "damage": 9
+        },
+        {
+          "id": "brace",
+          "zh": "木架格挡",
+          "en": "Brace",
+          "intent": "defend",
+          "block": 8
+        }
+      ],
+      "zh_tip": "事件「战痕累累的训练假人」第 3 档：300 血，攻击 6/9，考验构筑的输出上限。"
+    },
+    {
+      "id": "test_dummy",
+      "zh": "木桩人",
+      "en": "Training Dummy",
+      "kind": "normal",
+      "hp": [
+        9999,
+        9999
+      ],
+      "behavior": {
+        "type": "loop",
+        "seq": [
+          "idle"
+        ]
+      },
+      "moves": [
+        {
+          "id": "idle",
+          "zh": "站桩",
+          "en": "Idle",
+          "intent": "defend"
+        }
+      ],
+      "zh_tip": "测试用木桩：不会攻击、血量 9999，用来验证卡牌/遗物机制。"
+    }
+  ],
+  "encounters": {
+    "easy_pool": [
+      {
+        "id": "e_ooze_single",
+        "enemies": [
+          "act1_ooze"
+        ],
+        "threat": 20
+      },
+      {
+        "id": "e_wolf_single",
+        "enemies": [
+          "act1_wolf"
+        ],
+        "threat": 22
+      },
+      {
+        "id": "e_bat_single",
+        "enemies": [
+          "act1_bat"
+        ],
+        "threat": 16
+      }
+    ],
+    "hard_pool": [
+      {
+        "id": "e_bandit_solo",
+        "enemies": [
+          "act1_bandit"
+        ],
+        "threat": 30
+      },
+      {
+        "id": "e_gargoyle_solo",
+        "enemies": [
+          "act1_gargoyle"
+        ],
+        "threat": 36
+      },
+      {
+        "id": "e_skeleton_pair",
+        "enemies": [
+          "act1_skeleton",
+          "act1_ooze_small"
+        ],
+        "threat": 34
+      },
+      {
+        "id": "e_wolf_small",
+        "enemies": [
+          "act1_wolf",
+          "act1_ooze_small"
+        ],
+        "threat": 32
+      },
+      {
+        "id": "e_spider_pair",
+        "enemies": [
+          "act1_spider",
+          "act1_ooze_small"
+        ],
+        "threat": 30
+      }
+    ],
+    "elites": [
+      {
+        "id": "e_elite_leader",
+        "enemies": [
+          "act1_bandit_leader"
+        ],
+        "threat": 95
+      },
+      {
+        "id": "e_elite_guard",
+        "enemies": [
+          "act1_iron_guard"
+        ],
+        "threat": 110
+      }
+    ],
+    "boss": {
+      "id": "e_boss_fallen_sword",
+      "enemies": [
+        "act1_fallen_sword"
+      ],
+      "threat": 200
+    }
+  }
+}

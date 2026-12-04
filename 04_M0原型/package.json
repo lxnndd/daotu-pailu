@@ -1,0 +1,20 @@
+{
+  "name": "cardgame-m0-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "M0 技术验证：纯逻辑战斗内核（引擎无关、可 headless 跑），零依赖",
+  "scripts": {
+    "test": "node tests/damage.test.ts && node tests/determinism.test.ts && node tests/allCards.smoke.test.ts && node tests/balance.regression.test.ts",
+    "test:damage": "node tests/damage.test.ts",
+    "test:determinism": "node tests/determinism.test.ts",
+    "test:smoke": "node tests/allCards.smoke.test.ts",
+    "test:balance": "node tests/balance.regression.test.ts",
+    "sim": "node tools/simulate.ts",
+    "run": "node tools/run-sim.ts",
+    "stats": "node tools/card-stats.ts"
+  },
+  "dependencies": {
+    "ssh2": "^1.17.0"
+  }
+}

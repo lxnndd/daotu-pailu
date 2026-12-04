@@ -1,0 +1,184 @@
+[
+  {
+    "id": "exhaust",
+    "zh": "消耗",
+    "en": "Exhaust",
+    "zh_desc": "打出后本场战斗不再出现。",
+    "en_desc": "Remove from play for the rest of combat."
+  },
+  {
+    "id": "ethereal",
+    "zh": "虚无",
+    "en": "Ethereal",
+    "zh_desc": "回合结束时若仍在手中，则被消耗。",
+    "en_desc": "If in hand at end of turn, Exhaust it."
+  },
+  {
+    "id": "innate",
+    "zh": "固有",
+    "en": "Innate",
+    "zh_desc": "战斗开始时必定在起始手牌中。",
+    "en_desc": "Start each combat with this card in hand."
+  },
+  {
+    "id": "retain",
+    "zh": "保留",
+    "en": "Retain",
+    "zh_desc": "回合结束时不被弃掉。",
+    "en_desc": "Do not discard this card at end of turn."
+  },
+  {
+    "id": "unplayable",
+    "zh": "不可打出",
+    "en": "Unplayable",
+    "zh_desc": "无法从手牌打出。",
+    "en_desc": "Cannot be played from your hand."
+  },
+  {
+    "id": "x_cost",
+    "zh": "X 费",
+    "en": "X Cost",
+    "zh_desc": "消耗全部剩余能量，效果随能量数缩放。",
+    "en_desc": "Spend all Energy; effect scales with Energy spent."
+  },
+  {
+    "id": "strike",
+    "zh": "打击",
+    "en": "Strike",
+    "zh_desc": "名称含「打击」的牌（供协同效果识别）。",
+    "en_desc": "A card whose name contains \"Strike\"."
+  },
+  {
+    "id": "battlecry",
+    "zh": "战吼",
+    "en": "Battlecry",
+    "zh_desc": "打出时立即触发一次效果。",
+    "en_desc": "Triggers an effect when played."
+  },
+  {
+    "id": "deathrattle",
+    "zh": "亡语",
+    "en": "Deathrattle",
+    "zh_desc": "死亡时触发效果。",
+    "en_desc": "Triggers an effect when it dies."
+  },
+  {
+    "id": "taunt",
+    "zh": "嘲讽",
+    "en": "Taunt",
+    "zh_desc": "敌人会优先攻击它。",
+    "en_desc": "Enemies must attack this first."
+  },
+  {
+    "id": "divine_shield",
+    "zh": "圣盾",
+    "en": "Divine Shield",
+    "zh_desc": "免疫下一次伤害。",
+    "en_desc": "Ignore the next damage taken."
+  },
+  {
+    "id": "rush",
+    "zh": "突袭",
+    "en": "Rush",
+    "zh_desc": "召唤当回合即可行动。",
+    "en_desc": "Can act the turn it is summoned."
+  },
+  {
+    "id": "windfury",
+    "zh": "风怒",
+    "en": "Windfury",
+    "zh_desc": "每回合可行动两次。",
+    "en_desc": "Can act twice each turn."
+  },
+  {
+    "id": "lifesteal",
+    "zh": "吸血",
+    "en": "Lifesteal",
+    "zh_desc": "造成伤害时回复等量生命。",
+    "en_desc": "Heal equal to damage dealt."
+  },
+  {
+    "id": "poisonous",
+    "zh": "剧毒",
+    "en": "Poisonous",
+    "zh_desc": "造成伤害时消灭非 Boss 敌人（对 Boss 改为 15 点固定伤害）。",
+    "en_desc": "Destroy any non-Boss enemy it damages (15 fixed damage to Bosses)."
+  },
+  {
+    "id": "discover",
+    "zh": "发现",
+    "en": "Discover",
+    "zh_desc": "从 3 张候选中选 1 张。",
+    "en_desc": "Choose 1 of 3 cards."
+  },
+  {
+    "id": "overload",
+    "zh": "过载",
+    "en": "Overload",
+    "zh_desc": "本回合获得额外能量，下回合同量锁定。",
+    "en_desc": "Gain Energy now; lose the same next turn."
+  },
+  {
+    "id": "multi",
+    "zh": "多重",
+    "en": "Multi",
+    "zh_desc": "效果按次数重复执行。",
+    "en_desc": "Effect repeats that many times."
+  },
+  {
+    "id": "empower",
+    "zh": "强化",
+    "en": "Empower",
+    "zh_desc": "本场永久提升该卡数值。",
+    "en_desc": "Permanently improves this card for the combat."
+  },
+  {
+    "id": "reclaim",
+    "zh": "回收",
+    "en": "Reclaim",
+    "zh_desc": "从消耗堆取回一张牌。",
+    "en_desc": "Return a card from the exhaust pile."
+  },
+  {
+    "id": "cleanse",
+    "zh": "净化",
+    "en": "Cleanse",
+    "zh_desc": "移除自身所有减益。",
+    "en_desc": "Remove all your debuffs."
+  },
+  {
+    "id": "reshuffle",
+    "zh": "洗牌",
+    "en": "Reshuffle",
+    "zh_desc": "将弃牌堆洗回抽牌堆。",
+    "en_desc": "Shuffle the discard pile into the draw pile."
+  },
+  {
+    "id": "summon",
+    "zh": "召唤",
+    "en": "Summon",
+    "zh_desc": "生成一个随从（站场上限 5 个）。",
+    "en_desc": "Summon a minion (max 5 on board)."
+  },
+  {
+    "id": "unique",
+    "zh": "唯一",
+    "en": "Unique",
+    "zh_desc": "同名随从只能存在一个。",
+    "en_desc": "Only one of this summon may exist."
+  },
+  {
+    "id": "reborn",
+    "zh": "复活",
+    "en": "Reborn",
+    "zh_desc": "阵亡后满血返回战场一次，之后失去该词条。",
+    "en_desc": "Revive once at full Health when it dies."
+  },
+  {
+    "id": "mech",
+    "zh": "机械",
+    "en": "Mech",
+    "zh_desc": "机械族随从，可被机械联动效果影响。",
+    "en_desc": "A Mech, affected by Mech synergies."
+  }
+]

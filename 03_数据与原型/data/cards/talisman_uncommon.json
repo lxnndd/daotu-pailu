@@ -1,0 +1,495 @@
+[
+  {
+    "id": "talisman_haste",
+    "name_key": "card.talisman_haste.name",
+    "desc_key": "card.talisman_haste.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "hasten_charge",
+        "amount": 2
+      },
+      {
+        "op": "trigger_rune"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "hasten_charge",
+          "amount": 3
+        },
+        {
+          "op": "trigger_rune"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/talisman_haste.webp"
+  },
+  {
+    "id": "talisman_surge",
+    "name_key": "card.talisman_surge.name",
+    "desc_key": "card.talisman_surge.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "energy_if_summons",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "cost": 0
+    },
+    "art": "cards/talisman_surge.webp"
+  },
+  {
+    "id": "talisman_shift",
+    "name_key": "card.talisman_shift.name",
+    "desc_key": "card.talisman_shift.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "discard",
+        "count": 1,
+        "mode": "choose"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      },
+      {
+        "op": "gain_energy",
+        "amount": 1
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "discard",
+          "count": 1,
+          "mode": "choose"
+        },
+        {
+          "op": "draw",
+          "count": 2
+        },
+        {
+          "op": "gain_energy",
+          "amount": 1
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_shift.webp"
+  },
+  {
+    "id": "talisman_guard",
+    "name_key": "card.talisman_guard.name",
+    "desc_key": "card.talisman_guard.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 18,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "summon_regen",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 24,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "summon_regen",
+          "stacks": 4,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_guard.webp"
+  },
+  {
+    "id": "talisman_resonance",
+    "name_key": "card.talisman_resonance.name",
+    "desc_key": "card.talisman_resonance.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "on_summon_aoe",
+        "stacks": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "on_summon_aoe",
+          "stacks": 8,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_resonance.webp"
+  },
+  {
+    "id": "talisman_thunder",
+    "name_key": "card.talisman_thunder.name",
+    "desc_key": "card.talisman_thunder.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "summon",
+        "unit": "summon_thunder_seal",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "summon",
+          "unit": "summon_thunder_seal",
+          "count": 1
+        },
+        {
+          "op": "block",
+          "amount": 6,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_thunder.webp"
+  },
+  {
+    "id": "talisman_sacrifice",
+    "name_key": "card.talisman_sacrifice.name",
+    "desc_key": "card.talisman_sacrifice.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "sacrifice_summon",
+        "damage_from_hp": true,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "sacrifice_summon",
+          "damage_from_hp": true,
+          "target": "all_enemies"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ]
+    },
+    "art": "cards/talisman_sacrifice.webp"
+  },
+  {
+    "id": "talisman_shield",
+    "name_key": "card.talisman_shield.name",
+    "desc_key": "card.talisman_shield.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "summon",
+        "unit": "summon_ward_rune",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "summon",
+          "unit": "summon_ward_rune",
+          "count": 1
+        },
+        {
+          "op": "block",
+          "amount": 5,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_shield.webp"
+  },
+  {
+    "id": "talisman_suicide",
+    "name_key": "card.talisman_suicide.name",
+    "desc_key": "card.talisman_suicide.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "summon_death_aoe",
+        "stacks": 8,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "summon_death_aoe",
+          "stacks": 12,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_suicide.webp"
+  },
+  {
+    "id": "talisman_scribe",
+    "name_key": "card.talisman_scribe.name",
+    "desc_key": "card.talisman_scribe.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "draw_if_summons",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "draw_if_summons",
+          "stacks": 2,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/talisman_scribe.webp"
+  },
+  {
+    "id": "talisman_array",
+    "name_key": "card.talisman_array.name",
+    "desc_key": "card.talisman_array.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "summon_random",
+        "count": 2,
+        "kind": "rune"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "summon_random",
+          "count": 3,
+          "kind": "rune"
+        }
+      ]
+    },
+    "art": "cards/talisman_array.webp"
+  },
+  {
+    "id": "talisman_blast",
+    "name_key": "card.talisman_blast.name",
+    "desc_key": "card.talisman_blast.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 13,
+        "target": "all_enemies"
+      },
+      {
+        "op": "destroy_random_rune"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "rune"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 18,
+          "target": "all_enemies"
+        },
+        {
+          "op": "destroy_random_rune"
+        }
+      ]
+    },
+    "art": "cards/talisman_blast.webp"
+  },
+  {
+    "id": "talisman_bigseal",
+    "name_key": "card.talisman_bigseal.name",
+    "desc_key": "card.talisman_bigseal.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "summon_count",
+          "min": 0,
+          "max": 0
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 24,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 0,
+            "target": "target"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "summon_count",
+            "min": 0,
+            "max": 0
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 30,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 0,
+              "target": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/talisman_bigseal.webp"
+  }
+]

@@ -1,0 +1,39 @@
+# 依赖（本项目实际零依赖，这里只防误提交）
+node_modules/
+
+# 探针/截图脚本生成的临时副本与日志
+_shot.html
+_touch.html
+_shotframe.html
+*.log
+*_err*.txt
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 临时抓取/浏览器 profile（不入库）
+03_数据与原型/参考/_edge_tmp/
+03_数据与原型/参考/_wiki_raw.txt
+03_数据与原型/参考/_spire_try.json
+03_数据与原型/参考/_wiki_fetch_*.txt
+_pvp-bot.state.json
+
+# 截图工具的 Edge 临时配置目录
+04_M0原型/_edgeprofile/
+04_M0原型/_edgeprofile_*/
+04_M0原型/_shot-*.png
+
+# 药水图标抓取/转换临时目录（v179，含源图与验收截图）
+_diag_icons/
+_shot_scroll.html
+
+# 敏感凭据与环境配置（严禁入库）
+deploy-config.json
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*

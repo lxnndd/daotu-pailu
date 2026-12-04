@@ -1,0 +1,366 @@
+[
+  {
+    "id": "sword_heart",
+    "name_key": "card.sword_heart.name",
+    "desc_key": "card.sword_heart.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 5,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength_on_attack",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength_on_attack",
+          "stacks": 1,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "block_on_attack",
+          "stacks": 1,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_heart.webp"
+  },
+  {
+    "id": "sword_berserk",
+    "name_key": "card.sword_berserk.name",
+    "desc_key": "card.sword_berserk.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "first_attack_bonus",
+        "stacks": 50,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "first_attack_bonus",
+          "stacks": 75,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_berserk.webp"
+  },
+  {
+    "id": "sword_unfallen",
+    "name_key": "card.sword_unfallen.name",
+    "desc_key": "card.sword_unfallen.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 6,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "half_damage_low_hp",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "undying_rage",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "comeback"
+    ],
+    "upgrade": {
+      "cost": 5
+    },
+    "art": "cards/sword_unfallen.webp"
+  },
+  {
+    "id": "sword_dragon",
+    "name_key": "card.sword_dragon.name",
+    "desc_key": "card.sword_dragon.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 5,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 40,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "comeback",
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 48,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 3,
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_dragon.webp"
+  },
+  {
+    "id": "sword_void",
+    "name_key": "card.sword_void.name",
+    "desc_key": "card.sword_void.desc",
+    "class": "sword",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 3
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 2,
+        "target": "self"
+      },
+      {
+        "op": "gain_energy",
+        "amount": 2
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "draw",
+          "count": 4
+        },
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 2,
+          "target": "self"
+        },
+        {
+          "op": "gain_energy",
+          "amount": 2
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/sword_void.webp"
+  },
+  {
+    "id": "sword_whirl",
+    "name_key": "card.sword_whirl.name",
+    "desc_key": "card.sword_whirl.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": "X",
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 8,
+        "target": "target",
+        "per_energy": true
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "multi",
+      "x_cost"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 10,
+          "target": "target",
+          "per_energy": true
+        }
+      ]
+    },
+    "art": "cards/sword_whirl.webp"
+  },
+  {
+    "id": "sword_myriad",
+    "name_key": "card.sword_myriad.name",
+    "desc_key": "card.sword_myriad.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "all_enemies",
+        "times": 3
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "multi",
+      "aoe"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "all_enemies",
+          "times": 4
+        }
+      ]
+    },
+    "art": "cards/sword_myriad.webp"
+  },
+  {
+    "id": "sword_heaven",
+    "name_key": "card.sword_heaven.name",
+    "desc_key": "card.sword_heaven.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 20,
+        "target": "target"
+      },
+      {
+        "op": "on_kill",
+        "effects": [
+          {
+            "op": "gain_energy",
+            "amount": 1
+          },
+          {
+            "op": "apply_status",
+            "status": "strength",
+            "stacks": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 26,
+          "target": "target"
+        },
+        {
+          "op": "on_kill",
+          "effects": [
+            {
+              "op": "gain_energy",
+              "amount": 1
+            },
+            {
+              "op": "apply_status",
+              "status": "strength",
+              "stacks": 2,
+              "target": "self"
+            }
+          ]
+        }
+      ]
+    },
+    "art": "cards/sword_heaven.webp"
+  },
+  {
+    "id": "sword_condemn",
+    "name_key": "card.sword_condemn.name",
+    "desc_key": "card.sword_condemn.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 0,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 24,
+        "target": "target"
+      }
+    ],
+    "keywords": [
+      "innate"
+    ],
+    "tags": [
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 32,
+          "target": "target"
+        }
+      ]
+    },
+    "art": "cards/sword_condemn.webp"
+  }
+]
