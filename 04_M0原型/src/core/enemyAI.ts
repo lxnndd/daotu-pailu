@@ -5,8 +5,9 @@
 import type { GameData, BattleState, EnemyInstance, EnemyDef, EnemyMoveDef, EnemyBehavior, EnemyReactiveRule, WeightedMove } from './types.ts';
 import type { Rng } from './rng.ts';
 import { resolveTargets, runEffects, fireRelicTrigger, tryRevive, triggerStatuses, type EffectContext } from './effects.ts';
-import { computeAttackDamage, applyDamage } from './damage.ts';
+import { computeAttackDamage, applyDamage, tryMinionReborn } from './damage.ts';
 import { getStatus } from './state.ts';
+import { hasBoardShieldBreak } from './races.ts';
 
 function enemyRecordChoice(enemy: EnemyInstance, chosen: string): string {
   enemy.consecutiveCount = chosen === enemy.nextMoveId ? (enemy.consecutiveCount ?? 0) + 1 : 1;
@@ -202,6 +203,8 @@ export function executeMove(
     const times = move.times ?? 1;
     const ignoreBlock = (move as any).ignore_block === true;
     const hitSummons = (move as any).target === 'player_summons';
+    const shielded = hasBoardShieldBreak(data, state);
+    const enemyStr = shielded ? Math.min(0, getStatus(enemy, 'strength')) : getStatus(enemy, 'strength');
 
     // 敌人能攻击的只有**随从**：符（kind === 'rune'）不可被攻击，所以永远不进候选。
     const attackableMinions = () => state.summons.filter(
@@ -210,7 +213,7 @@ export function executeMove(
     const tauntMinions = () => attackableMinions().filter(
       (s) => data.summons.get(s.defId)?.keywords?.includes('taunt'),
     );
-    /** 随从挨打：走 applyDamage（含金身抵消），并结算不朽符 / 复活（reborn） / 亡语（死歌） */
+    /** 随从挨打：走 applyDamage（含金身/遁形/迷失），并结算不朽符 / 复活 / 亡语（死歌） */
     const damageMinion = (victim: typeof state.summons[number], raw: number, moveZh: string) => {
       const dmg = Math.max(0, raw);
       const lost = applyDamage(data, state, victim as never, dmg, { isAttack: true, attacker: enemy });
@@ -222,10 +225,8 @@ export function executeMove(
         (victim as { revived?: boolean }).revived = true;
         victim.hp = 1;
         state.log.push(`${def.zh}「${moveZh}」击碎了随从，但不朽符使其残存 1 点生命`);
-      } else if (vDef?.keywords?.includes('reborn') && !victim.rebornUsed) {
-        victim.rebornUsed = true;
-        victim.hp = victim.maxHp;
-        state.log.push(`「${vName}」复活`);
+      } else if (tryMinionReborn(data, state, victim)) {
+        // 已由复活或亡灵羁绊满血返回
       } else {
         state.pendingDeathrattles.push(victim.defId);
         state.summons = state.summons.filter((s) => s.hp > 0);
@@ -234,32 +235,44 @@ export function executeMove(
     };
 
     for (let i = 0; i < times; i++) {
-      if (state.player.hp <= 0) break;
+      if (state.player.hp <= 0 || enemy.hp <= 0) break;
+
+      // 迷失（confused）：攻击者在正常攻击 / 不攻击 / 攻击自己间各占 1/3 概率
+      if (getStatus(enemy, 'confused') > 0) {
+        const roll = rng.int(0, 2);
+        if (roll === 1) {
+          state.log.push(`${def.zh} 陷入迷失，放弃了本次攻击`);
+          continue;
+        }
+        if (roll === 2) {
+          const selfDmg = computeAttackDamage({
+            data, attacker: enemy, defender: enemy, base: move.damage, state, relics: state.relics,
+          });
+          const selfLost = applyDamage(data, state, enemy, selfDmg, { isAttack: true, attacker: enemy });
+          state.log.push(`${def.zh} 陷入迷失，误伤自己 ${selfLost} 点生命`);
+          continue;
+        }
+      }
 
       if (hitSummons) {
         const aliveSummons = attackableMinions();
         if (aliveSummons.length > 0) {
-          damageMinion(rng.pick(aliveSummons), move.damage + getStatus(enemy, 'strength'), move.zh);
+          damageMinion(rng.pick(aliveSummons), move.damage + enemyStr, move.zh);
           continue; // 有随从时该段不打玩家
         }
       }
 
       // 嘲讽：玩家场上有活着的嘲讽随从时，这次攻击被它拦下（炉石的嘲讽语义）。
-      // 符不参与拦截 —— 符不可被攻击，这是符修的身份，不能让敌人的攻击把它拆掉。
       const taunts = tauntMinions();
       if (taunts.length > 0) {
-        damageMinion(rng.pick(taunts), move.damage + getStatus(enemy, 'strength'), move.zh);
+        damageMinion(rng.pick(taunts), move.damage + enemyStr, move.zh);
         continue;
       }
 
-      // ★ 拉怪（用户 m07160）：「随从除了嘲讽，也有一定的拉怪能力，和我平分被攻击概率，
-      //   越多就越均摊」。没有嘲讽时，敌人这次攻击在「我 + 每个活着的随从」之间等概率抽一个
-      //   —— N 个随从时我被打的概率降到 1/(N+1)，随从越多越均摊。
-      //   符依旧不参与（不可被攻击）；这一点和嘲讽的优先级是叠加的：先嘲讽、再拉怪、最后才是我。
       const minions = attackableMinions();
       if (minions.length > 0 && rng.int(0, minions.length) > 0) {
         const victim = minions[rng.int(0, minions.length - 1)]!;
-        damageMinion(victim, move.damage + getStatus(enemy, 'strength'), move.zh);
+        damageMinion(victim, move.damage + enemyStr, move.zh);
         continue;
       }
 
@@ -267,7 +280,7 @@ export function executeMove(
       const m = state.mods;
       const pct = ((enemy.kind === 'boss' ? m?.boss_dmg : enemy.kind === 'elite' ? m?.elite_dmg : m?.enemy_dmg) ?? 0) * 100;
       const dmg = computeAttackDamage({
-        data, attacker: enemy, defender: state.player, base: move.damage, difficultyPct: pct, relics: state.relics,
+        data, attacker: enemy, defender: state.player, base: move.damage, difficultyPct: pct, relics: state.relics, state,
       });
       const blockBeforeHit = state.player.block;
       const lost = applyDamage(data, state, state.player, dmg, { isAttack: true, ignoreBlock, attacker: enemy });
@@ -288,20 +301,22 @@ export function executeMove(
   // 格挡
   if (move.block) enemy.block += move.block;
 
-  // 附加效果。
-  // 嘲讽语义：玩家场上有活着的嘲讽随从时，敌人**指向玩家的敌意效果**也一并被它拦下，
-  // 不只是攻击 —— 见 isHostileToPlayer 的注释（用户 m06114 的中毒反馈）。
+  // 屏蔽：在场时敌方禁止获得新的非减益增益效果
   if (move.effects) {
+    const shielded = hasBoardShieldBreak(data, state);
+    const filteredMoveEffects = shielded
+      ? move.effects.filter((e) => !(e.op === 'apply_status' && data.statuses.get(String(e.status))?.is_debuff === false))
+      : move.effects;
     const taunts = state.summons.filter(
       (s) => s.hp > 0 && s.kind === 'minion' && data.summons.get(s.defId)?.keywords?.includes('taunt'),
     );
-    const blocked = taunts.length > 0 && move.effects.some((e) => isHostileToPlayer(e as Record<string, unknown>, data));
+    const blocked = taunts.length > 0 && filteredMoveEffects.some((e) => isHostileToPlayer(e as Record<string, unknown>, data));
     if (blocked) {
       const victim = rng.pick(taunts);
       const vn = data.summons.get(victim.defId)?.zh ?? '随从';
       state.log.push(`${def.zh}「${move.zh}」的效果被嘲讽随从「${vn}」挡下`);
-    } else {
-      runEffects(ctx, move.effects);
+    } else if (filteredMoveEffects.length) {
+      runEffects(ctx, filteredMoveEffects);
     }
   }
 

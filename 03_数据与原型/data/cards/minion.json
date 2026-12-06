@@ -237,5 +237,4350 @@
     "atk": 8,
     "hp": 12,
     "art": "cards/summon_mark999.webp"
+  },
+  {
+    "id": "summon_demon_imp",
+    "name_key": "card.summon_demon_imp.name",
+    "desc_key": "card.summon_demon_imp.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 2,
+        "target": "self",
+        "ignore_block": true
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "rush",
+      "battlecry"
+    ],
+    "race": "demon",
+    "atk": 2,
+    "hp": 1,
+    "art": "cards/summon_demon_imp.webp"
+  },
+  {
+    "id": "summon_demon_succubus",
+    "name_key": "card.summon_demon_succubus.name",
+    "desc_key": "card.summon_demon_succubus.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 2,
+        "target": "random_enemy"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "confuse",
+      "battlecry"
+    ],
+    "race": "demon",
+    "atk": 2,
+    "hp": 3,
+    "art": "cards/summon_demon_succubus.webp"
+  },
+  {
+    "id": "summon_demon_hound",
+    "name_key": "card.summon_demon_hound.name",
+    "desc_key": "card.summon_demon_hound.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "rush",
+      "bleed_hit"
+    ],
+    "race": "demon",
+    "atk": 3,
+    "hp": 2,
+    "art": "cards/summon_demon_hound.webp"
+  },
+  {
+    "id": "summon_demon_thrall",
+    "name_key": "card.summon_demon_thrall.name",
+    "desc_key": "card.summon_demon_thrall.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 3,
+        "target": "self",
+        "ignore_block": true
+      },
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "battlecry"
+    ],
+    "race": "demon",
+    "atk": 3,
+    "hp": 3,
+    "art": "cards/summon_demon_thrall.webp"
+  },
+  {
+    "id": "summon_demon_guard",
+    "name_key": "card.summon_demon_guard.name",
+    "desc_key": "card.summon_demon_guard.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 3,
+        "target": "self",
+        "ignore_block": true
+      },
+      {
+        "op": "block",
+        "amount": 10
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "taunt",
+      "battlecry"
+    ],
+    "race": "demon",
+    "atk": 2,
+    "hp": 7,
+    "art": "cards/summon_demon_guard.webp"
+  },
+  {
+    "id": "summon_demon_pyre",
+    "name_key": "card.summon_demon_pyre.name",
+    "desc_key": "card.summon_demon_pyre.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 2,
+        "target": "self",
+        "ignore_block": true
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "burn_hit",
+      "battlecry"
+    ],
+    "race": "demon",
+    "atk": 4,
+    "hp": 4,
+    "art": "cards/summon_demon_pyre.webp"
+  },
+  {
+    "id": "summon_demon_mentor",
+    "name_key": "card.summon_demon_mentor.name",
+    "desc_key": "card.summon_demon_mentor.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 5,
+    "target": "self",
+    "effects": [
+      {
+        "op": "exhaust",
+        "target": "hand",
+        "count": 2
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "lifesteal",
+      "battlecry"
+    ],
+    "race": "demon",
+    "atk": 4,
+    "hp": 5,
+    "art": "cards/summon_demon_mentor.webp"
+  },
+  {
+    "id": "summon_demon_dread",
+    "name_key": "card.summon_demon_dread.name",
+    "desc_key": "card.summon_demon_dread.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 6,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "lifesteal",
+      "confuse",
+      "evade"
+    ],
+    "race": "demon",
+    "atk": 5,
+    "hp": 6,
+    "art": "cards/summon_demon_dread.webp"
+  },
+  {
+    "id": "summon_demon_pitlord",
+    "name_key": "card.summon_demon_pitlord.name",
+    "desc_key": "card.summon_demon_pitlord.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 7,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "overload",
+      "rush",
+      "multi",
+      "bleed_hit"
+    ],
+    "race": "demon",
+    "overload": 2,
+    "atk": 6,
+    "hp": 7,
+    "art": "cards/summon_demon_pitlord.webp"
+  },
+  {
+    "id": "summon_demon_emperor",
+    "name_key": "card.summon_demon_emperor.name",
+    "desc_key": "card.summon_demon_emperor.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 9,
+    "target": "self",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 6,
+        "target": "self",
+        "ignore_block": true
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 6,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "demon",
+      "overload",
+      "lifesteal",
+      "burn_hit",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demon",
+    "overload": 2,
+    "atk": 8,
+    "hp": 10,
+    "art": "cards/summon_demon_emperor.webp"
+  },
+  {
+    "id": "summon_god_01_bael",
+    "name_key": "card.summon_god_01_bael.name",
+    "desc_key": "card.summon_god_01_bael.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 12,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 25
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "evade",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 14,
+    "art": "cards/summon_god_01_bael.webp"
+  },
+  {
+    "id": "summon_god_02_agares",
+    "name_key": "card.summon_god_02_agares.name",
+    "desc_key": "card.summon_god_02_agares.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 5,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 5,
+        "target": "all_enemies"
+      },
+      {
+        "op": "gain_energy",
+        "amount": 4
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "confuse",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "art": "cards/summon_god_02_agares.webp"
+  },
+  {
+    "id": "summon_god_03_vassago",
+    "name_key": "card.summon_god_03_vassago.name",
+    "desc_key": "card.summon_god_03_vassago.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 4
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "appraise",
+      "wisdom",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 13,
+    "art": "cards/summon_god_03_vassago.webp"
+  },
+  {
+    "id": "summon_god_04_samigina",
+    "name_key": "card.summon_god_04_samigina.name",
+    "desc_key": "card.summon_god_04_samigina.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "cleanse",
+        "target": "self"
+      },
+      {
+        "op": "heal",
+        "amount": 22,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "reborn",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_04_samigina.webp"
+  },
+  {
+    "id": "summon_god_05_marbas",
+    "name_key": "card.summon_god_05_marbas.name",
+    "desc_key": "card.summon_god_05_marbas.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "cleanse",
+        "target": "self"
+      },
+      {
+        "op": "heal",
+        "amount": 25,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 25
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "divine_shield",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "art": "cards/summon_god_05_marbas.webp"
+  },
+  {
+    "id": "summon_god_06_valefor",
+    "name_key": "card.summon_god_06_valefor.name",
+    "desc_key": "card.summon_god_06_valefor.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "strip_enemy_buffs"
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 8,
+        "target": "self"
+      },
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 12,
+    "art": "cards/summon_god_06_valefor.webp"
+  },
+  {
+    "id": "summon_god_07_amon",
+    "name_key": "card.summon_god_07_amon.name",
+    "desc_key": "card.summon_god_07_amon.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 28,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 6,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "burn_hit",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "art": "cards/summon_god_07_amon.webp"
+  },
+  {
+    "id": "summon_god_08_barbatos",
+    "name_key": "card.summon_god_08_barbatos.name",
+    "desc_key": "card.summon_god_08_barbatos.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_random_potion",
+        "count": 3
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "brew",
+      "appraise",
+      "taunt",
+      "divine_shield",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "art": "cards/summon_god_08_barbatos.webp"
+  },
+  {
+    "id": "summon_god_09_paimon",
+    "name_key": "card.summon_god_09_paimon.name",
+    "desc_key": "card.summon_god_09_paimon.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "wisdom",
+      "shield_break"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_09_paimon.webp"
+  },
+  {
+    "id": "summon_god_10_buer",
+    "name_key": "card.summon_god_10_buer.name",
+    "desc_key": "card.summon_god_10_buer.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 28,
+        "target": "self"
+      },
+      {
+        "op": "gain_random_potion",
+        "count": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "brew",
+      "reborn",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "art": "cards/summon_god_10_buer.webp"
+  },
+  {
+    "id": "summon_god_11_gusion",
+    "name_key": "card.summon_god_11_gusion.name",
+    "desc_key": "card.summon_god_11_gusion.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 4
+      },
+      {
+        "op": "reduce_hand_cost",
+        "amount": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "shield_break",
+      "wisdom",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_11_gusion.webp"
+  },
+  {
+    "id": "summon_god_12_sitri",
+    "name_key": "card.summon_god_12_sitri.name",
+    "desc_key": "card.summon_god_12_sitri.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "confused",
+        "stacks": 4,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 4,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 4,
+        "target": "all_enemies"
+      },
+      {
+        "op": "draw",
+        "count": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "confuse",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "art": "cards/summon_god_12_sitri.webp"
+  },
+  {
+    "id": "summon_god_13_beleth",
+    "name_key": "card.summon_god_13_beleth.name",
+    "desc_key": "card.summon_god_13_beleth.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "buff_all_summons",
+        "atk": 6,
+        "hp": 6,
+        "exclude_self": true,
+        "grant_keywords": [
+          "rush"
+        ]
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 8,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "art": "cards/summon_god_13_beleth.webp"
+  },
+  {
+    "id": "summon_god_14_leraje",
+    "name_key": "card.summon_god_14_leraje.name",
+    "desc_key": "card.summon_god_14_leraje.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 24,
+        "target": "all_enemies",
+        "ignore_block": true
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 12,
+    "hp": 11,
+    "art": "cards/summon_god_14_leraje.webp"
+  },
+  {
+    "id": "summon_god_15_eligos",
+    "name_key": "card.summon_god_15_eligos.name",
+    "desc_key": "card.summon_god_15_eligos.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 35
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 8,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "taunt",
+      "divine_shield",
+      "coop",
+      "reborn",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "art": "cards/summon_god_15_eligos.webp"
+  },
+  {
+    "id": "summon_god_16_zepar",
+    "name_key": "card.summon_god_16_zepar.name",
+    "desc_key": "card.summon_god_16_zepar.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "confused",
+        "stacks": 4,
+        "target": "all_enemies"
+      },
+      {
+        "op": "heal",
+        "amount": 20,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "confuse",
+      "lifesteal",
+      "multi",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_16_zepar.webp"
+  },
+  {
+    "id": "summon_god_17_botis",
+    "name_key": "card.summon_god_17_botis.name",
+    "desc_key": "card.summon_god_17_botis.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 10,
+        "target": "all_enemies"
+      },
+      {
+        "op": "trigger_dot_once",
+        "kind": "poison",
+        "times": 1
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "poison_hit",
+      "divine_shield",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_17_botis.webp"
+  },
+  {
+    "id": "summon_god_18_bathin",
+    "name_key": "card.summon_god_18_bathin.name",
+    "desc_key": "card.summon_god_18_bathin.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 4
+      },
+      {
+        "op": "discover",
+        "count": 3,
+        "pick": 2,
+        "free": true
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "evade",
+      "appraise",
+      "rush",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "art": "cards/summon_god_18_bathin.webp"
+  },
+  {
+    "id": "summon_god_19_sallos",
+    "name_key": "card.summon_god_19_sallos.name",
+    "desc_key": "card.summon_god_19_sallos.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal_all_friendly",
+        "pct_max": 40
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "confuse",
+      "divine_shield",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "art": "cards/summon_god_19_sallos.webp"
+  },
+  {
+    "id": "summon_god_20_purson",
+    "name_key": "card.summon_god_20_purson.name",
+    "desc_key": "card.summon_god_20_purson.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "appraise",
+      "shield_break",
+      "multi"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_20_purson.webp"
+  },
+  {
+    "id": "summon_god_21_marax",
+    "name_key": "card.summon_god_21_marax.name",
+    "desc_key": "card.summon_god_21_marax.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_random_potion",
+        "count": 2
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      },
+      {
+        "op": "buff_all_summons",
+        "atk": 3,
+        "hp": 3,
+        "exclude_self": true
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "brew",
+      "wisdom",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_21_marax.webp"
+  },
+  {
+    "id": "summon_god_22_ipos",
+    "name_key": "card.summon_god_22_ipos.name",
+    "desc_key": "card.summon_god_22_ipos.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 10,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 5,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 20
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "coop",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 13,
+    "art": "cards/summon_god_22_ipos.webp"
+  },
+  {
+    "id": "summon_god_23_aim",
+    "name_key": "card.summon_god_23_aim.name",
+    "desc_key": "card.summon_god_23_aim.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 22,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 6,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "burn_hit",
+      "rush",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "art": "cards/summon_god_23_aim.webp"
+  },
+  {
+    "id": "summon_god_24_naberius",
+    "name_key": "card.summon_god_24_naberius.name",
+    "desc_key": "card.summon_god_24_naberius.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "reclaim_from_pile",
+        "pile": "discard",
+        "count": 4,
+        "reduce_cost": 2
+      },
+      {
+        "op": "block",
+        "amount": 20
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "reborn",
+      "divine_shield",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "art": "cards/summon_god_24_naberius.webp"
+  },
+  {
+    "id": "summon_god_25_glasya",
+    "name_key": "card.summon_god_25_glasya.name",
+    "desc_key": "card.summon_god_25_glasya.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "strip_enemy_block"
+      },
+      {
+        "op": "damage",
+        "amount": 30,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 12,
+    "hp": 11,
+    "art": "cards/summon_god_25_glasya.webp"
+  },
+  {
+    "id": "summon_god_26_bune",
+    "name_key": "card.summon_god_26_bune.name",
+    "desc_key": "card.summon_god_26_bune.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 16,
+        "target": "all_enemies",
+        "lifesteal": true
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "lifesteal",
+      "reborn",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_26_bune.webp"
+  },
+  {
+    "id": "summon_god_27_ronove",
+    "name_key": "card.summon_god_27_ronove.name",
+    "desc_key": "card.summon_god_27_ronove.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 5
+      },
+      {
+        "op": "gain_energy",
+        "amount": 4
+      },
+      {
+        "op": "cleanse",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "wisdom",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 14,
+    "art": "cards/summon_god_27_ronove.webp"
+  },
+  {
+    "id": "summon_god_28_berith",
+    "name_key": "card.summon_god_28_berith.name",
+    "desc_key": "card.summon_god_28_berith.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "hand_cost_set",
+        "cost": 0,
+        "this_combat": true
+      },
+      {
+        "op": "block",
+        "amount": 25
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "taunt",
+      "divine_shield",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_28_berith.webp"
+  },
+  {
+    "id": "summon_god_29_astaroth",
+    "name_key": "card.summon_god_29_astaroth.name",
+    "desc_key": "card.summon_god_29_astaroth.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 8,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 4,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 4,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "poison_hit",
+      "shield_break",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_29_astaroth.webp"
+  },
+  {
+    "id": "summon_god_30_forneus",
+    "name_key": "card.summon_god_30_forneus.name",
+    "desc_key": "card.summon_god_30_forneus.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 30
+      },
+      {
+        "op": "apply_status",
+        "status": "thorns",
+        "stacks": 10,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "divine_shield",
+      "taunt",
+      "confuse",
+      "reborn",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "art": "cards/summon_god_30_forneus.webp"
+  },
+  {
+    "id": "summon_god_31_foras",
+    "name_key": "card.summon_god_31_foras.name",
+    "desc_key": "card.summon_god_31_foras.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_random_potion",
+        "count": 2
+      },
+      {
+        "op": "heal",
+        "amount": 20,
+        "target": "self"
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "brew",
+      "wisdom",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 14,
+    "art": "cards/summon_god_31_foras.webp"
+  },
+  {
+    "id": "summon_god_32_asmoday",
+    "name_key": "card.summon_god_32_asmoday.name",
+    "desc_key": "card.summon_god_32_asmoday.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 12,
+        "target": "self"
+      },
+      {
+        "op": "damage",
+        "amount": 30,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 5,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "multi",
+      "rush",
+      "burn_hit",
+      "confuse",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 12,
+    "hp": 12,
+    "art": "cards/summon_god_32_asmoday.webp"
+  },
+  {
+    "id": "summon_god_33_gaap",
+    "name_key": "card.summon_god_33_gaap.name",
+    "desc_key": "card.summon_god_33_gaap.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "reduce_hand_cost",
+        "amount": 2,
+        "include_draw": true
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "evade",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_33_gaap.webp"
+  },
+  {
+    "id": "summon_god_34_furfur",
+    "name_key": "card.summon_god_34_furfur.name",
+    "desc_key": "card.summon_god_34_furfur.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "multi",
+      "rush",
+      "burn_hit"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 12,
+    "art": "cards/summon_god_34_furfur.webp"
+  },
+  {
+    "id": "summon_god_35_marchosias",
+    "name_key": "card.summon_god_35_marchosias.name",
+    "desc_key": "card.summon_god_35_marchosias.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 10,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 20
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "taunt",
+      "rush",
+      "coop",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 14,
+    "art": "cards/summon_god_35_marchosias.webp"
+  },
+  {
+    "id": "summon_god_36_stolas",
+    "name_key": "card.summon_god_36_stolas.name",
+    "desc_key": "card.summon_god_36_stolas.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_random_potion",
+        "count": 3
+      },
+      {
+        "op": "draw",
+        "count": 3
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "wisdom",
+      "appraise",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 14,
+    "art": "cards/summon_god_36_stolas.webp"
+  },
+  {
+    "id": "summon_god_37_phenex",
+    "name_key": "card.summon_god_37_phenex.name",
+    "desc_key": "card.summon_god_37_phenex.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 25,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "reborn",
+      "burn_hit",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 12,
+    "art": "cards/summon_god_37_phenex.webp"
+  },
+  {
+    "id": "summon_god_38_halphas",
+    "name_key": "card.summon_god_38_halphas.name",
+    "desc_key": "card.summon_god_38_halphas.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 32
+      },
+      {
+        "op": "apply_status",
+        "status": "thorns",
+        "stacks": 10,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "barricade",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "coop",
+      "divine_shield",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_38_halphas.webp"
+  },
+  {
+    "id": "summon_god_39_malphas",
+    "name_key": "card.summon_god_39_malphas.name",
+    "desc_key": "card.summon_god_39_malphas.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 30
+      },
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 6,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "taunt",
+      "divine_shield",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "art": "cards/summon_god_39_malphas.webp"
+  },
+  {
+    "id": "summon_god_40_raum",
+    "name_key": "card.summon_god_40_raum.name",
+    "desc_key": "card.summon_god_40_raum.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "strip_enemy_block"
+      },
+      {
+        "op": "strip_enemy_buffs"
+      },
+      {
+        "op": "damage",
+        "amount": 25,
+        "target": "all_enemies"
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 12,
+    "art": "cards/summon_god_40_raum.webp"
+  },
+  {
+    "id": "summon_god_41_focalor",
+    "name_key": "card.summon_god_41_focalor.name",
+    "desc_key": "card.summon_god_41_focalor.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 4,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "evade",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 14,
+    "art": "cards/summon_god_41_focalor.webp"
+  },
+  {
+    "id": "summon_god_42_vepar",
+    "name_key": "card.summon_god_42_vepar.name",
+    "desc_key": "card.summon_god_42_vepar.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 8,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "bleed",
+        "stacks": 5,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "poison_hit",
+      "confuse",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_42_vepar.webp"
+  },
+  {
+    "id": "summon_god_43_sabnock",
+    "name_key": "card.summon_god_43_sabnock.name",
+    "desc_key": "card.summon_god_43_sabnock.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 28
+      },
+      {
+        "op": "apply_status",
+        "status": "thorns",
+        "stacks": 10,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 6,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "taunt",
+      "divine_shield",
+      "bleed_hit",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "art": "cards/summon_god_43_sabnock.webp"
+  },
+  {
+    "id": "summon_god_44_shax",
+    "name_key": "card.summon_god_44_shax.name",
+    "desc_key": "card.summon_god_44_shax.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "strip_enemy_buffs"
+      },
+      {
+        "op": "apply_status",
+        "status": "confused",
+        "stacks": 3,
+        "target": "all_enemies"
+      },
+      {
+        "op": "draw",
+        "count": 3
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "shield_break",
+      "confuse",
+      "evade",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "art": "cards/summon_god_44_shax.webp"
+  },
+  {
+    "id": "summon_god_45_vine",
+    "name_key": "card.summon_god_45_vine.name",
+    "desc_key": "card.summon_god_45_vine.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "taunt",
+      "divine_shield",
+      "coop",
+      "reborn"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 15,
+    "art": "cards/summon_god_45_vine.webp"
+  },
+  {
+    "id": "summon_god_46_bifrons",
+    "name_key": "card.summon_god_46_bifrons.name",
+    "desc_key": "card.summon_god_46_bifrons.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "reclaim_from_pile",
+        "pile": "both",
+        "count": 4,
+        "set_cost": 0
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "reborn",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_46_bifrons.webp"
+  },
+  {
+    "id": "summon_god_47_vual",
+    "name_key": "card.summon_god_47_vual.name",
+    "desc_key": "card.summon_god_47_vual.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 4
+      },
+      {
+        "op": "hand_cost_set",
+        "cost": 0,
+        "this_combat": false
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "confuse",
+      "evade",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_47_vual.webp"
+  },
+  {
+    "id": "summon_god_48_haagenti",
+    "name_key": "card.summon_god_48_haagenti.name",
+    "desc_key": "card.summon_god_48_haagenti.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "exhaust_curses_buff",
+        "strength_per": 4,
+        "energy_per": 1
+      },
+      {
+        "op": "draw",
+        "count": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "brew",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_48_haagenti.webp"
+  },
+  {
+    "id": "summon_god_49_crocell",
+    "name_key": "card.summon_god_49_crocell.name",
+    "desc_key": "card.summon_god_49_crocell.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 30,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 25
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "wisdom",
+      "divine_shield",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "art": "cards/summon_god_49_crocell.webp"
+  },
+  {
+    "id": "summon_god_50_furcas",
+    "name_key": "card.summon_god_50_furcas.name",
+    "desc_key": "card.summon_god_50_furcas.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 6,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 6,
+        "target": "self"
+      },
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "coop",
+      "rush",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 13,
+    "art": "cards/summon_god_50_furcas.webp"
+  },
+  {
+    "id": "summon_god_51_balam",
+    "name_key": "card.summon_god_51_balam.name",
+    "desc_key": "card.summon_god_51_balam.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 4,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 4,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "evade",
+      "confuse",
+      "appraise",
+      "shield_break",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_51_balam.webp"
+  },
+  {
+    "id": "summon_god_52_alloces",
+    "name_key": "card.summon_god_52_alloces.name",
+    "desc_key": "card.summon_god_52_alloces.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 8,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 8,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "burn_hit",
+      "taunt",
+      "multi",
+      "rush",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "art": "cards/summon_god_52_alloces.webp"
+  },
+  {
+    "id": "summon_god_53_camio",
+    "name_key": "card.summon_god_53_camio.name",
+    "desc_key": "card.summon_god_53_camio.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 3
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "wisdom",
+      "confuse",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 14,
+    "art": "cards/summon_god_53_camio.webp"
+  },
+  {
+    "id": "summon_god_54_murmur",
+    "name_key": "card.summon_god_54_murmur.name",
+    "desc_key": "card.summon_god_54_murmur.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "reclaim_from_pile",
+        "pile": "discard",
+        "count": 3,
+        "set_cost": 0
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "reborn",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_54_murmur.webp"
+  },
+  {
+    "id": "summon_god_55_orobas",
+    "name_key": "card.summon_god_55_orobas.name",
+    "desc_key": "card.summon_god_55_orobas.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 4
+      },
+      {
+        "op": "block",
+        "amount": 25
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "appraise",
+      "divine_shield",
+      "shield_break",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_55_orobas.webp"
+  },
+  {
+    "id": "summon_god_56_gremory",
+    "name_key": "card.summon_god_56_gremory.name",
+    "desc_key": "card.summon_god_56_gremory.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 4
+      },
+      {
+        "op": "gain_energy",
+        "amount": 4
+      },
+      {
+        "op": "next_turn_bonus",
+        "energy": 4,
+        "draw": 0
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "confuse",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_56_gremory.webp"
+  },
+  {
+    "id": "summon_god_57_ose",
+    "name_key": "card.summon_god_57_ose.name",
+    "desc_key": "card.summon_god_57_ose.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "confused",
+        "stacks": 3,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 8,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "confuse",
+      "coop",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 13,
+    "art": "cards/summon_god_57_ose.webp"
+  },
+  {
+    "id": "summon_god_58_amy",
+    "name_key": "card.summon_god_58_amy.name",
+    "desc_key": "card.summon_god_58_amy.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 20,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 5,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "burn_hit",
+      "wisdom",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_58_amy.webp"
+  },
+  {
+    "id": "summon_god_59_orias",
+    "name_key": "card.summon_god_59_orias.name",
+    "desc_key": "card.summon_god_59_orias.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "appraise",
+      "wisdom"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_59_orias.webp"
+  },
+  {
+    "id": "summon_god_60_vapula",
+    "name_key": "card.summon_god_60_vapula.name",
+    "desc_key": "card.summon_god_60_vapula.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "add_random_cards",
+        "rarity": "rare",
+        "count": 4,
+        "cost": 0
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "wisdom",
+      "coop",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_60_vapula.webp"
+  },
+  {
+    "id": "summon_god_61_zagan",
+    "name_key": "card.summon_god_61_zagan.name",
+    "desc_key": "card.summon_god_61_zagan.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_random_potion",
+        "count": 3
+      },
+      {
+        "op": "reduce_hand_cost",
+        "amount": 2
+      },
+      {
+        "op": "draw",
+        "count": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "brew",
+      "wisdom",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_61_zagan.webp"
+  },
+  {
+    "id": "summon_god_62_valac",
+    "name_key": "card.summon_god_62_valac.name",
+    "desc_key": "card.summon_god_62_valac.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "summon",
+        "unit": "summon_valac_viper",
+        "count": 2
+      },
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 6,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "poison_hit",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "art": "cards/summon_god_62_valac.webp"
+  },
+  {
+    "id": "summon_god_63_andras",
+    "name_key": "card.summon_god_63_andras.name",
+    "desc_key": "card.summon_god_63_andras.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 10,
+        "target": "self"
+      },
+      {
+        "op": "trigger_dot_once",
+        "kind": "bleed",
+        "times": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry",
+      "deathrattle"
+    ],
+    "race": "demongod",
+    "atk": 13,
+    "hp": 10,
+    "art": "cards/summon_god_63_andras.webp"
+  },
+  {
+    "id": "summon_god_64_flauros",
+    "name_key": "card.summon_god_64_flauros.name",
+    "desc_key": "card.summon_god_64_flauros.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "lose_hp",
+        "amount": 5,
+        "target": "self",
+        "ignore_block": true
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 10,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "burn_hit",
+      "divine_shield",
+      "rush",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "art": "cards/summon_god_64_flauros.webp"
+  },
+  {
+    "id": "summon_god_65_andrealphus",
+    "name_key": "card.summon_god_65_andrealphus.name",
+    "desc_key": "card.summon_god_65_andrealphus.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 32,
+        "target": "all_enemies",
+        "ignore_block": true
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "evade",
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 12,
+    "art": "cards/summon_god_65_andrealphus.webp"
+  },
+  {
+    "id": "summon_god_66_kimaris",
+    "name_key": "card.summon_god_66_kimaris.name",
+    "desc_key": "card.summon_god_66_kimaris.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 10,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 20
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "taunt",
+      "multi",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 11,
+    "hp": 14,
+    "art": "cards/summon_god_66_kimaris.webp"
+  },
+  {
+    "id": "summon_god_67_amdusias",
+    "name_key": "card.summon_god_67_amdusias.name",
+    "desc_key": "card.summon_god_67_amdusias.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 26,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 5,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 5,
+        "target": "all_enemies"
+      },
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "shield_break",
+      "confuse",
+      "coop",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "art": "cards/summon_god_67_amdusias.webp"
+  },
+  {
+    "id": "summon_god_68_belial",
+    "name_key": "card.summon_god_68_belial.name",
+    "desc_key": "card.summon_god_68_belial.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "divine_shield",
+      "lifesteal",
+      "multi",
+      "rush",
+      "burn_hit"
+    ],
+    "race": "demongod",
+    "atk": 12,
+    "hp": 15,
+    "art": "cards/summon_god_68_belial.webp"
+  },
+  {
+    "id": "summon_god_69_decarabia",
+    "name_key": "card.summon_god_69_decarabia.name",
+    "desc_key": "card.summon_god_69_decarabia.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 3
+      },
+      {
+        "op": "block",
+        "amount": 25
+      },
+      {
+        "op": "gain_energy",
+        "amount": 3
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "evade",
+      "appraise",
+      "wisdom",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "art": "cards/summon_god_69_decarabia.webp"
+  },
+  {
+    "id": "summon_god_70_seere",
+    "name_key": "card.summon_god_70_seere.name",
+    "desc_key": "card.summon_god_70_seere.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 5
+      },
+      {
+        "op": "gain_energy",
+        "amount": 4
+      },
+      {
+        "op": "reduce_hand_cost",
+        "amount": 2,
+        "this_turn": true
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "rush",
+      "wisdom",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 13,
+    "art": "cards/summon_god_70_seere.webp"
+  },
+  {
+    "id": "summon_god_71_dantalion",
+    "name_key": "card.summon_god_71_dantalion.name",
+    "desc_key": "card.summon_god_71_dantalion.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "shield_break",
+      "confuse",
+      "appraise"
+    ],
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "art": "cards/summon_god_71_dantalion.webp"
+  },
+  {
+    "id": "summon_god_72_andromalius",
+    "name_key": "card.summon_god_72_andromalius.name",
+    "desc_key": "card.summon_god_72_andromalius.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 10,
+    "target": "self",
+    "effects": [
+      {
+        "op": "strip_enemy_buffs"
+      },
+      {
+        "op": "block",
+        "amount": 30
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 8,
+        "target": "self"
+      },
+      {
+        "op": "gain_gold",
+        "amount": 50
+      }
+    ],
+    "keywords": [
+      "exhaust",
+      "absolute_unique"
+    ],
+    "tags": [
+      "minion",
+      "demongod",
+      "absolute_unique",
+      "shield_break",
+      "divine_shield",
+      "bleed_hit",
+      "battlecry"
+    ],
+    "race": "demongod",
+    "atk": 10,
+    "hp": 14,
+    "art": "cards/summon_god_72_andromalius.webp"
+  },
+  {
+    "id": "summon_dragon_egg",
+    "name_key": "card.summon_dragon_egg.name",
+    "desc_key": "card.summon_dragon_egg.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "taunt",
+      "deathrattle"
+    ],
+    "race": "dragon",
+    "atk": 0,
+    "hp": 3,
+    "art": "cards/summon_dragon_egg.webp"
+  },
+  {
+    "id": "summon_dragon_whelp_card",
+    "name_key": "card.summon_dragon_whelp_card.name",
+    "desc_key": "card.summon_dragon_whelp_card.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "rush",
+      "burn_hit"
+    ],
+    "race": "dragon",
+    "atk": 2,
+    "hp": 2,
+    "art": "cards/summon_dragon_whelp_card.webp"
+  },
+  {
+    "id": "summon_dragon_emerald",
+    "name_key": "card.summon_dragon_emerald.name",
+    "desc_key": "card.summon_dragon_emerald.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 4,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 4
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "brew",
+      "battlecry"
+    ],
+    "race": "dragon",
+    "atk": 2,
+    "hp": 4,
+    "art": "cards/summon_dragon_emerald.webp"
+  },
+  {
+    "id": "summon_dragon_scale",
+    "name_key": "card.summon_dragon_scale.name",
+    "desc_key": "card.summon_dragon_scale.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "taunt",
+      "divine_shield"
+    ],
+    "race": "dragon",
+    "atk": 3,
+    "hp": 6,
+    "art": "cards/summon_dragon_scale.webp"
+  },
+  {
+    "id": "summon_dragon_mirage",
+    "name_key": "card.summon_dragon_mirage.name",
+    "desc_key": "card.summon_dragon_mirage.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "confuse",
+      "evade"
+    ],
+    "race": "dragon",
+    "atk": 3,
+    "hp": 4,
+    "art": "cards/summon_dragon_mirage.webp"
+  },
+  {
+    "id": "summon_dragon_bronze",
+    "name_key": "card.summon_dragon_bronze.name",
+    "desc_key": "card.summon_dragon_bronze.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 5,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "wisdom",
+      "overload",
+      "battlecry"
+    ],
+    "race": "dragon",
+    "overload": 1,
+    "atk": 4,
+    "hp": 5,
+    "art": "cards/summon_dragon_bronze.webp"
+  },
+  {
+    "id": "summon_dragon_storm",
+    "name_key": "card.summon_dragon_storm.name",
+    "desc_key": "card.summon_dragon_storm.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 5,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "rush",
+      "multi",
+      "overload"
+    ],
+    "race": "dragon",
+    "overload": 2,
+    "atk": 4,
+    "hp": 5,
+    "art": "cards/summon_dragon_storm.webp"
+  },
+  {
+    "id": "summon_dragon_molten",
+    "name_key": "card.summon_dragon_molten.name",
+    "desc_key": "card.summon_dragon_molten.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 6,
+    "target": "self",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 8,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 2,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "burn_hit",
+      "battlecry"
+    ],
+    "race": "dragon",
+    "atk": 5,
+    "hp": 7,
+    "art": "cards/summon_dragon_molten.webp"
+  },
+  {
+    "id": "summon_dragon_chrono",
+    "name_key": "card.summon_dragon_chrono.name",
+    "desc_key": "card.summon_dragon_chrono.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 7,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "appraise",
+      "wisdom",
+      "shield_break"
+    ],
+    "race": "dragon",
+    "atk": 4,
+    "hp": 8,
+    "art": "cards/summon_dragon_chrono.webp"
+  },
+  {
+    "id": "summon_dragon_emperor",
+    "name_key": "card.summon_dragon_emperor.name",
+    "desc_key": "card.summon_dragon_emperor.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 9,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 5,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 10
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "dragon",
+      "overload",
+      "divine_shield",
+      "multi",
+      "burn_hit",
+      "battlecry"
+    ],
+    "race": "dragon",
+    "overload": 2,
+    "atk": 9,
+    "hp": 11,
+    "art": "cards/summon_dragon_emperor.webp"
+  },
+  {
+    "id": "summon_elem_spark",
+    "name_key": "card.summon_elem_spark.name",
+    "desc_key": "card.summon_elem_spark.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "rush",
+      "burn_hit"
+    ],
+    "race": "elemental",
+    "atk": 1,
+    "hp": 1,
+    "art": "cards/summon_elem_spark.webp"
+  },
+  {
+    "id": "summon_elem_spring",
+    "name_key": "card.summon_elem_spring.name",
+    "desc_key": "card.summon_elem_spring.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal",
+        "amount": 3,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 4
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "battlecry"
+    ],
+    "race": "elemental",
+    "atk": 1,
+    "hp": 3,
+    "art": "cards/summon_elem_spring.webp"
+  },
+  {
+    "id": "summon_elem_zephyr",
+    "name_key": "card.summon_elem_zephyr.name",
+    "desc_key": "card.summon_elem_zephyr.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "evade",
+      "confuse"
+    ],
+    "race": "elemental",
+    "atk": 2,
+    "hp": 2,
+    "art": "cards/summon_elem_zephyr.webp"
+  },
+  {
+    "id": "summon_elem_crag",
+    "name_key": "card.summon_elem_crag.name",
+    "desc_key": "card.summon_elem_crag.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 3,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "taunt",
+      "divine_shield"
+    ],
+    "race": "elemental",
+    "atk": 1,
+    "hp": 6,
+    "art": "cards/summon_elem_crag.webp"
+  },
+  {
+    "id": "summon_elem_arcane",
+    "name_key": "card.summon_elem_arcane.name",
+    "desc_key": "card.summon_elem_arcane.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "wisdom",
+      "battlecry"
+    ],
+    "race": "elemental",
+    "atk": 2,
+    "hp": 4,
+    "art": "cards/summon_elem_arcane.webp"
+  },
+  {
+    "id": "summon_elem_mist",
+    "name_key": "card.summon_elem_mist.name",
+    "desc_key": "card.summon_elem_mist.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 1,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "confuse",
+      "battlecry"
+    ],
+    "race": "elemental",
+    "atk": 3,
+    "hp": 4,
+    "art": "cards/summon_elem_mist.webp"
+  },
+  {
+    "id": "summon_elem_magma",
+    "name_key": "card.summon_elem_magma.name",
+    "desc_key": "card.summon_elem_magma.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 5,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "taunt",
+      "burn_hit",
+      "overload",
+      "deathrattle"
+    ],
+    "race": "elemental",
+    "overload": 1,
+    "atk": 4,
+    "hp": 6,
+    "art": "cards/summon_elem_magma.webp"
+  },
+  {
+    "id": "summon_elem_tempest",
+    "name_key": "card.summon_elem_tempest.name",
+    "desc_key": "card.summon_elem_tempest.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 5,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "multi",
+      "rush",
+      "overload"
+    ],
+    "race": "elemental",
+    "overload": 2,
+    "atk": 4,
+    "hp": 4,
+    "art": "cards/summon_elem_tempest.webp"
+  },
+  {
+    "id": "summon_elem_astral",
+    "name_key": "card.summon_elem_astral.name",
+    "desc_key": "card.summon_elem_astral.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 6,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "appraise",
+      "evade",
+      "wisdom"
+    ],
+    "race": "elemental",
+    "atk": 3,
+    "hp": 7,
+    "art": "cards/summon_elem_astral.webp"
+  },
+  {
+    "id": "summon_elem_chaosking",
+    "name_key": "card.summon_elem_chaosking.name",
+    "desc_key": "card.summon_elem_chaosking.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 8,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "elemental",
+      "shield_break",
+      "divine_shield",
+      "multi",
+      "burn_hit"
+    ],
+    "race": "elemental",
+    "atk": 6,
+    "hp": 10,
+    "art": "cards/summon_elem_chaosking.webp"
+  },
+  {
+    "id": "summon_human_ranger",
+    "name_key": "card.summon_human_ranger.name",
+    "desc_key": "card.summon_human_ranger.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "rush",
+      "battlecry"
+    ],
+    "race": "human",
+    "atk": 1,
+    "hp": 2,
+    "art": "cards/summon_human_ranger.webp"
+  },
+  {
+    "id": "summon_human_swordsman",
+    "name_key": "card.summon_human_swordsman.name",
+    "desc_key": "card.summon_human_swordsman.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "coop",
+      "brew"
+    ],
+    "race": "human",
+    "atk": 2,
+    "hp": 2,
+    "art": "cards/summon_human_swordsman.webp"
+  },
+  {
+    "id": "summon_human_appraiser",
+    "name_key": "card.summon_human_appraiser.name",
+    "desc_key": "card.summon_human_appraiser.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "appraise"
+    ],
+    "race": "human",
+    "atk": 1,
+    "hp": 3,
+    "art": "cards/summon_human_appraiser.webp"
+  },
+  {
+    "id": "summon_human_pikeman",
+    "name_key": "card.summon_human_pikeman.name",
+    "desc_key": "card.summon_human_pikeman.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "taunt",
+      "battlecry"
+    ],
+    "race": "human",
+    "atk": 2,
+    "hp": 5,
+    "art": "cards/summon_human_pikeman.webp"
+  },
+  {
+    "id": "summon_human_mulan",
+    "name_key": "card.summon_human_mulan.name",
+    "desc_key": "card.summon_human_mulan.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "rush",
+      "bleed_hit",
+      "coop"
+    ],
+    "race": "human",
+    "atk": 3,
+    "hp": 4,
+    "art": "cards/summon_human_mulan.webp"
+  },
+  {
+    "id": "summon_human_libai",
+    "name_key": "card.summon_human_libai.name",
+    "desc_key": "card.summon_human_libai.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 5,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "multi",
+      "brew",
+      "wisdom"
+    ],
+    "race": "human",
+    "atk": 4,
+    "hp": 4,
+    "art": "cards/summon_human_libai.webp"
+  },
+  {
+    "id": "summon_human_joan",
+    "name_key": "card.summon_human_joan.name",
+    "desc_key": "card.summon_human_joan.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "heal_all_friendly",
+        "amount": 4
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "taunt",
+      "divine_shield",
+      "battlecry"
+    ],
+    "race": "human",
+    "atk": 2,
+    "hp": 6,
+    "art": "cards/summon_human_joan.webp"
+  },
+  {
+    "id": "summon_human_guanyu",
+    "name_key": "card.summon_human_guanyu.name",
+    "desc_key": "card.summon_human_guanyu.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 5,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "rush",
+      "multi",
+      "coop"
+    ],
+    "race": "human",
+    "atk": 5,
+    "hp": 5,
+    "art": "cards/summon_human_guanyu.webp"
+  },
+  {
+    "id": "summon_human_arthur",
+    "name_key": "card.summon_human_arthur.name",
+    "desc_key": "card.summon_human_arthur.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 6,
+    "target": "self",
+    "effects": [
+      {
+        "op": "buff_all_summons",
+        "atk": 2,
+        "hp": 2,
+        "exclude_self": true,
+        "grant_keywords": [
+          "divine_shield"
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "shield_break",
+      "battlecry"
+    ],
+    "race": "human",
+    "atk": 4,
+    "hp": 7,
+    "art": "cards/summon_human_arthur.webp"
+  },
+  {
+    "id": "summon_human_zhuge",
+    "name_key": "card.summon_human_zhuge.name",
+    "desc_key": "card.summon_human_zhuge.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 7,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "human",
+      "wisdom",
+      "shield_break",
+      "appraise"
+    ],
+    "race": "human",
+    "atk": 3,
+    "hp": 8,
+    "art": "cards/summon_human_zhuge.webp"
+  },
+  {
+    "id": "summon_nature_sprout",
+    "name_key": "card.summon_nature_sprout.name",
+    "desc_key": "card.summon_nature_sprout.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "bleed_hit"
+    ],
+    "race": "nature",
+    "atk": 1,
+    "hp": 2,
+    "art": "cards/summon_nature_sprout.webp"
+  },
+  {
+    "id": "summon_nature_wasp",
+    "name_key": "card.summon_nature_wasp.name",
+    "desc_key": "card.summon_nature_wasp.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "rush",
+      "poison_hit"
+    ],
+    "race": "nature",
+    "atk": 2,
+    "hp": 1,
+    "art": "cards/summon_nature_wasp.webp"
+  },
+  {
+    "id": "summon_nature_bear",
+    "name_key": "card.summon_nature_bear.name",
+    "desc_key": "card.summon_nature_bear.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "taunt",
+      "brew"
+    ],
+    "race": "nature",
+    "atk": 1,
+    "hp": 3,
+    "art": "cards/summon_nature_bear.webp"
+  },
+  {
+    "id": "summon_nature_dryad",
+    "name_key": "card.summon_nature_dryad.name",
+    "desc_key": "card.summon_nature_dryad.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 3,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "confuse"
+    ],
+    "race": "nature",
+    "atk": 2,
+    "hp": 4,
+    "art": "cards/summon_nature_dryad.webp"
+  },
+  {
+    "id": "summon_nature_wolf",
+    "name_key": "card.summon_nature_wolf.name",
+    "desc_key": "card.summon_nature_wolf.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 3,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "rush",
+      "bleed_hit"
+    ],
+    "race": "nature",
+    "atk": 3,
+    "hp": 3,
+    "art": "cards/summon_nature_wolf.webp"
+  },
+  {
+    "id": "summon_nature_treant",
+    "name_key": "card.summon_nature_treant.name",
+    "desc_key": "card.summon_nature_treant.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 6
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "taunt",
+      "battlecry"
+    ],
+    "race": "nature",
+    "atk": 2,
+    "hp": 7,
+    "art": "cards/summon_nature_treant.webp"
+  },
+  {
+    "id": "summon_nature_mandrake",
+    "name_key": "card.summon_nature_mandrake.name",
+    "desc_key": "card.summon_nature_mandrake.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 4,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "poison_hit",
+      "deathrattle"
+    ],
+    "race": "nature",
+    "atk": 2,
+    "hp": 5,
+    "art": "cards/summon_nature_mandrake.webp"
+  },
+  {
+    "id": "summon_nature_druid",
+    "name_key": "card.summon_nature_druid.name",
+    "desc_key": "card.summon_nature_druid.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 5,
+    "target": "self",
+    "effects": [
+      {
+        "op": "buff_all_summons",
+        "atk": 2,
+        "hp": 2,
+        "race": "nature",
+        "exclude_self": true
+      },
+      {
+        "op": "heal",
+        "amount": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "lifesteal",
+      "battlecry"
+    ],
+    "race": "nature",
+    "atk": 3,
+    "hp": 6,
+    "art": "cards/summon_nature_druid.webp"
+  },
+  {
+    "id": "summon_nature_stag",
+    "name_key": "card.summon_nature_stag.name",
+    "desc_key": "card.summon_nature_stag.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 6,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "coop",
+      "divine_shield"
+    ],
+    "race": "nature",
+    "atk": 4,
+    "hp": 6,
+    "art": "cards/summon_nature_stag.webp"
+  },
+  {
+    "id": "summon_nature_worldtree",
+    "name_key": "card.summon_nature_worldtree.name",
+    "desc_key": "card.summon_nature_worldtree.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 8,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "nature",
+      "taunt",
+      "divine_shield",
+      "evade"
+    ],
+    "race": "nature",
+    "atk": 5,
+    "hp": 12,
+    "art": "cards/summon_nature_worldtree.webp"
+  },
+  {
+    "id": "summon_undead_skeleton",
+    "name_key": "card.summon_undead_skeleton.name",
+    "desc_key": "card.summon_undead_skeleton.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "reborn"
+    ],
+    "race": "undead",
+    "atk": 1,
+    "hp": 1,
+    "art": "cards/summon_undead_skeleton.webp"
+  },
+  {
+    "id": "summon_undead_ghoul",
+    "name_key": "card.summon_undead_ghoul.name",
+    "desc_key": "card.summon_undead_ghoul.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "poison_hit",
+      "deathrattle"
+    ],
+    "race": "undead",
+    "atk": 2,
+    "hp": 2,
+    "art": "cards/summon_undead_ghoul.webp"
+  },
+  {
+    "id": "summon_undead_banshee",
+    "name_key": "card.summon_undead_banshee.name",
+    "desc_key": "card.summon_undead_banshee.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "confuse",
+      "battlecry"
+    ],
+    "race": "undead",
+    "atk": 1,
+    "hp": 3,
+    "art": "cards/summon_undead_banshee.webp"
+  },
+  {
+    "id": "summon_undead_boneguard",
+    "name_key": "card.summon_undead_boneguard.name",
+    "desc_key": "card.summon_undead_boneguard.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 3,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "taunt",
+      "reborn"
+    ],
+    "race": "undead",
+    "atk": 1,
+    "hp": 6,
+    "art": "cards/summon_undead_boneguard.webp"
+  },
+  {
+    "id": "summon_undead_shade",
+    "name_key": "card.summon_undead_shade.name",
+    "desc_key": "card.summon_undead_shade.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 3,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "evade",
+      "bleed_hit"
+    ],
+    "race": "undead",
+    "atk": 3,
+    "hp": 2,
+    "art": "cards/summon_undead_shade.webp"
+  },
+  {
+    "id": "summon_undead_vampire",
+    "name_key": "card.summon_undead_vampire.name",
+    "desc_key": "card.summon_undead_vampire.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "common",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "random_enemy",
+        "lifesteal": true
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "lifesteal",
+      "battlecry"
+    ],
+    "race": "undead",
+    "atk": 3,
+    "hp": 4,
+    "art": "cards/summon_undead_vampire.webp"
+  },
+  {
+    "id": "summon_undead_abom",
+    "name_key": "card.summon_undead_abom.name",
+    "desc_key": "card.summon_undead_abom.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 4,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "taunt",
+      "poison_hit",
+      "deathrattle"
+    ],
+    "race": "undead",
+    "atk": 2,
+    "hp": 7,
+    "art": "cards/summon_undead_abom.webp"
+  },
+  {
+    "id": "summon_undead_lich",
+    "name_key": "card.summon_undead_lich.name",
+    "desc_key": "card.summon_undead_lich.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 5,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "wisdom",
+      "confuse",
+      "deathrattle"
+    ],
+    "race": "undead",
+    "atk": 3,
+    "hp": 5,
+    "art": "cards/summon_undead_lich.webp"
+  },
+  {
+    "id": "summon_undead_dk",
+    "name_key": "card.summon_undead_dk.name",
+    "desc_key": "card.summon_undead_dk.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "uncommon",
+    "cost": 6,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "rush",
+      "lifesteal",
+      "reborn",
+      "bleed_hit"
+    ],
+    "race": "undead",
+    "atk": 5,
+    "hp": 5,
+    "art": "cards/summon_undead_dk.webp"
+  },
+  {
+    "id": "summon_undead_reaper",
+    "name_key": "card.summon_undead_reaper.name",
+    "desc_key": "card.summon_undead_reaper.desc",
+    "class": "minion",
+    "type": "minion",
+    "rarity": "rare",
+    "cost": 8,
+    "target": "self",
+    "effects": [],
+    "keywords": [],
+    "tags": [
+      "minion",
+      "undead",
+      "evade",
+      "multi",
+      "deathrattle"
+    ],
+    "race": "undead",
+    "atk": 7,
+    "hp": 9,
+    "art": "cards/summon_undead_reaper.webp"
   }
 ]

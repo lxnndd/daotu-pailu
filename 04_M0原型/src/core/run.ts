@@ -1504,15 +1504,28 @@ export function finishBattle(data: GameData, run: RunState, rng: Rng, victory: b
 // 起始是 50/50（m06044 的「平分」），但玩家反馈「随从牌出现概率过高」（m07073），
 // 改成 `card_pools.minion_percent`（当前 20%）—— 数值放在 rules.mjs 里方便再调。
 
+/** 判断卡组里是否已存在「绝对唯一」（魔神）卡牌 */
+export function hasAbsoluteUniqueInDeck(data: GameData, deckIds: readonly string[]): boolean {
+  return deckIds.some((id) => {
+    const d = data.cards.get(id);
+    return !!d && (d.keywords?.includes('absolute_unique') || d.race === 'demongod');
+  });
+}
+
 /** 取某个池子（'class' = 本职 + 中立，'minion' = 随从专属牌库）里的可发放卡牌 */
 export function cardPoolOf(
   data: GameData, run: RunState, which: 'class' | 'minion', includeNeutral = false,
 ): CardDef[] {
   // 万花筒（Kaleidoscope）：奖励池里会出现其他职业的牌（用户口径）
   const kaleido = run.relics.includes('relic_kaleidoscope');
+  const hasUnique = hasAbsoluteUniqueInDeck(data, run.deck);
   return [...data.cards.values()].filter((c) => {
     if (c.rarity === 'basic' || c.type === 'status' || c.type === 'curse' || c.class === 'special') return false;
-    if (which === 'minion') return c.class === 'minion';
+    if (which === 'minion') {
+      if (c.class !== 'minion') return false;
+      if (hasUnique && (c.keywords?.includes('absolute_unique') || c.race === 'demongod')) return false;
+      return true;
+    }
     // v83：万花筒只给「其他职业」牌，不混入无色牌
     if (kaleido) return c.class !== 'minion' && c.class !== 'neutral';
     // v83：战斗奖励默认只出本职业牌 —— 中立/无色牌（含橙卡）不在战斗奖励池，
@@ -1578,13 +1591,22 @@ export function rollCardChoices(
     const pick = rng.pick(from);
     if (!out.includes(pick.id)) out.push(pick.id);
   }
-  // 第 4 格：随从牌；稀有度同样按权重掷（v96 起不再均等抽随从池），金卡率与其余格同为 3% 档
+  // 第 4 格：随从牌；稀有度同样按权重掷，稀有档 70% 七大常规种族稀有 / 30% 魔神（若尚未持有绝对唯一）
   {
     const minions = cardPoolOf(data, run, 'minion').filter((c) => !out.includes(c.id));
     if (minions.length) {
       const rarity = rng.weighted(effWeights);
       const bucket = minions.filter((c) => c.rarity === rarity);
-      out.push(rng.pick(bucket.length ? bucket : minions).id);
+      if (rarity === 'rare' && bucket.length) {
+        const nonDg = bucket.filter((c) => c.race !== 'demongod');
+        const dg = bucket.filter((c) => c.race === 'demongod');
+        const pickFrom = (nonDg.length && dg.length)
+          ? (rng.int(1, 100) <= 30 ? dg : nonDg)
+          : (nonDg.length ? nonDg : dg);
+        out.push(rng.pick(pickFrom.length ? pickFrom : minions).id);
+      } else {
+        out.push(rng.pick(bucket.length ? bucket : minions).id);
+      }
     }
   }
   // 结算保底：只看前 3 格（第 4 格是随从牌，不参与保底偏移）
@@ -1601,6 +1623,11 @@ export function rollCardChoices(
 export function addCardToRunDeck(data: GameData, run: RunState, cardId: string): boolean {
   const def = data.cards.get(cardId);
   if (!def) return false;
+  const isUnique = def.keywords?.includes('absolute_unique') || def.race === 'demongod';
+  if (isUnique && hasAbsoluteUniqueInDeck(data, run.deck)) {
+    run.log.push(`「${def.zh}」为绝对唯一卡牌，卡组中已拥有魔神`);
+    return false;
+  }
   run.deck.push(cardId);
   run.lastCardGained = cardId;
   // 「魔道永昌」遗物：每获得 1 个诅咒，最大生命 +5（不加力量）
@@ -1622,8 +1649,9 @@ export function addCardToRunDeck(data: GameData, run: RunState, cardId: string):
   }
   // STS2 计数类遗物：每加入一张牌触发一次计数（五轮书每 5 张回 20、招财异鱼每张 +15 金等）
   run.cardAddedCount = (run.cardAddedCount ?? 0) + 1;
-  // 宾邦（Bing Bong）：每往牌组增添 1 张牌，额外添加 1 张相同的牌
-  if (Number(runPassives(data, run).card_added_copy ?? 0) > 0 && run.deck.length < 200) {
+  // 宾邦（Bing Bong）：每往牌组增添 1 张牌，额外添加 1 张相同的牌（绝对唯一不可复制）
+  if (Number(runPassives(data, run).card_added_copy ?? 0) > 0 && run.deck.length < 200
+    && !def.keywords?.includes('absolute_unique') && def.race !== 'demongod') {
     run.deck.push(cardId);
     run.log.push(`遗物「宾邦」：额外加入 1 张「${cardLabel(data, cardId)}」`);
   }

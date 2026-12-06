@@ -298,6 +298,16 @@
     "en_desc": "Cards you draw have random costs."
   },
   {
+    "id": "confused",
+    "zh": "迷失",
+    "en": "Confused",
+    "is_debuff": true,
+    "stacking": "intensity_then_expire",
+    "decay": "turn_end_decrement",
+    "zh_desc": "攻击时在正常攻击、跳过攻击、攻击自己之间各占 1/3 概率。",
+    "en_desc": "When attacking, equal 1/3 chance to attack normally, skip attacking, or hit itself."
+  },
+  {
     "id": "strength_down",
     "zh": "力竭",
     "en": "Strength Down",

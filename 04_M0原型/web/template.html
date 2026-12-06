@@ -957,6 +957,54 @@
     box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 1px 2px rgba(255,255,255,.4);z-index:3}
   .card.t-minion .matk{left:6px;background:radial-gradient(circle at 35% 28%,#ffd98a,#c8892a 70%,#7a4d10)}
   .card.t-minion .mhp{right:6px;background:radial-gradient(circle at 35% 28%,#ff9a8a,#c43535 70%,#7a1717);color:#fff;text-shadow:0 1px 2px #000}
+  /* ── v1.1.0 八大种族卡框与头像徽章（未生图前由种族纹章承接） ── */
+  .card.t-minion.race-mech{--tc:#c89a3c}
+  .card.t-minion.race-nature{--tc:#439a55;background:linear-gradient(180deg,#16281c,#0e1811);border-color:var(--tc)}
+  .card.t-minion.race-human{--tc:#4e89cf;background:linear-gradient(180deg,#172336,#0e1522);border-color:var(--tc)}
+  .card.t-minion.race-undead{--tc:#7b58a8;background:linear-gradient(180deg,#20182d,#110d19);border-color:var(--tc)}
+  .card.t-minion.race-dragon{--tc:#cf5a3c;background:linear-gradient(180deg,#2e1815,#180c0a);border-color:var(--tc)}
+  .card.t-minion.race-elemental{--tc:#3fa9c4;background:linear-gradient(180deg,#132731,#0a161c);border-color:var(--tc)}
+  .card.t-minion.race-demon{--tc:#b8405a;background:linear-gradient(180deg,#2d151d,#170b10);border-color:var(--tc)}
+  .card.t-minion.race-demongod{
+    --tc:#d8a93e;border-color:#e2b857;
+    background:linear-gradient(180deg,#271f10,#120e07);
+    box-shadow:inset 0 0 0 1px rgba(235,190,82,.38),0 8px 24px rgba(0,0,0,.62);
+  }
+  .card.t-minion:not(.race-mech)::before{
+    background:none;border:3px solid color-mix(in srgb,var(--tc,#8a5fc0) 78%,#ffffff 22%);
+    box-shadow:inset 0 0 14px color-mix(in srgb,var(--tc,#8a5fc0) 35%,transparent),0 0 12px rgba(0,0,0,.55);
+  }
+  .card.t-minion.race-demongod::before{
+    border:3px double #f0c75e;
+    background:radial-gradient(circle at 50% 45%,rgba(226,184,87,.22),rgba(14,10,6,.85) 75%);
+    box-shadow:inset 0 0 16px rgba(240,199,94,.42),0 0 14px rgba(226,184,87,.35);
+  }
+  /* 种族羁绊 HUD 与图鉴种族子筛选 */
+  .raceSynBar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:3px 6px}
+  .raceSynBar:empty{display:none}
+  .raceChip{
+    display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
+    font-size:11.5px;font-weight:700;color:#cfd6e6;background:rgba(20,24,35,.86);
+    border:1px solid rgba(140,156,192,.28);cursor:default;user-select:none;
+  }
+  .raceChip.on{
+    color:#ffe6a8;background:rgba(52,39,18,.92);
+    border-color:color-mix(in srgb,var(--rc,#e0a94a) 75%,#ffffff 25%);
+    box-shadow:0 0 8px color-mix(in srgb,var(--rc,#e0a94a) 32%,transparent);
+  }
+  .raceChip .rcCnt{color:var(--rc,#9fb2d4);font-weight:800}
+  .raceChip .rcTier{padding:0 5px;border-radius:999px;font-size:10px;background:rgba(255,255,255,.1)}
+  .cmpSubTabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 8px}
+  .cmpSubTabs:empty{display:none}
+  .cmpSubTab{
+    padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;
+    background:var(--panel2);border:1px solid var(--line2);color:var(--fg2);transition:.12s;
+  }
+  .cmpSubTab.on{border-color:var(--rc,var(--accent));color:#fff;background:color-mix(in srgb,var(--rc,var(--accent)) 22%,#171b26)}
+  @media (max-width: 820px){
+    .raceSynBar{justify-content:flex-start;gap:4px;padding:2px 2px}
+    .raceChip{font-size:10.5px;padding:1.5px 6px}
+  }
   /* 手牌/覆盖层统一高度 */
   #hand .card,#pvpHand .card,#ovBox .card{min-height:246px}
   #hand{min-height:280px}
@@ -2481,6 +2529,7 @@
 <div id="relicStrip">
   <span class="zoneTitle" style="margin:0 4px 0 0">遗物</span>
   <div id="relicBar"><span style="color:var(--fg3);font-size:13.5px">无</span></div>
+  <div id="battleRaceBar" class="raceSynBar"></div>
   <span class="spacer"></span>
   <div id="track"></div>
 </div>
@@ -2534,6 +2583,7 @@
       <div id="mapActions"></div>
     </div>
     <div id="mapRelicBar"></div>
+    <div id="mapRaceBar" class="raceSynBar"></div>
     <div id="mapHint"></div>
   </div>
   <div id="mapScroll"><div id="mapWrap"><svg id="mapSvg"></svg><div id="mapRows"></div></div></div>
@@ -2585,7 +2635,8 @@ const rarityClass = (id) => {
     }
     artTag = ' art-' + artKey;
   }
-  return ' r-' + rarityOf(id) + t + neutral + clsTag + blk + artTag;
+  const raceTag = d && d.race ? ' race-' + d.race : '';
+  return ' r-' + rarityOf(id) + t + neutral + clsTag + blk + artTag + raceTag;
 };
 const rarityZh = (id) => RARITY_ZH[rarityOf(id)] || '';
 const rarityTag = (id) => `<span class="rTag${rarityClass(id)}">${rarityZh(id)}</span>`;
@@ -2607,7 +2658,10 @@ function costBadgeClass(shownCost, def, upgraded) {
   return '';
 }
 // v200：卡面只写「特效名 + 层数」，特效名统一上色，玩家默认知道含义（不再把整句解释塞进卡面）
-const DESC_KEYWORDS = ['挑衅', '金身', '复活', '连击', '死歌', '战吼', '超限', '吸血', '突袭', '过载', '多重', '狂风'];
+const DESC_KEYWORDS = [
+  '绝对唯一', '挑衅', '金身', '复活', '连击', '死歌', '战吼', '超限', '吸血', '突袭', '过载', '多重', '狂风',
+  '连携', '智慧', '屏蔽', '酿酒', '鉴宝', '迷失', '遁形', '流血', '中毒', '灼烧',
+];
 const escapeHtml = (x) => x.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const highlightDescKeywords = (escaped) => {
   let out = escaped;
@@ -2793,6 +2847,28 @@ const MINION_FIG = {
   summon_rusty_shield: '🛡️',
   summon_mark999: '👾',
 };
+const RACE_FALLBACK_ICON = {
+  mech: '⚙', nature: '🌿', human: '⚔', undead: '💀', dragon: '🐉', elemental: '💠', demon: '😈', demongod: '👑',
+};
+const raceMetaOf = (raceId) => (data.balance?.races || []).find((r) => r.id === raceId) || null;
+const raceIconOf = (raceId) => raceMetaOf(raceId)?.icon || RACE_FALLBACK_ICON[raceId] || '🐾';
+function renderRaceSynergyHtml(cardIds, compact) {
+  if (!cardIds || !cardIds.length || typeof activeRaceSynergies !== 'function') return '';
+  const list = activeRaceSynergies(data, cardIds);
+  if (!list.length) return '';
+  return list.map((r) => {
+    const active = r.activeTier > 0;
+    const next = r.tiers.find((t) => !t.active);
+    const tierBadge = r.uniquePool
+      ? '<i class="rcTier">唯一</i>'
+      : active
+        ? `<i class="rcTier">${r.activeTier}阶</i>`
+        : (next ? `<i class="rcTier">${r.count}/${next.count}</i>` : '');
+    const tipLines = r.tiers.map((t) => `${t.active ? '✔' : '○'} ${t.count}张：${escapeHtml(t.zh)}`).join('<br>');
+    const tip = `<b>${r.icon} ${r.zh}（${r.count}张）</b><br>${tipLines}`.replace(/"/g, '&quot;');
+    return `<span class="raceChip${active ? ' on' : ''}" style="--rc:${r.color}" data-tip="${tip}"><span>${r.icon}</span><span>${compact ? r.zh.slice(0, 2) : r.zh}</span><b class="rcCnt">${r.count}</b>${tierBadge}</span>`;
+  }).join('');
+}
 const minionStats = (id, up) => {
   const def = data.cards.get(id);
   if (!def || def.type !== 'minion') return '';
@@ -2801,7 +2877,7 @@ const minionStats = (id, up) => {
   const atkUp = !!(up && def.upgrade && def.upgrade.atk != null && def.upgrade.atk !== def.atk);
   const hpUp = !!(up && def.upgrade && def.upgrade.hp != null && def.upgrade.hp !== def.hp);
   const iconData = data.minionIcons && data.minionIcons[id];
-  const fig = iconData ? `<img class="mfigImg" src="${iconData}" alt="">` : (MINION_FIG[id] || '🐾');
+  const fig = iconData ? `<img class="mfigImg" src="${iconData}" alt="">` : (MINION_FIG[id] || raceIconOf(def.race));
   return `<div class="mfig"><div class="mfigRing"></div><div class="mfigPort">${fig}</div><i class="mGem" aria-hidden="true"></i></div><div class="mstats"><span class="matk${atkUp ? ' upStat' : ''}">${atk}</span><span class="mhp${hpUp ? ' upStat' : ''}">${hp}</span></div>`;
 };
 const statusName = (id) => T('status.' + id + '.name');
@@ -2955,7 +3031,7 @@ function recBattleObs(st) {
     maxHp: st.player.maxHp,
     block: st.player.block,
     statuses: st.player.statuses ? [...st.player.statuses] : [],
-    hand: st.hand.map((c) => ({ id: c.defId, up: !!c.upgraded, cost: computeCost(data, c) })),
+    hand: st.hand.map((c) => ({ id: c.defId, up: !!c.upgraded, cost: computeCost(data, c, st) })),
     drawCount: st.drawPile.length,
     discardCount: st.discardPile.length,
     exhaustCount: st.exhaustPile.length,
@@ -3184,6 +3260,8 @@ function showMap() {
       return `<span class="relicChip hasIcon" data-tip="${tip}">` + relicMark(id) + badge + '</span>';
     }).join('');
   }
+  const raceBar = document.getElementById('mapRaceBar');
+  if (raceBar) raceBar.innerHTML = renderRaceSynergyHtml(run.deck || []);
   const actions = document.getElementById('mapActions');
   actions.innerHTML = (G.battleMapOpen
     ? '<button class="mBtn mBack" data-a="back">✕ 返回战斗</button>'
@@ -3467,6 +3545,13 @@ function renderTop() {
     if (r === run.nodeIndex) return `<div class="nd cur" title="第 ${r + 1} 行：待选择">?</div>`;
     return `<div class="nd" title="第 ${r + 1} 行">·</div>`;
   }).join('');
+  const battleRaceBar = document.getElementById('battleRaceBar');
+  if (battleRaceBar) {
+    const ids = G.state
+      ? [...G.state.hand, ...G.state.drawPile, ...G.state.discardPile].map((c) => c.defId)
+      : (run.deck || []);
+    battleRaceBar.innerHTML = renderRaceSynergyHtml(ids, true);
+  }
 }
 
 function chipHtml(holder) {
@@ -3603,7 +3688,7 @@ function renderPlayer() {
     const atkCls = s.atk > baseAtk ? ' buffed' : '';
     const hpCls = s.hp < s.maxHp ? ' hurt' : (s.maxHp > baseHp ? ' buffed' : '');
     const iconData = data.minionIcons && data.minionIcons[s.defId];
-    const fig = iconData ? `<img src="${iconData}" alt="">` : (MINION_FIG[s.defId] || '🐾');
+    const fig = iconData ? `<img src="${iconData}" alt="">` : (MINION_FIG[s.defId] || raceIconOf(s.race || def?.race));
     const kwTags = [
       hasTaunt ? '挑衅' : '',
       hasShield ? '金身' : '',
@@ -3678,7 +3763,7 @@ function renderHand() {
   const onlyFoe = loneEnemy();
   box.innerHTML = st.hand.map((c, i) => {
     const def = data.cards.get(c.defId);
-    const cost = computeCost(data, c);
+    const cost = computeCost(data, c, st);
     const pp = st.pendingPick;
     const picking = !!pp;
     const anyDiscard = !!(pp && pp.anyDiscard !== undefined);
@@ -3756,7 +3841,7 @@ function renderHand() {
   if (tp) {
     if (touchMode() && G.sel) {
       const sdef = data.cards.get(G.sel.defId);
-      const scost = computeCost(data, G.sel);
+      const scost = computeCost(data, G.sel, st);
       const satk = sdef.type === 'minion' ? ((G.sel.upgraded && sdef.upgrade?.atk != null) ? sdef.upgrade.atk : sdef.atk) : null;
       const shp = sdef.type === 'minion' ? ((G.sel.upgraded && sdef.upgrade?.hp != null) ? sdef.upgrade.hp : sdef.hp) : null;
       tp.classList.add('on');
@@ -4352,7 +4437,7 @@ function onCardTap(i) {
   if (!card) return;
   const def = data.cards.get(card.defId);
   if (!def || def.unplayable) { flash('这张牌不能打出'); return; }
-  const cost = computeCost(data, card);
+  const cost = computeCost(data, card, st);
   if (cost !== -1 && st.energy < cost) { flash('法力不够'); return; }
   G.potionSel = null;
   G.atkMinion = null;
@@ -4438,7 +4523,7 @@ function startDrag(ev, i, el) {
   if (st.pendingPick) return;             // 「弃 N / 消耗 N」待选时用点击挑牌，拖动没有语义
   const kind = dragKind(card);
   if (kind === 'no') return;
-  const cost = computeCost(data, card);
+  const cost = computeCost(data, card, st);
   if (cost !== -1 && st.energy < cost) return;
   DRAG = { key: handKey(i), src: 'hand', i, card, def: data.cards.get(card.defId), el,
            x0: ev.clientX, y0: ev.clientY, kind, ghost: null, moved: false, mode: null };
@@ -6001,6 +6086,7 @@ function showDeck() {
         <button class="deckCloseBtn" id="ovClose">关闭</button>
       </div>
     </div>
+    <div id="deckRaceBar" class="raceSynBar">${renderRaceSynergyHtml(run.deck || [])}</div>
     <div id="deckBody">${deckListHtml()}</div>`);
   document.getElementById('ovBox').classList.add('wide', 'deckMode');
   bindDeckCardCompare();
@@ -6225,7 +6311,7 @@ const RELIC_TRIGGER_ZH = {
   on_kill: '击杀敌人时', on_death: '你濒死时', floor_climb: '每爬一层',
   shop_enter: '进入商店时', count_trigger: '累计计数达标时', on_zero_cost_played: '每回合打出第 1 张 0 费牌时',
 };
-const CMP = { tab: 'all', q: '', relicTab: 'ancient', up: false };
+const CMP = { tab: 'all', race: 'all', q: '', relicTab: 'ancient', up: false };
 // 遗物大全分类（用户 m00544）：先古 / 基础 / 初始 / 商店 / 事件；基础再按普通→罕见→稀有分组
 const RELIC_TAB_ORDER = ['ancient', 'basic', 'starter', 'shop', 'event'];
 const RELIC_TAB_ZH = { ancient: '先古遗物', basic: '基础遗物', starter: '初始遗物', shop: '商店遗物', event: '事件遗物' };
@@ -6280,6 +6366,22 @@ function renderPotionBody() {
 
 function renderCmpTabs() {
   document.querySelectorAll('#cmpTabs .cmpTab').forEach((el) => el.classList.toggle('on', el.dataset.t === CMP.tab));
+  const raceBox = document.getElementById('cmpRaceTabs');
+  if (!raceBox) return;
+  if (CMP.tab !== 'minion') { raceBox.innerHTML = ''; return; }
+  const allMinions = [...data.cards.values()].filter((d) => cmpGroupOf(d) === 'minion');
+  const races = (data.balance?.races || []);
+  const btns = [
+    `<div class="cmpSubTab${CMP.race === 'all' ? ' on' : ''}" data-r="all">全部（${allMinions.length}）</div>`,
+    ...races.map((r) => {
+      const cnt = allMinions.filter((d) => d.race === r.id).length;
+      return `<div class="cmpSubTab${CMP.race === r.id ? ' on' : ''}" style="--rc:${r.color}" data-r="${r.id}">${r.icon} ${r.zh}（${cnt}）</div>`;
+    }),
+  ];
+  raceBox.innerHTML = btns.join('');
+  raceBox.querySelectorAll('.cmpSubTab').forEach((el) => {
+    el.onclick = () => { CMP.race = el.dataset.r; renderCmpTabs(); renderCmpBody(); };
+  });
 }
 
 function renderCmpBody() {
@@ -6288,6 +6390,7 @@ function renderCmpBody() {
     const def = data.cards.get(id);
     if (!def) return false;
     if (CMP.tab && cmpGroupOf(def) !== CMP.tab) return false;
+    if (CMP.tab === 'minion' && CMP.race && CMP.race !== 'all' && def.race !== CMP.race) return false;
     if (!q) return true;
     return cardName(id, false).toLowerCase().includes(q)
       || cardDesc(id, false).toLowerCase().includes(q)
@@ -6322,10 +6425,10 @@ function showCompendium() {
   const tabs = avail
     .map((c) => `<div class="cmpTab${c === CMP.tab ? ' on' : ''}" data-t="${c}">${CLASS_ZH[c]}（${countOf(c)}）</div>`)
     .join('');
-  showOverlay(`<h2>卡牌大全</h2><div class="cmpTop"><input class="cmpSearch" id="cmpSearch" placeholder="搜索卡名或效果…" autocomplete="off"><button class="btn${CMP.up ? ' primary' : ''}" id="cmpUpToggle">${CMP.up ? '隐藏升级效果' : '显示升级效果'}</button><button class="btn" id="cmpBack">返回</button></div><div class="cmpTabs" id="cmpTabs">${tabs}</div><div id="cmpBody"></div>`);
+  showOverlay(`<h2>卡牌大全</h2><div class="cmpTop"><input class="cmpSearch" id="cmpSearch" placeholder="搜索卡名或效果…" autocomplete="off"><button class="btn${CMP.up ? ' primary' : ''}" id="cmpUpToggle">${CMP.up ? '隐藏升级效果' : '显示升级效果'}</button><button class="btn" id="cmpBack">返回</button></div><div class="cmpTabs" id="cmpTabs">${tabs}</div><div class="cmpSubTabs" id="cmpRaceTabs"></div><div id="cmpBody"></div>`);
   document.getElementById('ovBox').classList.add('wide');
   document.querySelectorAll('#cmpTabs .cmpTab').forEach((el) => {
-    el.onclick = () => { CMP.tab = el.dataset.t; renderCmpTabs(); renderCmpBody(); };
+    el.onclick = () => { CMP.tab = el.dataset.t; CMP.race = 'all'; renderCmpTabs(); renderCmpBody(); };
   });
   const upBtn = document.getElementById('cmpUpToggle');
   if (upBtn) upBtn.onclick = () => {
@@ -6337,6 +6440,7 @@ function showCompendium() {
   const box = document.getElementById('cmpSearch');
   box.oninput = () => { CMP.q = box.value; renderCmpBody(); };
   document.getElementById('cmpBack').onclick = () => { hideOverlay(); showClassSelect(); };
+  renderCmpTabs();
   renderCmpBody();
 }
 
@@ -6587,7 +6691,15 @@ document.getElementById('pvpView').addEventListener('scroll', (ev) => {
   if (el && el.scrollTop > 4) PVP.scrollY = el.scrollTop;
 }, { passive: true });
 
+function pvpIsUniqueDemonGod(id) {
+  const c = data.cards.get(id);
+  return !!c && ((c.keywords || []).includes('absolute_unique') || c.race === 'demongod');
+}
+function pvpHasUniqueInDeck() {
+  return PVP.deck.some(pvpIsUniqueDemonGod);
+}
 function pvpCapOf(id) {
+  if (pvpIsUniqueDemonGod(id)) return 1;
   const r = data.cards.get(id) && data.cards.get(id).rarity;
   return r === 'rare' ? 1 : 2;
 }
@@ -6746,7 +6858,8 @@ function pvpDeckCardHtml(id) {
   const c = data.cards.get(id);
   const n = pvpCountOf(id);
   const cap = pvpCapOf(id);
-  const max = n >= cap;
+  const blockedUnique = n === 0 && pvpIsUniqueDemonGod(id) && pvpHasUniqueInDeck();
+  const max = n >= cap || blockedUnique;
   return `<div class="pvpDeckCard r-${c.rarity}${n ? ' picked' : ''}${max ? ' max' : ''}" data-id="${id}">
     <div class="dc">${c.cost ?? '–'}</div>
     <div class="dn">${cardName(id, false)}</div>
@@ -6814,8 +6927,9 @@ function pvpUpdateCard(id) {
   if (!el) return;
   const n = pvpCountOf(id);
   const cap = pvpCapOf(id);
+  const blockedUnique = n === 0 && pvpIsUniqueDemonGod(id) && pvpHasUniqueInDeck();
   el.classList.toggle('picked', n > 0);
-  el.classList.toggle('max', n >= cap);
+  el.classList.toggle('max', n >= cap || blockedUnique);
   const dq = el.querySelector('.dq');
   if (dq) dq.textContent = n + '/' + cap;
   const minus = el.querySelector('.pvpMinus');
@@ -6833,10 +6947,12 @@ function pvpUpdateDeckBar() {
 
 function pvpDeckAdd(id) {
   if (PVP.deck.length >= PVP_MAX_DECK) { PVP.msg = '卡组已满 30 张'; pvpUpdateDeckBar(); return; }
+  if (pvpIsUniqueDemonGod(id) && pvpHasUniqueInDeck()) { PVP.msg = '卡组中只能携带 1 张魔神（绝对唯一）'; pvpUpdateDeckBar(); return; }
   if (pvpCountOf(id) >= pvpCapOf(id)) { PVP.msg = '这张牌已达携带上限'; pvpUpdateDeckBar(); return; }
   PVP.deck.push(id);
   PVP.msg = '';
-  pvpUpdateCard(id);
+  if (pvpIsUniqueDemonGod(id)) pvpDeckPool().forEach(pvpUpdateCard);
+  else pvpUpdateCard(id);
   pvpUpdateDeckBar();
 }
 
@@ -6844,7 +6960,8 @@ function pvpDeckRemove(id) {
   const i = PVP.deck.lastIndexOf(id);
   if (i >= 0) PVP.deck.splice(i, 1);
   PVP.msg = '';
-  pvpUpdateCard(id);
+  if (pvpIsUniqueDemonGod(id)) pvpDeckPool().forEach(pvpUpdateCard);
+  else pvpUpdateCard(id);
   pvpUpdateDeckBar();
 }
 
@@ -7122,7 +7239,7 @@ function pvpRenderBattle() {
     const hpCls = s.hp < s.maxHp ? ' hurt' : (s.maxHp > baseHp ? ' buffed' : '');
     const nm = cardName(s.defId, false);
     const iconData = data.minionIcons && data.minionIcons[s.defId];
-    const fig = iconData ? `<img src="${iconData}" alt="">` : (MINION_FIG[s.defId] || (side === 'me' ? '🐾' : '👹'));
+    const fig = iconData ? `<img src="${iconData}" alt="">` : (MINION_FIG[s.defId] || (side === 'me' ? raceIconOf(s.race) : '👹'));
     const kwTags = [hasTaunt ? '挑衅' : '', hasShield ? '金身' : '', hasReborn ? '复活' : '', hasMulti ? '连击' : ''].filter(Boolean);
     const tip = `<b>${nm}</b>（${s.atk}攻 / ${s.hp}/${s.maxHp}血${kwTags.length ? ' · ' + kwTags.join(' / ') : ''}）${def ? def.zh_desc : ''}`.replace(/"/g, '&quot;');
     const badges = [

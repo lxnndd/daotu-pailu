@@ -14,6 +14,7 @@ import type {
 } from '../core/types.ts';
 import { Rng } from '../core/rng.ts';
 import { createBattle, makeCard, makePlayer, computeCost } from '../core/state.ts';
+import { countDeckRaces } from '../core/races.ts';
 import {
   startPlayerTurn, endPlayerTurn, minionAttack, newTracker, type Tracker,
 } from '../core/engine.ts';
@@ -118,10 +119,20 @@ export function createPvpBattle(
       seed: opts.seed,
       rng,
     });
-    // 自定义 30 张卡组（覆盖 createBattle 的起始 9 张）
-    const deck: CardInstance[] = init.deckCardIds.map((id) => makeCard(id, init.upgraded ?? true));
+    // 自定义 30 张卡组（覆盖 createBattle 的起始 9 张；绝对唯一限 1 张）
+    let uniqueSeen = false;
+    const validIds = init.deckCardIds.filter((id) => {
+      const def = data.cards.get(id);
+      const isUnique = !!def && (def.keywords?.includes('absolute_unique') || def.race === 'demongod');
+      if (!isUnique) return true;
+      if (uniqueSeen) return false;
+      uniqueSeen = true;
+      return true;
+    });
+    const deck: CardInstance[] = validIds.map((id) => makeCard(id, init.upgraded ?? true));
     rng.shuffle(deck);
     st.drawPile = deck;
+    st.raceCounts = countDeckRaces(data, validIds);
     st.hand = [];
     st.discardPile = [];
     st.exhaustPile = [];
@@ -521,7 +532,7 @@ function sideView(data: GameData, side: PvpSide, revealHand: boolean): PvpSideVi
           uid: c.uid,
           defId: c.defId,
           upgraded: c.upgraded === true,
-          cost: computeCostOf(data, c),
+          cost: computeCostOf(data, c, st),
         }))
       : [],
     handCount: st.hand.length,
@@ -558,8 +569,8 @@ function sideView(data: GameData, side: PvpSide, revealHand: boolean): PvpSideVi
   };
 }
 
-function computeCostOf(data: GameData, c: CardInstance): number {
-  const cost = computeCost(data, c);
+function computeCostOf(data: GameData, c: CardInstance, st?: BattleState): number {
+  const cost = computeCost(data, c, st);
   return cost < 0 ? 0 : cost;
 }
 

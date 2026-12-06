@@ -96,6 +96,10 @@ export const statuses = [
   { id: 'confusion', zh: '混乱', en: 'Confusion', is_debuff: true,
     stacking: 'duration_only', decay: 'none',
     zh_desc: '你抽到的牌费用随机。', en_desc: 'Cards you draw have random costs.' },
+  { id: 'confused', zh: '迷失', en: 'Confused', is_debuff: true,
+    stacking: 'intensity_then_expire', decay: 'turn_end_decrement',
+    zh_desc: '攻击时在正常攻击、跳过攻击、攻击自己之间各占 1/3 概率。',
+    en_desc: 'When attacking, equal 1/3 chance to attack normally, skip attacking, or hit itself.' },
   { id: 'strength_down', zh: '力竭', en: 'Strength Down', is_debuff: true,
     stacking: 'duration_only', decay: 'turn_end_clear',
     trigger: { on: 'owner_turn_end', effects: [{ op: 'apply_status', status: 'strength', stacks_from: 'self.strength_down', target: 'self', negative: true }] },
@@ -692,6 +696,25 @@ export const keywords = [
   { id: 'unique', zh: '唯一', en: 'Unique', zh_desc: '同名随从只能存在一个。', en_desc: 'Only one of this summon may exist.' },
   { id: 'reborn', zh: '复活', en: 'Reborn', zh_desc: '阵亡后满血返回战场一次，之后失去该词条。', en_desc: 'Revive once at full Health when it dies.' },
   { id: 'mech', zh: '机械', en: 'Mech', zh_desc: '机械族随从，可被机械联动效果影响。', en_desc: 'A Mech, affected by Mech synergies.' },
+  // v1.1.0：随从牌 20 项词条 + 七大常规种族与魔神
+  { id: 'wisdom', zh: '智慧', en: 'Wisdom', zh_desc: '在场时为玩家所有手牌减免等同括号内数字的费用。', en_desc: 'While on board, reduce the cost of all cards in hand.' },
+  { id: 'coop', zh: '连携', en: 'Co-op', zh_desc: '玩家打出攻击牌时，协同发动一次攻击（不消耗随从行动次数）。', en_desc: 'Attacks along with your Attack cards without spending its action.' },
+  { id: 'shield_break', zh: '屏蔽', en: 'Shield Break', zh_desc: '在场时敌方全体增益会被暂时取消。', en_desc: 'While on board, enemy buffs are suppressed.' },
+  { id: 'brew', zh: '酿酒', en: 'Brew', zh_desc: '上场后为玩家补充 1 瓶随机药水。', en_desc: 'Gain a random potion when summoned.' },
+  { id: 'appraise', zh: '鉴宝', en: 'Appraise', zh_desc: '每回合开始时提供一次免费发现（发现的卡牌带有消耗）。', en_desc: 'At start of turn, Discover a free Exhaust card.' },
+  { id: 'confuse', zh: '迷失', en: 'Confuse', zh_desc: '受到攻击后，使攻击者得到迷失 2 回合（正常/跳过/打自己各 1/3 概率）。', en_desc: 'When attacked, apply 2 Confused to the attacker.' },
+  { id: 'evade', zh: '遁形', en: 'Evade', zh_desc: '免疫物理伤害（不包括无视格挡的攻击）。', en_desc: 'Immune to normal physical attacks (not block-ignoring).' },
+  { id: 'bleed_hit', zh: '流血', en: 'Bleed On Hit', zh_desc: '攻击命中时附带流血层数。', en_desc: 'Attacks apply Bleed.' },
+  { id: 'poison_hit', zh: '毒素', en: 'Poison On Hit', zh_desc: '攻击命中时附带中毒层数。', en_desc: 'Attacks apply Poison.' },
+  { id: 'burn_hit', zh: '点燃', en: 'Burn On Hit', zh_desc: '攻击命中时附带灼烧层数。', en_desc: 'Attacks apply Burn.' },
+  { id: 'absolute_unique', zh: '绝对唯一', en: 'Absolute Unique', zh_desc: '整副牌组仅限存在 1 张带有此词条的牌，且打出后消耗。', en_desc: 'Limit 1 in deck; Exhausts when played.' },
+  { id: 'nature', zh: '自然', en: 'Nature', zh_desc: '自然族随从。', en_desc: 'Nature race minion.' },
+  { id: 'human', zh: '人类英雄', en: 'Human Hero', zh_desc: '人类英雄族随从。', en_desc: 'Human Hero race minion.' },
+  { id: 'undead', zh: '亡灵', en: 'Undead', zh_desc: '亡灵族随从。', en_desc: 'Undead race minion.' },
+  { id: 'dragon', zh: '龙族', en: 'Dragon', zh_desc: '龙族随从。', en_desc: 'Dragon race minion.' },
+  { id: 'elemental', zh: '元素', en: 'Elemental', zh_desc: '元素族随从。', en_desc: 'Elemental race minion.' },
+  { id: 'demon', zh: '恶魔', en: 'Demon', zh_desc: '恶魔族随从。', en_desc: 'Demon race minion.' },
+  { id: 'demongod', zh: '魔神', en: 'Demon God', zh_desc: '魔神族随从，全员 10 费传说且带有{绝对唯一}。', en_desc: '10-cost Legendary Demon God with Absolute Unique.' },
 ];
 
 // ═══════════════════════ 全局平衡数值 ═══════════════════════
@@ -700,7 +723,7 @@ export const balance = {
 
   // 游戏版本号：自 v1.0.0 起采用 M.Y.X 语义化版本（界面与对局导出记录均直接展示）；
   // 末位 X 递增的小更新只上线不推 GitHub，次版本 Y 收口时统一推上 GitHub 并打标。
-  version: 'v1.0.1',
+  version: 'v1.1.0',
 
   combat: {
     // 2026-12 大改：能量改为炉石式法力曲线（玩家要求「费用从 3 涨到 10，每回合涨 1」）。
@@ -760,72 +783,69 @@ export const balance = {
     minion_percent: 20,
   },
 
-  // 种族体系（v198）：8 族 × 每族 10 张随从卡。
-  // 卡组里同名随从卡全局唯一；同族随从达到 2/3/4 张时，累积触发对应档位效果。
-  // 这里只放「给界面读的元数据」（名称/颜色/档位文案），引擎数值在 src/core/races.ts。
+  // 种族体系（v1.1.0）：七大常规种族 × 10 张 + 魔神 72 柱 = 142 张随从牌。
+  // 常规种族在卡组含 2 / 3 / 5 张同族牌时累积激活对应档位羁绊；魔神全员 10 费传说且{绝对唯一}。
   races: [
     {
-      id: 'mech', zh: '机械族', en: 'Mech', color: '#d4a83a', icon: '⚙',
+      id: 'mech', zh: '机械', en: 'Mech', color: '#d4a83a', icon: '⚙', expected_count: 10,
       tiers: [
         { count: 2, zh: '战斗开始时获得 6 点格挡', en: 'Start each combat with 6 Block' },
-        { count: 3, zh: '回合结束时，若本回合打出过机械随从牌，获得 3 点格挡', en: 'At end of turn, gain 3 Block if you played a Mech minion this turn' },
-        { count: 4, zh: '机械随从获得 +2/+2，且召唤时获得金身', en: 'Your Mechs gain +2/+2 and Divine Shield when summoned' },
+        { count: 3, zh: '每回合结束时场上机械随从获得 +1/+1', en: 'At end of turn, all Mechs on board gain +1/+1' },
+        { count: 5, zh: '召唤机械随从时赋予金身，且所有机械随从超限费用 -1（最低 0）', en: 'Mechs gain Divine Shield when summoned; Overload costs 1 less (min 0)' },
       ],
     },
     {
-      id: 'beast', zh: '妖兽族', en: 'Beast', color: '#c05a32', icon: '🐺',
-      tiers: [
-        { count: 2, zh: '战斗开始时获得 1 层力量', en: 'Start each combat with 1 Strength' },
-        { count: 3, zh: '每回合首次打出攻击牌时，额外造成 2 点伤害', en: 'Your first Attack each turn deals 2 extra damage' },
-        { count: 4, zh: '妖兽随从攻击 +3；妖兽随从死亡时对所有敌人造成 5 点伤害', en: 'Your Beasts have +3 Attack; when a Beast dies, deal 5 to all enemies' },
-      ],
-    },
-    {
-      id: 'runespirit', zh: '符灵族', en: 'Rune Spirit', color: '#4f9ad0', icon: '🧿',
-      tiers: [
-        { count: 2, zh: '战斗开始时抽 1 张牌', en: 'Start each combat by drawing 1 card' },
-        { count: 3, zh: '每回合首次打出技能牌时抽 1 张牌', en: 'Your first Skill each turn draws 1 card' },
-        { count: 4, zh: '每回合开始时获得 1 点额外能量', en: 'Gain 1 extra Energy at the start of each turn' },
-      ],
-    },
-    {
-      id: 'pillspirit', zh: '丹灵族', en: 'Pill Spirit', color: '#d0564a', icon: '💊',
-      tiers: [
-        { count: 2, zh: '战斗开始时回复 5 点生命', en: 'Start each combat by healing 5 HP' },
-        { count: 3, zh: '回合结束时，若本回合未失去生命，回复 3 点生命', en: 'At end of turn, heal 3 if you lost no HP this turn' },
-        { count: 4, zh: '药水效果 +50%；战斗开始时获得 1 瓶随机药水', en: 'Potions are 50% stronger; start each combat with a random potion' },
-      ],
-    },
-    {
-      id: 'swordspirit', zh: '剑灵族', en: 'Sword Spirit', color: '#9fb8d8', icon: '⚔',
-      tiers: [
-        { count: 2, zh: '攻击牌 +1 伤害', en: 'Your Attacks deal 1 extra damage' },
-        { count: 3, zh: '每回合首次攻击额外执行 1 次', en: 'Your first Attack each turn repeats once' },
-        { count: 4, zh: '对生命低于 30% 的敌人伤害 +50%', en: 'Deal 50% more damage to enemies below 30% HP' },
-      ],
-    },
-    {
-      id: 'wraith', zh: '幽魂族', en: 'Wraith', color: '#8a6fc0', icon: '👻',
-      tiers: [
-        { count: 2, zh: '战斗开始时对全体敌人施加 1 层虚弱', en: 'Start each combat by applying 1 Weak to all enemies' },
-        { count: 3, zh: '回合结束时对随机敌人施加 2 层中毒', en: 'At end of turn, apply 2 Poison to a random enemy' },
-        { count: 4, zh: '敌人死亡时获得 1 点能量并抽 1 张牌', en: 'Whenever an enemy dies, gain 1 Energy and draw 1 card' },
-      ],
-    },
-    {
-      id: 'ironskin', zh: '炼体族', en: 'Ironskin', color: '#b08a5a', icon: '💪',
-      tiers: [
-        { count: 2, zh: '最大生命 +8', en: 'Gain 8 max HP' },
-        { count: 3, zh: '战斗开始时获得 2 层铁血', en: 'Start each combat with 2 Metallicize' },
-        { count: 4, zh: '每回合首次获得格挡时，该次格挡翻倍', en: 'The first Block you gain each turn is doubled' },
-      ],
-    },
-    {
-      id: 'plant', zh: '灵植族', en: 'Plant', color: '#5fa84f', icon: '🌿',
+      id: 'nature', zh: '自然', en: 'Nature', color: '#52b768', icon: '🌿', expected_count: 10,
       tiers: [
         { count: 2, zh: '每回合开始时回复 2 点生命', en: 'Heal 2 HP at the start of each turn' },
-        { count: 3, zh: '每 3 回合获得 1 层再生与 1 层力量', en: 'Every 3 turns, gain 1 Regen and 1 Strength' },
-        { count: 4, zh: '生命上限 +15；每回合首次受到的伤害减半', en: 'Gain 15 max HP; the first damage you take each turn is halved' },
+        { count: 3, zh: '自然随从施加毒素或流血时层数 +1', en: 'Nature minions apply +1 extra Poison/Bleed' },
+        { count: 5, zh: '战斗开始时获得 2 点敏捷并补充 1 瓶随机药水，自然随从上场时获得 +2/+2', en: 'Start combat with 2 Dexterity & 1 Potion; Nature minions summon with +2/+2' },
+      ],
+    },
+    {
+      id: 'human', zh: '人类英雄', en: 'Human Hero', color: '#4f9ad0', icon: '⚔', expected_count: 10,
+      tiers: [
+        { count: 2, zh: '战斗开始时玩家获得 2 点力量', en: 'Start each combat with 2 Strength' },
+        { count: 3, zh: '场上所有人类英雄随从获得连携', en: 'All Human Hero minions gain Co-op' },
+        { count: 5, zh: '每回合首次打出人类英雄牌或触发连携时，抽 1 张牌并获得 1 点能量', en: 'First Human Hero play or Co-op each turn draws 1 card and gains 1 Energy' },
+      ],
+    },
+    {
+      id: 'undead', zh: '亡灵', en: 'Undead', color: '#8e6cd0', icon: '💀', expected_count: 10,
+      tiers: [
+        { count: 2, zh: '友方亡灵随从阵亡时对敌方全体造成 4 点伤害', en: 'When an Undead dies, deal 4 damage to all enemies' },
+        { count: 3, zh: '每场战斗首个阵亡的亡灵随从获得复活', en: 'The first Undead to die each combat revives at full HP' },
+        { count: 5, zh: '所有亡灵随从的死歌额外触发一次，且友方亡灵阵亡时玩家回复 3 点生命', en: 'Undead Deathrattles trigger twice; heal 3 HP when an Undead dies' },
+      ],
+    },
+    {
+      id: 'dragon', zh: '龙族', en: 'Dragon', color: '#e0643c', icon: '🐉', expected_count: 10,
+      tiers: [
+        { count: 2, zh: '手牌中所有龙族牌费用 -1（最低为 1）', en: 'Dragons in hand cost 1 less (min 1)' },
+        { count: 3, zh: '龙族随从攻击额外附带点燃（2）', en: 'Dragon attacks apply 2 extra Burn' },
+        { count: 5, zh: '战斗开始时抽 1 张龙族牌，所有龙族随从获得 +3/+3 与金身', en: 'Start combat drawing a Dragon; Dragons summon with +3/+3 and Divine Shield' },
+      ],
+    },
+    {
+      id: 'elemental', zh: '元素', en: 'Elemental', color: '#38bdd0', icon: '✦', expected_count: 10,
+      tiers: [
+        { count: 2, zh: '回合开始时若场上有元素随从，获得 1 点能量', en: 'If an Elemental is on board at turn start, gain 1 Energy' },
+        { count: 3, zh: '每回合打出的首张技能牌或能力牌费用 -1', en: 'Your first Skill or Power each turn costs 1 less' },
+        { count: 5, zh: '回合结束时若场上有元素随从，获得 5 点格挡并对随机敌人施加 2 层燃烧与 1 层虚弱', en: 'At turn end with an Elemental, gain 5 Block and apply 2 Burn & 1 Weak' },
+      ],
+    },
+    {
+      id: 'demon', zh: '恶魔', en: 'Demon', color: '#cc3b4a', icon: '🔥', expected_count: 10,
+      tiers: [
+        { count: 2, zh: '每当你因自身卡牌失去生命时，获得 1 点力量', en: 'Whenever your card makes you lose HP, gain 1 Strength' },
+        { count: 3, zh: '所有恶魔随从获得吸血', en: 'All Demon minions gain Lifesteal' },
+        { count: 5, zh: '战斗开始时失去 5 点生命并获得 4 点力量，恶魔随从上场获得 +3/+2 与突击', en: 'Start combat losing 5 HP for 4 Strength; Demons summon with +3/+2 and Rush' },
+      ],
+    },
+    {
+      id: 'demongod', zh: '魔神', en: 'Demon God', color: '#e0a94a', icon: '👑', expected_count: 72, unique_pool: true,
+      tiers: [
+        { count: 1, zh: '全员 10 费传说且带有{绝对唯一}（牌组限带 1 张，打出后消耗）', en: '10-cost Legendaries with Absolute Unique (limit 1 in deck, Exhausts)' },
       ],
     },
   ],

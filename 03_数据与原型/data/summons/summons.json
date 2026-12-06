@@ -1685,5 +1685,3221 @@
     },
     "zh_desc": "每回合给予你 9 点格挡，5 回合后消散。不可被攻击。",
     "en_desc": "Each turn, grant you 9 Block. Decays after 5 turns. Untargetable."
+  },
+  {
+    "id": "summon_demon_imp",
+    "zh": "嗜血小鬼",
+    "en": "Bloodthirsty Imp",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 2,
+    "hp": 1,
+    "keywords": [
+      "rush",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "2 攻 / 1 血。恶魔。突击；战吼：失去 2 点生命。",
+    "en_desc": "2 Attack / 1 Health. Demon. Rush. Battlecry: lose 2 HP."
+  },
+  {
+    "id": "summon_demon_succubus",
+    "zh": "幻惑魅魔",
+    "en": "Bewitching Succubus",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 2,
+    "hp": 3,
+    "keywords": [
+      "confuse",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "2 攻 / 3 血。恶魔。迷失；战吼：随机敌人 2 虚弱。",
+    "en_desc": "2 Attack / 3 Health. Demon. Confuse. Battlecry: apply 2 Weak to a random enemy."
+  },
+  {
+    "id": "summon_demon_hound",
+    "zh": "炼狱猎犬",
+    "en": "Infernal Hound",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 3,
+    "hp": 2,
+    "keywords": [
+      "rush",
+      "bleed_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 2,
+    "zh_desc": "3 攻 / 2 血。恶魔。突击；流血（2）。",
+    "en_desc": "3 Attack / 2 Health. Demon. Rush. Bleed (2)."
+  },
+  {
+    "id": "summon_demon_thrall",
+    "zh": "献祭魔仆",
+    "en": "Sacrificial Thrall",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 3,
+    "hp": 3,
+    "keywords": [
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "3 攻 / 3 血。恶魔。战吼：失去 3 生命，+2 能量。",
+    "en_desc": "3 Attack / 3 Health. Demon. Battlecry: lose 3 HP, gain 2 Energy."
+  },
+  {
+    "id": "summon_demon_guard",
+    "zh": "痛苦卫士",
+    "en": "Pain Guard",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 2,
+    "hp": 7,
+    "keywords": [
+      "taunt",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "2 攻 / 7 血。恶魔。挑衅；战吼：失去 3 生命，+10 格挡。",
+    "en_desc": "2 Attack / 7 Health. Demon. Taunt. Battlecry: lose 3 HP, gain 10 Block."
+  },
+  {
+    "id": "summon_demon_pyre",
+    "zh": "焚焰魔将",
+    "en": "Pyre Fiend",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 4,
+    "hp": 4,
+    "keywords": [
+      "burn_hit",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 3,
+    "zh_desc": "4 攻 / 4 血。恶魔。点燃（3）；战吼：失去 2 生命，+2 力量。",
+    "en_desc": "4 Attack / 4 Health. Demon. Burn (3). Battlecry: lose 2 HP, gain 2 Strength."
+  },
+  {
+    "id": "summon_demon_mentor",
+    "zh": "噬魂导师",
+    "en": "Soul Harvester",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 4,
+    "hp": 5,
+    "keywords": [
+      "lifesteal",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "4 攻 / 5 血。恶魔。吸血；战吼：消耗至多 2 张手牌并抽等量牌。",
+    "en_desc": "4 Attack / 5 Health. Demon. Lifesteal. Battlecry: exhaust up to 2 cards and draw equal."
+  },
+  {
+    "id": "summon_demon_dread",
+    "zh": "恐惧魔王",
+    "en": "Dreadlord",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 5,
+    "hp": 6,
+    "keywords": [
+      "lifesteal",
+      "confuse",
+      "evade"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_end": [
+      {
+        "op": "lose_hp",
+        "amount": 4,
+        "target": "random_enemy",
+        "ignore_block": true
+      }
+    ],
+    "zh_desc": "5 攻 / 6 血。恶魔。吸血；迷失；遁形；每回合：随机敌人 -4 生命。",
+    "en_desc": "5 Attack / 6 Health. Demon. Lifesteal. Confuse. Evade. Turn end: random enemy loses 4 HP."
+  },
+  {
+    "id": "summon_demon_pitlord",
+    "zh": "深渊破坏领主",
+    "en": "Abyssal Pitlord",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 6,
+    "hp": 7,
+    "keywords": [
+      "overload",
+      "rush",
+      "multi",
+      "bleed_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 3,
+    "zh_desc": "6 攻 / 7 血。恶魔。超限（2）；突击；连击；流血（3）。",
+    "en_desc": "6 Attack / 7 Health. Demon. Overload (2). Rush. Multi. Bleed (3)."
+  },
+  {
+    "id": "summon_demon_emperor",
+    "zh": "炼狱魔皇",
+    "en": "Inferno Overlord",
+    "kind": "minion",
+    "race": "demon",
+    "atk": 8,
+    "hp": 10,
+    "keywords": [
+      "overload",
+      "lifesteal",
+      "burn_hit",
+      "multi",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 5,
+    "zh_desc": "8 攻 / 10 血。恶魔。超限（2）；吸血；点燃（5）；连击；战吼：失去 6 生命，+6 力量。",
+    "en_desc": "8 Attack / 10 Health. Demon. Overload (2). Lifesteal. Burn (5). Multi. Battlecry: lose 6 HP, gain 6 Strength."
+  },
+  {
+    "id": "summon_god_01_bael",
+    "zh": "巴力",
+    "en": "Bael",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 14,
+    "keywords": [
+      "evade",
+      "multi",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "11 攻 / 14 血。魔神。{绝对唯一}；遁形；连击；战吼：+12 力量与 25 格挡，抽 2 张牌。",
+    "en_desc": "11 Attack / 14 Health. Demon God. Absolute Unique. Evade. Multi. Battlecry: +12 Strength, +25 Block, draw 2."
+  },
+  {
+    "id": "summon_god_02_agares",
+    "zh": "阿加雷斯",
+    "en": "Agares",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "keywords": [
+      "confuse",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 13 血。魔神。{绝对唯一}；迷失；战吼：全体 5 虚弱与 5 易伤，+4 能量。",
+    "en_desc": "9 Attack / 13 Health. Demon God. Absolute Unique. Confuse. Battlecry: 5 Weak & 5 Vulnerable to ALL, +4 Energy."
+  },
+  {
+    "id": "summon_god_03_vassago",
+    "zh": "瓦沙克",
+    "en": "Vassago",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 13,
+    "keywords": [
+      "appraise",
+      "wisdom",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 3,
+    "zh_desc": "8 攻 / 13 血。魔神。{绝对唯一}；鉴宝；智慧（3）；战吼：抽 4 张牌，+3 能量。",
+    "en_desc": "8 Attack / 13 Health. Demon God. Absolute Unique. Appraise. Wisdom (3). Battlecry: draw 4, +3 Energy."
+  },
+  {
+    "id": "summon_god_04_samigina",
+    "zh": "萨米基纳",
+    "en": "Samigina",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "reborn",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "deathrattle": [
+      {
+        "op": "heal",
+        "amount": 15,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 3
+      }
+    ],
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；复活；战吼：净化并回 22 血；死歌：回 15 血并抽 3 牌。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Reborn. Battlecry: cleanse & heal 22. Deathrattle: heal 15 & draw 3."
+  },
+  {
+    "id": "summon_god_05_marbas",
+    "zh": "玛巴斯",
+    "en": "Marbas",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "keywords": [
+      "divine_shield",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_end": [
+      {
+        "op": "heal",
+        "amount": 5,
+        "target": "self"
+      }
+    ],
+    "zh_desc": "8 攻 / 15 血。魔神。{绝对唯一}；金身；战吼：净化并回 25 血与 25 格挡；每回合：回 5 血。",
+    "en_desc": "8 Attack / 15 Health. Demon God. Absolute Unique. Divine Shield. Battlecry: cleanse, heal 25, +25 Block. Turn end: heal 5."
+  },
+  {
+    "id": "summon_god_06_valefor",
+    "zh": "瓦莱福",
+    "en": "Valefor",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 12,
+    "keywords": [
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 5,
+    "zh_desc": "10 攻 / 12 血。魔神。{绝对唯一}；突击；连击；流血（5）；战吼：清敌增益，+8 力量与 2 能量。",
+    "en_desc": "10 Attack / 12 Health. Demon God. Absolute Unique. Rush. Multi. Bleed (5). Battlecry: strip enemy buffs, +8 Strength, +2 Energy."
+  },
+  {
+    "id": "summon_god_07_amon",
+    "zh": "亚蒙",
+    "en": "Amon",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "keywords": [
+      "rush",
+      "burn_hit",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 7,
+    "zh_desc": "11 攻 / 13 血。魔神。{绝对唯一}；突击；点燃（7）；战吼：全体 28 伤害与 6 燃烧。",
+    "en_desc": "11 Attack / 13 Health. Demon God. Absolute Unique. Rush. Burn (7). Battlecry: 28 damage & 6 Burn to ALL."
+  },
+  {
+    "id": "summon_god_08_barbatos",
+    "zh": "巴巴妥司",
+    "en": "Barbatos",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "keywords": [
+      "brew",
+      "appraise",
+      "taunt",
+      "divine_shield",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "8 攻 / 15 血。魔神。{绝对唯一}；酿酒；鉴宝；挑衅；金身；战吼：+3 药水与 3 能量。",
+    "en_desc": "8 Attack / 15 Health. Demon God. Absolute Unique. Brew. Appraise. Taunt. Divine Shield. Battlecry: 3 potions & +3 Energy."
+  },
+  {
+    "id": "summon_god_09_paimon",
+    "zh": "派蒙",
+    "en": "Paimon",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "wisdom",
+      "shield_break",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 3,
+    "on_turn_start": [
+      {
+        "op": "gain_energy",
+        "amount": 3
+      },
+      {
+        "op": "buff_all_summons",
+        "atk": 4,
+        "hp": 4
+      }
+    ],
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；智慧（3）；屏蔽；每回合：+3 能量且友方随从 +4/+4。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Wisdom (3). Shield Break. Turn start: +3 Energy & +4/+4 all minions."
+  },
+  {
+    "id": "summon_god_10_buer",
+    "zh": "布耶尔",
+    "en": "Buer",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "keywords": [
+      "brew",
+      "reborn",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_start": [
+      {
+        "op": "heal",
+        "amount": 6,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 10
+      }
+    ],
+    "zh_desc": "8 攻 / 16 血。魔神。{绝对唯一}；酿酒；复活；战吼：回 28 血与 2 药水；每回合：回 6 血并 +10 格挡。",
+    "en_desc": "8 Attack / 16 Health. Demon God. Absolute Unique. Brew. Reborn. Battlecry: heal 28 & 2 potions. Turn start: heal 6 & +10 Block."
+  },
+  {
+    "id": "summon_god_11_gusion",
+    "zh": "古辛",
+    "en": "Gusion",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "shield_break",
+      "wisdom",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 2,
+    "deathrattle": [
+      {
+        "op": "gain_energy",
+        "amount": 3
+      },
+      {
+        "op": "draw",
+        "count": 3
+      }
+    ],
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；屏蔽；智慧（2）；战吼：抽 4 牌且手牌费用 -2；死歌：+3 能量抽 3 牌。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Shield Break. Wisdom (2). Battlecry: draw 4 & hand cost -2. Deathrattle: +3 Energy draw 3."
+  },
+  {
+    "id": "summon_god_12_sitri",
+    "zh": "西迪",
+    "en": "Sitri",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "keywords": [
+      "confuse",
+      "multi",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 13 血。魔神。{绝对唯一}；迷失；连击；战吼：全体 4 迷失、4 虚弱、4 易伤，抽 3 牌。",
+    "en_desc": "9 Attack / 13 Health. Demon God. Absolute Unique. Confuse. Multi. Battlecry: 4 Confused, 4 Weak, 4 Vulnerable to ALL; draw 3."
+  },
+  {
+    "id": "summon_god_13_beleth",
+    "zh": "贝雷特",
+    "en": "Beleth",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "keywords": [
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 6,
+    "zh_desc": "11 攻 / 13 血。魔神。{绝对唯一}；突击；连击；流血（6）；战吼：友方随从获突击与 +6/+6，+8 力量。",
+    "en_desc": "11 Attack / 13 Health. Demon God. Absolute Unique. Rush. Multi. Bleed (6). Battlecry: minions gain Rush & +6/+6; +8 Strength."
+  },
+  {
+    "id": "summon_god_14_leraje",
+    "zh": "勒莱耶",
+    "en": "Leraje",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 12,
+    "hp": 11,
+    "keywords": [
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 7,
+    "zh_desc": "12 攻 / 11 血。魔神。{绝对唯一}；突击；连击；流血（7）；战吼：全体 24 伤害（无视格挡）。",
+    "en_desc": "12 Attack / 11 Health. Demon God. Absolute Unique. Rush. Multi. Bleed (7). Battlecry: deal 24 piercing to ALL enemies."
+  },
+  {
+    "id": "summon_god_15_eligos",
+    "zh": "埃力格",
+    "en": "Eligos",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "keywords": [
+      "taunt",
+      "divine_shield",
+      "coop",
+      "reborn",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "8 攻 / 16 血。魔神。{绝对唯一}；挑衅；金身；连携；复活；战吼：+35 格挡与 8 力量。",
+    "en_desc": "8 Attack / 16 Health. Demon God. Absolute Unique. Taunt. Divine Shield. Co-op. Reborn. Battlecry: +35 Block & 8 Strength."
+  },
+  {
+    "id": "summon_god_16_zepar",
+    "zh": "桀派",
+    "en": "Zepar",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "confuse",
+      "lifesteal",
+      "multi",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "deathrattle": [
+      {
+        "op": "heal",
+        "amount": 25,
+        "target": "self"
+      }
+    ],
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；迷失；吸血；连击；战吼：全体 4 迷失、回 20 血；死歌：回 25 血。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Confuse. Lifesteal. Multi. Battlecry: 4 Confused to ALL, heal 20. Deathrattle: heal 25."
+  },
+  {
+    "id": "summon_god_17_botis",
+    "zh": "布提斯",
+    "en": "Botis",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "poison_hit",
+      "divine_shield",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_poison": 6,
+    "deathrattle": [
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 8,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；毒素（6）；金身；战吼：全体 10 中毒并立即触发；死歌：全体 8 中毒。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Poison (6). Divine Shield. Battlecry: 10 Poison to ALL & trigger. Deathrattle: 8 Poison to ALL."
+  },
+  {
+    "id": "summon_god_18_bathin",
+    "zh": "巴钦",
+    "en": "Bathin",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "keywords": [
+      "evade",
+      "appraise",
+      "rush",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_start": [
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "zh_desc": "9 攻 / 13 血。魔神。{绝对唯一}；遁形；鉴宝；突击；战吼：+4 能量与 2 免费发现；每回合：+2 能量。",
+    "en_desc": "9 Attack / 13 Health. Demon God. Absolute Unique. Evade. Appraise. Rush. Battlecry: +4 Energy & 2 free cards. Turn start: +2 Energy."
+  },
+  {
+    "id": "summon_god_19_sallos",
+    "zh": "塞列欧斯",
+    "en": "Sallos",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "keywords": [
+      "confuse",
+      "divine_shield",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_end": [
+      {
+        "op": "heal_all_friendly",
+        "amount": 6
+      }
+    ],
+    "zh_desc": "8 攻 / 15 血。魔神。{绝对唯一}；迷失；金身；战吼：全友方回血；每回合：全友方回 6 血。",
+    "en_desc": "8 Attack / 15 Health. Demon God. Absolute Unique. Confuse. Divine Shield. Battlecry: heal all friendly 40%. Turn end: heal all friendly 6."
+  },
+  {
+    "id": "summon_god_20_purson",
+    "zh": "普尔森",
+    "en": "Purson",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "appraise",
+      "shield_break",
+      "multi",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_start": [
+      {
+        "op": "discover",
+        "count": 3,
+        "pick": 2,
+        "free": true
+      },
+      {
+        "op": "draw",
+        "count": 2
+      },
+      {
+        "op": "gain_energy",
+        "amount": 2
+      }
+    ],
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；鉴宝；屏蔽；连击；每回合：发现 2 张免费牌、抽 2 牌、+2 能量。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Appraise. Shield Break. Multi. Turn start: discover 2 free, draw 2, +2 Energy."
+  },
+  {
+    "id": "summon_god_21_marax",
+    "zh": "莫拉克斯",
+    "en": "Marax",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "brew",
+      "wisdom",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 2,
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；酿酒；智慧（2）；战吼：+2 药水与 3 能量，友方随从 +3/+3。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Brew. Wisdom (2). Battlecry: 2 potions, +3 Energy, minions +3/+3."
+  },
+  {
+    "id": "summon_god_22_ipos",
+    "zh": "因波斯",
+    "en": "Ipos",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 13,
+    "keywords": [
+      "rush",
+      "coop",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "10 攻 / 13 血。魔神。{绝对唯一}；突击；连携；战吼：+10 力量、5 敏捷与 20 格挡。",
+    "en_desc": "10 Attack / 13 Health. Demon God. Absolute Unique. Rush. Co-op. Battlecry: +10 Strength, +5 Dexterity, +20 Block."
+  },
+  {
+    "id": "summon_god_23_aim",
+    "zh": "艾尼",
+    "en": "Aim",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "keywords": [
+      "burn_hit",
+      "rush",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 7,
+    "deathrattle": [
+      {
+        "op": "damage",
+        "amount": 30,
+        "target": "all_enemies",
+        "ignore_block": true
+      }
+    ],
+    "zh_desc": "11 攻 / 13 血。魔神。{绝对唯一}；点燃（7）；突击；战吼：全体 22 伤害与 6 燃烧；死歌：全体 30（无视格挡）。",
+    "en_desc": "11 Attack / 13 Health. Demon God. Absolute Unique. Burn (7). Rush. Battlecry: 22 & 6 Burn to ALL. Deathrattle: 30 piercing to ALL."
+  },
+  {
+    "id": "summon_god_24_naberius",
+    "zh": "纳贝流士",
+    "en": "Naberius",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "keywords": [
+      "reborn",
+      "divine_shield",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "8 攻 / 15 血。魔神。{绝对唯一}；复活；金身；战吼：弃牌堆取回 4 张牌且费用 -2，+20 格挡。",
+    "en_desc": "8 Attack / 15 Health. Demon God. Absolute Unique. Reborn. Divine Shield. Battlecry: reclaim 4 from discard (cost -2), +20 Block."
+  },
+  {
+    "id": "summon_god_25_glasya",
+    "zh": "格剌希亚拉波斯",
+    "en": "Glasya-Labolas",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 12,
+    "hp": 11,
+    "keywords": [
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 6,
+    "deathrattle": [
+      {
+        "op": "damage",
+        "amount": 25,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "12 攻 / 11 血。魔神。{绝对唯一}；突击；连击；流血（6）；战吼：清敌格挡并造成 30 伤害；死歌：全体 25 伤害。",
+    "en_desc": "12 Attack / 11 Health. Demon God. Absolute Unique. Rush. Multi. Bleed (6). Battlecry: strip Block & deal 30. Deathrattle: 25 to ALL."
+  },
+  {
+    "id": "summon_god_26_bune",
+    "zh": "布涅",
+    "en": "Bune",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "lifesteal",
+      "reborn",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "deathrattle": [
+      {
+        "op": "gain_gold",
+        "amount": 60
+      },
+      {
+        "op": "heal",
+        "amount": 25,
+        "target": "self"
+      }
+    ],
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；吸血；复活；战吼：全体 16 吸血伤害；死歌：+60 金币并回 25 血。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Lifesteal. Reborn. Battlecry: 16 Lifesteal to ALL. Deathrattle: +60 Gold & heal 25."
+  },
+  {
+    "id": "summon_god_27_ronove",
+    "zh": "罗诺比",
+    "en": "Ronove",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 14,
+    "keywords": [
+      "wisdom",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 2,
+    "zh_desc": "8 攻 / 14 血。魔神。{绝对唯一}；智慧（2）；战吼：抽 5 牌，+4 能量，清除所有负面效果。",
+    "en_desc": "8 Attack / 14 Health. Demon God. Absolute Unique. Wisdom (2). Battlecry: draw 5, +4 Energy, cleanse debuffs."
+  },
+  {
+    "id": "summon_god_28_berith",
+    "zh": "比利士",
+    "en": "Berith",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "taunt",
+      "divine_shield",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；挑衅；金身；战吼：手牌本场全变 0 费，+25 格挡。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Taunt. Divine Shield. Battlecry: hand costs 0 this combat, +25 Block."
+  },
+  {
+    "id": "summon_god_29_astaroth",
+    "zh": "亚斯她录",
+    "en": "Astaroth",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "poison_hit",
+      "shield_break",
+      "multi",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_poison": 6,
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；毒素（6）；屏蔽；连击；战吼：全体 8 中毒、4 虚弱与 4 易伤。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Poison (6). Shield Break. Multi. Battlecry: 8 Poison, 4 Weak, 4 Vulnerable to ALL."
+  },
+  {
+    "id": "summon_god_30_forneus",
+    "zh": "弗内乌斯",
+    "en": "Forneus",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "keywords": [
+      "divine_shield",
+      "taunt",
+      "confuse",
+      "reborn",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "8 攻 / 16 血。魔神。{绝对唯一}；金身；挑衅；迷失；复活；战吼：+30 格挡与 10 荆棘。",
+    "en_desc": "8 Attack / 16 Health. Demon God. Absolute Unique. Divine Shield. Taunt. Confuse. Reborn. Battlecry: +30 Block & 10 Thorns."
+  },
+  {
+    "id": "summon_god_31_foras",
+    "zh": "佛拉斯",
+    "en": "Foras",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 14,
+    "keywords": [
+      "brew",
+      "wisdom",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 2,
+    "on_turn_start": [
+      {
+        "op": "heal",
+        "amount": 6,
+        "target": "self"
+      }
+    ],
+    "zh_desc": "8 攻 / 14 血。魔神。{绝对唯一}；酿酒；智慧（2）；战吼：+2 药水、回 20 血、+3 能量；每回合：回 6 血。",
+    "en_desc": "8 Attack / 14 Health. Demon God. Absolute Unique. Brew. Wisdom (2). Battlecry: 2 potions, heal 20, +3 Energy. Turn start: heal 6."
+  },
+  {
+    "id": "summon_god_32_asmoday",
+    "zh": "阿斯莫德",
+    "en": "Asmoday",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 12,
+    "hp": 12,
+    "keywords": [
+      "multi",
+      "rush",
+      "burn_hit",
+      "confuse",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 8,
+    "zh_desc": "12 攻 / 12 血。魔神。{绝对唯一}；连击；突击；点燃（8）；迷失；战吼：+12 力量，全体 30 伤害与 5 燃烧。",
+    "en_desc": "12 Attack / 12 Health. Demon God. Absolute Unique. Multi. Rush. Burn (8). Confuse. Battlecry: +12 Strength, 30 & 5 Burn to ALL."
+  },
+  {
+    "id": "summon_god_33_gaap",
+    "zh": "概布",
+    "en": "Gaap",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "evade",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；遁形；战吼：手牌与抽牌堆费用 -2，+3 能量抽 2 牌。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Evade. Battlecry: reduce hand & draw cost by 2, +3 Energy, draw 2."
+  },
+  {
+    "id": "summon_god_34_furfur",
+    "zh": "弗尔弗尔",
+    "en": "Furfur",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 12,
+    "keywords": [
+      "multi",
+      "rush",
+      "burn_hit",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 6,
+    "on_turn_end": [
+      {
+        "op": "damage",
+        "amount": 15,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 4,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "11 攻 / 12 血。魔神。{绝对唯一}；连击；突击；点燃（6）；每回合：全体 15 伤害与 4 燃烧。",
+    "en_desc": "11 Attack / 12 Health. Demon God. Absolute Unique. Multi. Rush. Burn (6). Turn end: 15 damage & 4 Burn to ALL."
+  },
+  {
+    "id": "summon_god_35_marchosias",
+    "zh": "马可西亚斯",
+    "en": "Marchosias",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 14,
+    "keywords": [
+      "taunt",
+      "rush",
+      "coop",
+      "multi",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "10 攻 / 14 血。魔神。{绝对唯一}；挑衅；突击；连携；连击；战吼：+10 力量与 20 格挡。",
+    "en_desc": "10 Attack / 14 Health. Demon God. Absolute Unique. Taunt. Rush. Co-op. Multi. Battlecry: +10 Strength & +20 Block."
+  },
+  {
+    "id": "summon_god_36_stolas",
+    "zh": "斯托剌",
+    "en": "Stolas",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 14,
+    "keywords": [
+      "wisdom",
+      "appraise",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 3,
+    "zh_desc": "8 攻 / 14 血。魔神。{绝对唯一}；智慧（3）；鉴宝；战吼：+3 药水、抽 3 牌、+3 能量。",
+    "en_desc": "8 Attack / 14 Health. Demon God. Absolute Unique. Wisdom (3). Appraise. Battlecry: 3 potions, draw 3, +3 Energy."
+  },
+  {
+    "id": "summon_god_37_phenex",
+    "zh": "菲尼克斯",
+    "en": "Phenex",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 12,
+    "keywords": [
+      "reborn",
+      "burn_hit",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 6,
+    "deathrattle": [
+      {
+        "op": "damage",
+        "amount": 28,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 6,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "10 攻 / 12 血。魔神。{绝对唯一}；复活；点燃（6）；战吼：回 25 血；死歌：全体 28 伤害与 6 燃烧。",
+    "en_desc": "10 Attack / 12 Health. Demon God. Absolute Unique. Reborn. Burn (6). Battlecry: heal 25. Deathrattle: 28 & 6 Burn to ALL."
+  },
+  {
+    "id": "summon_god_38_halphas",
+    "zh": "哈帕斯",
+    "en": "Halphas",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "coop",
+      "divine_shield",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；连携；金身；战吼：+32 格挡、10 荆棘，本场格挡不再清空。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Co-op. Divine Shield. Battlecry: +32 Block, 10 Thorns, retain all Block."
+  },
+  {
+    "id": "summon_god_39_malphas",
+    "zh": "玛帕斯",
+    "en": "Malphas",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "keywords": [
+      "taunt",
+      "divine_shield",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "deathrattle": [
+      {
+        "op": "block",
+        "amount": 35
+      },
+      {
+        "op": "draw",
+        "count": 3
+      }
+    ],
+    "zh_desc": "8 攻 / 16 血。魔神。{绝对唯一}；挑衅；金身；战吼：+30 格挡与 6 敏捷；死歌：+35 格挡抽 3 牌。",
+    "en_desc": "8 Attack / 16 Health. Demon God. Absolute Unique. Taunt. Divine Shield. Battlecry: +30 Block & 6 Dexterity. Deathrattle: +35 Block & draw 3."
+  },
+  {
+    "id": "summon_god_40_raum",
+    "zh": "劳姆",
+    "en": "Raum",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 12,
+    "keywords": [
+      "rush",
+      "multi",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "11 攻 / 12 血。魔神。{绝对唯一}；突击；连击；战吼：清敌格挡与增益，全体 25 伤害，+3 能量。",
+    "en_desc": "11 Attack / 12 Health. Demon God. Absolute Unique. Rush. Multi. Battlecry: strip enemy Block & buffs, 25 to ALL, +3 Energy."
+  },
+  {
+    "id": "summon_god_41_focalor",
+    "zh": "佛卡洛",
+    "en": "Focalor",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 14,
+    "keywords": [
+      "evade",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "deathrattle": [
+      {
+        "op": "damage",
+        "amount": 36,
+        "target": "all_enemies",
+        "ignore_block": true
+      },
+      {
+        "op": "trigger_dot_once",
+        "kind": "bleed",
+        "times": 1
+      },
+      {
+        "op": "trigger_dot_once",
+        "kind": "burn",
+        "times": 1
+      }
+    ],
+    "zh_desc": "10 攻 / 14 血。魔神。{绝对唯一}；遁形；战吼：全体 4 易伤；死歌：全体 36（无视格挡）并触发流血与燃烧。",
+    "en_desc": "10 Attack / 14 Health. Demon God. Absolute Unique. Evade. Battlecry: 4 Vulnerable to ALL. Deathrattle: 36 piercing & trigger Bleed/Burn."
+  },
+  {
+    "id": "summon_god_42_vepar",
+    "zh": "威沛",
+    "en": "Vepar",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "poison_hit",
+      "confuse",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_poison": 7,
+    "deathrattle": [
+      {
+        "op": "trigger_dot_once",
+        "kind": "poison",
+        "times": 2
+      }
+    ],
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；毒素（7）；迷失；战吼：全体 8 中毒与 5 流血；死歌：触发全体中毒 2 次。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Poison (7). Confuse. Battlecry: 8 Poison & 5 Bleed to ALL. Deathrattle: trigger Poison twice."
+  },
+  {
+    "id": "summon_god_43_sabnock",
+    "zh": "斯伯纳克",
+    "en": "Sabnock",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 16,
+    "keywords": [
+      "taunt",
+      "divine_shield",
+      "bleed_hit",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 5,
+    "zh_desc": "8 攻 / 16 血。魔神。{绝对唯一}；挑衅；金身；流血（5）；战吼：+28 格挡、10 荆棘与 6 力量。",
+    "en_desc": "8 Attack / 16 Health. Demon God. Absolute Unique. Taunt. Divine Shield. Bleed (5). Battlecry: +28 Block, 10 Thorns, 6 Strength."
+  },
+  {
+    "id": "summon_god_44_shax",
+    "zh": "沙克斯",
+    "en": "Shax",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "keywords": [
+      "shield_break",
+      "confuse",
+      "evade",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 13 血。魔神。{绝对唯一}；屏蔽；迷失；遁形；战吼：清敌增益且全体 3 迷失，抽 3 牌，+3 能量。",
+    "en_desc": "9 Attack / 13 Health. Demon God. Absolute Unique. Shield Break. Confuse. Evade. Battlecry: strip buffs, 3 Confused, draw 3, +3 Energy."
+  },
+  {
+    "id": "summon_god_45_vine",
+    "zh": "拜恩",
+    "en": "Vine",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 15,
+    "keywords": [
+      "taunt",
+      "divine_shield",
+      "coop",
+      "reborn",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_end": [
+      {
+        "op": "block",
+        "amount": 22
+      },
+      {
+        "op": "damage",
+        "amount": 16,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "10 攻 / 15 血。魔神。{绝对唯一}；挑衅；金身；连携；复活；每回合：+22 格挡并全体 16 伤害。",
+    "en_desc": "10 Attack / 15 Health. Demon God. Absolute Unique. Taunt. Divine Shield. Co-op. Reborn. Turn end: +22 Block & 16 to ALL."
+  },
+  {
+    "id": "summon_god_46_bifrons",
+    "zh": "毕弗隆斯",
+    "en": "Bifrons",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "reborn",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；复活；战吼：从弃牌堆与消耗堆取回至多 4 张牌且费用降为 0。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Reborn. Battlecry: reclaim up to 4 cards from discard/exhaust at 0 cost."
+  },
+  {
+    "id": "summon_god_47_vual",
+    "zh": "化勒",
+    "en": "Vual",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "confuse",
+      "evade",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；迷失；遁形；战吼：抽 4 张牌且手牌本回合全变 0 费。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Confuse. Evade. Battlecry: draw 4 cards; all cards in hand cost 0 this turn."
+  },
+  {
+    "id": "summon_god_48_haagenti",
+    "zh": "哈艮地",
+    "en": "Haagenti",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "brew",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；酿酒；战吼：消耗手牌所有诅咒与状态牌各+4力+1能，额外抽 3 牌。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Brew. Battlecry: exhaust all Curses/Statuses for +4 Str & +1 Energy each, draw 3."
+  },
+  {
+    "id": "summon_god_49_crocell",
+    "zh": "克罗塞尔",
+    "en": "Crocell",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "keywords": [
+      "wisdom",
+      "divine_shield",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 2,
+    "zh_desc": "8 攻 / 15 血。魔神。{绝对唯一}；智慧（2）；金身；战吼：回 30 血、+25 格挡并抽 2 张牌。",
+    "en_desc": "8 Attack / 15 Health. Demon God. Absolute Unique. Wisdom (2). Divine Shield. Battlecry: heal 30, +25 Block, draw 2."
+  },
+  {
+    "id": "summon_god_50_furcas",
+    "zh": "弗尔卡斯",
+    "en": "Furcas",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 13,
+    "keywords": [
+      "coop",
+      "rush",
+      "multi",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "10 攻 / 13 血。魔神。{绝对唯一}；连携；突击；连击；战吼：+6 敏捷、+6 力量与 2 能量。",
+    "en_desc": "10 Attack / 13 Health. Demon God. Absolute Unique. Co-op. Rush. Multi. Battlecry: +6 Dexterity, +6 Strength, +2 Energy."
+  },
+  {
+    "id": "summon_god_51_balam",
+    "zh": "巴拉姆",
+    "en": "Balam",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "evade",
+      "confuse",
+      "appraise",
+      "shield_break",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_start": [
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 4,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 4,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；遁形；迷失；鉴宝；屏蔽；战吼与每回合：全体 4 虚弱与 4 易伤。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Evade. Confuse. Appraise. Shield Break. Battlecry & Turn start: 4 Weak & 4 Vulnerable to ALL."
+  },
+  {
+    "id": "summon_god_52_alloces",
+    "zh": "阿洛克",
+    "en": "Alloces",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "keywords": [
+      "burn_hit",
+      "taunt",
+      "multi",
+      "rush",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 7,
+    "zh_desc": "11 攻 / 13 血。魔神。{绝对唯一}；点燃（7）；挑衅；连击；突击；战吼：全体 8 燃烧，+8 力量。",
+    "en_desc": "11 Attack / 13 Health. Demon God. Absolute Unique. Burn (7). Taunt. Multi. Rush. Battlecry: 8 Burn to ALL, +8 Strength."
+  },
+  {
+    "id": "summon_god_53_camio",
+    "zh": "盖因",
+    "en": "Camio",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 14,
+    "keywords": [
+      "wisdom",
+      "confuse",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 2,
+    "passives": {
+      "immune_debuff": true
+    },
+    "zh_desc": "8 攻 / 14 血。魔神。{绝对唯一}；智慧（2）；迷失；在场免疫敌方减益；战吼：抽 3 牌并 +3 能量。",
+    "en_desc": "8 Attack / 14 Health. Demon God. Absolute Unique. Wisdom (2). Confuse. Immune to enemy debuffs. Battlecry: draw 3 & +3 Energy."
+  },
+  {
+    "id": "summon_god_54_murmur",
+    "zh": "姆鲁姆鲁",
+    "en": "Murmur",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "reborn",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "deathrattle": [
+      {
+        "op": "gain_energy",
+        "amount": 3
+      },
+      {
+        "op": "heal",
+        "amount": 20,
+        "target": "self"
+      }
+    ],
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；复活；战吼：弃牌堆取回 3 张牌且费用降为 0；死歌：+3 能量并回 20 血。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Reborn. Battlecry: reclaim 3 at 0 cost. Deathrattle: +3 Energy & heal 20."
+  },
+  {
+    "id": "summon_god_55_orobas",
+    "zh": "欧若博司",
+    "en": "Orobas",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "appraise",
+      "divine_shield",
+      "shield_break",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "passives": {
+      "no_self_hp_loss": true
+    },
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；鉴宝；金身；屏蔽；在场免疫自身卡牌自伤；战吼：+4 能量与 25 格挡。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Appraise. Divine Shield. Shield Break. Prevent self HP loss. Battlecry: +4 Energy & +25 Block."
+  },
+  {
+    "id": "summon_god_56_gremory",
+    "zh": "格莫瑞",
+    "en": "Gremory",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "confuse",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；迷失；战吼：立即抽 4 张牌，本回合与下回合各 +4 能量。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Confuse. Battlecry: draw 4, +4 Energy this turn & next turn."
+  },
+  {
+    "id": "summon_god_57_ose",
+    "zh": "欧塞",
+    "en": "Ose",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 13,
+    "keywords": [
+      "confuse",
+      "coop",
+      "multi",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "10 攻 / 13 血。魔神。{绝对唯一}；迷失；连携；连击；战吼：全体 3 迷失，+8 力量。",
+    "en_desc": "10 Attack / 13 Health. Demon God. Absolute Unique. Confuse. Co-op. Multi. Battlecry: 3 Confused to ALL, +8 Strength."
+  },
+  {
+    "id": "summon_god_58_amy",
+    "zh": "亚米",
+    "en": "Amy",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "burn_hit",
+      "wisdom",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 2,
+    "on_hit_burn": 6,
+    "deathrattle": [
+      {
+        "op": "gain_energy",
+        "amount": 4
+      },
+      {
+        "op": "draw",
+        "count": 4
+      }
+    ],
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；点燃（6）；智慧（2）；战吼：全体 20 伤害与 5 燃烧；死歌：+4 能量抽 4 牌。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Burn (6). Wisdom (2). Battlecry: 20 & 5 Burn to ALL. Deathrattle: +4 Energy draw 4."
+  },
+  {
+    "id": "summon_god_59_orias",
+    "zh": "欧里亚斯",
+    "en": "Orias",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "appraise",
+      "wisdom",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 2,
+    "on_turn_start": [
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 4,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；鉴宝；智慧（2）；每回合：+4 力量与 3 敏捷。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Appraise. Wisdom (2). Turn start: +4 Strength & +3 Dexterity."
+  },
+  {
+    "id": "summon_god_60_vapula",
+    "zh": "瓦布拉",
+    "en": "Vapula",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "wisdom",
+      "coop",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 3,
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；智慧（3）；连携；战吼：将 4 张 0 费稀有牌加入手牌，抽 2 张牌。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Wisdom (3). Co-op. Battlecry: add 4 random 0-cost Rare cards & draw 2."
+  },
+  {
+    "id": "summon_god_61_zagan",
+    "zh": "萨甘",
+    "en": "Zagan",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "brew",
+      "wisdom",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 3,
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；酿酒；智慧（3）；战吼：+3 药水，手牌本场费用 -2，抽 3 张牌。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Brew. Wisdom (3). Battlecry: 3 potions, hand cost -2 this combat, draw 3."
+  },
+  {
+    "id": "summon_god_62_valac",
+    "zh": "瓦拉克",
+    "en": "Valac",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 13,
+    "keywords": [
+      "poison_hit",
+      "multi",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_poison": 6,
+    "zh_desc": "9 攻 / 13 血。魔神。{绝对唯一}；毒素（6）；连击；战吼：召唤 2 只 4/4 突击毒素（4）毒龙，全体 6 中毒。",
+    "en_desc": "9 Attack / 13 Health. Demon God. Absolute Unique. Poison (6). Multi. Battlecry: summon two 4/4 Rush Poison(4) serpents & 6 Poison to ALL."
+  },
+  {
+    "id": "summon_god_63_andras",
+    "zh": "安德拉斯",
+    "en": "Andras",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 13,
+    "hp": 10,
+    "keywords": [
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry",
+      "deathrattle",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 7,
+    "deathrattle": [
+      {
+        "op": "damage",
+        "amount": 28,
+        "target": "all_enemies",
+        "ignore_block": true
+      }
+    ],
+    "zh_desc": "13 攻 / 10 血。魔神。{绝对唯一}；突击；连击；流血（7）；战吼：+10 力量并触发流血 2 次；死歌：全体 28（无视格挡）。",
+    "en_desc": "13 Attack / 10 Health. Demon God. Absolute Unique. Rush. Multi. Bleed (7). Battlecry: +10 Str & trigger Bleed x2. Deathrattle: 28 piercing to ALL."
+  },
+  {
+    "id": "summon_god_64_flauros",
+    "zh": "佛劳洛斯",
+    "en": "Flauros",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 13,
+    "keywords": [
+      "burn_hit",
+      "divine_shield",
+      "rush",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 7,
+    "passives": {
+      "on_self_hp_loss_aoe": 15
+    },
+    "zh_desc": "11 攻 / 13 血。魔神。{绝对唯一}；点燃（7）；金身；突击；战吼：失去 5 血，+10 力量；自伤时全体 15 伤。",
+    "en_desc": "11 Attack / 13 Health. Demon God. Absolute Unique. Burn (7). Divine Shield. Rush. Battlecry: lose 5 HP, +10 Str. Self-damage deals 15 AOE."
+  },
+  {
+    "id": "summon_god_65_andrealphus",
+    "zh": "安德雷斐斯",
+    "en": "Andrealphus",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 12,
+    "keywords": [
+      "evade",
+      "rush",
+      "multi",
+      "bleed_hit",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 6,
+    "zh_desc": "11 攻 / 12 血。魔神。{绝对唯一}；遁形；突击；连击；流血（6）；战吼：全体 32 伤害（无视格挡），抽 2 牌。",
+    "en_desc": "11 Attack / 12 Health. Demon God. Absolute Unique. Evade. Rush. Multi. Bleed (6). Battlecry: 32 piercing to ALL & draw 2."
+  },
+  {
+    "id": "summon_god_66_kimaris",
+    "zh": "锡蒙力",
+    "en": "Kimaris",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 11,
+    "hp": 14,
+    "keywords": [
+      "rush",
+      "taunt",
+      "multi",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "11 攻 / 14 血。魔神。{绝对唯一}；突击；挑衅；连击；战吼：+10 力量与 20 格挡，抽 2 张牌。",
+    "en_desc": "11 Attack / 14 Health. Demon God. Absolute Unique. Rush. Taunt. Multi. Battlecry: +10 Strength, +20 Block, draw 2."
+  },
+  {
+    "id": "summon_god_67_amdusias",
+    "zh": "安度西亚斯",
+    "en": "Amdusias",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 14,
+    "keywords": [
+      "shield_break",
+      "confuse",
+      "coop",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "9 攻 / 14 血。魔神。{绝对唯一}；屏蔽；迷失；连携；战吼：全体 26 伤害、5 虚弱与 5 易伤，+2 能量。",
+    "en_desc": "9 Attack / 14 Health. Demon God. Absolute Unique. Shield Break. Confuse. Co-op. Battlecry: 26 dmg, 5 Weak & 5 Vulnerable to ALL, +2 Energy."
+  },
+  {
+    "id": "summon_god_68_belial",
+    "zh": "彼列",
+    "en": "Belial",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 12,
+    "hp": 15,
+    "keywords": [
+      "divine_shield",
+      "lifesteal",
+      "multi",
+      "rush",
+      "burn_hit",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 7,
+    "on_turn_start": [
+      {
+        "op": "gain_energy",
+        "amount": 3
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 5,
+        "target": "self"
+      }
+    ],
+    "zh_desc": "12 攻 / 15 血。魔神。{绝对唯一}；金身；吸血；连击；突击；点燃（7）；每回合：+3 能量与 5 力量。",
+    "en_desc": "12 Attack / 15 Health. Demon God. Absolute Unique. Divine Shield. Lifesteal. Multi. Rush. Burn (7). Turn start: +3 Energy & +5 Strength."
+  },
+  {
+    "id": "summon_god_69_decarabia",
+    "zh": "丹卡拉比亚",
+    "en": "Decarabia",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 8,
+    "hp": 15,
+    "keywords": [
+      "evade",
+      "appraise",
+      "wisdom",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 2,
+    "zh_desc": "8 攻 / 15 血。魔神。{绝对唯一}；遁形；鉴宝；智慧（2）；战吼：抽 3 牌，+25 格挡与 3 能量。",
+    "en_desc": "8 Attack / 15 Health. Demon God. Absolute Unique. Evade. Appraise. Wisdom (2). Battlecry: draw 3, +25 Block, +3 Energy."
+  },
+  {
+    "id": "summon_god_70_seere",
+    "zh": "西尔",
+    "en": "Seere",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 13,
+    "keywords": [
+      "rush",
+      "wisdom",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 3,
+    "zh_desc": "10 攻 / 13 血。魔神。{绝对唯一}；突击；智慧（3）；战吼：抽 5 张牌，+4 能量，手牌本回合费用 -2。",
+    "en_desc": "10 Attack / 13 Health. Demon God. Absolute Unique. Rush. Wisdom (3). Battlecry: draw 5, +4 Energy, hand costs 2 less this turn."
+  },
+  {
+    "id": "summon_god_71_dantalion",
+    "zh": "丹他林",
+    "en": "Dantalion",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 9,
+    "hp": 15,
+    "keywords": [
+      "shield_break",
+      "confuse",
+      "appraise",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_start": [
+      {
+        "op": "discover",
+        "count": 3,
+        "pick": 1,
+        "free": true
+      }
+    ],
+    "passives": {
+      "enemy_atk_minus": 4
+    },
+    "zh_desc": "9 攻 / 15 血。魔神。{绝对唯一}；屏蔽；迷失；鉴宝；在场敌方攻击 -4，每回合发现 1 张免费牌。",
+    "en_desc": "9 Attack / 15 Health. Demon God. Absolute Unique. Shield Break. Confuse. Appraise. Enemies deal 4 less attack damage."
+  },
+  {
+    "id": "summon_god_72_andromalius",
+    "zh": "安杜马利乌士",
+    "en": "Andromalius",
+    "kind": "minion",
+    "race": "demongod",
+    "atk": 10,
+    "hp": 14,
+    "keywords": [
+      "shield_break",
+      "divine_shield",
+      "bleed_hit",
+      "battlecry",
+      "absolute_unique"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 6,
+    "zh_desc": "10 攻 / 14 血。魔神。{绝对唯一}；屏蔽；金身；流血（6）；战吼：清敌增益，+30 格挡、8 力量与 50 金币。",
+    "en_desc": "10 Attack / 14 Health. Demon God. Absolute Unique. Shield Break. Divine Shield. Bleed (6). Battlecry: strip buffs, +30 Block, +8 Str, +50 Gold."
+  },
+  {
+    "id": "summon_valac_viper",
+    "zh": "毒龙蛇侍",
+    "en": "Valac Venom Serpent",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 4,
+    "hp": 4,
+    "on_hit_poison": 4,
+    "keywords": [
+      "rush",
+      "poison_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "4 攻 / 4 血。突击；毒素（4）。",
+    "en_desc": "4 Attack / 4 Health. Rush. Poison (4)."
+  },
+  {
+    "id": "summon_dragon_egg",
+    "zh": "龙族幼蛋",
+    "en": "Dragon Egg",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 0,
+    "hp": 3,
+    "keywords": [
+      "taunt",
+      "deathrattle"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "deathrattle": [
+      {
+        "op": "summon",
+        "unit": "summon_dragon_whelp",
+        "count": 1
+      }
+    ],
+    "zh_desc": "0 攻 / 3 血。龙族。挑衅；死歌：召唤 3/3 突击幼龙。",
+    "en_desc": "0 Attack / 3 Health. Dragon. Taunt. Deathrattle: summon a 3/3 Rush Whelp."
+  },
+  {
+    "id": "summon_dragon_whelp_card",
+    "zh": "烈焰雏龙",
+    "en": "Flame Whelp",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 2,
+    "hp": 2,
+    "keywords": [
+      "rush",
+      "burn_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 2,
+    "zh_desc": "2 攻 / 2 血。龙族。突击；点燃（2）。",
+    "en_desc": "2 Attack / 2 Health. Dragon. Rush. Burn (2)."
+  },
+  {
+    "id": "summon_dragon_emerald",
+    "zh": "翡翠林龙",
+    "en": "Emerald Forest Dragon",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 2,
+    "hp": 4,
+    "keywords": [
+      "brew",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "2 攻 / 4 血。龙族。酿酒；战吼：回 4 血并 +4 格挡。",
+    "en_desc": "2 Attack / 4 Health. Dragon. Brew. Battlecry: heal 4 HP and gain 4 Block."
+  },
+  {
+    "id": "summon_dragon_scale",
+    "zh": "护鳞巨龙",
+    "en": "Scalewarden Wyrm",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 3,
+    "hp": 6,
+    "keywords": [
+      "taunt",
+      "divine_shield"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "3 攻 / 6 血。龙族。挑衅；金身。",
+    "en_desc": "3 Attack / 6 Health. Dragon. Taunt. Divine Shield."
+  },
+  {
+    "id": "summon_dragon_mirage",
+    "zh": "幻影迷龙",
+    "en": "Mirage Drake",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 3,
+    "hp": 4,
+    "keywords": [
+      "confuse",
+      "evade"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "3 攻 / 4 血。龙族。迷失；遁形。",
+    "en_desc": "3 Attack / 4 Health. Dragon. Confuse. Evade."
+  },
+  {
+    "id": "summon_dragon_bronze",
+    "zh": "青铜龙守卫",
+    "en": "Bronze Keeper",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 4,
+    "hp": 5,
+    "keywords": [
+      "wisdom",
+      "overload",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 1,
+    "zh_desc": "4 攻 / 5 血。龙族。智慧（1）；超限（1）；战吼：抽 1 张牌。",
+    "en_desc": "4 Attack / 5 Health. Dragon. Wisdom (1). Overload (1). Battlecry: draw 1 card."
+  },
+  {
+    "id": "summon_dragon_storm",
+    "zh": "狂雷翼龙",
+    "en": "Stormwing Wyvern",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 4,
+    "hp": 5,
+    "keywords": [
+      "rush",
+      "multi",
+      "overload"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "4 攻 / 5 血。龙族。突击；连击；超限（2）。",
+    "en_desc": "4 Attack / 5 Health. Dragon. Rush. Multi. Overload (2)."
+  },
+  {
+    "id": "summon_dragon_molten",
+    "zh": "熔岩毁灭龙",
+    "en": "Molten Destroyer",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 5,
+    "hp": 7,
+    "keywords": [
+      "burn_hit",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 4,
+    "zh_desc": "5 攻 / 7 血。龙族。点燃（4）；战吼：全体 8 伤害并 2 燃烧。",
+    "en_desc": "5 Attack / 7 Health. Dragon. Burn (4). Battlecry: deal 8 & apply 2 Burn to ALL enemies."
+  },
+  {
+    "id": "summon_dragon_chrono",
+    "zh": "时光秘龙",
+    "en": "Chrono Dragon",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 4,
+    "hp": 8,
+    "keywords": [
+      "appraise",
+      "wisdom",
+      "shield_break"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 1,
+    "zh_desc": "4 攻 / 8 血。龙族。鉴宝；智慧（1）；屏蔽。",
+    "en_desc": "4 Attack / 8 Health. Dragon. Appraise. Wisdom (1). Shield Break."
+  },
+  {
+    "id": "summon_dragon_emperor",
+    "zh": "太古龙皇",
+    "en": "Primordial Dragon Emperor",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 9,
+    "hp": 11,
+    "keywords": [
+      "overload",
+      "divine_shield",
+      "multi",
+      "burn_hit",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 5,
+    "zh_desc": "9 攻 / 11 血。龙族。超限（2）；金身；连击；点燃（5）；战吼：+5 力量与 10 格挡。",
+    "en_desc": "9 Attack / 11 Health. Dragon. Overload (2). Divine Shield. Multi. Burn (5). Battlecry: gain 5 Strength & 10 Block."
+  },
+  {
+    "id": "summon_dragon_whelp",
+    "zh": "龙族幼雏",
+    "en": "Dragon Whelp",
+    "kind": "minion",
+    "race": "dragon",
+    "atk": 3,
+    "hp": 3,
+    "keywords": [
+      "rush"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "3 攻 / 3 血。龙族。突击。",
+    "en_desc": "3 Attack / 3 Health. Dragon. Rush."
+  },
+  {
+    "id": "summon_elem_spark",
+    "zh": "跃动火星",
+    "en": "Dancing Spark",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 1,
+    "hp": 1,
+    "keywords": [
+      "rush",
+      "burn_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 1,
+    "zh_desc": "1 攻 / 1 血。元素。突击；点燃（1）。",
+    "en_desc": "1 Attack / 1 Health. Elemental. Rush. Burn (1)."
+  },
+  {
+    "id": "summon_elem_spring",
+    "zh": "灵泉水灵",
+    "en": "Spirit Spring",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 1,
+    "hp": 3,
+    "keywords": [
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "1 攻 / 3 血。元素。战吼：回 3 血并 +4 格挡。",
+    "en_desc": "1 Attack / 3 Health. Elemental. Battlecry: heal 3 HP and gain 4 Block."
+  },
+  {
+    "id": "summon_elem_zephyr",
+    "zh": "轻语风精",
+    "en": "Whispering Zephyr",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 2,
+    "hp": 2,
+    "keywords": [
+      "evade",
+      "confuse"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "2 攻 / 2 血。元素。遁形；迷失。",
+    "en_desc": "2 Attack / 2 Health. Elemental. Evade. Confuse."
+  },
+  {
+    "id": "summon_elem_crag",
+    "zh": "磐石地灵",
+    "en": "Crag Elemental",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 1,
+    "hp": 6,
+    "keywords": [
+      "taunt",
+      "divine_shield"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "1 攻 / 6 血。元素。挑衅；金身。",
+    "en_desc": "1 Attack / 6 Health. Elemental. Taunt. Divine Shield."
+  },
+  {
+    "id": "summon_elem_arcane",
+    "zh": "奥术魔灵",
+    "en": "Arcane Spirit",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 2,
+    "hp": 4,
+    "keywords": [
+      "wisdom",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 1,
+    "zh_desc": "2 攻 / 4 血。元素。智慧（1）；战吼：抽 1 张牌。",
+    "en_desc": "2 Attack / 4 Health. Elemental. Wisdom (1). Battlecry: draw 1 card."
+  },
+  {
+    "id": "summon_elem_mist",
+    "zh": "寒霜雾灵",
+    "en": "Frost Mist Spirit",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 3,
+    "hp": 4,
+    "keywords": [
+      "confuse",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "3 攻 / 4 血。元素。迷失；战吼：全体 1 虚弱与 1 易伤。",
+    "en_desc": "3 Attack / 4 Health. Elemental. Confuse. Battlecry: apply 1 Weak & 1 Vulnerable to ALL enemies."
+  },
+  {
+    "id": "summon_elem_magma",
+    "zh": "熔火巨像",
+    "en": "Molten Colossus",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 4,
+    "hp": 6,
+    "keywords": [
+      "taunt",
+      "burn_hit",
+      "overload",
+      "deathrattle"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 3,
+    "deathrattle": [
+      {
+        "op": "damage",
+        "amount": 10,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "4 攻 / 6 血。元素。挑衅；点燃（3）；超限（1）；死歌：全体 10 伤害。",
+    "en_desc": "4 Attack / 6 Health. Elemental. Taunt. Burn (3). Overload (1). Deathrattle: deal 10 to ALL enemies."
+  },
+  {
+    "id": "summon_elem_tempest",
+    "zh": "奔雷风暴灵",
+    "en": "Tempest Storm",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 4,
+    "hp": 4,
+    "keywords": [
+      "multi",
+      "rush",
+      "overload"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "4 攻 / 4 血。元素。连击；突击；超限（2）。",
+    "en_desc": "4 Attack / 4 Health. Elemental. Multi. Rush. Overload (2)."
+  },
+  {
+    "id": "summon_elem_astral",
+    "zh": "星界秘灵",
+    "en": "Astral Mystic",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 3,
+    "hp": 7,
+    "keywords": [
+      "appraise",
+      "evade",
+      "wisdom"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 1,
+    "zh_desc": "3 攻 / 7 血。元素。鉴宝；遁形；智慧（1）。",
+    "en_desc": "3 Attack / 7 Health. Elemental. Appraise. Evade. Wisdom (1)."
+  },
+  {
+    "id": "summon_elem_chaosking",
+    "zh": "混沌元素之王",
+    "en": "Chaos Elemental Lord",
+    "kind": "minion",
+    "race": "elemental",
+    "atk": 6,
+    "hp": 10,
+    "keywords": [
+      "shield_break",
+      "divine_shield",
+      "multi",
+      "burn_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_burn": 4,
+    "on_turn_start": [
+      {
+        "op": "gain_energy",
+        "amount": 1
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "zh_desc": "6 攻 / 10 血。元素。屏蔽；金身；连击；点燃（4）；每回合：+1 能量并抽 1 牌。",
+    "en_desc": "6 Attack / 10 Health. Elemental. Shield Break. Divine Shield. Multi. Burn (4). Turn start: +1 Energy & draw 1."
+  },
+  {
+    "id": "summon_human_ranger",
+    "zh": "斥候游侠",
+    "en": "Scout Ranger",
+    "kind": "minion",
+    "race": "human",
+    "atk": 1,
+    "hp": 2,
+    "keywords": [
+      "rush",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "1 攻 / 2 血。人类英雄。突击；战吼：抽 1 张牌。",
+    "en_desc": "1 Attack / 2 Health. Human Hero. Rush. Battlecry: draw 1 card."
+  },
+  {
+    "id": "summon_human_swordsman",
+    "zh": "饮酒剑客",
+    "en": "Drunken Swordsman",
+    "kind": "minion",
+    "race": "human",
+    "atk": 2,
+    "hp": 2,
+    "keywords": [
+      "coop",
+      "brew"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "2 攻 / 2 血。人类英雄。连携；酿酒。",
+    "en_desc": "2 Attack / 2 Health. Human Hero. Co-op. Brew."
+  },
+  {
+    "id": "summon_human_appraiser",
+    "zh": "鉴宝学徒",
+    "en": "Appraiser Initiate",
+    "kind": "minion",
+    "race": "human",
+    "atk": 1,
+    "hp": 3,
+    "keywords": [
+      "appraise"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "1 攻 / 3 血。人类英雄。鉴宝。",
+    "en_desc": "1 Attack / 3 Health. Human Hero. Appraise."
+  },
+  {
+    "id": "summon_human_pikeman",
+    "zh": "铁壁枪兵",
+    "en": "Ironwall Pikeman",
+    "kind": "minion",
+    "race": "human",
+    "atk": 2,
+    "hp": 5,
+    "keywords": [
+      "taunt",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "2 攻 / 5 血。人类英雄。挑衅；战吼：获得 5 格挡。",
+    "en_desc": "2 Attack / 5 Health. Human Hero. Taunt. Battlecry: gain 5 Block."
+  },
+  {
+    "id": "summon_human_mulan",
+    "zh": "花木兰",
+    "en": "Hua Mulan",
+    "kind": "minion",
+    "race": "human",
+    "atk": 3,
+    "hp": 4,
+    "keywords": [
+      "rush",
+      "bleed_hit",
+      "coop"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 2,
+    "zh_desc": "3 攻 / 4 血。人类英雄。突击；流血（2）；连携。",
+    "en_desc": "3 Attack / 4 Health. Human Hero. Rush. Bleed (2). Co-op."
+  },
+  {
+    "id": "summon_human_libai",
+    "zh": "李白",
+    "en": "Li Bai",
+    "kind": "minion",
+    "race": "human",
+    "atk": 4,
+    "hp": 4,
+    "keywords": [
+      "multi",
+      "brew",
+      "wisdom"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 1,
+    "zh_desc": "4 攻 / 4 血。人类英雄。连击；酿酒；智慧（1）。",
+    "en_desc": "4 Attack / 4 Health. Human Hero. Multi. Brew. Wisdom (1)."
+  },
+  {
+    "id": "summon_human_joan",
+    "zh": "圣女贞德",
+    "en": "Joan of Arc",
+    "kind": "minion",
+    "race": "human",
+    "atk": 2,
+    "hp": 6,
+    "keywords": [
+      "taunt",
+      "divine_shield",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "2 攻 / 6 血。人类英雄。挑衅；金身；战吼：玩家与友方随从回 4 血。",
+    "en_desc": "2 Attack / 6 Health. Human Hero. Taunt. Divine Shield. Battlecry: heal you & friendly minions 4 HP."
+  },
+  {
+    "id": "summon_human_guanyu",
+    "zh": "关羽",
+    "en": "Guan Yu",
+    "kind": "minion",
+    "race": "human",
+    "atk": 5,
+    "hp": 5,
+    "keywords": [
+      "rush",
+      "multi",
+      "coop"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "5 攻 / 5 血。人类英雄。突击；连击；连携。",
+    "en_desc": "5 Attack / 5 Health. Human Hero. Rush. Multi. Co-op."
+  },
+  {
+    "id": "summon_human_arthur",
+    "zh": "亚瑟王",
+    "en": "King Arthur",
+    "kind": "minion",
+    "race": "human",
+    "atk": 4,
+    "hp": 7,
+    "keywords": [
+      "shield_break",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "4 攻 / 7 血。人类英雄。屏蔽；战吼：友方随从 +2/+2 与金身。",
+    "en_desc": "4 Attack / 7 Health. Human Hero. Shield Break. Battlecry: friendly minions gain +2/+2 and Divine Shield."
+  },
+  {
+    "id": "summon_human_zhuge",
+    "zh": "诸葛亮",
+    "en": "Zhuge Liang",
+    "kind": "minion",
+    "race": "human",
+    "atk": 3,
+    "hp": 8,
+    "keywords": [
+      "wisdom",
+      "shield_break",
+      "appraise"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 1,
+    "on_turn_start": [
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "zh_desc": "3 攻 / 8 血。人类英雄。智慧（1）；屏蔽；鉴宝；每回合：额外抽 1 张牌。",
+    "en_desc": "3 Attack / 8 Health. Human Hero. Wisdom (1). Shield Break. Appraise. Turn start: draw 1 extra card."
+  },
+  {
+    "id": "summon_nature_sprout",
+    "zh": "荆棘幼芽",
+    "en": "Thorn Sprout",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 1,
+    "hp": 2,
+    "keywords": [
+      "bleed_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 1,
+    "zh_desc": "1 攻 / 2 血。自然。流血（1）。",
+    "en_desc": "1 Attack / 2 Health. Nature. Bleed (1)."
+  },
+  {
+    "id": "summon_nature_wasp",
+    "zh": "毒刺蜂",
+    "en": "Venom Wasp",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 2,
+    "hp": 1,
+    "keywords": [
+      "rush",
+      "poison_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_poison": 2,
+    "zh_desc": "2 攻 / 1 血。自然。突击；毒素（2）。",
+    "en_desc": "2 Attack / 1 Health. Nature. Rush. Poison (2)."
+  },
+  {
+    "id": "summon_nature_bear",
+    "zh": "酿蜜熊崽",
+    "en": "Honey Cub",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 1,
+    "hp": 3,
+    "keywords": [
+      "taunt",
+      "brew"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "1 攻 / 3 血。自然。挑衅；酿酒。",
+    "en_desc": "1 Attack / 3 Health. Nature. Taunt. Brew."
+  },
+  {
+    "id": "summon_nature_dryad",
+    "zh": "迷雾花妖",
+    "en": "Mist Dryad",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 2,
+    "hp": 4,
+    "keywords": [
+      "confuse"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_end": [
+      {
+        "op": "heal",
+        "amount": 2,
+        "target": "self"
+      }
+    ],
+    "zh_desc": "2 攻 / 4 血。自然。迷失；每回合：回复 2 生命。",
+    "en_desc": "2 Attack / 4 Health. Nature. Confuse. End of turn: heal 2 HP."
+  },
+  {
+    "id": "summon_nature_wolf",
+    "zh": "刃爪青狼",
+    "en": "Blade Wolf",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 3,
+    "hp": 3,
+    "keywords": [
+      "rush",
+      "bleed_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 2,
+    "zh_desc": "3 攻 / 3 血。自然。突击；流血（2）。",
+    "en_desc": "3 Attack / 3 Health. Nature. Rush. Bleed (2)."
+  },
+  {
+    "id": "summon_nature_treant",
+    "zh": "苍木守卫",
+    "en": "Timber Guardian",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 2,
+    "hp": 7,
+    "keywords": [
+      "taunt",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "2 攻 / 7 血。自然。挑衅；战吼：获得 6 格挡。",
+    "en_desc": "2 Attack / 7 Health. Nature. Taunt. Battlecry: gain 6 Block."
+  },
+  {
+    "id": "summon_nature_mandrake",
+    "zh": "曼陀罗毒花",
+    "en": "Mandrake Bloom",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 2,
+    "hp": 5,
+    "keywords": [
+      "poison_hit",
+      "deathrattle"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_poison": 3,
+    "deathrattle": [
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 3,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "2 攻 / 5 血。自然。毒素（3）；死歌：全体 3 中毒。",
+    "en_desc": "2 Attack / 5 Health. Nature. Poison (3). Deathrattle: apply 3 Poison to ALL enemies."
+  },
+  {
+    "id": "summon_nature_druid",
+    "zh": "古藤德鲁伊",
+    "en": "Elder Vine Druid",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 3,
+    "hp": 6,
+    "keywords": [
+      "lifesteal",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "3 攻 / 6 血。自然。吸血；战吼：自然随从 +2/+2，回复 5 生命。",
+    "en_desc": "3 Attack / 6 Health. Nature. Lifesteal. Battlecry: Nature minions +2/+2; heal 5 HP."
+  },
+  {
+    "id": "summon_nature_stag",
+    "zh": "翡翠角鹿",
+    "en": "Jade Stag",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 4,
+    "hp": 6,
+    "keywords": [
+      "coop",
+      "divine_shield"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_end": [
+      {
+        "op": "block",
+        "amount": 5
+      }
+    ],
+    "zh_desc": "4 攻 / 6 血。自然。连携；金身；每回合：+5 格挡。",
+    "en_desc": "4 Attack / 6 Health. Nature. Co-op. Divine Shield. Each turn: gain 5 Block."
+  },
+  {
+    "id": "summon_nature_worldtree",
+    "zh": "息壤世界树",
+    "en": "Worldtree Avatar",
+    "kind": "minion",
+    "race": "nature",
+    "atk": 5,
+    "hp": 12,
+    "keywords": [
+      "taunt",
+      "divine_shield",
+      "evade"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_turn_end": [
+      {
+        "op": "heal",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 2,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "5 攻 / 12 血。自然。挑衅；金身；遁形；每回合：回 5 血并全体 2 中毒。",
+    "en_desc": "5 Attack / 12 Health. Nature. Taunt. Divine Shield. Evade. Turn end: heal 5 HP & apply 2 Poison to ALL enemies."
+  },
+  {
+    "id": "summon_undead_skeleton",
+    "zh": "复苏骷髅",
+    "en": "Risen Skeleton",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 1,
+    "hp": 1,
+    "keywords": [
+      "reborn"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "1 攻 / 1 血。亡灵。复活。",
+    "en_desc": "1 Attack / 1 Health. Undead. Reborn."
+  },
+  {
+    "id": "summon_undead_ghoul",
+    "zh": "蚀骨食尸鬼",
+    "en": "Blight Ghoul",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 2,
+    "hp": 2,
+    "keywords": [
+      "poison_hit",
+      "deathrattle"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_poison": 2,
+    "deathrattle": [
+      {
+        "op": "damage",
+        "amount": 4,
+        "target": "random_enemy"
+      }
+    ],
+    "zh_desc": "2 攻 / 2 血。亡灵。毒素（2）；死歌：随机敌人 4 伤害。",
+    "en_desc": "2 Attack / 2 Health. Undead. Poison (2). Deathrattle: deal 4 damage to a random enemy."
+  },
+  {
+    "id": "summon_undead_banshee",
+    "zh": "哭嚎女妖",
+    "en": "Wailing Banshee",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 1,
+    "hp": 3,
+    "keywords": [
+      "confuse",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "1 攻 / 3 血。亡灵。迷失；战吼：全体 1 虚弱。",
+    "en_desc": "1 Attack / 3 Health. Undead. Confuse. Battlecry: apply 1 Weak to ALL enemies."
+  },
+  {
+    "id": "summon_undead_boneguard",
+    "zh": "白骨卫士",
+    "en": "Bone Sentinel",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 1,
+    "hp": 6,
+    "keywords": [
+      "taunt",
+      "reborn"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "1 攻 / 6 血。亡灵。挑衅；复活。",
+    "en_desc": "1 Attack / 6 Health. Undead. Taunt. Reborn."
+  },
+  {
+    "id": "summon_undead_shade",
+    "zh": "幽影刺客",
+    "en": "Shadow Assassin",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 3,
+    "hp": 2,
+    "keywords": [
+      "evade",
+      "bleed_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 2,
+    "zh_desc": "3 攻 / 2 血。亡灵。遁形；流血（2）。",
+    "en_desc": "3 Attack / 2 Health. Undead. Evade. Bleed (2)."
+  },
+  {
+    "id": "summon_undead_vampire",
+    "zh": "血族伯爵",
+    "en": "Crimson Count",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 3,
+    "hp": 4,
+    "keywords": [
+      "lifesteal",
+      "battlecry"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "zh_desc": "3 攻 / 4 血。亡灵。吸血；战吼：随机 5 伤害并回复等量生命。",
+    "en_desc": "3 Attack / 4 Health. Undead. Lifesteal. Battlecry: deal 5 damage to a random enemy with Lifesteal."
+  },
+  {
+    "id": "summon_undead_abom",
+    "zh": "疫病缝合怪",
+    "en": "Plague Abomination",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 2,
+    "hp": 7,
+    "keywords": [
+      "taunt",
+      "poison_hit",
+      "deathrattle"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_poison": 3,
+    "deathrattle": [
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 4,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "bleed",
+        "stacks": 2,
+        "target": "all_enemies"
+      }
+    ],
+    "zh_desc": "2 攻 / 7 血。亡灵。挑衅；毒素（3）；死歌：全体 4 中毒与 2 流血。",
+    "en_desc": "2 Attack / 7 Health. Undead. Taunt. Poison (3). Deathrattle: apply 4 Poison & 2 Bleed to ALL enemies."
+  },
+  {
+    "id": "summon_undead_lich",
+    "zh": "冰霜巫妖",
+    "en": "Frost Lich",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 3,
+    "hp": 5,
+    "keywords": [
+      "wisdom",
+      "confuse",
+      "deathrattle"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "wisdom": 1,
+    "deathrattle": [
+      {
+        "op": "block",
+        "amount": 10
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
+    ],
+    "zh_desc": "3 攻 / 5 血。亡灵。智慧（1）；迷失；死歌：+10 格挡并抽 2 张牌。",
+    "en_desc": "3 Attack / 5 Health. Undead. Wisdom (1). Confuse. Deathrattle: gain 10 Block and draw 2 cards."
+  },
+  {
+    "id": "summon_undead_dk",
+    "zh": "死亡骑士",
+    "en": "Death Knight",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 5,
+    "hp": 5,
+    "keywords": [
+      "rush",
+      "lifesteal",
+      "reborn",
+      "bleed_hit"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "on_hit_bleed": 2,
+    "zh_desc": "5 攻 / 5 血。亡灵。突击；吸血；复活；流血（2）。",
+    "en_desc": "5 Attack / 5 Health. Undead. Rush. Lifesteal. Reborn. Bleed (2)."
+  },
+  {
+    "id": "summon_undead_reaper",
+    "zh": "冥界死神",
+    "en": "Underworld Reaper",
+    "kind": "minion",
+    "race": "undead",
+    "atk": 7,
+    "hp": 9,
+    "keywords": [
+      "evade",
+      "multi",
+      "deathrattle"
+    ],
+    "action": {
+      "type": "guard",
+      "absorb_pct": 0
+    },
+    "deathrattle": [
+      {
+        "op": "damage",
+        "amount": 18,
+        "target": "all_enemies",
+        "ignore_block": true
+      },
+      {
+        "op": "trigger_race_deathrattles",
+        "race": "undead"
+      }
+    ],
+    "zh_desc": "7 攻 / 9 血。亡灵。遁形；连击；死歌：全体 18（无视格挡）并触发其他亡灵死歌。",
+    "en_desc": "7 Attack / 9 Health. Undead. Evade. Multi. Deathrattle: deal 18 piercing to ALL enemies and trigger other Undead Deathrattles."
   }
 ]

@@ -7,8 +7,9 @@ import type { GameData, BattleState, Combatant, EnemyInstance, SummonInstance } 
 import type { Rng } from './rng.ts';
 import { getStatus, addStatus, setStatus, drawCards, stateHash, makeSummon, makeCard, checkBattleEnd, cardKeywords, canUpgradeInstance } from './state.ts';
 import { applyDamage, gainBlock } from './damage.ts';
-import { runEffects, fireRelicTrigger, tryRevive, pendingPickCount, triggerStatuses, spreadPoisonOnDeaths, runRuneAction, processDeathrattles, collectRelicPassives, passiveOf, flushHpLossTriggers, playCardWithoutCost, type EffectContext } from './effects.ts';
+import { runEffects, fireRelicTrigger, tryRevive, pendingPickCount, triggerStatuses, spreadPoisonOnDeaths, runRuneAction, processDeathrattles, collectRelicPassives, passiveOf, flushHpLossTriggers, playCardWithoutCost, executeMinionStrike, type EffectContext } from './effects.ts';
 import { rollNextMove, executeMove } from './enemyAI.ts';
+import { countDeckRaces, minionHasKeyword } from './races.ts';
 
 export interface Tracker {
   unimplemented: Set<string>;
@@ -122,16 +123,53 @@ export function startBattle(data: GameData, state: BattleState, rng: Rng, tracke
       state.log.push(`诅咒水壶：本幕精英获得 ${rr.eliteBuffStrength} 点力量`);
     }
   }
+  // 种族统计：template.html 会在 createBattle 后覆写 drawPile，所以必须在 startBattle 重算
+  if (!(state as { __lockRaceCounts?: boolean }).__lockRaceCounts) {
+    const deckIds = [...state.hand, ...state.drawPile, ...state.discardPile].map((c) => c.defId);
+    state.raceCounts = countDeckRaces(data, deckIds);
+  }
+  const rc = state.raceCounts ?? {};
+  // 战斗开始种族羁绊（需在 startPlayerTurn 前加状态、后加格挡）
+  if ((rc.nature ?? 0) >= 5) {
+    addStatus(state.player, 'dexterity', 2);
+    if (!state.relicPassives?.no_potion) {
+      const pool = [...data.potions.values()];
+      if (pool.length) {
+        const pick = pool[rng.int(0, pool.length - 1)]!;
+        state.potionsGranted = state.potionsGranted ?? [];
+        state.potionsGranted.push(pick.id);
+      }
+    }
+    state.log.push('自然羁绊(5)：开场 +2 敏捷并补充 1 瓶药水');
+  }
+  if ((rc.human ?? 0) >= 2) {
+    addStatus(state.player, 'strength', 2);
+    state.log.push('人类羁绊(2)：开场 +2 力量');
+  }
+  if ((rc.demon ?? 0) >= 5) {
+    state.player.hp = Math.max(1, state.player.hp - 5);
+    addStatus(state.player, 'strength', 4);
+    state.log.push('恶魔羁绊(5)：开场失去 5 生命并获得 4 力量');
+  }
   // 敌人初始意图
   for (const e of state.enemies) {
     e.nextMoveId = rollNextMove(data, state, e, rng);
   }
   // 玩家第 1 回合（法力、抽牌、格挡清零都在里面）
   startPlayerTurn(data, state, rng, tracker);
-  // ★ 遗物「战斗开始」必须在 startPlayerTurn **之后**触发：
-  //   startPlayerTurn 第一件事就是 `state.player.block = 0`，若先触发，
-  //   所有「战斗开始时获得 N 点格挡」的遗物（铁指环、玄铁护心镜…）全被清零 =
-  //   空转。这个 bug 一直存在，是 2026-12 给体修配招牌遗物时才暴露出来的。
+  // ★ 遗物「战斗开始」与开场格挡羁绊必须在 startPlayerTurn **之后**触发
+  if ((rc.mech ?? 0) >= 2) {
+    gainBlock(data, state, 6);
+    state.log.push('机械羁绊(2)：开场 +6 格挡');
+  }
+  if ((rc.dragon ?? 0) >= 5) {
+    const idx = state.drawPile.findIndex((c) => data.cards.get(c.defId)?.race === 'dragon');
+    if (idx >= 0 && state.hand.length < 10) {
+      const [picked] = state.drawPile.splice(idx, 1);
+      if (picked) state.hand.push(picked);
+      state.log.push('龙族羁绊(5)：从抽牌堆检索 1 张龙族牌加入手牌');
+    }
+  }
   fireRelicTrigger(baseCtx(data, state, rng, state.player, tracker), 'combat_start');
 }
 
@@ -150,8 +188,14 @@ export function startPlayerTurn(data: GameData, state: BattleState, rng: Rng, tr
     state.legionSleep = (state.legionSleep ?? 0) - 1;
     if (state.legionSleep === 0) state.legionReady = true;
   }
-  // 怀旧：每回合重置首张牌标记
+  // 怀旧与种族每回合首次触发标记重置
   state.nostalgiaUsedThisTurn = false;
+  state.humanSynergyUsedTurn = false;
+  state.elementalDiscountUsedTurn = false;
+  if ((state.raceCounts?.nature ?? 0) >= 2 && state.player.hp > 0 && state.player.hp < state.player.maxHp) {
+    state.player.hp = Math.min(state.player.maxHp, state.player.hp + 2);
+    state.log.push('自然羁绊(2)：回合开始回复 2 生命');
+  }
   // 禁格挡：回合数递减
   if (getStatus(state.player, 'no_card_block') > 0) {
     setStatus(state.player, 'no_card_block', getStatus(state.player, 'no_card_block') - 1);
@@ -237,6 +281,13 @@ export function startPlayerTurn(data: GameData, state: BattleState, rng: Rng, tr
   }
   // 随从每回合被动：圣水采集器（+能量）、混乱的机械工匠（+力量或敏捷）、马克999（有战争机器在场时 +12 格挡）
   const hasWarMachine = state.summons.some((u) => u.hp > 0 && u.defId === 'summon_war_machine');
+  const hasAliveElemental = state.summons.some(
+    (u) => u.hp > 0 && u.kind === 'minion' && (u.race ?? data.summons.get(u.defId)?.race) === 'elemental',
+  );
+  if ((state.raceCounts?.elemental ?? 0) >= 2 && hasAliveElemental) {
+    state.energy += 1;
+    state.log.push('元素羁绊(2)：场上存在元素随从，额外 +1 能量');
+  }
   for (const unit of state.summons) {
     if (unit.hp <= 0 || unit.kind !== 'minion') continue;
     const ud = data.summons.get(unit.defId);
@@ -253,6 +304,12 @@ export function startPlayerTurn(data: GameData, state: BattleState, rng: Rng, tr
     } else if (unit.defId === 'summon_mark999' && hasWarMachine) {
       gainBlock(data, state, 12);
       state.log.push('「马克999」与战争机器共鸣：获得 12 点格挡');
+    }
+    if (ud.on_turn_start?.length) {
+      const sCtx: EffectContext & { summonedUid?: number } = {
+        data, state, rng, self: state.player, cardTarget: null, source: 'summon', tracker, summonedUid: unit.uid,
+      };
+      runEffects(sCtx, ud.on_turn_start as never);
     }
   }
 
@@ -355,6 +412,23 @@ export function startPlayerTurn(data: GameData, state: BattleState, rng: Rng, tr
     gainBlock(data, state, state.nextTurnBlock!);
     state.log.push(`自成型黏土：获得 ${state.nextTurnBlock} 点格挡`);
     state.nextTurnBlock = 0;
+  }
+  // 鉴宝（appraise）：回合开始提供 1 次免费发现（发现的卡牌带消耗）
+  if (!state.pendingCardChoose && state.summons.some((u) => u.hp > 0 && u.kind === 'minion' && minionHasKeyword(data, state, u, 'appraise'))) {
+    let pool = [...data.cards.values()].filter(
+      (c) => c.class !== 'special' && c.type !== 'curse' && c.type !== 'status'
+        && !c.keywords?.includes('absolute_unique') && c.race !== 'demongod',
+    );
+    const picks: string[] = [];
+    for (let i = 0; i < 3 && pool.length > 0; i++) {
+      const p = rng.pick(pool);
+      picks.push(p.id);
+      pool = pool.filter((c) => c.id !== p.id);
+    }
+    if (picks.length) {
+      state.pendingCardChoose = { choices: picks, free: true, exhaustOnPlay: true };
+      state.log.push(`鉴宝：请从 ${picks.length} 张候选中选择 1 张（免费且消耗）`);
+    }
   }
 
   state.phase = 'player_action';
@@ -551,7 +625,18 @@ export function summonPhase(data: GameData, state: BattleState, rng: Rng, tracke
       continue;
     }
 
-    // ── 随从：非攻击类动作与增益 ──
+    // ── 随从：非攻击类动作、回合末被动与增益 ──
+    if ((state.raceCounts?.mech ?? 0) >= 3 && (s.race ?? def.race) === 'mech') {
+      s.atk += 1;
+      s.maxHp += 1;
+      s.hp += 1;
+    }
+    if (def.on_turn_end?.length) {
+      const sCtx: EffectContext & { summonedUid?: number } = {
+        data, state, rng, self: state.player, cardTarget: null, source: 'summon', tracker, summonedUid: s.uid,
+      };
+      runEffects(sCtx, def.on_turn_end as never);
+    }
     if (def.action.type === 'buff' && def.action.status) {
       addStatus(state.player, def.action.status, def.action.stacks ?? 1);
     }
@@ -562,6 +647,17 @@ export function summonPhase(data: GameData, state: BattleState, rng: Rng, tracke
     }
     const up = getStatus(state.player, 'summon_strength_up');
     if (up > 0) addStatus(s, 'strength', up);
+  }
+  if ((state.raceCounts?.elemental ?? 0) >= 5
+    && state.summons.some((u) => u.hp > 0 && u.kind === 'minion' && (u.race ?? data.summons.get(u.defId)?.race) === 'elemental')) {
+    gainBlock(data, state, 5);
+    const alive = state.enemies.filter((e) => e.hp > 0);
+    if (alive.length) {
+      const tgt = rng.pick(alive);
+      addStatus(tgt, 'burn', 2);
+      addStatus(tgt, 'weak', 1);
+    }
+    state.log.push('元素羁绊(5)：回合末 +5 格挡并对随机敌人施加 2 灼烧与 1 虚弱');
   }
   // 击杀后触发毒体扩散
   spreadPoisonOnDeaths(state, beforeHp);
@@ -593,23 +689,15 @@ export function minionAttack(
   const def = data.summons.get(s.defId);
   if (!def) return false;
 
-  const strength = getStatus(s, 'strength');
-  const boost = getStatus(state.player, 'summon_boost');
-  const dmg = Math.max(1, s.atk + strength + boost);
   s.hasAttacked = true;
   // 突袭是「当回合可攻击」；打完一次就消耗掉本回合的攻击权
   s.canAttack = false;
 
-  // 连击（multi）：手动攻击也连击两次（此前只对卡牌攻击效果生效）
-  const times = def.keywords?.includes('windfury') || def.keywords?.includes('multi') ? 2 : 1;
+  // 连击（multi）：手动攻击也连击两次
+  const times = minionHasKeyword(data, state, s, 'windfury') || minionHasKeyword(data, state, s, 'multi') ? 2 : 1;
   for (let i = 0; i < times; i++) {
     if (e.hp <= 0) break;
-    applyDamage(data, state, e, dmg, { isAttack: true });
-    const enemyDef = data.enemies.get(e.defId);
-    state.log.push(`随从「${def.zh}」攻击「${enemyDef?.zh ?? e.defId}」，造成 ${dmg} 点伤害`);
-    if (def.keywords?.includes('lifesteal') || getStatus(state.player, 'summon_lifesteal') > 0) {
-      state.player.hp = Math.min(state.player.maxHp, state.player.hp + dmg);
-    }
+    executeMinionStrike(data, state, rng, tracker, s, e);
   }
   // 攻击可能触发毒体扩散与收尸
   reapSummons(data, state, rng, tracker);

@@ -21,6 +21,7 @@ const FILES = [
   'core/types.ts',
   'core/rng.ts',
   'core/state.ts',
+  'core/races.ts',
   'core/damage.ts',
   'core/effects.ts',
   'core/enemyAI.ts',

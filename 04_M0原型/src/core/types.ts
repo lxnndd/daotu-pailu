@@ -42,6 +42,8 @@ export interface CardDef {
   /** 随从牌的站场数值（type === 'minion' 时必填） */
   atk?: number;
   hp?: number;
+  /** 随从所属种族（mech / nature / human / undead / dragon / elemental / demon / demongod） */
+  race?: string;
   keywords?: string[];
   tags?: string[];
   /** 超限：打出后下回合开始锁定等量能量（如机械「战争机器」） */
@@ -87,6 +89,19 @@ export interface SummonDef {
   race?: string;
   /** 抽到机械随从时自身成长（战争机器 +3/+3） */
   on_draw_mech?: { atk: number; hp: number };
+  /** 智慧(N)：在场时手牌减免费用 */
+  wisdom?: number;
+  /** 攻击命中附带流血/毒素/点燃层数 */
+  on_hit_bleed?: number;
+  on_hit_poison?: number;
+  on_hit_burn?: number;
+  /** 每回合开始/结束自动结算效果 */
+  on_turn_start?: Effect[];
+  on_turn_end?: Effect[];
+  /** 阵亡时触发的死歌效果 */
+  deathrattle?: Effect[];
+  /** 在场被动光环 */
+  passives?: Record<string, number | boolean>;
   action: {
     type: 'attack' | 'guard' | 'buff' | 'charge' | 'energy' | 'random_buff' | 'block';
     damage?: number;
@@ -295,6 +310,8 @@ export interface CardInstance {
   turnCost?: number | null;
   /** 本副本带「保留」：回合结束时不弃掉（选择悖论等） */
   retain?: boolean;
+  /** 本副本带「消耗」：鉴宝发现的卡牌打出后自动消耗 */
+  exhaust?: boolean;
 }
 
 export interface Combatant {
@@ -355,6 +372,8 @@ export interface SummonInstance {
   rebornUsed?: boolean;
   /** 金身已用（divine_shield 关键词，抵消一次伤害） */
   shieldUsed?: boolean;
+  /** 运行时动态赋予的关键词（例如种族羁绊 / 战吼赋予突击或金身） */
+  grantedKeywords?: string[];
 }
 
 export type Phase =
@@ -500,6 +519,14 @@ export interface BattleState {
   legionSleep?: number;
   /** 本场已打出过的机械蹦蹦兔张数（之后每张蹦蹦兔获得 +2/+2） */
   mechBunniesPlayed?: number;
+  /** 开场卡组统计的种族数量（用于 2/3/5 档种族羁绊结算） */
+  raceCounts?: Record<string, number>;
+  /** 亡灵 3 张羁绊：每场首个阵亡亡灵自动复活一次 */
+  undeadRebornUsed?: boolean;
+  /** 人类英雄 5 张羁绊：每回合首次触发标志 */
+  humanSynergyUsedTurn?: boolean;
+  /** 元素 3 张羁绊：每回合首张技能/能力牌减费是否已用 */
+  elementalDiscountUsedTurn?: boolean;
   /** 上回合打出的牌数（怀表：本回合开始检查「上回合 ≤3 张」） */
   /** 超限：下回合开始要锁定的能量（战争机器） */
   overloadNextTurn?: number;
@@ -529,7 +556,7 @@ export interface BattleState {
    * 待玩家从「候选牌」里选 1 张加入手牌（v41：工具箱 / 选择悖论）。
    * 与 pendingPick 不同，它不是从手牌里挑，而是从面板里挑 —— 选完之前不能出牌/结束回合。
    */
-  pendingCardChoose?: { choices: string[]; free?: boolean; retain?: boolean; upgraded?: boolean } | null;
+  pendingCardChoose?: { choices: string[]; free?: boolean; retain?: boolean; upgraded?: boolean; exhaustOnPlay?: boolean } | null;
   /** 结算队列深度保护 */
   effectDepth: number;
   /** 难度阶梯修正（敌人伤害与生命都读这里；缺省视为无修正） */

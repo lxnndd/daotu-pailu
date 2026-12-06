@@ -180,5 +180,131 @@
     "en": "Mech",
     "zh_desc": "机械族随从，可被机械联动效果影响。",
     "en_desc": "A Mech, affected by Mech synergies."
+  },
+  {
+    "id": "wisdom",
+    "zh": "智慧",
+    "en": "Wisdom",
+    "zh_desc": "在场时为玩家所有手牌减免等同括号内数字的费用。",
+    "en_desc": "While on board, reduce the cost of all cards in hand."
+  },
+  {
+    "id": "coop",
+    "zh": "连携",
+    "en": "Co-op",
+    "zh_desc": "玩家打出攻击牌时，协同发动一次攻击（不消耗随从行动次数）。",
+    "en_desc": "Attacks along with your Attack cards without spending its action."
+  },
+  {
+    "id": "shield_break",
+    "zh": "屏蔽",
+    "en": "Shield Break",
+    "zh_desc": "在场时敌方全体增益会被暂时取消。",
+    "en_desc": "While on board, enemy buffs are suppressed."
+  },
+  {
+    "id": "brew",
+    "zh": "酿酒",
+    "en": "Brew",
+    "zh_desc": "上场后为玩家补充 1 瓶随机药水。",
+    "en_desc": "Gain a random potion when summoned."
+  },
+  {
+    "id": "appraise",
+    "zh": "鉴宝",
+    "en": "Appraise",
+    "zh_desc": "每回合开始时提供一次免费发现（发现的卡牌带有消耗）。",
+    "en_desc": "At start of turn, Discover a free Exhaust card."
+  },
+  {
+    "id": "confuse",
+    "zh": "迷失",
+    "en": "Confuse",
+    "zh_desc": "受到攻击后，使攻击者得到迷失 2 回合（正常/跳过/打自己各 1/3 概率）。",
+    "en_desc": "When attacked, apply 2 Confused to the attacker."
+  },
+  {
+    "id": "evade",
+    "zh": "遁形",
+    "en": "Evade",
+    "zh_desc": "免疫物理伤害（不包括无视格挡的攻击）。",
+    "en_desc": "Immune to normal physical attacks (not block-ignoring)."
+  },
+  {
+    "id": "bleed_hit",
+    "zh": "流血",
+    "en": "Bleed On Hit",
+    "zh_desc": "攻击命中时附带流血层数。",
+    "en_desc": "Attacks apply Bleed."
+  },
+  {
+    "id": "poison_hit",
+    "zh": "毒素",
+    "en": "Poison On Hit",
+    "zh_desc": "攻击命中时附带中毒层数。",
+    "en_desc": "Attacks apply Poison."
+  },
+  {
+    "id": "burn_hit",
+    "zh": "点燃",
+    "en": "Burn On Hit",
+    "zh_desc": "攻击命中时附带灼烧层数。",
+    "en_desc": "Attacks apply Burn."
+  },
+  {
+    "id": "absolute_unique",
+    "zh": "绝对唯一",
+    "en": "Absolute Unique",
+    "zh_desc": "整副牌组仅限存在 1 张带有此词条的牌，且打出后消耗。",
+    "en_desc": "Limit 1 in deck; Exhausts when played."
+  },
+  {
+    "id": "nature",
+    "zh": "自然",
+    "en": "Nature",
+    "zh_desc": "自然族随从。",
+    "en_desc": "Nature race minion."
+  },
+  {
+    "id": "human",
+    "zh": "人类英雄",
+    "en": "Human Hero",
+    "zh_desc": "人类英雄族随从。",
+    "en_desc": "Human Hero race minion."
+  },
+  {
+    "id": "undead",
+    "zh": "亡灵",
+    "en": "Undead",
+    "zh_desc": "亡灵族随从。",
+    "en_desc": "Undead race minion."
+  },
+  {
+    "id": "dragon",
+    "zh": "龙族",
+    "en": "Dragon",
+    "zh_desc": "龙族随从。",
+    "en_desc": "Dragon race minion."
+  },
+  {
+    "id": "elemental",
+    "zh": "元素",
+    "en": "Elemental",
+    "zh_desc": "元素族随从。",
+    "en_desc": "Elemental race minion."
+  },
+  {
+    "id": "demon",
+    "zh": "恶魔",
+    "en": "Demon",
+    "zh_desc": "恶魔族随从。",
+    "en_desc": "Demon race minion."
+  },
+  {
+    "id": "demongod",
+    "zh": "魔神",
+    "en": "Demon God",
+    "zh_desc": "魔神族随从，全员 10 费传说且带有{绝对唯一}。",
+    "en_desc": "10-cost Legendary Demon God with Absolute Unique."
   }
 ]

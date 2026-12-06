@@ -3,8 +3,9 @@
 //   BASE_OVERRIDE → FLAT_ADD（力量） → MULTIPLY（虚弱/易伤） → POST_FLAT（减伤） → CLAMP
 // 禁止在其它文件里散落伤害计算。
 
-import type { GameData, Combatant, BattleState } from './types.ts';
-import { getStatus } from './state.ts';
+import type { GameData, Combatant, BattleState, SummonInstance } from './types.ts';
+import { getStatus, addStatus } from './state.ts';
+import { hasBoardShieldBreak, minionHasKeyword, sumBoardPassive } from './races.ts';
 
 /** rules.mjs 里状态定义上的 modifier 块（「魔化」「不败」这类常驻乘区） */
 interface ModifierDef {
@@ -74,6 +75,8 @@ export interface AttackDamageInput {
   relics?: string[];
   /** 是否无视格挡（用于 DoT 与特殊伤害） */
   ignoreBlock?: boolean;
+  /** 可选战斗状态，用于屏蔽/魔神敌方减攻等在场光环 */
+  state?: BattleState;
 }
 
 /** 计算一次（单段）攻击伤害，返回已取整的整数 */
@@ -85,8 +88,18 @@ export function computeAttackDamage(input: AttackDamageInput): number {
   // v82：难度缩放先乘基础伤害（之后力量/虚弱/易伤按官方顺序结算，力量 -N 就是减 N）
   if (input.difficultyPct) v *= 1 + input.difficultyPct / 100;
 
-  // FLAT_ADD：攻击方力量
-  if (!noStr) v += getStatus(attacker, 'strength');
+  const shieldBroken = !!(input.state && attacker !== input.state.player && hasBoardShieldBreak(input.data, input.state));
+  // FLAT_ADD：攻击方力量（屏蔽在场时抑制敌方正力量）
+  if (!noStr) {
+    let str = getStatus(attacker, 'strength');
+    if (shieldBroken && str > 0) str = 0;
+    v += str;
+  }
+  // 魔神常驻光环：敌方全体攻击力下降
+  if (input.state && attacker !== input.state.player) {
+    const enemyAtkMinus = sumBoardPassive(input.data, input.state, 'enemy_atk_minus');
+    if (enemyAtkMinus > 0) v -= enemyAtkMinus;
+  }
   // 黑暗镣铐：本回合内攻击方力量降低（临时减益，回合结束清除）
   v -= getStatus(attacker, 'temp_strength_down');
   // 活力（Vigor）：下一张攻击牌额外伤害
@@ -143,16 +156,31 @@ export function applyDamage(
     remaining = 0;
   }
 
-  // 金身（divine_shield，机械随从）：每场第一次受到的伤害完全抵消
+  // 遁形（evade）：免疫常规物理攻击（不包括无视格挡的伤害）
+  if (remaining > 0 && opts.isAttack && !opts.ignoreBlock) {
+    const inst = target as Partial<SummonInstance>;
+    if (inst.defId && minionHasKeyword(data, state, inst as SummonInstance, 'evade')) {
+      state.log.push(`「${data.summons.get(inst.defId)?.zh ?? inst.defId}」遁形，免疫了 ${remaining} 点物理伤害`);
+      remaining = 0;
+    }
+  }
+
+  // 迷失（confuse）：受到攻击后，使攻击者获得 2 层迷失
+  if (opts.isAttack && amount > 0 && opts.attacker) {
+    const inst = target as Partial<SummonInstance>;
+    if (inst.defId && minionHasKeyword(data, state, inst as SummonInstance, 'confuse')) {
+      addStatus(opts.attacker, 'confused', 2);
+      state.log.push(`「${data.summons.get(inst.defId)?.zh ?? inst.defId}」使攻击者陷入迷失（2 层）`);
+    }
+  }
+
+  // 金身（divine_shield）：每场第一次受到的伤害完全抵消
   if (remaining > 0) {
-    const inst = target as { defId?: string; shieldUsed?: boolean };
-    if (inst.defId && !inst.shieldUsed) {
-      const kws = data.summons.get(inst.defId)?.keywords ?? [];
-      if (kws.includes('divine_shield')) {
-        inst.shieldUsed = true;
-        state.log.push(`「${data.summons.get(inst.defId)?.zh ?? inst.defId}」的金身抵消了 ${remaining} 点伤害`);
-        remaining = 0;
-      }
+    const inst = target as Partial<SummonInstance>;
+    if (inst.defId && !inst.shieldUsed && minionHasKeyword(data, state, inst as SummonInstance, 'divine_shield')) {
+      inst.shieldUsed = true;
+      state.log.push(`「${data.summons.get(inst.defId)?.zh ?? inst.defId}」的金身抵消了 ${remaining} 点伤害`);
+      remaining = 0;
     }
   }
 
@@ -220,15 +248,7 @@ export function applyDamage(
         }
       }
     }
-    // 复活（reborn）：阵亡时满血返回战场一次（每个单位每场一次，失去该词条）
-    for (const g of state.summons) {
-      if (g.hp > 0) continue;
-      const kw = data.summons.get(g.defId)?.keywords ?? [];
-      if (!kw.includes('reborn') || g.rebornUsed) continue;
-      g.rebornUsed = true;
-      g.hp = g.maxHp;
-      state.log.push(`「${data.summons.get(g.defId)?.zh ?? g.defId}」复活`);
-    }
+    tryMinionReborn(data, state);
     // 亡语：阵亡随从先记下来，由 effects.processDeathrattles 统一结算（避免循环依赖）
     for (const g of state.summons) {
       if (g.hp <= 0) state.pendingDeathrattles.push(g.defId);
@@ -291,4 +311,28 @@ export function gainBlock(data: GameData, state: BattleState, amount: number): v
 
 export function gainBlockFor(target: Combatant, amount: number): void {
   if (amount > 0) target.block += amount;
+}
+
+/** 随从复活（reborn 词条或亡灵 3 张羁绊，每个单位/每场限 1 次） */
+export function tryMinionReborn(data: GameData, state: BattleState, victim?: SummonInstance): boolean {
+  const list = victim ? [victim] : (state.summons ?? []);
+  let any = false;
+  for (const g of list) {
+    if (g.hp > 0) continue;
+    const def = data.summons.get(g.defId);
+    const race = g.race ?? def?.race;
+    if (minionHasKeyword(data, state, g, 'reborn') && !g.rebornUsed) {
+      g.rebornUsed = true;
+      g.hp = g.maxHp;
+      state.log.push(`「${def?.zh ?? g.defId}」复活`);
+      any = true;
+    } else if ((state.raceCounts?.undead ?? 0) >= 3 && !state.undeadRebornUsed && race === 'undead') {
+      state.undeadRebornUsed = true;
+      g.rebornUsed = true;
+      g.hp = g.maxHp;
+      state.log.push(`亡灵羁绊：「${def?.zh ?? g.defId}」满血复活`);
+      any = true;
+    }
+  }
+  return any;
 }

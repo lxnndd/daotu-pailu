@@ -5,6 +5,7 @@ import type {
 } from './types.ts';
 import { nextUid, NO_ASC_MODS } from './types.ts';
 import type { Rng } from './rng.ts';
+import { boardWisdomReduction, countDeckRaces } from './races.ts';
 
 // ─────────── 卡牌实例 ───────────
 export function makeCard(defId: string, upgraded = false): CardInstance {
@@ -23,16 +24,34 @@ export function makeStartingDeck(data: GameData, classId: string): CardInstance[
   return out;
 }
 
-/** 计算卡牌当前费用（考虑升级与费用改写） */
-export function computeCost(data: GameData, inst: CardInstance): number {
-  if (inst.costOverride !== null && inst.costOverride !== undefined) return inst.costOverride;
-  // 开悟类「本回合降费」只在本回合有效（turnCost 在 startPlayerTurn 清空）
-  if (inst.turnCost !== null && inst.turnCost !== undefined) return inst.turnCost;
+/** 计算卡牌当前费用（考虑升级、费用改写、种族减费与「智慧」随从光环） */
+export function computeCost(data: GameData, inst: CardInstance, state?: BattleState | null): number {
   const def = data.cards.get(inst.defId);
   if (!def) throw new Error(`未知卡牌: ${inst.defId}`);
-  const cost = inst.upgraded && def.upgrade?.cost !== undefined ? def.upgrade.cost : def.cost;
-  if (cost === 'X') return -1; // X 费在打出时结算
-  return cost as number;
+  let base: number;
+  if (inst.costOverride !== null && inst.costOverride !== undefined) {
+    base = inst.costOverride;
+  } else if (inst.turnCost !== null && inst.turnCost !== undefined) {
+    base = inst.turnCost;
+  } else {
+    const raw = inst.upgraded && def.upgrade?.cost !== undefined ? def.upgrade.cost : def.cost;
+    if (raw === 'X') return -1;
+    base = raw as number;
+  }
+  if (!state || base < 0) return base;
+  let cost = base;
+  // 龙族 2 张羁绊：手牌中所有龙族牌费用 -1（最低为 1）
+  if (def.race === 'dragon' && (state.raceCounts?.dragon ?? 0) >= 2 && cost > 1) {
+    cost = Math.max(1, cost - 1);
+  }
+  // 元素 3 张羁绊：每回合打出的首张技能牌或能力牌费用 -1
+  if ((def.type === 'skill' || def.type === 'power') && (state.raceCounts?.elemental ?? 0) >= 3 && !state.elementalDiscountUsedTurn) {
+    cost = Math.max(0, cost - 1);
+  }
+  // 智慧(N)：场上存活随从为手牌减免费用
+  const wis = boardWisdomReduction(data, state);
+  if (wis > 0) cost = Math.max(0, cost - wis);
+  return cost;
 }
 
 /** 取卡牌当前生效的效果列表（升级后优先用 upgrade.effects） */
@@ -255,6 +274,10 @@ export function createBattle(data: GameData, opts: CreateBattleOptions): BattleS
     pendingDeathrattles: [],
     carryEnergy: 0,
     overloadNextTurn: 0,
+    raceCounts: countDeckRaces(data, deck.map((c) => c.defId)),
+    undeadRebornUsed: false,
+    humanSynergyUsedTurn: false,
+    elementalDiscountUsedTurn: false,
     delayed: [],
     statusDrawPenalty: 0,
     cardPlayLimit: 0,

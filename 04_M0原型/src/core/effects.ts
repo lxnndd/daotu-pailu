@@ -6,7 +6,7 @@
 
 import type {
   GameData, BattleState, Effect, EffectResult, Combatant, EnemyInstance, CardInstance,
-  RelicDef, RelicPassives,
+  RelicDef, RelicPassives, CardDef, SummonInstance,
 } from './types.ts';
 import type { Rng } from './rng.ts';
 import {
@@ -14,6 +14,7 @@ import {
   drawCards, effectsOf, checkBattleEnd, cardKeywords, canUpgradeInstance,
 } from './state.ts';
 import { computeAttackDamage, applyDamage, gainBlock } from './damage.ts';
+import { hasBoardShieldBreak, minionHasKeyword, hasBoardPassive, sumBoardPassive } from './races.ts';
 
 export interface EffectContext {
   data: GameData;
@@ -220,17 +221,70 @@ export function runRuneAction(ctx: EffectContext, s: SummonInstance): void {
  * 放在 effects.ts 是为了复用 runEffects，同时避开 damage ↔ effects 的循环依赖。
  */
 export function processDeathrattles(ctx: EffectContext): void {
-  const list = ctx.state.pendingDeathrattles ?? [];
+  const { data, state } = ctx;
+  const list = state.pendingDeathrattles ?? [];
   if (!list.length) return;
-  ctx.state.pendingDeathrattles = [];
+  state.pendingDeathrattles = [];
+  const undeadCount = state.raceCounts?.undead ?? 0;
   for (const defId of list) {
-    const def = ctx.data.summons.get(defId);
+    const def = data.summons.get(defId);
     // 状态触发：召唤物死亡时（summon_death_aoe 等状态需要这个时机）
-    triggerStatuses(ctx, ctx.state.player, 'summon_dies');
+    triggerStatuses(ctx, state.player, 'summon_dies');
+    if (undeadCount >= 2) {
+      for (const enemy of [...state.enemies]) {
+        if (enemy.hp > 0) applyDamage(data, state, enemy, 4, { ignoreBlock: false });
+      }
+      state.log.push('亡灵羁绊(2)：随从阵亡对全体敌人造成 4 点伤害');
+    }
+    if (undeadCount >= 5) {
+      const healAmt = Math.min(3, Math.max(0, state.player.maxHp - state.player.hp));
+      if (healAmt > 0) state.player.hp += healAmt;
+    }
     if (!def?.deathrattle) continue;
-    ctx.state.log.push(`亡语触发：${def.zh}`);
+    state.log.push(`亡语触发：${def.zh}`);
     runEffects(ctx, def.deathrattle as never);
+    if (undeadCount >= 5) {
+      state.log.push(`亡灵羁绊(5)：${def.zh} 亡语额外触发一次`);
+      runEffects(ctx, def.deathrattle as never);
+    }
   }
+}
+
+/** 随从单次攻击命中结算（供手操攻击 minionAttack 与连携 coop 复用） */
+export function executeMinionStrike(
+  data: GameData,
+  state: BattleState,
+  _rng: Rng,
+  _tracker: { unimplemented: Set<string>; warnings: string[] },
+  s: SummonInstance,
+  enemy: EnemyInstance,
+): number {
+  const def = data.summons.get(s.defId);
+  if (!def || enemy.hp <= 0) return 0;
+  const strength = getStatus(s, 'strength');
+  const boost = getStatus(state.player, 'summon_boost');
+  const dmg = Math.max(1, s.atk + strength + boost);
+  const hpLost = applyDamage(data, state, enemy, dmg, { isAttack: true });
+  const enemyDef = data.enemies.get(enemy.defId);
+  state.log.push(`随从「${def.zh}」攻击「${enemyDef?.zh ?? enemy.defId}」，造成 ${dmg} 点伤害`);
+
+  if (hpLost > 0 && (minionHasKeyword(data, state, s, 'lifesteal') || getStatus(state.player, 'summon_lifesteal') > 0)) {
+    state.player.hp = Math.min(state.player.maxHp, state.player.hp + hpLost);
+    state.log.push(`吸血：回复 ${hpLost} 点生命`);
+  }
+
+  if (enemy.hp > 0) {
+    const race = s.race ?? def.race;
+    const nature3 = (state.raceCounts?.nature ?? 0) >= 3 && race === 'nature';
+    const dragon3 = (state.raceCounts?.dragon ?? 0) >= 3 && race === 'dragon';
+    const bleed = (def.on_hit_bleed ?? 0) + (nature3 && (def.on_hit_bleed ?? 0) > 0 ? 1 : 0);
+    const poison = (def.on_hit_poison ?? 0) + (nature3 && (def.on_hit_poison ?? 0) > 0 ? 1 : 0);
+    const burn = (def.on_hit_burn ?? 0) + (dragon3 ? 2 : 0);
+    if (bleed > 0) addStatus(enemy, 'bleed', bleed);
+    if (poison > 0) addStatus(enemy, 'poison', poison);
+    if (burn > 0) addStatus(enemy, 'burn', burn);
+  }
+  return hpLost;
 }
 
 /**
@@ -524,6 +578,10 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
     }
     case 'lose_hp': {
       for (const t of resolveTargets(ctx, e.target)) {
+        if (t === state.player && hasBoardPassive(data, state, 'no_self_hp_loss')) {
+          state.log.push('魔神庇护：免疫了自伤生命流失');
+          continue;
+        }
         const lost = applyDamage(data, state, t, num('amount'), { ignoreBlock: !!e.ignore_block });
         if (t === state.player && lost > 0) onPlayerLosesHp(ctx, lost);
       }
@@ -641,6 +699,14 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
       // 人工制品：免疫下一次负面效果（仅对玩家）
       for (const t of resolveTargets(ctx, e.target)) {
         const def = data.statuses.get(id);
+        if (def?.is_debuff && t === state.player && hasBoardPassive(data, state, 'immune_debuff')) {
+          state.log.push(`魔神庇护抵消了负面效果 ${id}`);
+          continue;
+        }
+        if (def?.is_debuff === false && t !== state.player && hasBoardShieldBreak(data, state)) {
+          state.log.push(`屏蔽阻止了敌方获得增益 ${id}`);
+          continue;
+        }
         if (def?.is_debuff && t === state.player && getStatus(state.player, 'artifact') > 0) {
           addStatus(state.player, 'artifact', -1);
           state.log.push(`人工制品抵消了 ${id}`);
@@ -947,6 +1013,7 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
       //   card_type / class_filter（neutral|other）/ cost_max 过滤池
       //   free=true → 选中的牌本回合免费打出；upgraded=true → 选中的牌已升级
       let pool = [...data.cards.values()].filter((c) => c.class !== 'special'
+        && !c.keywords?.includes('absolute_unique') && c.race !== 'demongod'
         && (!e.card_type || c.type === e.card_type)
         && (typeof e.cost_max !== 'number' || (typeof c.cost === 'number' && c.cost <= (e.cost_max as number)))
         && (e.class_filter !== 'neutral' || c.class === 'neutral')
@@ -1139,19 +1206,25 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
     }
     case 'buff_all_summons': {
       // v190：按种族给场上召唤物加身材（阿尔法狗「场上的机械牌 +4/+4」）
-      // exclude_uid：排除刚上场自身，避免战吼把自己也算进去
+      // exclude_self：排除刚上场自身，避免战吼把自己也算进去
       const race = typeof e.race === 'string' ? e.race : undefined;
       const atk = num('atk', 0);
       const hp = num('hp', 0);
+      const grantKws = Array.isArray(e.grant_keywords) ? (e.grant_keywords as string[]) : [];
       const excludeUid = e.exclude_self === true ? (ctx as { summonedUid?: number }).summonedUid : undefined;
       let count = 0;
       for (const s of state.summons) {
         if (s.hp <= 0) continue;
         if (excludeUid !== undefined && s.uid === excludeUid) continue;
-        if (race && data.summons.get(s.defId)?.race !== race) continue;
+        if (race && (s.race ?? data.summons.get(s.defId)?.race) !== race) continue;
         s.atk += atk;
         s.maxHp += hp;
         s.hp += hp;
+        for (const kw of grantKws) {
+          s.grantedKeywords ??= [];
+          if (!s.grantedKeywords.includes(kw)) s.grantedKeywords.push(kw);
+          if (kw === 'rush') s.canAttack = true;
+        }
         count++;
       }
       if (count) state.log.push(`${count} 个${race === 'mech' ? '机械' : '召唤单位'}获得 +${atk}/+${hp}`);
@@ -1741,6 +1814,198 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
     case 'revive':
       break;
 
+    // ── v1.1.0 随从与魔神效果原语 ──
+    case 'gain_random_potion': {
+      if (state.relicPassives?.no_potion) break;
+      const pool = [...data.potions.values()];
+      if (!pool.length) break;
+      const n = Math.max(1, num('count', 1));
+      state.potionsGranted = state.potionsGranted ?? [];
+      for (let i = 0; i < n; i++) {
+        const pick = pool[ctx.rng.int(0, pool.length - 1)]!;
+        state.potionsGranted.push(pick.id);
+        state.log.push(`获得随机药水「${pick.zh}」`);
+      }
+      break;
+    }
+    case 'strip_enemy_buffs': {
+      for (const enemy of aliveEnemies(state)) {
+        for (const [k, v] of [...enemy.statuses.entries()]) {
+          if (v > 0 && data.statuses.get(k)?.is_debuff === false) {
+            enemy.statuses.delete(k);
+          }
+        }
+      }
+      state.log.push('清除了所有敌方增益效果');
+      break;
+    }
+    case 'strip_enemy_block': {
+      for (const enemy of aliveEnemies(state)) enemy.block = 0;
+      state.log.push('清除了所有敌方格挡');
+      break;
+    }
+    case 'reduce_hand_cost': {
+      const amt = Math.max(1, num('amount', 1));
+      const thisTurn = e.this_turn === true;
+      const targets = e.include_draw === true ? [...state.hand, ...state.drawPile] : [...state.hand];
+      for (const c of targets) {
+        const cur = computeCost(data, c, state);
+        if (cur < 0) continue;
+        const nextCost = Math.max(0, cur - amt);
+        if (thisTurn) {
+          c.freeThisTurn = true;
+          c.turnCost = nextCost;
+        } else {
+          c.costOverride = nextCost;
+          c.freeThisTurn = false;
+          c.turnCost = null;
+        }
+      }
+      state.log.push(`手牌费用降低 ${amt} 点`);
+      break;
+    }
+    case 'reclaim_from_pile': {
+      const pile = String(e.pile ?? 'discard');
+      const count = Math.max(1, num('count', 1));
+      const setCost = typeof e.set_cost === 'number' ? (e.set_cost as number) : null;
+      const reduceCost = typeof e.reduce_cost === 'number' ? (e.reduce_cost as number) : 0;
+      const pullFrom = (arr: CardInstance[], maxTake: number): number => {
+        let taken = 0;
+        while (taken < maxTake && arr.length > 0 && state.hand.length < 10) {
+          const idx = ctx.rng.int(0, arr.length - 1);
+          const card = arr.splice(idx, 1)[0]!;
+          if (setCost !== null) {
+            card.costOverride = Math.max(0, setCost);
+            card.freeThisTurn = false;
+            card.turnCost = null;
+          } else if (reduceCost > 0) {
+            const cur = computeCost(data, card, state);
+            if (cur >= 0) card.costOverride = Math.max(0, cur - reduceCost);
+          }
+          state.hand.push(card);
+          taken++;
+        }
+        return taken;
+      };
+      let total = 0;
+      if (pile === 'discard' || pile === 'both') total += pullFrom(state.discardPile, count - total);
+      if ((pile === 'exhaust' || pile === 'both') && total < count) total += pullFrom(state.exhaustPile, count - total);
+      state.log.push(`从牌堆取回 ${total} 张牌加入手牌`);
+      break;
+    }
+    case 'trigger_dot_once': {
+      const kind = String(e.kind ?? 'poison');
+      const times = Math.max(1, num('times', 1));
+      const statusDef = data.statuses.get(kind);
+      for (let i = 0; i < times; i++) {
+        for (const enemy of aliveEnemies(state)) {
+          const stacks = getStatus(enemy, kind);
+          if (stacks <= 0) continue;
+          const mult = kind === 'burn' ? 2 : 1;
+          let dmg = stacks * mult;
+          if (kind === 'poison') {
+            const amp = getStatus(state.player, 'poison_amp');
+            if (amp > 0) dmg = Math.floor(dmg * (1 + amp / 100));
+            if (getStatus(state.player, 'poison_no_decay_double') > 0) dmg *= 2;
+          } else if (kind === 'burn') {
+            dmg += getStatus(state.player, 'burn_amp');
+          }
+          if (kind === 'burn' || kind === 'poison') {
+            const dotAmp = getStatus(state.player, 'dot_amp');
+            if (dotAmp > 0) dmg = Math.ceil(dmg * (1 + dotAmp / 100));
+          }
+          const ignoreBlock = kind === 'poison' || kind === 'bleed' || !!statusDef?.trigger?.effects?.some((fx) => (fx as any).ignore_block || fx.op === 'lose_hp');
+          applyDamage(data, state, enemy, dmg, { ignoreBlock });
+        }
+      }
+      state.log.push(`立即结算 ${kind} ${times} 次`);
+      break;
+    }
+    case 'exhaust_curses_buff': {
+      const isCurseOrStatus = (c: CardInstance) => {
+        const t = data.cards.get(c.defId)?.type;
+        return t === 'curse' || t === 'status';
+      };
+      let removed = 0;
+      const drain = (pile: CardInstance[]): CardInstance[] => {
+        const keep: CardInstance[] = [];
+        for (const c of pile) {
+          if (isCurseOrStatus(c)) {
+            state.exhaustPile.push(c);
+            removed++;
+          } else {
+            keep.push(c);
+          }
+        }
+        return keep;
+      };
+      state.hand = drain(state.hand);
+      state.drawPile = drain(state.drawPile);
+      state.discardPile = drain(state.discardPile);
+      if (removed > 0) {
+        onPlayerExhausts(data, state, ctx.rng, removed);
+        const strPer = num('strength_per', 0);
+        const engPer = num('energy_per', 0);
+        if (strPer > 0) addStatus(state.player, 'strength', removed * strPer);
+        if (engPer > 0) state.energy += removed * engPer;
+      }
+      state.log.push(`净化了 ${removed} 张诅咒/状态牌`);
+      break;
+    }
+    case 'add_random_cards': {
+      const rarity = typeof e.rarity === 'string' ? e.rarity : undefined;
+      const n = Math.max(1, num('count', 1));
+      const costVal = typeof e.cost === 'number' ? (e.cost as number) : null;
+      const pool = [...data.cards.values()].filter((c) => c.class !== 'special'
+        && c.type !== 'curse' && c.type !== 'status'
+        && !c.keywords?.includes('absolute_unique') && c.race !== 'demongod'
+        && (!rarity || c.rarity === rarity));
+      if (!pool.length) break;
+      for (let i = 0; i < n; i++) {
+        if (state.hand.length >= 10) break;
+        const pick = pool[ctx.rng.int(0, pool.length - 1)]!;
+        const inst = makeCard(pick.id);
+        if (costVal !== null) inst.costOverride = Math.max(0, costVal);
+        state.hand.push(inst);
+      }
+      state.log.push(`加入了 ${n} 张随机卡牌`);
+      break;
+    }
+    case 'heal_all_friendly': {
+      const amt = num('amount', 0);
+      const pct = num('pct_max', 0);
+      const healUnit = (u: { hp: number; maxHp: number }) => {
+        if (u.hp <= 0) return;
+        const gain = amt > 0 ? amt : Math.floor((u.maxHp * pct) / 100);
+        if (gain > 0) u.hp = Math.min(u.maxHp, u.hp + gain);
+      };
+      healUnit(state.player);
+      for (const s of state.summons) healUnit(s);
+      state.log.push('全体友方恢复生命');
+      break;
+    }
+    case 'next_turn_bonus': {
+      const eng = num('energy', 0);
+      const drw = num('draw', 0);
+      if (eng > 0) state.nextTurnEnergyBonus = (state.nextTurnEnergyBonus ?? 0) + eng;
+      if (drw > 0) state.nextTurnDrawBonus = (state.nextTurnDrawBonus ?? 0) + drw;
+      break;
+    }
+    case 'trigger_race_deathrattles': {
+      const race = typeof e.race === 'string' ? e.race : undefined;
+      const selfUid = (ctx as { summonedUid?: number }).summonedUid;
+      for (const s of [...state.summons]) {
+        if (s.hp <= 0) continue;
+        if (selfUid !== undefined && s.uid === selfUid) continue;
+        const sd = data.summons.get(s.defId);
+        if (!sd?.deathrattle?.length) continue;
+        if (race && (s.race ?? sd.race) !== race) continue;
+        state.log.push(`死歌回响：触发「${sd.zh}」的亡语`);
+        runEffects(ctx, sd.deathrattle as never);
+      }
+      break;
+    }
+
     default:
       ctx.tracker.unimplemented.add(e.op);
       break;
@@ -1771,8 +2036,19 @@ function onPlayerGainsBlock(ctx: EffectContext, amount: number): void {
 }
 
 function onPlayerLosesHp(ctx: EffectContext, lost: number): void {
-  const { state } = ctx;
+  const { data, state } = ctx;
   if (lost <= 0) return;
+  if (ctx.source === 'card' && (state.raceCounts?.demon ?? 0) >= 2) {
+    addStatus(state.player, 'strength', 1);
+    state.log.push('恶魔羁绊(2)：卡牌自伤获得 1 点力量');
+  }
+  const lossAoe = sumBoardPassive(data, state, 'on_self_hp_loss_aoe');
+  if (lossAoe > 0) {
+    for (const enemy of aliveEnemies(state)) {
+      applyDamage(data, state, enemy, lossAoe, { ignoreBlock: false });
+    }
+    state.log.push(`魔神反噬：对全体敌人造成 ${lossAoe} 点伤害`);
+  }
   // 状态触发：失去生命时（damage_on_self_damage 等状态需要这个时机）
   triggerStatuses(ctx, state.player, 'owner_loses_hp');
   // 回合级失血统计：剑修「逆鳞」要求「上回合失去过生命」才能打出
@@ -2190,6 +2466,7 @@ export function choosePendingCard(
   if (pc.upgraded && canUpgradeInstance(data, made)) made.upgraded = true;
   if (pc.free) made.costOverride = 0;
   if (pc.retain) made.retain = true;
+  if (pc.exhaustOnPlay) made.exhaust = true;
   state.hand.push(made);
   state.pendingCardChoose = null;
   state.log.push(`选择了「${data.cards.get(cardId)?.zh ?? cardId}」加入手牌`);
@@ -2361,7 +2638,7 @@ export function playCard(
   // 有「从候选牌里选 1 张」的待办时同样不允许继续出牌
   if (state.pendingCardChoose) return { ok: false, error: '请先完成选牌', energySpent: 0 };
 
-  const cost0 = computeCost(data, card);
+  const cost0 = computeCost(data, card, state);
   let cost = cost0;
   // 带刺手甲（Spiked Gauntlets）：能力牌耗能 +N
   const powerPlus = numPassive(state, 'power_cost_plus');
@@ -2386,8 +2663,15 @@ export function playCard(
   }
 
   state.energy -= energySpent;
-  // 超限（overload）：本回合正常打出，下回合开始锁定等量能量（战争机器）
-  const overloadCost = Number((def as { overload?: number }).overload ?? 0);
+  // 元素 3 张羁绊：每回合首张技能/能力牌减 1 费（打出后标记已用）
+  if ((def.type === 'skill' || def.type === 'power') && (state.raceCounts?.elemental ?? 0) >= 3 && !state.elementalDiscountUsedTurn) {
+    state.elementalDiscountUsedTurn = true;
+  }
+  // 超限（overload）：本回合正常打出，下回合开始锁定等量能量（机械 5 张羁绊减 1）
+  let overloadCost = Number((def as { overload?: number }).overload ?? 0);
+  if (overloadCost > 0 && def.race === 'mech' && (state.raceCounts?.mech ?? 0) >= 5) {
+    overloadCost = Math.max(0, overloadCost - 1);
+  }
   if (overloadCost > 0) state.overloadNextTurn = (state.overloadNextTurn ?? 0) + overloadCost;
   state.lastPlayedCost = energySpent;
   state.lastPlayedCardId = def.id;
@@ -2461,6 +2745,23 @@ export function playCard(
       inst.hp = inst.maxHp;
       inst.atk = def.upgrade?.atk ?? inst.atk;
     }
+    const rc = state.raceCounts ?? {};
+    const race = def.race ?? inst.race;
+    if (race === 'mech' && (rc.mech ?? 0) >= 5) {
+      inst.grantedKeywords = [...(inst.grantedKeywords ?? []), 'divine_shield'];
+    }
+    if (race === 'nature' && (rc.nature ?? 0) >= 5) {
+      inst.atk += 2; inst.maxHp += 2; inst.hp += 2;
+    }
+    if (race === 'dragon' && (rc.dragon ?? 0) >= 5) {
+      inst.atk += 3; inst.maxHp += 3; inst.hp += 3;
+      inst.grantedKeywords = [...(inst.grantedKeywords ?? []), 'divine_shield'];
+    }
+    if (race === 'demon' && (rc.demon ?? 0) >= 5) {
+      inst.atk += 3; inst.maxHp += 2; inst.hp += 2;
+      inst.grantedKeywords = [...(inst.grantedKeywords ?? []), 'rush'];
+      inst.canAttack = true;
+    }
     // 机械蹦蹦兔：本场每打出过 1 张，之后每张上场自带 +2/+2
     if (def.id === 'summon_mech_bunny') {
       const prior = state.mechBunniesPlayed ?? 0;
@@ -2475,6 +2776,23 @@ export function playCard(
     state.summons.push(inst);
     (ctx as { summonedUid?: number }).summonedUid = inst.uid;
     state.log.push(`随从上场：${def.id}`);
+    // 酿酒（brew）：上场后补充 1 瓶随机药水
+    if (minionHasKeyword(data, state, inst, 'brew') && !state.relicPassives?.no_potion) {
+      const pool = [...data.potions.values()];
+      if (pool.length) {
+        const pick = pool[rng.int(0, pool.length - 1)]!;
+        state.potionsGranted = state.potionsGranted ?? [];
+        state.potionsGranted.push(pick.id);
+        state.log.push(`酿酒：获得「${pick.zh}」`);
+      }
+    }
+    // 人类英雄 5 张羁绊：每回合首次打出人类随从牌时抽 1 并 +1 能量
+    if (race === 'human' && (rc.human ?? 0) >= 5 && !state.humanSynergyUsedTurn) {
+      state.humanSynergyUsedTurn = true;
+      drawCards(data, state, 1, rng);
+      state.energy += 1;
+      state.log.push('人类羁绊(5)：首次协同抽 1 张牌并 +1 能量');
+    }
     triggerStatuses(ctx, state.player, 'owner_summons');
   }
   // 剃刀牙（Razor Tooth）：打出的攻击/技能牌在本场战斗内视为已升级
@@ -2493,6 +2811,24 @@ export function playCard(
     const n = Math.max(1, card.enchant.value ?? 2);
     state.log.push(`重放：${def.id} 额外结算 ${n} 次`);
     for (let i = 0; i < n; i++) runEffects(ctx, effectsOf(data, playInst));
+  }
+  if (def.type === 'attack') {
+    for (const s of [...state.summons]) {
+      if (s.hp <= 0 || s.kind !== 'minion') continue;
+      if (!minionHasKeyword(data, state, s, 'coop')) continue;
+      const alive = aliveEnemies(state);
+      if (!alive.length) break;
+      const strikeTarget = (target && target.hp > 0 && 'defId' in target && alive.includes(target as EnemyInstance))
+        ? (target as EnemyInstance)
+        : rng.pick(alive);
+      executeMinionStrike(data, state, rng, tracker, s, strikeTarget);
+      if ((s.race ?? data.summons.get(s.defId)?.race) === 'human' && (state.raceCounts?.human ?? 0) >= 5 && !state.humanSynergyUsedTurn) {
+        state.humanSynergyUsedTurn = true;
+        drawCards(data, state, 1, rng);
+        state.energy += 1;
+        state.log.push('人类羁绊(5)：首次连携抽 1 张牌并 +1 能量');
+      }
+    }
   }
   // 迅捷（swift）：第一次打出这张牌时抽 N 张牌
   if (card.enchant?.type === 'swift' && !card.swiftUsed) {
@@ -2565,7 +2901,8 @@ export function playCard(
   } else if (def.type === 'status' && canPlayStatus) {
     // 医疗包：打出的状态牌进入消耗堆
     state.exhaustPile.push(card);
-  } else if (cardKeywords(def, playInst.upgraded).includes('exhaust')
+  } else if (card.exhaust === true
+    || cardKeywords(def, playInst.upgraded).includes('exhaust')
     || effectsOf(data, playInst).some((e) => e.op === 'exhaust' && e.target === 'self')) {
     // ★ 打出带「消耗」关键词的牌也要触发消耗连锁（金纸 / 卡戎之灰 / 燃烧木棍 等）
     state.exhaustPile.push(card);

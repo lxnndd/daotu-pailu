@@ -292,6 +292,13 @@ async function prepareRun(cdp) {
     G.run.hp = 65;
     G.run.gold = 184;
     G.run.potions = ['potion_fire', 'potion_fairy'];
+    // 加入机械 / 龙族随从与 1 柱魔神，验收地图/卡组内的种族羁绊条渲染
+    const dgFirst = [...data.cards.values()].find((c) => c.race === 'demongod')?.id;
+    const drgFirst = [...data.cards.values()].find((c) => c.race === 'dragon')?.id;
+    const drgSecond = [...data.cards.values()].filter((c) => c.race === 'dragon')[1]?.id;
+    if (drgFirst) G.run.deck.push(drgFirst);
+    if (drgSecond) G.run.deck.push(drgSecond);
+    if (dgFirst) G.run.deck.push(dgFirst);
     const extraRelics = [...data.relics.keys()].filter((r) => data.relics.get(r).rarity !== 'basic').slice(0, 6);
     for (const r of extraRelics) {
       if (!G.run.relics.includes(r)) G.run.relics.push(r);
@@ -339,6 +346,8 @@ async function runScene(cdp, scene, opts) {
         relicCount: relicBar ? relicBar.querySelectorAll('.relicChip').length : 0,
         reachCount: document.querySelectorAll('#mapRows .mNode.reach').length,
         edgeCount: document.querySelectorAll('#mapSvg line, #mapSvg path').length,
+        raceChipCount: document.querySelectorAll('#mapRaceBar .raceChip').length,
+        raceActiveCount: document.querySelectorAll('#mapRaceBar .raceChip.on').length,
       };
     })()`);
     assert(info.panelOn, `${scene}: mapPanel 未打开`);
@@ -347,6 +356,7 @@ async function runScene(cdp, scene, opts) {
     assert(Math.abs(info.potsH - info.pillH) <= 2, `${scene}: 药水胶囊高度异常 (${info.potsH} vs ${info.pillH})`);
     assert(info.deckOk, `${scene}: 卡组按钮不可见`);
     assert(info.relicCount >= 6, `${scene}: 遗物图标数不足 (${info.relicCount})`);
+    assert(info.raceChipCount >= 2 && info.raceActiveCount >= 1, `${scene}: 种族羁绊 HUD 未正常激活`);
     assert(info.reachCount > 0, `${scene}: 无可达地图节点`);
     assert(info.edgeCount > 0, `${scene}: 地图连线未渲染`);
   } else if (scene === 'deck' || scene === 'deck-mobile') {
@@ -488,10 +498,22 @@ async function runScene(cdp, scene, opts) {
       const cards = [...document.querySelectorAll('#cmpBody .card.t-minion')];
       const imgs = cards.map((c) => c.querySelector('img.mfigImg')).filter(Boolean);
       const broken = imgs.filter((i) => !i.complete || i.naturalWidth === 0).length;
-      return { count: cards.length, imgCount: imgs.length, broken };
+      const dgBtn = document.querySelector('#cmpRaceTabs .cmpSubTab[data-r="demongod"]');
+      if (dgBtn) dgBtn.click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const dgCount = document.querySelectorAll('#cmpBody .card.t-minion.race-demongod').length;
+      const drgBtn = document.querySelector('#cmpRaceTabs .cmpSubTab[data-r="dragon"]');
+      if (drgBtn) drgBtn.click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const drgCount = document.querySelectorAll('#cmpBody .card.t-minion.race-dragon').length;
+      if (dgBtn) dgBtn.click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return { count: cards.length, imgCount: imgs.length, broken, dgCount, drgCount };
     })()`);
-    assert(info.count === 10, `minions: 随从数应为 10，实际 ${info.count}`);
-    assert(info.imgCount === 10 && info.broken === 0, `minions: 存在未加载图片 img=${info.imgCount} broken=${info.broken}`);
+    assert(info.count === 142, `minions: 随从数应为 142，实际 ${info.count}`);
+    assert(info.imgCount >= 10 && info.broken === 0, `minions: 存在未加载图片 img=${info.imgCount} broken=${info.broken}`);
+    assert(info.dgCount === 72, `minions: 魔神筛选数量应为 72，实际 ${info.dgCount}`);
+    assert(info.drgCount === 10, `minions: 龙族筛选数量应为 10，实际 ${info.drgCount}`);
   } else if (scene === 'reward' || scene === 'reward-mobile') {
     const setupExpr = `(() => {
       document.getElementById('mapPanel')?.classList.remove('on');

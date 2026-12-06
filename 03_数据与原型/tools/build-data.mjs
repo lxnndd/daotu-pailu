@@ -512,6 +512,28 @@ function describeOne(e, lang) {
       }
       return zh ? `本回合手牌中所有牌费用降为 ${n}。` : `This turn, all cards in your hand cost ${n}.`;
     }
+    case 'gain_random_potion':
+      return zh ? `补充 ${e.count ?? 1} 瓶随机药水。` : `Gain ${e.count ?? 1} random potion(s).`;
+    case 'strip_enemy_buffs':
+      return zh ? '移除敌方全部增益效果。' : 'Remove all buffs from enemies.';
+    case 'strip_enemy_block':
+      return zh ? '移除敌方全部格挡。' : 'Remove all Block from enemies.';
+    case 'reduce_hand_cost':
+      return zh ? `手牌费用 -${e.amount ?? 1}。` : `Reduce cost of cards in hand by ${e.amount ?? 1}.`;
+    case 'reclaim_from_pile':
+      return zh ? `从弃牌堆或消耗堆取回 ${e.count ?? 1} 张牌加入手牌。` : `Return ${e.count ?? 1} card(s) to hand.`;
+    case 'trigger_dot_once':
+      return zh ? `触发敌方全体持续伤害效果 ${e.times ?? 1} 次。` : `Trigger enemy DoTs ${e.times ?? 1} time(s).`;
+    case 'exhaust_curses_buff':
+      return zh ? '消耗手中所有诅咒与状态牌并获得增益。' : 'Exhaust Curses/Statuses in hand for buffs.';
+    case 'add_random_cards':
+      return zh ? `将 ${e.count ?? 1} 张随机牌加入手牌。` : `Add ${e.count ?? 1} random card(s) to hand.`;
+    case 'heal_all_friendly':
+      return zh ? '为玩家与所有友方随从回复生命。' : 'Heal you and all friendly minions.';
+    case 'next_turn_bonus':
+      return zh ? '下回合获得额外能量或抽牌。' : 'Gain extra Energy/draw next turn.';
+    case 'trigger_race_deathrattles':
+      return zh ? '触发场上其他同族随从的死歌效果。' : 'Trigger Deathrattles of other minions of this race.';
     default:
       return zh ? `【未实现描述：${e.op}】` : `[undescribed: ${e.op}]`;
   }
@@ -763,7 +785,8 @@ for (const d of raceDefs) {
   check(!seenRaces.has(d.race), `种族 ${d.race} 重复定义`);
   seenRaces.add(d.race);
   check(RACE_META.has(d.race), `种族 ${d.race} 未在 rules.mjs 的 balance.races 里登记`);
-  check(d.cards.length === 10, `种族 ${d.race} 应有 10 张随从卡，实际 ${d.cards.length}`);
+  const expectedCount = RACE_META.get(d.race)?.expected_count ?? 10;
+  check(d.cards.length === expectedCount, `种族 ${d.race} 应有 ${expectedCount} 张随从卡，实际 ${d.cards.length}`);
   for (const c of d.cards) {
     check(c.type === 'minion', `${c.id}: 种族卡必须是随从牌`);
     check(c.race === d.race, `${c.id}: race ${c.race} 与所在种族文件 ${d.race} 不一致`);
@@ -773,8 +796,8 @@ for (const d of raceDefs) {
     if (su) check(su.race === d.race, `${c.id}: 召唤物 race ${su.race} 与种族 ${d.race} 不一致`);
   }
 }
-if (raceDefs.length !== (balance.races ?? []).length) {
-  console.warn(`⚠ 种族文件 ${raceDefs.length} 个 / rules.mjs 登记 ${(balance.races ?? []).length} 个`);
+if (raceDefs.length + 1 !== (balance.races ?? []).length) {
+  console.warn(`⚠ 种族文件 ${raceDefs.length + 1} 个 / rules.mjs 登记 ${(balance.races ?? []).length} 个`);
 }
 
 // ── 敌人校验（第一层 / 第二层 / 第三层统一口径）──
@@ -1265,7 +1288,7 @@ writeJson(join(I18N, 'en.json'), en);
 
 // ─────────────── 可读总表 ───────────────
 const costStr = (c) => (c === 'X' ? 'X' : String(c));
-const typeZh = { attack: '攻击', skill: '技能', power: '能力', status: '状态', curse: '诅咒' };
+const typeZh = { attack: '攻击', skill: '技能', power: '能力', minion: '随从', status: '状态', curse: '诅咒' };
 const rarityZh = { basic: '起始', common: '普通', uncommon: '罕见', rare: '稀有', special: '特殊' };
 const lines = [];
 lines.push('# 卡牌总表（自动生成，勿手改）', '');
