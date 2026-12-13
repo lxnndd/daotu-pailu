@@ -185,8 +185,8 @@
     "id": "wisdom",
     "zh": "智慧",
     "en": "Wisdom",
-    "zh_desc": "在场时为玩家所有手牌减免等同括号内数字的费用。",
-    "en_desc": "While on board, reduce the cost of all cards in hand."
+    "zh_desc": "在场时为玩家所有手牌减免等同括号内数字的费用（最低降至 1 费）。",
+    "en_desc": "While on board, reduce the cost of cards in hand (min 1)."
   },
   {
     "id": "coop",
@@ -199,8 +199,8 @@
     "id": "shield_break",
     "zh": "屏蔽",
     "en": "Shield Break",
-    "zh_desc": "在场时敌方全体增益会被暂时取消。",
-    "en_desc": "While on board, enemy buffs are suppressed."
+    "zh_desc": "在场时每回合开始随机清除敌方 1 个增益最多 2 层。",
+    "en_desc": "At start of turn, remove up to 2 stacks of a random enemy buff."
   },
   {
     "id": "brew",
@@ -220,15 +220,15 @@
     "id": "confuse",
     "zh": "迷失",
     "en": "Confuse",
-    "zh_desc": "受到攻击后，使攻击者得到迷失 2 回合（正常/跳过/打自己各 1/3 概率）。",
-    "en_desc": "When attacked, apply 2 Confused to the attacker."
+    "zh_desc": "受到攻击后，使攻击者陷入迷失 1 回合（攻击有 50% 概率落空）。",
+    "en_desc": "When attacked, apply 1 Confused to the attacker (50% chance to miss)."
   },
   {
     "id": "evade",
     "zh": "遁形",
     "en": "Evade",
-    "zh_desc": "免疫物理伤害（不包括无视格挡的攻击）。",
-    "en_desc": "Immune to normal physical attacks (not block-ignoring)."
+    "zh_desc": "免疫前 2 次常规物理伤害（不包括无视格挡的攻击）。",
+    "en_desc": "Negate the first 2 normal physical attacks (not block-ignoring)."
   },
   {
     "id": "bleed_hit",
@@ -304,7 +304,7 @@
     "id": "demongod",
     "zh": "魔神",
     "en": "Demon God",
-    "zh_desc": "魔神族随从，全员 10 费传说且带有{绝对唯一}。",
-    "en_desc": "10-cost Legendary Demon God with Absolute Unique."
+    "zh_desc": "魔神族随从，全员 10 费传说且带有{绝对唯一}与保留（手牌中每过 1 回合费用 -1，最低 6 费）。",
+    "en_desc": "10-cost Legendary Demon God with Absolute Unique and Retain (-1 cost per turn in hand, min 6)."
   }
 ]

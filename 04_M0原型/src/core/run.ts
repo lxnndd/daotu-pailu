@@ -10,6 +10,7 @@ import { NO_ASC_MODS } from './types.ts';
 import type { Rng } from './rng.ts';
 import { Rng } from './rng.ts';
 import { collectRelicPassives } from './effects.ts';
+import { countDeckRaces } from './races.ts';
 
 // ─────────────── 难度阶梯（对齐《杀戮尖塔》的飞升 1~10）───────────────
 // 为什么要有：此前把「难度」压成了一个全局标量（只看分层通过率），玩家没有任何选择余地，
@@ -1591,10 +1592,30 @@ export function rollCardChoices(
     const pick = rng.pick(from);
     if (!out.includes(pick.id)) out.push(pick.id);
   }
-  // 第 4 格：随从牌；稀有度同样按权重掷，稀有档 70% 七大常规种族稀有 / 30% 魔神（若尚未持有绝对唯一）
+  // 第 4 格：随从牌；稀有度同样按权重掷，稀有档 70% 七大常规种族稀有 / 30% 魔神（若尚未持有绝对唯一）；
+  // 对卡组中已有的常规种族施加适度抽卡倾斜（每有 1 张权重 +race_affinity_bonus，封顶 race_affinity_cap 张）
   {
     const minions = cardPoolOf(data, run, 'minion').filter((c) => !out.includes(c.id));
     if (minions.length) {
+      const deckRaces = countDeckRaces(data, run.deck);
+      const cp = (data.balance.card_pools ?? {}) as Record<string, number>;
+      const affBonus = cp.race_affinity_bonus ?? 0.45;
+      const affCap = cp.race_affinity_cap ?? 3;
+      const pickMinionWeighted = (pool: CardDef[]): CardDef => {
+        if (pool.length <= 1 || affBonus <= 0) return rng.pick(pool);
+        const weights = pool.map((c) => {
+          if (!c.race || c.race === 'demongod') return 1;
+          const cnt = Math.min(affCap, deckRaces[c.race] ?? 0);
+          return 1 + cnt * affBonus;
+        });
+        const total = weights.reduce((a, b) => a + b, 0);
+        let r = rng.next() * total;
+        for (let i = 0; i < pool.length; i++) {
+          r -= weights[i]!;
+          if (r <= 0) return pool[i]!;
+        }
+        return pool[pool.length - 1]!;
+      };
       const rarity = rng.weighted(effWeights);
       const bucket = minions.filter((c) => c.rarity === rarity);
       if (rarity === 'rare' && bucket.length) {
@@ -1603,9 +1624,9 @@ export function rollCardChoices(
         const pickFrom = (nonDg.length && dg.length)
           ? (rng.int(1, 100) <= 30 ? dg : nonDg)
           : (nonDg.length ? nonDg : dg);
-        out.push(rng.pick(pickFrom.length ? pickFrom : minions).id);
+        out.push(pickMinionWeighted(pickFrom.length ? pickFrom : minions).id);
       } else {
-        out.push(rng.pick(bucket.length ? bucket : minions).id);
+        out.push(pickMinionWeighted(bucket.length ? bucket : minions).id);
       }
     }
   }

@@ -7,7 +7,6 @@ import type { Rng } from './rng.ts';
 import { resolveTargets, runEffects, fireRelicTrigger, tryRevive, triggerStatuses, type EffectContext } from './effects.ts';
 import { computeAttackDamage, applyDamage, tryMinionReborn } from './damage.ts';
 import { getStatus } from './state.ts';
-import { hasBoardShieldBreak } from './races.ts';
 
 function enemyRecordChoice(enemy: EnemyInstance, chosen: string): string {
   enemy.consecutiveCount = chosen === enemy.nextMoveId ? (enemy.consecutiveCount ?? 0) + 1 : 1;
@@ -203,8 +202,7 @@ export function executeMove(
     const times = move.times ?? 1;
     const ignoreBlock = (move as any).ignore_block === true;
     const hitSummons = (move as any).target === 'player_summons';
-    const shielded = hasBoardShieldBreak(data, state);
-    const enemyStr = shielded ? Math.min(0, getStatus(enemy, 'strength')) : getStatus(enemy, 'strength');
+    const enemyStr = getStatus(enemy, 'strength');
 
     // 敌人能攻击的只有**随从**：符（kind === 'rune'）不可被攻击，所以永远不进候选。
     const attackableMinions = () => state.summons.filter(
@@ -237,21 +235,10 @@ export function executeMove(
     for (let i = 0; i < times; i++) {
       if (state.player.hp <= 0 || enemy.hp <= 0) break;
 
-      // 迷失（confused）：攻击者在正常攻击 / 不攻击 / 攻击自己间各占 1/3 概率
-      if (getStatus(enemy, 'confused') > 0) {
-        const roll = rng.int(0, 2);
-        if (roll === 1) {
-          state.log.push(`${def.zh} 陷入迷失，放弃了本次攻击`);
-          continue;
-        }
-        if (roll === 2) {
-          const selfDmg = computeAttackDamage({
-            data, attacker: enemy, defender: enemy, base: move.damage, state, relics: state.relics,
-          });
-          const selfLost = applyDamage(data, state, enemy, selfDmg, { isAttack: true, attacker: enemy });
-          state.log.push(`${def.zh} 陷入迷失，误伤自己 ${selfLost} 点生命`);
-          continue;
-        }
+      // 迷失（confused）：攻击有 50% 概率落空（取消高额反伤，保留反制手感）
+      if (getStatus(enemy, 'confused') > 0 && rng.int(0, 1) === 1) {
+        state.log.push(`${def.zh} 陷入迷失，本次攻击落空了`);
+        continue;
       }
 
       if (hitSummons) {
@@ -301,22 +288,17 @@ export function executeMove(
   // 格挡
   if (move.block) enemy.block += move.block;
 
-  // 屏蔽：在场时敌方禁止获得新的非减益增益效果
   if (move.effects) {
-    const shielded = hasBoardShieldBreak(data, state);
-    const filteredMoveEffects = shielded
-      ? move.effects.filter((e) => !(e.op === 'apply_status' && data.statuses.get(String(e.status))?.is_debuff === false))
-      : move.effects;
     const taunts = state.summons.filter(
       (s) => s.hp > 0 && s.kind === 'minion' && data.summons.get(s.defId)?.keywords?.includes('taunt'),
     );
-    const blocked = taunts.length > 0 && filteredMoveEffects.some((e) => isHostileToPlayer(e as Record<string, unknown>, data));
+    const blocked = taunts.length > 0 && move.effects.some((e) => isHostileToPlayer(e as Record<string, unknown>, data));
     if (blocked) {
       const victim = rng.pick(taunts);
       const vn = data.summons.get(victim.defId)?.zh ?? '随从';
       state.log.push(`${def.zh}「${move.zh}」的效果被嘲讽随从「${vn}」挡下`);
-    } else if (filteredMoveEffects.length) {
-      runEffects(ctx, filteredMoveEffects);
+    } else if (move.effects.length) {
+      runEffects(ctx, move.effects);
     }
   }
 

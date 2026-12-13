@@ -54,7 +54,7 @@
     "class": "minion",
     "type": "minion",
     "rarity": "common",
-    "cost": 4,
+    "cost": 3,
     "target": "self",
     "effects": [],
     "keywords": [],
@@ -63,8 +63,8 @@
       "mech"
     ],
     "race": "mech",
-    "atk": 1,
-    "hp": 6,
+    "atk": 2,
+    "hp": 4,
     "art": "cards/summon_chaos_smith.webp"
   },
   {
@@ -149,7 +149,7 @@
     "class": "minion",
     "type": "minion",
     "rarity": "uncommon",
-    "cost": 1,
+    "cost": 2,
     "target": "self",
     "effects": [],
     "keywords": [],
@@ -158,8 +158,8 @@
       "mech"
     ],
     "race": "mech",
-    "atk": 1,
-    "hp": 1,
+    "atk": 2,
+    "hp": 2,
     "art": "cards/summon_mech_bunny.webp"
   },
   {
@@ -563,12 +563,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "evade",
       "multi",
@@ -607,12 +609,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "confuse",
       "battlecry"
@@ -642,12 +646,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "appraise",
       "wisdom",
@@ -679,12 +685,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "reborn",
       "battlecry",
@@ -720,12 +728,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "divine_shield",
       "battlecry"
@@ -760,12 +770,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "multi",
@@ -800,12 +812,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "burn_hit",
@@ -836,12 +850,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "brew",
       "appraise",
@@ -865,12 +881,14 @@
     "target": "self",
     "effects": [],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "wisdom",
       "shield_break"
@@ -901,12 +919,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "brew",
       "reborn",
@@ -937,12 +957,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "shield_break",
       "wisdom",
@@ -988,12 +1010,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "confuse",
       "multi",
@@ -1031,12 +1055,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "multi",
@@ -1066,12 +1092,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "multi",
@@ -1105,12 +1133,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "taunt",
       "divine_shield",
@@ -1146,12 +1176,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "confuse",
       "lifesteal",
@@ -1187,12 +1219,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "poison_hit",
       "divine_shield",
@@ -1226,12 +1260,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "evade",
       "appraise",
@@ -1259,12 +1295,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "confuse",
       "divine_shield",
@@ -1286,12 +1324,14 @@
     "target": "self",
     "effects": [],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "appraise",
       "shield_break",
@@ -1328,12 +1368,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "brew",
       "wisdom",
@@ -1372,12 +1414,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "coop",
@@ -1411,12 +1455,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "burn_hit",
       "rush",
@@ -1450,12 +1496,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "reborn",
       "divine_shield",
@@ -1486,12 +1534,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "multi",
@@ -1522,12 +1572,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "lifesteal",
       "reborn",
@@ -1563,12 +1615,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "wisdom",
       "battlecry"
@@ -1599,12 +1653,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "taunt",
       "divine_shield",
@@ -1645,12 +1701,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "poison_hit",
       "shield_break",
@@ -1684,12 +1742,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "divine_shield",
       "taunt",
@@ -1727,12 +1787,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "brew",
       "wisdom",
@@ -1772,12 +1834,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "multi",
       "rush",
@@ -1815,12 +1879,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "evade",
       "battlecry"
@@ -1841,12 +1907,14 @@
     "target": "self",
     "effects": [],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "multi",
       "rush",
@@ -1879,12 +1947,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "taunt",
       "rush",
@@ -1921,12 +1991,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "wisdom",
       "appraise",
@@ -1954,12 +2026,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "reborn",
       "burn_hit",
@@ -1999,12 +2073,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "coop",
       "divine_shield",
@@ -2037,12 +2113,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "taunt",
       "divine_shield",
@@ -2081,12 +2159,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "multi",
@@ -2115,12 +2195,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "evade",
       "battlecry",
@@ -2155,12 +2237,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "poison_hit",
       "confuse",
@@ -2200,12 +2284,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "taunt",
       "divine_shield",
@@ -2246,12 +2332,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "shield_break",
       "confuse",
@@ -2274,12 +2362,14 @@
     "target": "self",
     "effects": [],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "taunt",
       "divine_shield",
@@ -2309,12 +2399,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "reborn",
       "battlecry"
@@ -2345,12 +2437,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "confuse",
       "evade",
@@ -2382,12 +2476,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "brew",
       "battlecry"
@@ -2422,12 +2518,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "wisdom",
       "divine_shield",
@@ -2466,12 +2564,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "coop",
       "rush",
@@ -2507,12 +2607,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "evade",
       "confuse",
@@ -2549,12 +2651,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "burn_hit",
       "taunt",
@@ -2587,12 +2691,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "wisdom",
       "confuse",
@@ -2621,12 +2727,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "reborn",
       "battlecry",
@@ -2657,12 +2765,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "appraise",
       "divine_shield",
@@ -2699,12 +2809,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "confuse",
       "battlecry"
@@ -2738,12 +2850,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "confuse",
       "coop",
@@ -2778,12 +2892,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "burn_hit",
       "wisdom",
@@ -2806,12 +2922,14 @@
     "target": "self",
     "effects": [],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "appraise",
       "wisdom"
@@ -2843,12 +2961,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "wisdom",
       "coop",
@@ -2883,12 +3003,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "brew",
       "wisdom",
@@ -2922,12 +3044,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "poison_hit",
       "multi",
@@ -2961,12 +3085,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "multi",
@@ -3003,12 +3129,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "burn_hit",
       "divine_shield",
@@ -3042,12 +3170,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "evade",
       "rush",
@@ -3086,12 +3216,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "taunt",
@@ -3136,12 +3268,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "shield_break",
       "confuse",
@@ -3164,12 +3298,14 @@
     "target": "self",
     "effects": [],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "divine_shield",
       "lifesteal",
@@ -3206,12 +3342,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "evade",
       "appraise",
@@ -3248,12 +3386,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "rush",
       "wisdom",
@@ -3275,12 +3415,14 @@
     "target": "self",
     "effects": [],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "shield_break",
       "confuse",
@@ -3320,12 +3462,14 @@
       }
     ],
     "keywords": [
+      "retain",
       "exhaust",
       "absolute_unique"
     ],
     "tags": [
       "minion",
       "demongod",
+      "retain",
       "absolute_unique",
       "shield_break",
       "divine_shield",

@@ -106,8 +106,14 @@ export const alchemyCards = [
   {
     id: 'alchemy_extract', zh: '提取', en: 'Extract',
     type: 'skill', rarity: 'uncommon', cost: 1, target: 'self',
-    effects: [{ op: 'remove_one_debuff' }, DR(1)],
-    upgrade: { effects: [{ op: 'remove_all_debuffs' }, DR(1)] },
+    effects: [{ op: 'remove_one_debuff' }, HEAL(3), DR(1)],
+    zh_desc: '移除自身 1 个减益，回复 3 点生命，抽 1 张牌。',
+    en_desc: 'Remove 1 debuff, heal 3 HP, draw 1 card.',
+    upgrade: {
+      effects: [{ op: 'remove_all_debuffs' }, HEAL(5), DR(1)],
+      zh_desc: '移除自身全部减益，回复 5 点生命，抽 1 张牌。',
+      en_desc: 'Remove all debuffs, heal 5 HP, draw 1 card.',
+    },
   },
   {
     id: 'alchemy_plague', zh: '瘟疫', en: 'Plague',
@@ -228,7 +234,14 @@ export const alchemyCards = [
   {
     id: 'alchemy_canon', zh: '药王真经', en: 'Pill King Canon',
     type: 'power', rarity: 'rare', cost: 3, target: 'self',
-    effects: [ST('heal_bonus', 3, 'self')], upgrade: { effects: [ST('heal_bonus', 4, 'self')] },
+    effects: [ST('heal_bonus', 2, 'self')],
+    zh_desc: '所有治疗额外 +2，且每次回血对随机敌人造成等量伤害。',
+    en_desc: 'Your healing increases by 2, and whenever you heal deal equal damage to a random enemy.',
+    upgrade: {
+      effects: [ST('heal_bonus', 3, 'self')],
+      zh_desc: '所有治疗额外 +3，且每次回血对随机敌人造成等量伤害。',
+      en_desc: 'Your healing increases by 3, and whenever you heal deal equal damage to a random enemy.',
+    },
     tags: ['heal'],
   },
   {

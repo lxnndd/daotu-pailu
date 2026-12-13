@@ -14,7 +14,7 @@ import {
   drawCards, effectsOf, checkBattleEnd, cardKeywords, canUpgradeInstance,
 } from './state.ts';
 import { computeAttackDamage, applyDamage, gainBlock } from './damage.ts';
-import { hasBoardShieldBreak, minionHasKeyword, hasBoardPassive, sumBoardPassive } from './races.ts';
+import { minionHasKeyword, hasBoardPassive, sumBoardPassive } from './races.ts';
 
 export interface EffectContext {
   data: GameData;
@@ -393,6 +393,10 @@ export function evalCondition(ctx: EffectContext, cond: unknown): boolean {
       const all = [...state.hand, ...state.drawPile, ...state.discardPile, ...state.exhaustPile];
       return all.some((ci) => data.cards.get(ci.defId)?.tags?.includes(c.tag));
     }
+    case 'has_rune':
+      return state.summons.some((s) => s.kind === 'rune' && s.hp > 0);
+    case 'has_curse_in_hand':
+      return state.hand.some((ci) => data.cards.get(ci.defId)?.type === 'curse');
     default:
       ctx.tracker.warnings.push(`未实现的条件: ${c.type}`);
       return false;
@@ -595,9 +599,19 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
         const amount = num('amount', typeof e.amount_from === 'string'
           ? getStatus(ctx.self, (e.amount_from as string).replace('self.', ''))
           : 0);
-        // 丹修「药王真经」：玩家的所有治疗额外 +N
+        // 丹修「药王真经」：玩家的所有治疗额外 +N，且每次回血对随机敌人造成等量伤害
         const bonus = t === state.player ? getStatus(state.player, 'heal_bonus') : 0;
-        t.hp = Math.min(t.maxHp, t.hp + amount + bonus);
+        const gained = Math.max(0, amount + bonus);
+        t.hp = Math.min(t.maxHp, t.hp + gained);
+        if (t === state.player && bonus > 0 && gained > 0) {
+          const alive = aliveEnemies(state);
+          if (alive.length) {
+            const foe = ctx.rng.pick(alive);
+            applyDamage(data, state, foe, gained, { ignoreBlock: false });
+            state.log.push(`药王真经：回血引动药力，对敌人造成 ${gained} 点伤害`);
+            checkBattleEnd(state);
+          }
+        }
       }
       break;
     }
@@ -701,10 +715,6 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
         const def = data.statuses.get(id);
         if (def?.is_debuff && t === state.player && hasBoardPassive(data, state, 'immune_debuff')) {
           state.log.push(`魔神庇护抵消了负面效果 ${id}`);
-          continue;
-        }
-        if (def?.is_debuff === false && t !== state.player && hasBoardShieldBreak(data, state)) {
-          state.log.push(`屏蔽阻止了敌方获得增益 ${id}`);
           continue;
         }
         if (def?.is_debuff && t === state.player && getStatus(state.player, 'artifact') > 0) {
@@ -1161,6 +1171,46 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
       if (!runes.length) break;
       const victim = ctx.rng.pick(runes);
       state.summons = state.summons.filter((s) => s !== victim);
+      triggerStatuses(ctx, state.player, 'summon_dies');
+      break;
+    }
+    case 'damage_from_thorns': {
+      const dmg = num('amount_base', 0) + getStatus(ctx.self, 'thorns') * num('multiplier', 1);
+      if (dmg <= 0) break;
+      for (const t of resolveTargets(ctx, e.target)) {
+        if (t.hp > 0) applyDamage(data, state, t, dmg, { ignoreBlock: false });
+      }
+      checkBattleEnd(state);
+      break;
+    }
+    case 'discard_curses_draw_bonus': {
+      const cap = num('max_count', 2);
+      const drawPer = num('draw_per', 1);
+      const dmgPer = num('damage_per', 0);
+      let discarded = 0;
+      for (let i = 0; i < state.hand.length && discarded < cap; ) {
+        const card = state.hand[i];
+        if (data.cards.get(card.defId)?.type === 'curse') {
+          state.hand.splice(i, 1);
+          state.discardPile.push(card);
+          discarded++;
+          fireRelicTrigger(ctx, 'on_discard');
+        } else {
+          i++;
+        }
+      }
+      if (discarded > 0) {
+        const dr = discarded * drawPer;
+        if (dr > 0) drawCards(data, state, dr, ctx.rng);
+        const extraDmg = discarded * dmgPer;
+        if (extraDmg > 0) {
+          for (const t of resolveTargets(ctx, e.target)) {
+            if (t.hp > 0) applyDamage(data, state, t, extraDmg, { isAttack: true });
+          }
+          checkBattleEnd(state);
+        }
+        state.log.push(`蚀命：弃置 ${discarded} 张诅咒，抽 ${dr} 张牌并额外造成 ${extraDmg} 点伤害`);
+      }
       break;
     }
     case 'reduce_summon_slot': {

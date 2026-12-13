@@ -205,9 +205,15 @@ export const swordCards = [
   },
   {
     id: 'sword_charge', zh: '蓄力斩', en: 'Charged Slash',
-    type: 'attack', rarity: 'common', cost: 2, target: 'self',
-    effects: [B(6), { op: 'retaliate_next', amount: 12 }],
-    upgrade: { effects: [B(8), { op: 'retaliate_next', amount: 16 }] },
+    type: 'skill', rarity: 'common', cost: 2, target: 'self',
+    effects: [B(8), ST('vigor', 6, 'self')],
+    zh_desc: '获得 8 点格挡，下一张攻击牌额外造成 6 点伤害。',
+    en_desc: 'Gain 8 Block. Your next Attack deals 6 extra damage.',
+    upgrade: {
+      effects: [B(10), ST('vigor', 9, 'self')],
+      zh_desc: '获得 10 点格挡，下一张攻击牌额外造成 9 点伤害。',
+      en_desc: 'Gain 10 Block. Your next Attack deals 9 extra damage.',
+    },
     tags: ['defense'],
   },
   {
@@ -219,8 +225,14 @@ export const swordCards = [
   {
     id: 'sword_execute', zh: '降维打击', en: 'Dimensional Strike',
     type: 'attack', rarity: 'uncommon', cost: 2, target: 'single_enemy',
-    effects: [COND({ type: 'target_hp_below_pct', value: 75 }, [D(15)], [D(10)])],
-    upgrade: { effects: [COND({ type: 'target_hp_below_pct', value: 75 }, [D(19)], [D(12)])] },
+    effects: [COND({ type: 'cards_played_this_turn', card_type: 'attack', min: 1, max: 1 }, [D(20)], [D(10)])],
+    zh_desc: '造成 10 点伤害；若这是本回合打出的第 1 张攻击牌，伤害翻倍（20 点）。',
+    en_desc: 'Deal 10 damage. Double damage (20) if this is your first Attack this turn.',
+    upgrade: {
+      effects: [COND({ type: 'cards_played_this_turn', card_type: 'attack', min: 1, max: 1 }, [D(26)], [D(13)])],
+      zh_desc: '造成 13 点伤害；若这是本回合打出的第 1 张攻击牌，伤害翻倍（26 点）。',
+      en_desc: 'Deal 13 damage. Double damage (26) if this is your first Attack this turn.',
+    },
   },
   {
     id: 'sword_heaven', zh: '开天', en: 'Heaven Splitter',

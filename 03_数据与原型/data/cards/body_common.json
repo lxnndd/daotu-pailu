@@ -71,7 +71,7 @@
     "effects": [
       {
         "op": "block",
-        "amount": 5,
+        "amount": 6,
         "target": "self"
       },
       {
@@ -86,7 +86,7 @@
       "effects": [
         {
           "op": "block",
-          "amount": 7,
+          "amount": 8,
           "target": "self"
         },
         {
@@ -389,12 +389,12 @@
     "effects": [
       {
         "op": "damage",
-        "amount": 6,
+        "amount": 7,
         "target": "target"
       },
       {
         "op": "block",
-        "amount": 6,
+        "amount": 7,
         "target": "self"
       }
     ],
@@ -403,12 +403,12 @@
       "effects": [
         {
           "op": "damage",
-          "amount": 9,
+          "amount": 10,
           "target": "target"
         },
         {
           "op": "block",
-          "amount": 8,
+          "amount": 10,
           "target": "self"
         }
       ]

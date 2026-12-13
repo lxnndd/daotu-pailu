@@ -20,9 +20,9 @@ export const mechSummons = [
   },
   {
     id: 'summon_chaos_smith', zh: '混乱的机械工匠', en: 'Chaos Smith',
-    kind: 'minion', race: 'mech', hp: 6, atk: 1, keywords: [],
+    kind: 'minion', race: 'mech', hp: 4, atk: 2, keywords: [],
     action: { type: 'random_buff', stacks: 1 },
-    zh_desc: '1 攻 / 6 血。机械。在场时，每回合随机为你增加 1 点力量或敏捷。', en_desc: '1 Attack / 6 Health. Mech. Each turn, gain 1 random Strength or Dexterity.',
+    zh_desc: '2 攻 / 4 血。机械。在场时，每回合随机为你增加 1 点力量或敏捷。', en_desc: '2 Attack / 4 Health. Mech. Each turn, gain 1 random Strength or Dexterity.',
   },
   {
     id: 'summon_mechanic', zh: '机械养护工', en: 'Mechanic',
@@ -44,9 +44,9 @@ export const mechSummons = [
   },
   {
     id: 'summon_mech_bunny', zh: '机械蹦蹦兔', en: 'Mech Bunny',
-    kind: 'minion', race: 'mech', hp: 1, atk: 1, keywords: [],
+    kind: 'minion', race: 'mech', hp: 2, atk: 2, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: '1 攻 / 1 血。机械。本场战斗中每打出一张机械蹦蹦兔，场上的机械获得 +2/+2。', en_desc: '1 Attack / 1 Health. Mech. Each Mech Bunny played gives your Mechs +2/+2 this combat.',
+    zh_desc: '2 攻 / 2 血。机械。本场战斗中每打出一张机械蹦蹦兔，场上的机械获得 +2/+2。', en_desc: '2 Attack / 2 Health. Mech. Each Mech Bunny played gives your Mechs +2/+2 this combat.',
   },
   {
     id: 'summon_war_machine', zh: '战争机器', en: 'War Machine',

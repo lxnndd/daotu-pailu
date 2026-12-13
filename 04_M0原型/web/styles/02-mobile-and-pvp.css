@@ -1,0 +1,629 @@
+  /* ═══════════════ 手机适配（用户 m07481：「要适配手机玩家」）═══════════════
+     按 360~430px 宽的目标机型写（iPhone 12~15 / 主流安卓）。
+     桌面那套「160px 卡牌 × 5 张并排 + 一排药水 + 一排结束回合」在 390px 上必然横向溢出，
+     所以窄屏整体换一套排版：顶栏压成两行、手牌缩小并改成横向滚动、
+     药水与结束回合挪到手牌下方的一整行。断点取 820px，
+     正好把「竖屏手机 + 竖屏平板」都收进来，横屏平板仍用桌面排版。 */
+  @media (max-width: 820px){
+    /* 手机浏览器要「一整屏不滚动页面」：body 钉死视口高度，
+       滚动只发生在战场区（#board）—— 否则手牌和「结束回合」会被顶到屏幕外。
+       dvh 会跟着地址栏收起/展开变化，老浏览器回落到 vh。 */
+    html,body{height:100%}
+    body{height:100vh;height:100dvh;overflow:hidden;font-size:13px}
+
+    /* ── 顶栏：标题独占第一行；按钮排第二行最前面（保证永远够得着），其余信息跟在后面 ── */
+    #top{gap:4px 9px;padding:7px 9px;font-size:12.5px}
+    #top .t{font-size:13.5px;flex:1 1 100%}
+    #top .stat{font-size:12px;order:1;flex:1 1 30%;text-align:left}
+    #top button{order:2;padding:5px 9px;font-size:12px;min-height:30px}
+    #top .spacer{display:none}
+    #track{display:none}
+
+    /* ── 遗物条：横向滚动（本来就 overflow-x:auto），「遗物」二字不许被拆成两行 ── */
+    #relicStrip{padding:5px 9px;gap:6px}
+    #relicStrip > .zoneTitle{white-space:nowrap;margin:0}
+    .relicChip{font-size:12px;padding:4px 9px}
+
+    /* ── 战场：整块可纵向滚动；敌人与玩家面板都撑满一行，别缩成窄条 ──
+       尺寸比桌面再收一档，目标是「敌人 + 玩家 + 随从」不滚动就能同屏看见。 */
+    #board{padding:6px 8px 3px;gap:4px;justify-content:flex-start;overflow-y:auto;min-height:0}
+    #enemies{gap:9px}
+    .enemy{width:100%;max-width:360px;padding:7px 9px}
+    .enemy .nm{font-size:13.5px}
+    .intent{font-size:12.5px;padding:4px 8px;margin-top:4px}
+    .intentFx{font-size:12px}
+    #playerRow{gap:8px}
+    #player{min-width:0;width:100%;max-width:360px;padding:7px 10px}
+    #summonCol{min-width:0;width:100%}
+    /* 手机上 #summonCol 会被 layoutForScreen() 搬到手牌区上方（见 JS），
+       所以这里把它压成一条紧凑的横条：去掉大标题，只留「随从 2/5」这类计数。 */
+    #handArea > #summonCol{margin:0 0 2px}
+    #summons .zoneTitle{margin:1px 0 2px}
+    /* 「随从 / 符」这个分区大标题在手机上省掉 —— 下面的「随从 2/5」「符 1/5」已经说清楚了，
+       省下的二十来像素正好让战场一屏放得下。 */
+    #summonCol > .zoneTitle{display:none}
+    #summons > .zoneTitle{display:none}
+    .unitRow{gap:6px}
+    .unit{width:82px;padding:5px 5px 4px;border-radius:9px}
+    .unit.minion{width:54px;height:76px;padding:0}
+    .unit.minion::before{top:3px;width:46px;height:46px;margin-left:-23px}
+    .unit.minion .umfig{top:6px;width:40px;height:40px;margin-left:-20px;font-size:20px}
+    .unit.minion .ustats{font-size:11px}
+    .unit .un{font-size:12px}
+    .unit .udesc{display:none}          /* 手机上随从说明太长，靠长按/桌面版看；这里只留名字与数值 */
+    .unit .ustats{margin-top:2px;gap:6px}
+    .unit .uatk,.unit .uhp{font-size:12.5px}
+    .unit .udecay{font-size:11.5px}
+
+    /* ── 手牌区：手牌独占一行且可横向滚动；药水与「结束回合」挪到下面一行 ──
+       flex:0 0 auto —— 手牌区**绝不参与压缩**。之前它是默认的 0 1 auto，
+       在真实手机上（浏览器上下栏吃掉高度）会被压扁，把「药水 / 抽牌堆 / 结束回合」
+       整行裁掉；高度不够时改为由下面的 @media (max-height) 分档收尺寸。 */
+    #handArea{flex:0 0 auto;padding:5px 8px 8px}
+    #handRow{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+    #hand{order:1;justify-content:flex-start;overflow-x:auto;overflow-y:visible;
+          min-height:0;padding:6px 4px 4px;gap:7px;scrollbar-width:none}
+    #hand::-webkit-scrollbar{display:none}
+    /* ── 手牌横向滑动（用户 2026-10-17：「只能看见前三张，不能移动」）──
+       手牌区本来就是 overflow-x:auto，但每张牌都绑了「拖动出牌」的指针事件，
+       牌面又是 touch-action:none，横向手势全被 JS 吃掉，浏览器根本等不到滚动 ——
+       结果就是第 4 张以后永远滑不出来。这里把「横向平移」交还给浏览器，
+       纵向拖动仍留给 JS（向上拖出牌照旧）；浏览器一旦决定滚动会派 pointercancel，
+       拖牌自动中止（cancelDrag 里对这种情况不再 render，免得滚动被打断）。 */
+    #hand{touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+    .card{touch-action:pan-x}
+    #handRow > #potionBar{order:2}
+    #handRow > #handSide{order:3;flex-direction:row;align-items:center;justify-content:space-between;
+                         white-space:normal;width:100%;gap:8px}
+    /* 手机上 #potionBar 会被 layoutForScreen() 塞进 #handSide 里，和牌堆计数挤同一行 ——
+       省下整行高度给战场。药水槽就是两三个 70px 的方块，放得下。 */
+    #handSide > #potionBar{flex:0 0 auto}
+    #handSide > #potionBar .zoneTitle{display:none}
+    #handSide > #potionBar .potions{gap:5px;margin:0}
+    #handSide > #btnEnd{white-space:nowrap;flex:0 0 auto}
+    #handSide .pile{flex:0 1 auto;min-width:0}
+    #handSide .pile{flex-direction:row;align-items:center;gap:11px;font-size:12.5px}
+    #handSide .pile span{display:flex;gap:3px;white-space:nowrap}
+    #handSide .pileBtn{padding:0 3px;border-radius:6px;gap:2px}
+    #btnEnd{min-height:40px;font-size:14px;padding:8px 16px}
+
+    /* 手牌缩小。桌面是 160px，手机 112px —— 5 张在 390px 上也能滑得开。 */
+    .card{width:106px;min-height:126px;padding:6px;gap:3px;border-radius:9px}
+    .card .cn{font-size:13.5px}
+    .card .ct{font-size:10.5px}
+    .card .cd{font-size:11.5px;line-height:1.3}
+    .card .cb{width:26px;height:26px;font-size:14px;left:-7px;top:-7px}
+    .card:hover{transform:none}            /* 手机没有 hover，别让「抬起来」的效果卡住 */
+    .mstats{gap:12px}
+    .mstats .matk,.mstats .mhp{font-size:15px}
+
+    .potions{gap:6px;margin-top:0}
+    .potion{width:52px;height:52px;font-size:11.5px;padding:0;min-height:0}
+
+    /* ── 弹窗：铺满屏幕、内容按列排 ── */
+    #ov{padding:8px}
+    #ovBox{padding:16px 13px;max-height:95vh;border-radius:11px}
+    #ovBox h2{font-size:20px}
+    #ovBox p{font-size:13px;line-height:1.65}
+    .choiceRow{gap:9px}
+    .choiceRow .card{width:132px;min-height:168px}
+    .classRow{gap:8px}
+    .classBtn{min-width:calc(50% - 5px);padding:11px 9px}
+    .classBtn b{font-size:15.5px}
+    .classBtn span{font-size:12px}
+    .ascBtn{min-width:60px;padding:8px 6px}
+    .ascBtn b{font-size:15px}
+    .ascBtn span{font-size:11px}
+    .ascDesc{font-size:13px;line-height:1.7;padding:11px 12px}
+
+    /* 卡组 / 商店 / 大全：卡片铺满可用宽度，别固定 232px 把屏幕撑出去 */
+    .deckCard{width:100%;max-width:360px;padding:10px 10px 8px 32px}
+    .cmpGrid .deckCard{width:100%;max-width:360px;padding:10px 10px 8px 32px}
+    .relicCmpCard{width:100%;max-width:360px}
+    .cmpTabs{gap:6px;margin:10px 0 6px}
+    .cmpTab{font-size:12.5px;padding:5px 11px}
+    .cmpSearch{width:100%;max-width:none;font-size:13px}
+    .cmpGroup{font-size:13.5px;margin:14px 0 3px}
+
+    /* 战斗日志占满屏，桌面那个右上角浮层在手机上会盖住半个战场 */
+    #logPanel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:64vh}
+    #log{max-height:calc(64vh - 40px);font-size:13px}
+  }
+
+  /* ── 按「可视高度」分档收尺寸 ──
+     真实手机的可视高度远小于标称分辨率：浏览器上下的地址栏/工具条会吃掉 100~200px
+     （实测某台 906px 的机器只剩 ~730px）。手牌区高度是固定的，不给它减尺寸就会被裁到屏幕外。
+     三档：≤780px（多数手机浏览器）· ≤680px（横屏/小屏）· ≤560px（极矮）。 */
+  @media (max-width: 820px) and (max-height: 780px){
+    #top{padding:5px 9px}
+    #relicStrip{padding:4px 9px}
+    /* 战场里两块的分区标题（「敌方」「随从 / 符」）在矮屏上省掉：
+       敌人卡上有名字与稀有度、玩家卡上写着「你（职业）」，靠位置就能分辨。 */
+    #enemies > .zoneTitle{display:none}
+    .vsMark{font-size:13px;margin:-2px 0}
+    .enemy{padding:6px 9px}
+    .intent{padding:3px 7px;font-size:11.5px;margin-top:3px}
+    #player{padding:6px 9px}
+    .card{width:102px;min-height:112px;padding:5px}
+    .card .cn{font-size:12.5px}
+    .card .cd{font-size:11px;line-height:1.26}
+    .card .cb{width:23px;height:23px;font-size:12.5px}
+    .potion{width:62px;min-height:30px;padding:4px 4px;font-size:11px}
+    #btnEnd{min-height:36px;padding:6px 12px;font-size:13px}
+    #handSide .pile{font-size:11.5px;gap:8px}
+    #handArea{padding:4px 8px 6px}
+    .unit{width:78px}
+  }
+  @media (max-width: 820px) and (max-height: 680px){
+    .card{min-height:98px}
+    .card .cd{display:none}          /* 极矮时手牌只留费用/名字/类型，说明靠长按看 */
+    .potions{display:none}           /* 药水挤不下就整行收起（顶栏仍有「药水 n/m」计数可查） */
+    .unit{width:72px}
+  }
+  /* 极矮屏（横屏手机、小窗口）：把战场再压一点，保证手牌和结束回合永远露在外面 */
+  @media (max-width: 820px) and (max-height: 560px){
+    #board{padding:5px;gap:4px}
+    .enemy{padding:6px 9px}
+    .intent{padding:3px 7px;font-size:11.5px;margin-top:3px}
+    #player{padding:6px 9px}
+    .card{min-height:88px}
+    #hand{min-height:0;padding:4px 4px 3px}
+  }
+
+/* v87：测试平台 */
+.testSplit{display:flex;gap:14px;align-items:flex-start;margin-top:8px}
+.testSplit>div{flex:1;min-width:0}
+.testTitle{font-size:13px;color:var(--fg3);margin-bottom:4px}
+.testList{max-height:38vh;overflow:auto;border:1px solid #2a3140;border-radius:8px;padding:6px;background:rgba(0,0,0,.15)}
+.testRow{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:13px}
+.testRow .trName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.testRow .trMeta{color:var(--fg3);font-size:12px}
+.testRow .trCnt{color:#ffd479;width:28px;text-align:right}
+.testRelic{margin:2px;padding:2px 6px;border-radius:6px;border:1px solid #2a3140;background:#151a24;color:#cfd6e4;font-size:12px;cursor:pointer}
+.testRelic.on{border-color:#8a6d2f;background:#2a2438;color:#ffd479}
+/* v78：附魔标志 */
+.enchBadge { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 3px; }
+.enchBadge .eb { font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 6px; border: 1px solid rgba(200,110,224,.6); background: rgba(200,110,224,.2); color: #e7bdf7; }
+.enchBadge .e-sharp { border-color: rgba(224,108,108,.65); background: rgba(224,108,108,.2); color: #f2b6b6; }
+.enchBadge .e-nimble { border-color: rgba(95,179,224,.65); background: rgba(95,179,224,.2); color: #b6dcf2; }
+.enchBadge .e-swift { border-color: rgba(224,192,96,.7); background: rgba(224,192,96,.2); color: #f2e0a8; }
+.enchBadge .e-glam { border-color: rgba(200,110,224,.7); background: rgba(200,110,224,.2); color: #e7bdf7; }
+.enchBadge .e-innate { border-color: rgba(140,160,255,.7); background: rgba(140,160,255,.2); color: #c3cdff; }
+.enchBadge .e-replay { border-color: rgba(96,192,138,.65); background: rgba(96,192,138,.2); color: #b2e8c8; }
+
+  /* ───────── PvP 对战模式（M2）───────── */
+  body.pvp-mode #top, body.pvp-mode #relicStrip, body.pvp-mode #board,
+  body.pvp-mode #logPanel, body.pvp-mode #handArea, body.pvp-mode #mapPanel,
+  body.pvp-mode #turnBanner, body.pvp-mode #dropZone { display:none !important }
+  #pvpView{display:none;flex-direction:column;gap:10px;padding:10px 14px 18px;flex:1 1 auto;max-width:1280px;margin:0 auto;width:100%;
+           overflow-y:auto;overflow-x:hidden;min-height:0;overscroll-behavior:contain}
+  body.pvp-mode #pvpView{display:flex}
+  body.pvp-mode{height:100vh;height:100dvh;overflow:hidden}
+  #pvpTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 4px;border-bottom:1px solid var(--line)}
+  #pvpTop .t{font-weight:700;color:var(--accent);font-size:16px}
+  #pvpTop .stat{color:var(--fg2);font-size:14px}
+  #pvpTop .stat b{color:var(--fg)}
+  .pvpBoard{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-height:0}
+  .pvpBoard{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-height:0}
+  .pvpBoard{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-height:0}
+  .pvpSide{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto;width:100%}
+  .pvpLine{display:flex;align-items:center;justify-content:center;gap:22px;width:100%}
+  .pvpHero{position:relative;flex:0 0 104px;width:104px;text-align:center}
+  .pvpHero.targeting{border-radius:14px;box-shadow:0 0 0 2px var(--accent),0 0 26px rgba(224,169,74,.55);animation:pvpTgt 1.1s ease-in-out infinite}
+  .pvpHero .tgtHint{position:absolute;left:50%;top:-22px;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:#11131a;background:var(--accent);padding:2px 8px;border-radius:8px;font-weight:700;pointer-events:none}
+  @keyframes pvpTgt{0%,100%{box-shadow:0 0 0 2px var(--accent),0 0 16px rgba(224,169,74,.4)}50%{box-shadow:0 0 0 3px var(--accent),0 0 34px rgba(224,169,74,.7)}}
+  .pvpHero .portrait{width:84px;height:84px;margin:6px auto 0;border-radius:50%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;background:radial-gradient(circle at 35% 30%,#5a6c96,#232a40);border:2.5px solid var(--line2);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  .pvpHero.foe .portrait{background:radial-gradient(circle at 35% 30%,#8a4a4a,#38201f);border-color:#6b3a3a}
+  .pvpHero .hpn{position:absolute;left:50%;margin-left:24px;top:64px;min-width:32px;height:32px;border-radius:50%;background:#8a2f2f;border:2px solid #e05a5a;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .pvpHero .blk{position:absolute;left:50%;margin-left:-56px;top:64px;min-width:30px;height:30px;border-radius:50%;background:#24436b;border:2px solid #5a9ce0;color:#cfe6ff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .pvpHero .nm{font-size:12.5px;color:var(--fg2);margin-top:5px;white-space:nowrap}
+  .pvpHero .chips{font-size:11px;color:var(--fg3);margin-top:2px;line-height:1.2}
+  .pvpMinionRow{display:flex;gap:14px;align-items:center;justify-content:center;min-height:100px;flex-wrap:wrap;padding:0 6px;width:100%}
+  .pvpMinion{position:relative;width:86px;height:94px;border-radius:10px;background:linear-gradient(165deg,#2b3247,#1b1f2b);border:1.5px solid var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;user-select:none;transition:.12s;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  .pvpMinion:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .pvpMinion .mn{font-size:12px;font-weight:700;text-align:center;padding:0 4px;line-height:1.25;max-height:32px;overflow:hidden}
+  .pvpMinion .ic{font-size:20px;opacity:.85}
+  .pvpMinion .atk{position:absolute;left:-8px;bottom:-8px;width:28px;height:28px;border-radius:50%;background:#7a5a16;border:2px solid #e0a94a;color:#ffe9b0;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .pvpMinion .hp{position:absolute;right:-8px;bottom:-8px;width:28px;height:28px;border-radius:50%;background:#8a2f2f;border:2px solid #e05a5a;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .pvpMinion.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(224,169,74,.45),0 0 18px rgba(224,169,74,.35);transform:translateY(-4px)}
+  .pvpMinion.dead{opacity:.42;filter:grayscale(.7)}
+  .pvpCenter{flex:1 1 auto;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 8px;color:var(--fg3);font-size:12.5px;text-align:center;border-top:1px dashed rgba(90,100,130,.22);border-bottom:1px dashed rgba(90,100,130,.22);width:100%}
+  .pvpCenter .logline{line-height:1.5;max-width:900px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pvpCenter .logline:last-child{color:var(--fg2)}
+  .pvpCenter .pvpChipsRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:2px}
+  .pvpPiles{font-size:12px;color:var(--fg3);line-height:1.6;text-align:center;flex:0 0 auto}
+  .pvpPiles b{color:var(--fg2)}
+  .pvpMana{display:flex;gap:3px;align-items:center;justify-content:center;flex:0 0 auto;flex-wrap:wrap;max-width:104px}
+  .pvpMana i{width:11px;height:11px;border-radius:50%;background:#26304a;border:1px solid #46557a}
+  .pvpMana i.on{background:#4d8fd8;border-color:#9cc8ff;box-shadow:0 0 7px rgba(90,156,224,.9)}
+  .pvpPickBar{display:flex;align-items:center;gap:10px;justify-content:center;background:rgba(224,169,74,.12);border:1px solid rgba(224,169,74,.45);border-radius:8px;padding:7px 12px;font-size:14px;color:var(--accent);flex-wrap:wrap}
+  .pvpPickBar .cnt{font-weight:700;color:var(--fg)}
+  .pvpChoice{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:6px 0}
+  .pvpChoice .card{cursor:pointer;width:150px;margin:0}
+  .pvpChoice .card:hover{border-color:var(--accent)}
+  #pvpView .pvpHero.hit{animation:pvpHit .4s ease}
+  @keyframes pvpHit{0%,100%{transform:translateX(0)}18%{transform:translateX(-6px)}36%{transform:translateX(6px)}54%{transform:translateX(-4px)}72%{transform:translateX(4px)}}
+  #pvpHand{display:flex;gap:10px;justify-content:center;align-items:flex-end;flex-wrap:nowrap;overflow-x:auto;min-height:206px;padding:2px 0 0;flex:0 0 auto}
+  #pvpHand .card{margin:0;width:150px;min-height:196px;flex:0 0 auto;transition:transform .12s;padding-bottom:8px}
+  #pvpHand .card .cn{font-size:14px}
+  #pvpHand .card .cd{font-size:11px;line-height:1.4;max-height:80px;overflow:hidden}
+  #pvpHand .card:hover{transform:translateY(-10px)}
+  #pvpActions{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;flex:0 0 auto}
+  #pvpHint{font-size:13px;color:var(--accent);min-height:18px;text-align:center}
+  #pvpHand .card.dragging{opacity:.22}
+  #pvpHand .card.pvpGhost{pointer-events:none;z-index:9999;box-shadow:0 14px 34px rgba(0,0,0,.65)}
+  #pvpView .pvpDropHint{box-shadow:0 0 0 3px var(--accent),0 0 26px rgba(224,169,74,.65);border-radius:14px}
+  .pvpRoomCode{font-size:36px;letter-spacing:7px;font-weight:700;color:var(--accent);font-family:Consolas,monospace;margin:6px 0}
+  .pvpDeckGrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:46vh;overflow:auto;padding:6px}
+  .pvpDeckCard{position:relative;width:190px;padding:10px 10px 8px 32px;border:1px solid #333a52;border-radius:9px;background:var(--panel2);text-align:left;cursor:pointer;user-select:none;transition:.1s}
+  .pvpDeckCard:hover{border-color:var(--accent)}
+  .pvpDeckCard .dc{position:absolute;left:8px;top:9px;width:19px;height:19px;border-radius:50%;background:var(--accent);color:#241a06;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+  .pvpDeckCard .dn{font-weight:700;font-size:14.5px}
+  .pvpDeckCard .dt{font-size:12px;color:var(--fg3)}
+  .pvpDeckCard .dd{font-size:12.5px;color:var(--fg2);margin-top:2px;line-height:1.5}
+  .pvpDeckCard .dq{position:absolute;right:7px;top:7px;font-size:12.5px;color:var(--accent)}
+  .pvpDeckCard.picked{border-color:var(--accent);box-shadow:0 0 0 1px rgba(224,169,74,.45)}
+  .pvpDeckCard.max{opacity:.55}
+  .pvpDeckCard.max .dq{color:var(--fg3)}
+  .pvpDeckCard.r-uncommon{border-color:#4f9ad0}
+  .pvpDeckCard.r-rare{border-color:#d9a441}
+  .pvpDeckTabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+  .pvpDeckTabs .tab{padding:5px 14px;border:1px solid var(--line2);border-radius:8px;cursor:pointer;background:var(--panel2);font-size:14px}
+  .pvpDeckTabs .tab.on{border-color:var(--accent);color:var(--accent);background:rgba(224,169,74,.12)}
+  .pvpDeckBar{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .pvpDeckBar b{font-size:17px;color:var(--accent)}
+
+  /* ── v109 PvE 战斗界面：向 PvP 的简洁风靠拢（头像 + 大血量 + 紧凑意图） ── */
+  #enemies{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start}
+  .enemy{width:252px;padding:11px 13px;background:linear-gradient(180deg,#1c2130,#171a24);border:1px solid #2c3246;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  #board .enemy.dead{display:none}
+  .eTop{display:flex;align-items:center;gap:10px}
+  .eAvatar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#f6e2c0;background:radial-gradient(circle at 35% 30%,#8a4a3a,#3a1c1c 75%);border:1px solid rgba(224,169,74,.45)}
+  .enemy.targetable .eAvatar{box-shadow:0 0 0 2px var(--accent),0 0 16px rgba(224,169,74,.35)}
+  .eAvatar.me{background:radial-gradient(circle at 35% 30%,#3f6f9e,#1b2b3d 75%);border-color:rgba(120,170,230,.5);color:#dcefff}
+  .eInfo{min-width:0;flex:1}
+  .enemy .nm{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+  .enemy .hptext{font-size:21px;font-weight:800;color:#f2f5fb;font-family:ui-monospace,Consolas,monospace;line-height:1.25}
+  .enemy .bar{height:8px;margin:8px 0 7px}
+  .enemy .intent{margin-top:6px;padding:6px 8px;border-radius:9px;font-size:13px;background:#212636;border:1px solid #2c3246;justify-content:flex-start}
+  .enemy .chips{justify-content:flex-start;margin-top:6px}
+  #player{width:340px;min-width:340px;padding:12px 14px;background:linear-gradient(180deg,#1c2231,#171a24);border:1px solid #2c3246;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  #player .zoneTitle{font-size:13px;color:var(--fg3);margin-bottom:2px}
+  #player .hptext.big{font-size:24px;font-weight:800;color:#f2f5fb;font-family:ui-monospace,Consolas,monospace}
+  #player .manaLine{font-size:15px;margin-top:5px;color:var(--fg2)}
+  #player .manaLine b{color:var(--accent);font-size:17px}
+  #player .bar{height:8px;margin:8px 0 6px}
+  #player .chips{justify-content:flex-start}
+
+  /* ── v109 细节：顶部信息条分隔 + 战场纵向收紧 ── */
+  #top .stat::before{content:'·';color:#3a4056;margin-right:6px}
+  #board{gap:6px;padding:10px 16px}
+  .enemy .nm{justify-content:flex-start}
+  #enemies > .zoneTitle{margin-bottom:2px}
+
+  /* ── v109 手牌卡片：长描述不再溢出卡面 ── */
+  #hand .card{min-height:198px;overflow:hidden}
+  #hand .card .cd{max-height:92px;overflow:hidden}
+
+  /* ── v110 血量球（PvE/PvP 共用）：浅色弧 = 剩余血量比例 ── */
+  .hpOrb{position:absolute;left:50%;margin-left:20px;top:56px;width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(to bottom,#f3aec0 0%,#f3aec0 calc(100% - var(--pct,100%)),#e04545 calc(100% - var(--pct,100%)),#e04545 100%);
+    border:2px solid #7d3a3a;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 0 8px rgba(0,0,0,.3)}
+  .hpOrb span{font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000;line-height:1}
+  .pvpHero .blk{left:50%;margin-left:-58px;top:60px}
+  /* ── PvE 战斗区头像化（去掉卡片外框） ── */
+  #enemies{display:flex;gap:32px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+  #board .enemy{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;
+    width:158px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+  #board .enemy .eAvWrap{position:relative;width:84px;height:84px}
+  #board .enemy .eAvatar{width:84px;height:84px;border-radius:50%;overflow:hidden;position:relative;font-size:32px;display:flex;align-items:center;justify-content:center;color:#f6e2c0;background:radial-gradient(circle at 35% 30%,#382420,#160f12 75%);border:2px solid rgba(214,168,98,.6);box-shadow:0 4px 16px rgba(0,0,0,.62)}
+  #board .enemy.kind-elite .eAvatar{border:2px solid rgba(208,136,255,.86);box-shadow:0 0 18px rgba(178,96,255,.46),0 4px 16px rgba(0,0,0,.66)}
+  #board .enemy.kind-boss .eAvWrap{width:96px;height:96px}
+  #board .enemy.kind-boss .eAvatar{width:96px;height:96px;border:2.5px solid rgba(244,192,86,.94);box-shadow:0 0 24px rgba(235,88,66,.52),0 0 10px rgba(244,192,86,.46),0 6px 20px rgba(0,0,0,.76)}
+  #board .enemy.targetable .eAvatar{box-shadow:0 0 0 2.5px var(--accent),0 0 18px rgba(224,169,74,.55)}
+  #board .enemy .hpOrb{left:auto;right:-14px;top:auto;bottom:-4px;margin:0;width:44px;height:44px}
+  #board .enemy .hpOrb span{font-size:12.5px}
+  #board .enemy .blk{position:absolute;left:-14px;bottom:-4px;top:auto;margin:0;width:44px;height:44px;min-width:44px;border-radius:50%;background:#24436b;border:2px solid #5a9ce0;color:#cfe6ff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  #board .enemy .enm{font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;padding:0 44px;min-height:22px;margin-top:10px}
+  #board .enemy .eIntent{font-size:12px;padding:3px 9px;border-radius:8px;background:#202634;border:1px solid #2c3246;margin-top:2px}
+  #board .enemy .eIntent.attack{border-color:rgba(224,90,90,.5);color:#f0a0a0}
+  #board .enemy .eIntent.defend{border-color:rgba(90,156,224,.5);color:#9ec4f0}
+  #board .enemy .eIntent.buff{border-color:rgba(99,185,106,.5);color:#b6e0a0}
+  #board .enemy .eIntentFx{font-size:11px;color:#e6cf95;max-width:180px;line-height:1.35}
+  #board .enemy .chips{justify-content:center;margin-top:2px}
+  #player.pveFight{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;
+    min-width:0!important;width:auto!important;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+  #player.pveFight .eAvWrap{position:relative;width:84px;height:84px}
+  #player.pveFight .eAvatar{width:84px;height:84px;border-radius:50%;overflow:hidden;position:relative;font-size:32px;display:flex;align-items:center;justify-content:center;color:#dcefff;background:radial-gradient(circle at 35% 30%,#243a52,#111a26 75%);border:2px solid rgba(146,204,255,.76);box-shadow:0 0 18px rgba(90,164,240,.38),0 4px 16px rgba(0,0,0,.65)}
+  #player.pveFight .hpOrb{left:auto;right:-14px;top:auto;bottom:-4px;margin:0;width:44px;height:44px}
+  #player.pveFight .hpOrb span{font-size:12.5px}
+  #player.pveFight .blk{position:absolute;left:-14px;bottom:-4px;top:auto;margin:0;width:44px;height:44px;min-width:44px;border-radius:50%;background:#24436b;border:2px solid #5a9ce0;color:#cfe6ff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  #player.pveFight .enm{font-size:13.5px;font-weight:700}
+  #player.pveFight .chips{justify-content:center;margin-top:12px}
+  .manaPips{display:flex;gap:3px;justify-content:center;margin:3px 0 1px}
+  .manaPips i{width:12px;height:12px;border-radius:0;background:#26304a;
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    filter:drop-shadow(0 0 0 rgba(0,0,0,0))}
+  .manaPips i.on{background:#4d8fd8;filter:drop-shadow(0 0 4px rgba(90,156,224,.95))}
+  #playerRow{flex-direction:column-reverse;gap:10px}
+
+
+  /* ── 卡面（v119 重写：战斗牌流式版式 / 随从牌绝对版式；费用花瓣·名字横幅·类型方块·品质描边） ── */
+  .card{width:168px;min-height:246px;padding:44px 9px 9px;border-radius:14px;
+    background:linear-gradient(180deg,#2b1c1e,#191214);border:2px solid #6a3a3a;
+    box-shadow:0 8px 22px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;gap:0}
+  .card::before{content:'';position:absolute;left:9px;right:9px;top:46px;height:84px;border-radius:9px;
+    background:radial-gradient(circle at 50% 38%,#2b3140,#111319 78%);border:3px solid #6b7280;z-index:0}
+  .card::after{content:'⚔';position:absolute;left:9px;right:9px;top:46px;height:84px;display:flex;
+    align-items:center;justify-content:center;font-size:44px;line-height:1;pointer-events:none;
+    filter:drop-shadow(0 3px 8px rgba(0,0,0,.75));z-index:0}
+  .card.t-attack{--tc:#a03a3a;background:linear-gradient(180deg,#341a1c,#180e10);border-color:var(--tc)}
+  .card.t-attack::after{content:'⚔'}
+  .card.t-skill{--tc:#3f7fc4;background:linear-gradient(180deg,#16202f,#0f1319);border-color:var(--tc)}
+  .card.t-skill::after{content:'📖'}
+  .card.has-block.t-skill::after{content:'🛡'}
+  .card.t-power{--tc:#3f9a52;background:linear-gradient(180deg,#16281c,#0f1812);border-color:var(--tc)}
+  .card.t-power::after{content:'✦'}
+  .card.t-minion{--tc:#8a5fc0;background:linear-gradient(180deg,#251c33,#141019);border-color:var(--tc)}
+  .card.t-minion::after{content:'🐾'}
+  .card.t-status,.card.t-curse{--tc:#6a4a8a;background:linear-gradient(180deg,#221a2a,#120f17);border-color:var(--tc)}
+  .card.t-status::after,.card.t-curse::after{content:'☠'}
+  .card.c-neutral{background:linear-gradient(180deg,#2a2d35,#16181d)}
+  /* 图画边框 = 品质 */
+  .card.r-basic::before,.card.r-common::before{border-color:#7f8ba3}
+  .card.r-uncommon::before{border-color:#4f9ad0}
+  .card.r-rare::before{border-color:#d9a441}
+  .card.r-special::before{border-color:#b07ae0}
+  /* 费用：左上角红色花瓣 */
+  .card .cost{position:absolute;left:5px;top:5px;width:32px;height:32px;border-radius:50% 50% 50% 7px;
+    background:radial-gradient(circle at 34% 26%,#ff9d74,#bd2626 72%,#7d1414);
+    color:#fff;font-size:16px;font-weight:900;z-index:3;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 1px 2px rgba(255,255,255,.35)}
+  /* 名字：正上方横幅（颜色 = 稀有度） */
+  .card .cn{position:absolute;left:40px;right:8px;top:7px;height:29px;margin:0;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;
+    letter-spacing:.02em;border-radius:7px;z-index:2;color:#dde5f4;
+    background:linear-gradient(90deg,rgba(8,10,16,0),rgba(8,10,16,.8) 20%,rgba(8,10,16,.8) 80%,rgba(8,10,16,0));
+    border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+  .card.r-basic .cn{color:#f4f7ff}
+  .card.r-uncommon .cn{color:#7cc0f5}
+  .card.r-rare .cn{color:#ffd35c}
+  .card.r-special .cn{color:#cda6ff}
+  /* v200：稀有度只染名字与图标边框（--rar 给随从立绘内圈用；外圈金色齿轮仍归种族） */
+  .card.r-basic{--rar:#7f8ba3}
+  .card.r-common{--rar:#9aa5b8}
+  .card.r-uncommon{--rar:#4f9ad0}
+  .card.r-rare{--rar:#d9a441}
+  .card.r-special{--rar:#b07ae0}
+  /* 用户 m00544：中立卡也要像职业卡一样一眼看出品质 */
+  
+  
+  
+  
+  
+  /* 类型小方块：图画下、描述上（流式） */
+  .card .ct{position:static;margin:90px auto 0;padding:2px 11px;border-radius:5px;
+    font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#f6efe2;text-align:center;
+    background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.28)),var(--tc,#555);
+    border:1px solid rgba(255,255,255,.24);white-space:nowrap;z-index:2;align-self:center}
+  .card .cd{position:static;flex:1;margin:7px 0 0;font-size:12px;line-height:1.42;
+    color:#dfe5f2;text-align:center;overflow:hidden}
+  .card.up{box-shadow:inset 0 1px 0 rgba(255,236,184,.22),inset 0 0 0 1px rgba(235,196,108,.22),0 8px 22px rgba(0,0,0,.48)}
+  .card.up .cn{color:#7ef2a6;text-shadow:0 1px 3px rgba(0,0,0,.96),0 0 8px rgba(74,218,128,.32)}
+  .card.pickable{border-color:#e0a94a}
+  /* ── 随从牌：炉石版式 ── */
+  .card.t-minion{padding:0}
+  /* 随从卡：圆圈内是随从形象，圆圈外围是种族齿轮环（机械族=金色齿轮） */
+  .card.t-minion::before{left:50%;width:86px;height:86px;margin-left:-43px;top:14px;border-radius:50%;
+    background:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23c9a24a'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'46'%20stroke-width%3D'8'%20stroke-dasharray%3D'14%2010.1'%20stroke-linecap%3D'butt'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'39'%20stroke-width%3D'2.4'%20opacity%3D'.9'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'36'%20stroke-width%3D'1'%20opacity%3D'.45'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
+    border:0;z-index:0}
+  .card.t-minion .mfig{position:absolute;left:50%;width:86px;margin-left:-43px;top:14px;height:86px;display:flex;
+    align-items:center;justify-content:center;font-size:40px;line-height:1;z-index:1;
+    text-shadow:0 2px 10px rgba(0,0,0,.55);pointer-events:none}
+  .card.t-minion::after{content:'';position:absolute;left:auto;right:10px;top:9px;width:14px;height:14px;
+    transform:rotate(45deg);border-radius:3px;background:#8a8f9e;border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 0 8px rgba(255,255,255,.28);z-index:4}
+  .card.t-minion .mfig .mfigImg{width:62px;height:62px;object-fit:cover;border-radius:50%;
+    filter:drop-shadow(0 3px 8px rgba(0,0,0,.55));user-select:none}
+  .card.t-minion .cn{left:8px;right:8px;top:108px;height:24px;font-size:12.5px;color:#e9dcc0}
+  .card.t-minion .cn::after{content:none}
+  .card.t-minion.r-uncommon::after{background:#4f9ad0;box-shadow:0 0 9px rgba(79,154,208,.75)}
+  .card.t-minion.r-rare::after{background:#d9a441;box-shadow:0 0 11px rgba(217,164,65,.85)}
+  .card.t-minion.r-special::after{background:#b07ae0;box-shadow:0 0 9px rgba(176,122,224,.7)}
+  /* 随从名字也按稀有度着色（否则 .card.t-minion .cn 的米色会盖掉 r-*） */
+  .card.t-minion.r-uncommon .cn{color:#7cc0f5}
+  .card.t-minion.r-rare .cn{color:#ffd35c}
+  .card.t-minion.r-special .cn{color:#cda6ff}
+  .card.t-minion .ct{position:absolute;top:auto;left:38px;right:38px;bottom:8px;margin:0;padding:0;
+    font-size:10.5px;color:#d8c9a8;letter-spacing:.08em;white-space:nowrap;z-index:2;
+    background:none;border:0;transform:none;display:block}
+  .card.t-minion .cd{position:absolute;left:11px;right:11px;top:140px;bottom:46px;margin:0;padding:0 3px;
+    font-size:10px;line-height:1.3;color:#dfe5f2;text-align:center;overflow:hidden;flex:none;
+    overflow-wrap:anywhere;word-break:break-word}
+  .card.t-minion .mstats{position:static;padding:0;gap:0;z-index:3}
+  .card.t-minion .matk,.card.t-minion .mhp{position:absolute;bottom:5px;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;
+    color:#2a1a05;text-shadow:0 1px 2px rgba(255,255,255,.35);
+    box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 1px 2px rgba(255,255,255,.4);z-index:3}
+  .card.t-minion .matk{left:6px;background:radial-gradient(circle at 35% 28%,#ffd98a,#c8892a 70%,#7a4d10)}
+  .card.t-minion .mhp{right:6px;background:radial-gradient(circle at 35% 28%,#ff9a8a,#c43535 70%,#7a1717);color:#fff;text-shadow:0 1px 2px #000}
+  /* 种族羁绊 HUD 与图鉴种族子筛选 */
+  .raceSynBar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:3px 6px}
+  .raceSynBar:empty{display:none}
+  .raceChip{
+    display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
+    font-size:11.5px;font-weight:700;color:#cfd6e6;background:rgba(20,24,35,.86);
+    border:1px solid rgba(140,156,192,.28);cursor:default;user-select:none;
+  }
+  .raceChip.on{
+    color:#ffe6a8;background:rgba(52,39,18,.92);
+    border-color:color-mix(in srgb,var(--rc,#e0a94a) 75%,#ffffff 25%);
+    box-shadow:0 0 8px color-mix(in srgb,var(--rc,#e0a94a) 32%,transparent);
+  }
+  .raceChip .rcCnt{color:var(--rc,#9fb2d4);font-weight:800}
+  .raceChip .rcTier{padding:0 5px;border-radius:999px;font-size:10px;background:rgba(255,255,255,.1)}
+  .cmpSubTabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 8px}
+  .cmpSubTabs:empty{display:none}
+  .cmpSubTab{
+    padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;
+    background:var(--panel2);border:1px solid var(--line2);color:var(--fg2);transition:.12s;
+  }
+  .cmpSubTab.on{border-color:var(--rc,var(--accent));color:#fff;background:color-mix(in srgb,var(--rc,var(--accent)) 22%,#171b26)}
+  @media (max-width: 820px){
+    .raceSynBar{justify-content:flex-start;gap:4px;padding:2px 2px}
+    .raceChip{font-size:10.5px;padding:1.5px 6px}
+  }
+  /* 手牌/覆盖层统一高度 */
+  #hand .card,#pvpHand .card,#ovBox .card{min-height:246px}
+  #hand{min-height:280px}
+  .card.t-minion .mfig::after{content:'';position:absolute;left:50%;top:50%;width:80%;height:80%;
+    transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--rar,#6b7d9c);
+    pointer-events:none;z-index:4}
+  #hand .card.t-minion .mfig::after{border-width:2px}
+  #hand .card.t-minion{min-height:246px}
+  /* PvP 手牌收紧一档 */
+  #pvpHand{min-height:240px}
+  #pvpHand .card{width:150px;min-height:226px;padding:39px 8px 7px}
+  #pvpHand .card::before,#pvpHand .card::after{top:41px;height:70px;left:8px;right:8px}
+  #pvpHand .card::after{font-size:36px}
+  #pvpHand .card .cost{width:27px;height:27px;font-size:14px;left:4px;top:4px}
+  #pvpHand .card .cn{left:33px;right:6px;top:6px;height:26px;font-size:12.5px}
+  #pvpHand .card .ct{margin-top:76px;font-size:9.5px;padding:2px 8px}
+  #pvpHand .card .cd{font-size:11px;line-height:1.35}
+  #pvpHand .card.t-minion{width:150px;padding:0}
+  #pvpHand .card.t-minion::before,#pvpHand .card.t-minion .mfig{top:10px;height:84px;width:84px;left:50%;right:auto;margin-left:-42px}
+  #pvpHand .card.t-minion .mfig{font-size:32px}
+  #pvpHand .card.t-minion .cn{top:100px;height:24px;font-size:11.5px}
+  #pvpHand .card.t-minion::after{right:9px;top:8px;width:12px;height:12px}
+  #pvpHand .card.t-minion .cd{top:126px;bottom:32px;font-size:10px;line-height:1.3}
+  #pvpHand .card.t-minion .matk,#pvpHand .card.t-minion .mhp{width:28px;height:28px;font-size:15px;bottom:4px}
+  #pvpHand .card.t-minion .matk{left:5px}
+  #pvpHand .card.t-minion .mhp{right:5px}
+  #pvpHand .card.t-minion .ct{left:36px;right:36px;bottom:5px;font-size:10px}
+  /* 图鉴：卡面网格 */
+  .cmpGrid .card{width:168px}
+
+
+  /* ── v119 卡面细节：蓝色六边形费用 / 圆形+剑攻击 / 水滴血量 ── */
+  .card .cost{width:34px;height:34px;border-radius:0;font-size:15px;font-weight:900;
+    background:linear-gradient(180deg,#7cc6ea 0%,#3f8fc4 45%,#1f5f8f 100%);
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    border:0;box-shadow:0 3px 8px rgba(0,0,0,.55);color:#fff;
+    text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  .card .cost::after{content:'';position:absolute;inset:3px;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    border:1px solid rgba(255,255,255,.35);pointer-events:none}
+  #pvpHand .card .cost{width:30px;height:30px;font-size:13.5px}
+  /* 随从：费用同款六边形 */
+  .card.t-minion .cost{width:34px;height:34px;font-size:15px}
+  /* 随从攻击：圆形 + 剑标志穿过（数字在上层） */
+  .card.t-minion .matk{width:32px;height:32px;overflow:visible;
+    background:radial-gradient(circle at 35% 28%,#ffe0a3,#d19a3c 65%,#8a5a16);
+    clip-path:none;border:0}
+  .card.t-minion .matk::after{content:'⚔';position:absolute;right:-7px;bottom:-9px;font-size:24px;
+    line-height:1;color:rgba(255,255,255,.92);text-shadow:0 2px 4px rgba(0,0,0,.75);
+    transform:rotate(-6deg);z-index:1;pointer-events:none}
+  .card.t-minion .matk span,.card.t-minion .matk{color:#2a1a05}
+  /* 随从血量：红色水滴 */
+  .card.t-minion .mhp{width:32px;height:34px;border-radius:0;bottom:4px;
+    clip-path:polygon(50% 0%,86% 38%,86% 64%,50% 100%,14% 64%,14% 38%);
+    background:radial-gradient(circle at 40% 42%,#ff8f8f,#c02626 60%,#7a1010);
+    color:#fff;text-shadow:0 1px 2px #000;display:flex;align-items:center;justify-content:center;padding-top:5px}
+  /* 水滴内的数字略微下移，避开尖顶 */
+  .card.t-minion .mhp{padding-top:7px;font-size:17px}
+  #pvpHand .card.t-minion .matk,#pvpHand .card.t-minion .mhp{width:30px}
+  #pvpHand .card.t-minion .mhp{height:32px}
+
+  .card.t-minion .cd{word-break:break-all;letter-spacing:0}
+  #pvpHand .card.t-minion .cd{word-break:break-all}
+
+  /* ── v121 随从角标：数字不带符号 / 剑穿整圆 / 心形血量 ── */
+  .card.t-minion .matk::before{content:'⚔';position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%) rotate(45deg);font-size:46px;line-height:1;
+    color:#fff;opacity:.9;text-shadow:0 2px 6px rgba(0,0,0,.85);z-index:0;pointer-events:none}
+  .card.t-minion .matk::after{content:none}
+  .card.t-minion .mhp::before{content:none}
+  .card.t-minion .matk{overflow:visible;width:32px;height:32px;font-size:19px;font-weight:900;color:#2a1a05;
+    text-shadow:0 1px 2px rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;z-index:1}
+  .card.t-minion .mhp{width:34px;height:32px;border-radius:0;bottom:4px;
+    clip-path:path('M17 30 C 5 21, 1 13, 6 7 C 10 2, 15 4, 17 9 C 19 4, 24 2, 28 7 C 33 13, 29 21, 17 30 Z');
+    background:radial-gradient(circle at 42% 40%,#ff9a9a,#c22a2a 62%,#7c1010);
+    display:flex;align-items:center;justify-content:center;padding-top:9px;
+    color:#fff;font-size:18px;font-weight:900;text-shadow:0 1px 3px #000;z-index:1}
+  .card.t-minion .mhp::before{content:none}
+  #pvpHand .card.t-minion .matk{width:30px;height:30px;font-size:17px}
+  #pvpHand .card.t-minion .matk::before{font-size:34px}
+  #pvpHand .card.t-minion .mhp{width:32px;height:30px;font-size:16px;padding-top:8px}
+
+  /* ── v122 随从角标：剑在圆下方（圆盖住剑中段）/ 心形数字居中 ── */
+  .card.t-minion .mstats{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .card.t-minion .matk::before{content:none}
+  .card.t-minion .matk{z-index:2;background:radial-gradient(circle at 35% 28%,#ffe6b8,#d19a3c 62%,#8a5a16 100%)}
+  .card.t-minion .mhp{z-index:2;padding-top:2px;padding-bottom:4px;
+    align-items:center;justify-content:center;line-height:1}
+
+  /* ── v122 攻击角标：SVG 单剑斜穿圆，剑在圆下层（两端露出），数字在最上 ── */
+  .card.t-minion .mstats::after{content:'';position:absolute;left:-14px;bottom:-14px;width:66px;height:66px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><g transform='rotate(45 24 24)'><polygon points='24,1 28,7 20,7' fill='%23e9eef8'/><rect x='20' y='6' width='8' height='24' fill='%23dfe6f2'/><rect x='13' y='29' width='22' height='5' rx='2' fill='%23a8b2c6'/><rect x='21' y='34' width='6' height='10' rx='2' fill='%238a6a3a'/><circle cx='24' cy='45' r='3' fill='%23c9a24a'/></g></svg>") center/contain no-repeat;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.85));z-index:0;pointer-events:none}
+  #pvpHand .card.t-minion .mstats::after{left:-11px;bottom:-11px;width:62px;height:62px}
+
+  /* ── v126 大全页顶部：搜索 + 右上角返回 ── */
+  .cmpTop{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+  .cmpTop .cmpSearch{flex:1;margin:0;max-width:none}
+  .cmpTop .btn{flex:0 0 auto;margin:0}
+
+  /* ── v136 法力水晶：固定在分界线右侧，预留 2 行共 20 点位置，从左往右增长、满了换行 ── */
+  #manaRow{position:absolute;right:22px;bottom:10px;display:flex;align-items:flex-start;gap:8px;z-index:2}
+  #manaRow:empty{display:none}
+  #manaRow .mLbl{flex:0 0 34px;width:34px;font-size:13px;color:var(--fg3);letter-spacing:.08em;line-height:20px;text-align:right}
+  #manaRow .manaPips{display:grid;grid-template-columns:repeat(10,20px);grid-auto-rows:20px;gap:6px;margin:0;
+    width:254px;min-height:46px;align-content:start;justify-content:start}
+  #manaRow .manaPips i{width:20px;height:20px}
+  /* 盾与血量球统一 44px、底边平齐 */
+  #board .enemy .hpOrb{width:44px;height:44px;right:-16px;bottom:-16px}
+  #board .enemy .hpOrb span{font-size:13px}
+  #board .enemy .blk{width:44px;height:44px;min-width:44px;font-size:15px;left:-16px;bottom:-16px}
+  #player.pveFight .hpOrb{width:44px;height:44px;top:auto;bottom:-16px;left:50%;margin-left:20px}
+  #player.pveFight .blk{width:44px;height:44px;min-width:44px;font-size:15px;left:50%;margin-left:-64px;bottom:-16px;top:auto}
+  /* 放大后的盾/血球挂在卡片底部外侧，给名字与意图留出空间 */
+  #board .enemy{padding-bottom:18px}
+  #player.pveFight{padding-bottom:18px}
+  #board .enemy .eName{padding:0 52px 2px}
+
+  /* ── v138 / v1.0.1 遗物图标宝匣槽位 ── */
+  .relicChip.hasIcon{
+    padding:3px;gap:0;border-radius:9px;
+    background:radial-gradient(circle at 50% 26%,rgba(58,66,88,.76),rgba(16,19,28,.94));
+    border:1px solid rgba(224,185,96,.36);
+    box-shadow:inset 0 1px 0 rgba(255,236,184,.16),0 2px 6px rgba(0,0,0,.48);
+    transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+  }
+  .relicChip.hasIcon:hover{
+    transform:translateY(-1px);
+    border-color:rgba(244,202,108,.82);
+    box-shadow:inset 0 1px 0 rgba(255,244,210,.28),0 4px 10px rgba(0,0,0,.58),0 0 10px rgba(224,185,96,.22);
+  }
+  .relicChip .ri{width:26px;height:26px;display:block;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.65))}
+  .relicChip .rname{font-size:12.5px}
+  .relicCmpCard .rn .ri{width:24px;height:24px;vertical-align:-6px;margin-right:6px;object-fit:contain}
+
+  .relicChip .remoji{font-size:20px;line-height:1;display:block}
+
+  .relicCmpCard .rn .remoji{font-size:19px;margin-right:6px;vertical-align:-2px}
+
+  /* ── v139 遗物条：隐藏横向滚动条（不显示箭头按钮）── */
+  #relicBar{scrollbar-width:none;-ms-overflow-style:none}
+  #relicBar::-webkit-scrollbar{display:none;width:0;height:0}
+  /* 遗物选择卡片（图标为主，悬浮显示效果） */
+  .relicPickRow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+  .relicPick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 18px;
+    background:#1b2030;border:1px solid var(--line2);border-radius:14px;cursor:pointer;min-width:112px}
+  .relicPick:hover{border-color:var(--accent);background:#222840}
+  .relicPick .ri,.relicPick .remoji{width:64px;height:64px;font-size:40px;line-height:1;
+    display:flex;align-items:center;justify-content:center;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.65))}
+  .relicPick .rpName{font-size:12.5px;color:var(--fg2)}
+  .relicBig .rbIcon{margin:10px 0 4px}
+  .relicBig .rbIcon .ri{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.68))}
+  .relicBig .rbIcon .remoji{font-size:44px}
+

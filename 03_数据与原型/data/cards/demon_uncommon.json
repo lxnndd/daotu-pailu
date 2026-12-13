@@ -458,7 +458,7 @@
     "effects": [
       {
         "op": "block",
-        "amount": 3,
+        "amount": 6,
         "target": "self"
       },
       {
@@ -474,7 +474,7 @@
       "effects": [
         {
           "op": "block",
-          "amount": 5,
+          "amount": 8,
           "target": "self"
         },
         {
@@ -492,63 +492,43 @@
     "class": "demon",
     "type": "attack",
     "rarity": "uncommon",
-    "cost": 2,
+    "cost": 1,
     "target": "single_enemy",
     "effects": [
       {
-        "op": "conditional",
-        "if": {
-          "type": "has_status",
-          "status_id": "weak",
-          "min_stacks": 1,
-          "target": "target"
-        },
-        "then": [
-          {
-            "op": "damage",
-            "amount": 18,
-            "target": "target"
-          }
-        ],
-        "else": [
-          {
-            "op": "damage",
-            "amount": 12,
-            "target": "target"
-          }
-        ]
+        "op": "damage",
+        "amount": 11,
+        "target": "target"
+      },
+      {
+        "op": "discard_curses_draw_bonus",
+        "max_count": 2,
+        "draw_per": 1,
+        "damage_per": 8,
+        "target": "target"
       }
     ],
     "keywords": [],
     "tags": [
-      "debuff"
+      "curse_synergy"
     ],
     "upgrade": {
       "effects": [
         {
-          "op": "conditional",
-          "if": {
-            "type": "has_status",
-            "status_id": "weak",
-            "min_stacks": 1,
-            "target": "target"
-          },
-          "then": [
-            {
-              "op": "damage",
-              "amount": 24,
-              "target": "target"
-            }
-          ],
-          "else": [
-            {
-              "op": "damage",
-              "amount": 15,
-              "target": "target"
-            }
-          ]
+          "op": "damage",
+          "amount": 15,
+          "target": "target"
+        },
+        {
+          "op": "discard_curses_draw_bonus",
+          "max_count": 2,
+          "draw_per": 1,
+          "damage_per": 8,
+          "target": "target"
         }
-      ]
+      ],
+      "zh_desc": "造成 15 点伤害；弃置手中最多 2 张诅咒，每弃 1 张抽 1 张牌并额外造成 8 点伤害。",
+      "en_desc": "Deal 15 damage. Discard up to 2 Curses in hand: draw 1 and deal +8 damage per Curse."
     },
     "art": "cards/demon_erode.webp"
   }

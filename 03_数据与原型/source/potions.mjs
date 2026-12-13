@@ -17,72 +17,72 @@
 export const potions = [
   // ─────────────── 普通（10 种 · 全部取自《杀戮尖塔 2》官方）───────────────
   {
-    id: 'potion_heal_small', zh: '血瓶', en: 'Blood Potion', rarity: 'common', target: 'none',
+    id: 'potion_heal_small', zh: '气血琼露', en: 'Blood Potion', rarity: 'common', target: 'none',
     out_of_combat: true,
     effects: [{ op: 'heal_pct_max', pct: 20 }],
   },
   {
-    id: 'potion_strength', zh: '力量药水', en: 'Strength Potion', rarity: 'common', target: 'none',
+    id: 'potion_strength', zh: '罡力丹', en: 'Strength Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'apply_status', status: 'strength', stacks: 2, target: 'self' }],
   },
   {
-    id: 'potion_dexterity', zh: '敏捷药水', en: 'Dexterity Potion', rarity: 'common', target: 'none',
+    id: 'potion_dexterity', zh: '轻身灵液', en: 'Dexterity Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'apply_status', status: 'dexterity', stacks: 2, target: 'self' }],
   },
   {
-    id: 'potion_block', zh: '格挡药水', en: 'Block Potion', rarity: 'common', target: 'none',
+    id: 'potion_block', zh: '金刚护体膏', en: 'Block Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'block', amount: 12, target: 'self' }],
   },
   {
-    id: 'potion_energy', zh: '能量药水', en: 'Energy Potion', rarity: 'common', target: 'none',
+    id: 'potion_energy', zh: '聚灵玉露', en: 'Energy Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'gain_energy', amount: 2 }],
   },
   {
-    id: 'potion_draw', zh: '迅捷药水', en: 'Swift Potion', rarity: 'common', target: 'none',
+    id: 'potion_draw', zh: '疾风清心散', en: 'Swift Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'draw', count: 3 }],
   },
   {
-    id: 'potion_fire', zh: '火焰药水', en: 'Fire Potion', rarity: 'common', target: 'single_enemy',
+    id: 'potion_fire', zh: '离火丹液', en: 'Fire Potion', rarity: 'common', target: 'single_enemy',
     effects: [{ op: 'damage', amount: 20, target: 'target' }],
   },
   {
-    id: 'potion_poison', zh: '毒药水', en: 'Poison Potion', rarity: 'common', target: 'single_enemy',
+    id: 'potion_poison', zh: '碧磷毒露', en: 'Poison Potion', rarity: 'common', target: 'single_enemy',
     effects: [{ op: 'apply_status', status: 'poison', stacks: 6, target: 'target' }],
   },
   {
-    id: 'potion_weak', zh: '虚弱药水', en: 'Weak Potion', rarity: 'common', target: 'single_enemy',
+    id: 'potion_weak', zh: '散力迷烟', en: 'Weak Potion', rarity: 'common', target: 'single_enemy',
     effects: [{ op: 'apply_status', status: 'weak', stacks: 3, target: 'target' }],
   },
   {
-    id: 'potion_vulnerable', zh: '易伤药水', en: 'Vulnerable Potion', rarity: 'common', target: 'single_enemy',
+    id: 'potion_vulnerable', zh: '破甲裂魂液', en: 'Vulnerable Potion', rarity: 'common', target: 'single_enemy',
     effects: [{ op: 'apply_status', status: 'vulnerable', stacks: 3, target: 'target' }],
   },
 
   // ─────────────── 罕见（6 种 · 官方）───────────────
   {
-    id: 'potion_heal_big', zh: '灵药', en: 'Cure All', rarity: 'uncommon', target: 'none',
+    id: 'potion_heal_big', zh: '清虚提神露', en: 'Cure All', rarity: 'uncommon', target: 'none',
     effects: [
       { op: 'gain_energy', amount: 1 },
       { op: 'draw', count: 2 },
     ],
   },
   {
-    id: 'potion_strength_big', zh: '鱼油', en: 'Fysh Oil', rarity: 'uncommon', target: 'none',
+    id: 'potion_strength_big', zh: '龙虎调和膏', en: 'Fysh Oil', rarity: 'uncommon', target: 'none',
     effects: [
       { op: 'apply_status', status: 'strength', stacks: 1, target: 'self' },
       { op: 'apply_status', status: 'dexterity', stacks: 1, target: 'self' },
     ],
   },
   {
-    id: 'potion_thorns', zh: '液态青铜', en: 'Liquid Bronze', rarity: 'uncommon', target: 'none',
+    id: 'potion_thorns', zh: '铁棘玄铜液', en: 'Liquid Bronze', rarity: 'uncommon', target: 'none',
     effects: [{ op: 'apply_status', status: 'thorns', stacks: 3, target: 'self' }],
   },
   {
-    id: 'potion_regen', zh: '再生药水', en: 'Regen Potion', rarity: 'uncommon', target: 'none',
+    id: 'potion_regen', zh: '生生造化露', en: 'Regen Potion', rarity: 'uncommon', target: 'none',
     effects: [{ op: 'apply_status', status: 'regen', stacks: 5, target: 'self' }],
   },
   {
-    id: 'potion_stone_skin', zh: '束缚药水', en: 'Potion of Binding', rarity: 'uncommon', target: 'all_enemies',
+    id: 'potion_stone_skin', zh: '缚仙锁灵散', en: 'Potion of Binding', rarity: 'uncommon', target: 'all_enemies',
     effects: [
       { op: 'apply_status', status: 'weak', stacks: 1, target: 'all_enemies' },
       { op: 'apply_status', status: 'vulnerable', stacks: 1, target: 'all_enemies' },
@@ -91,16 +91,16 @@ export const potions = [
 
   // ─────────────── 稀有（4 种 · 官方）───────────────
   {
-    id: 'potion_fruit_juice', zh: '果汁', en: 'Fruit Juice', rarity: 'rare', target: 'none',
+    id: 'potion_fruit_juice', zh: '蟠桃仙酿', en: 'Fruit Juice', rarity: 'rare', target: 'none',
     out_of_combat: true,
     effects: [{ op: 'max_hp', amount: 5, target: 'self' }],
   },
   {
-    id: 'potion_aggression', zh: '爆炸安瓿', en: 'Explosive Ampoule', rarity: 'rare', target: 'all_enemies',
+    id: 'potion_aggression', zh: '天雷震爆丹', en: 'Explosive Ampoule', rarity: 'rare', target: 'all_enemies',
     effects: [{ op: 'damage', amount: 10, target: 'all_enemies' }],
   },
   {
-    id: 'potion_thunder', zh: '束缚链', en: 'Shackling Potion', rarity: 'rare', target: 'all_enemies',
+    id: 'potion_thunder', zh: '镇魔锁元液', en: 'Shackling Potion', rarity: 'rare', target: 'all_enemies',
     effects: [{ op: 'apply_status', status: 'strength', stacks: 7, negative: true, target: 'all_enemies' }],
   },
   {
@@ -118,101 +118,101 @@ export const potions = [
   },
   // ─────────────── 官方药水（v178 补齐：shared 池可实现项）───────────────
   {
-    id: 'potion_attack_potion', zh: '攻击药水', en: 'Attack Potion', rarity: 'common', target: 'none',
+    id: 'potion_attack_potion', zh: '剑意悟道露', en: 'Attack Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'discover', count: 3, choose: true, card_type: 'attack', free: true }],
   },
   {
-    id: 'potion_skill_potion', zh: '技能药水', en: 'Skill Potion', rarity: 'common', target: 'none',
+    id: 'potion_skill_potion', zh: '玄机灵犀露', en: 'Skill Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'discover', count: 3, choose: true, card_type: 'skill', free: true }],
   },
   {
-    id: 'potion_power_potion', zh: '能力药水', en: 'Power Potion', rarity: 'common', target: 'none',
+    id: 'potion_power_potion', zh: '大道通明露', en: 'Power Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'discover', count: 3, choose: true, card_type: 'power', free: true }],
   },
   {
-    id: 'potion_colorless_potion', zh: '无色药水', en: 'Colorless Potion', rarity: 'common', target: 'none',
+    id: 'potion_colorless_potion', zh: '太初无相露', en: 'Colorless Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'discover', count: 3, choose: true, free: true, class_filter: 'neutral' }],
   },
   {
-    id: 'potion_rock', zh: '药水形石头', en: 'Potion-Shaped Rock', rarity: 'common', target: 'single_enemy',
+    id: 'potion_rock', zh: '玄铁镇岳砂', en: 'Potion-Shaped Rock', rarity: 'common', target: 'single_enemy',
     effects: [{ op: 'damage', amount: 15, target: 'target' }],
   },
   {
-    id: 'potion_flex', zh: '柔韧药水', en: 'Flex Potion', rarity: 'common', target: 'none',
+    id: 'potion_flex', zh: '燃血暴元丹', en: 'Flex Potion', rarity: 'common', target: 'none',
     effects: [
       { op: 'apply_status', status: 'strength', stacks: 5, target: 'self' },
       { op: 'apply_status', status: 'temp_strength', stacks: 5, target: 'self' },
     ],
   },
   {
-    id: 'potion_speed', zh: '迅捷药剂', en: 'Speed Potion', rarity: 'common', target: 'none',
+    id: 'potion_speed', zh: '御风神行露', en: 'Speed Potion', rarity: 'common', target: 'none',
     effects: [{ op: 'apply_status', status: 'dexterity', stacks: 5, target: 'self' }],
   },
   {
-    id: 'potion_blessing_forge', zh: '锻造祝福', en: 'Blessing of the Forge', rarity: 'uncommon', target: 'none',
+    id: 'potion_blessing_forge', zh: '百炼淬锋液', en: 'Blessing of the Forge', rarity: 'uncommon', target: 'none',
     effects: [{ op: 'upgrade_all_cards' }],
   },
   {
-    id: 'potion_heart_iron', zh: '铁心药水', en: 'Heart of Iron', rarity: 'uncommon', target: 'none',
+    id: 'potion_heart_iron', zh: '玄铁铸心膏', en: 'Heart of Iron', rarity: 'uncommon', target: 'none',
     effects: [{ op: 'apply_status', status: 'plating', stacks: 7, target: 'self' }],
   },
   {
-    id: 'potion_stable_serum', zh: '稳定血清', en: 'Stable Serum', rarity: 'uncommon', target: 'none',
+    id: 'potion_stable_serum', zh: '定心凝神露', en: 'Stable Serum', rarity: 'uncommon', target: 'none',
     effects: [{ op: 'apply_status', status: 'retain_hand', stacks: 2, target: 'self' }],
   },
   {
-    id: 'potion_radiant_tincture', zh: '光辉酊', en: 'Radiant Tincture', rarity: 'uncommon', target: 'none',
+    id: 'potion_radiant_tincture', zh: '紫气初阳露', en: 'Radiant Tincture', rarity: 'uncommon', target: 'none',
     effects: [{ op: 'gain_energy', amount: 1 }],
   },
   {
-    id: 'potion_clarity', zh: '澄明萃取', en: 'Clarity Extract', rarity: 'uncommon', target: 'none',
+    id: 'potion_clarity', zh: '澄明洗髓液', en: 'Clarity Extract', rarity: 'uncommon', target: 'none',
     effects: [{ op: 'draw', count: 1 }],
   },
   {
-    id: 'potion_beetle_juice', zh: '甲虫汁', en: 'Beetle Juice', rarity: 'uncommon', target: 'all_enemies',
+    id: 'potion_beetle_juice', zh: '幽蛊卸甲汁', en: 'Beetle Juice', rarity: 'uncommon', target: 'all_enemies',
     effects: [{ op: 'apply_status', status: 'weak', stacks: 2, target: 'all_enemies' }],
   },
   {
-    id: 'potion_foul', zh: '污秽药水', en: 'Foul Potion', rarity: 'uncommon', target: 'all_enemies',
+    id: 'potion_foul', zh: '浊煞蚀心水', en: 'Foul Potion', rarity: 'uncommon', target: 'all_enemies',
     effects: [{ op: 'damage', amount: 12, target: 'all_enemies' }],
   },
   {
-    id: 'potion_fortifier', zh: '加固药水', en: 'Fortifier', rarity: 'uncommon', target: 'none',
+    id: 'potion_fortifier', zh: '不动明王膏', en: 'Fortifier', rarity: 'uncommon', target: 'none',
     effects: [{ op: 'double_block' }],
   },
   {
-    id: 'potion_bottled_potential', zh: '瓶装潜能', en: 'Bottled Potential', rarity: 'rare', target: 'none',
+    id: 'potion_bottled_potential', zh: '壶中洞天露', en: 'Bottled Potential', rarity: 'rare', target: 'none',
     effects: [{ op: 'draw', count: 5 }],
   },
   {
-    id: 'potion_distilled_chaos', zh: '混沌蒸馏', en: 'Distilled Chaos', rarity: 'rare', target: 'none',
+    id: 'potion_distilled_chaos', zh: '混沌太虚酿', en: 'Distilled Chaos', rarity: 'rare', target: 'none',
     effects: [{ op: 'play_random_from_draw', count: 3 }],
   },
   {
-    id: 'potion_ghost_jar', zh: '瓶中幽魂', en: 'Ghost in a Jar', rarity: 'rare', target: 'none',
+    id: 'potion_ghost_jar', zh: '化虚幽冥露', en: 'Ghost in a Jar', rarity: 'rare', target: 'none',
     effects: [{ op: 'apply_status', status: 'intangible', stacks: 1, target: 'self' }],
   },
   {
-    id: 'potion_lucky_tonic', zh: '幸运补剂', en: 'Lucky Tonic', rarity: 'rare', target: 'none',
+    id: 'potion_lucky_tonic', zh: '替命护身丹', en: 'Lucky Tonic', rarity: 'rare', target: 'none',
     effects: [{ op: 'apply_status', status: 'buffer', stacks: 1, target: 'self' }],
   },
   {
-    id: 'potion_ship_bottle', zh: '瓶中船', en: 'Ship in a Bottle', rarity: 'rare', target: 'none',
+    id: 'potion_ship_bottle', zh: '沧溟渡厄舟', en: 'Ship in a Bottle', rarity: 'rare', target: 'none',
     effects: [
       { op: 'block', amount: 10, target: 'self' },
       { op: 'block_next_turn', amount: 10 },
     ],
   },
   {
-    id: 'potion_snecko_oil', zh: '蛇油', en: 'Snecko Oil', rarity: 'rare', target: 'none',
+    id: 'potion_snecko_oil', zh: '灵蛇启慧膏', en: 'Snecko Oil', rarity: 'rare', target: 'none',
     effects: [{ op: 'draw', count: 7 }],
   },
   {
-    id: 'potion_mazaleth', zh: '玛扎莱斯的馈赠', en: "Mazaleth's Gift", rarity: 'rare', target: 'none',
+    id: 'potion_mazaleth', zh: '太古祭道酿', en: "Mazaleth's Gift", rarity: 'rare', target: 'none',
     effects: [{ op: 'apply_status', status: 'ritual', stacks: 1, target: 'self' }],
   },
   {
-    id: 'potion_orobic_acid', zh: '奥罗比酸', en: 'Orobic Acid', rarity: 'rare', target: 'none',
+    id: 'potion_orobic_acid', zh: '化形灵泉水', en: 'Orobic Acid', rarity: 'rare', target: 'none',
     effects: [{ op: 'add_random_card', count: 3, rarity: 'common' }],
   },
 

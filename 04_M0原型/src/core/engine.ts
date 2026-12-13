@@ -16,6 +16,28 @@ export interface Tracker {
   warnings: string[];
 }
 
+export function triggerShieldBreak(
+  data: GameData, state: BattleState, rng: Rng, unitName: string,
+): number {
+  const candidates: { enemy: EnemyInstance; statusId: string; stacks: number }[] = [];
+  for (const e of state.enemies) {
+    if (e.hp <= 0) continue;
+    for (const [sid, stks] of e.statuses.entries()) {
+      if (stks > 0 && data.statuses.get(sid)?.is_debuff === false) {
+        candidates.push({ enemy: e, statusId: sid, stacks: stks });
+      }
+    }
+  }
+  if (!candidates.length) return 0;
+  const pick = rng.pick(candidates);
+  const removed = Math.min(2, pick.stacks);
+  const left = pick.stacks - removed;
+  setStatus(pick.enemy, pick.statusId, left);
+  const statusZh = data.statuses.get(pick.statusId)?.zh ?? pick.statusId;
+  state.log.push(`「${unitName}」屏蔽：清除了敌方 ${removed} 层「${statusZh}」`);
+  return removed;
+}
+
 export function newTracker(): Tracker {
   return { unimplemented: new Set(), warnings: [] };
 }
@@ -305,6 +327,9 @@ export function startPlayerTurn(data: GameData, state: BattleState, rng: Rng, tr
       gainBlock(data, state, 12);
       state.log.push('「马克999」与战争机器共鸣：获得 12 点格挡');
     }
+    if (minionHasKeyword(data, state, unit, 'shield_break')) {
+      triggerShieldBreak(data, state, rng, ud.zh);
+    }
     if (ud.on_turn_start?.length) {
       const sCtx: EffectContext & { summonedUid?: number } = {
         data, state, rng, self: state.player, cardTarget: null, source: 'summon', tracker, summonedUid: unit.uid,
@@ -534,8 +559,14 @@ export function endPlayerTurn(data: GameData, state: BattleState, rng: Rng, trac
   let discardedAtTurnEnd = 0;
   for (const card of state.hand) {
     const def = data.cards.get(card.defId);
-    if (retainAll || (def && cardKeywords(def, card.upgraded).includes('retain')) || card.retain) keep.push(card);
-    else { state.discardPile.push(card); discardedAtTurnEnd++; }
+    if (retainAll || (def && cardKeywords(def, card.upgraded).includes('retain')) || card.retain) {
+      // 魔神保留在手中每过 1 回合费用 -1，最低降至 6 费（10 → 6 最多减 4 点）
+      if (def?.race === 'demongod' && (card.retainCostDiscount ?? 0) < 4) {
+        card.retainCostDiscount = (card.retainCostDiscount ?? 0) + 1;
+        state.log.push(`保留：${def.zh} 费用 -1（当前 ${Math.max(6, Number(def.cost) - card.retainCostDiscount)} 费）`);
+      }
+      keep.push(card);
+    } else { state.discardPile.push(card); discardedAtTurnEnd++; }
   }
   state.hand = keep;
   // 弃牌类遗物（铜钹：弃牌时造成伤害 / 结实绷带：弃牌时获得格挡）：
@@ -724,12 +755,7 @@ function reapSummons(data: GameData, state: BattleState, rng: Rng, tracker: Trac
 }
 
 function onSummonDeath(data: GameData, state: BattleState, rng: Rng, tracker: Tracker): void {
-  const dmg = getStatus(state.player, 'summon_death_aoe');
-  if (dmg > 0) {
-    for (const t of state.enemies.filter((e) => e.hp > 0)) {
-      applyDamage(data, state, t, dmg, { isAttack: true });
-    }
-  }
+  triggerStatuses(baseCtx(data, state, rng, state.player, tracker), state.player, 'summon_dies');
 }
 
 // ─────────────── 敌人回合 ───────────────

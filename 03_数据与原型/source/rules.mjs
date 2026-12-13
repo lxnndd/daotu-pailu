@@ -98,8 +98,8 @@ export const statuses = [
     zh_desc: '你抽到的牌费用随机。', en_desc: 'Cards you draw have random costs.' },
   { id: 'confused', zh: '迷失', en: 'Confused', is_debuff: true,
     stacking: 'intensity_then_expire', decay: 'turn_end_decrement',
-    zh_desc: '攻击时在正常攻击、跳过攻击、攻击自己之间各占 1/3 概率。',
-    en_desc: 'When attacking, equal 1/3 chance to attack normally, skip attacking, or hit itself.' },
+    zh_desc: '攻击时有 50% 概率落空。',
+    en_desc: '50% chance for attacks to miss.' },
   { id: 'strength_down', zh: '力竭', en: 'Strength Down', is_debuff: true,
     stacking: 'duration_only', decay: 'turn_end_clear',
     trigger: { on: 'owner_turn_end', effects: [{ op: 'apply_status', status: 'strength', stacks_from: 'self.strength_down', target: 'self', negative: true }] },
@@ -288,13 +288,13 @@ export const statuses = [
   { id: 'turn_start_damage_block', zh: '万夫莫敌', en: 'Matchless', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
     trigger: { on: 'owner_turn_start', effects: [
-      { op: 'damage', amount_from: 'self.turn_start_damage_block', target: 'all_enemies' },
+      { op: 'damage_from_thorns', amount_base: 3, multiplier: 1, target: 'all_enemies' },
       { op: 'block', amount_from: 'self.turn_start_damage_block', target: 'self' },
     ] },
-    zh_desc: '每回合开始时对所有敌人造成等量伤害，并获得等量格挡。',
-    en_desc: 'At the start of each turn, deal that much damage to ALL enemies and gain that much Block.',
-    power_template_zh: '每回合开始时对所有敌人造成 {stacks} 点伤害，并获得 {stacks} 点格挡。',
-    power_template_en: 'At the start of each turn, deal {stacks} damage to ALL enemies and gain {stacks} Block.' },
+    zh_desc: '每回合开始时获得等量格挡，并对所有敌人造成「3 + 当前荆棘层数」点伤害。',
+    en_desc: 'At the start of your turn, gain that much Block and deal 3 + Thorns damage to ALL enemies.',
+    power_template_zh: '每回合开始时获得 {stacks} 点格挡，并对所有敌人造成「3 + 当前荆棘层数」点伤害。',
+    power_template_en: 'At the start of each turn, gain {stacks} Block and deal 3 + Thorns damage to ALL enemies.' },
   { id: 'hurt_to_strength', zh: '灵魂契约', en: 'Soul Contract', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
     trigger: { on: 'owner_hurt', effects: [{ op: 'apply_status', status: 'strength', stacks_from: 'self.hurt_to_strength', target: 'self' }] },
@@ -303,9 +303,10 @@ export const statuses = [
     power_template_en: 'Whenever you take damage, gain {stacks} Strength.' },
   { id: 'heal_bonus', zh: '药王真经', en: 'Pill King Canon', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
-    zh_desc: '你的治疗效果额外提高等量点。', en_desc: 'Your healing is increased by that much.',
-    power_template_zh: '你的治疗 +{stacks}。',
-    power_template_en: 'Your healing is increased by {stacks}.' },
+    zh_desc: '你的治疗效果额外提高等量点；每次回血时对随机敌人造成等同于治疗量的伤害。',
+    en_desc: 'Your healing is increased by that much; whenever you heal, deal equal damage to a random enemy.',
+    power_template_zh: '你的治疗 +{stacks}，且每次回血对随机敌人造成等量伤害。',
+    power_template_en: 'Your healing +{stacks}, and whenever you heal deal equal damage to a random enemy.' },
   { id: 'dot_amp', zh: '丹霞炉', en: 'Pill Furnace', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
     zh_desc: '你造成的中毒与灼烧伤害提高等量百分比。', en_desc: 'Your Poison and Burn deal that much more damage (%).',
@@ -416,6 +417,16 @@ export const statuses = [
     zh_desc: '你的随从死亡时，对所有敌人造成等量伤害。', en_desc: 'When a summon dies, deal that much damage to ALL enemies.',
     power_template_zh: '你的随从死亡时，对所有敌人造成 {stacks} 点伤害。',
     power_template_en: 'When one of your summons dies, deal {stacks} damage to ALL enemies.' },
+  { id: 'summon_death_buff', zh: '祭符', en: 'Ritual Talisman', is_debuff: false,
+    stacking: 'intensity_permanent', decay: 'none',
+    trigger: { on: 'summon_dies', effects: [
+      { op: 'apply_status', status: 'strength', stacks: 1, target: 'self' },
+      { op: 'block', amount_from: 'self.summon_death_buff', target: 'self' },
+    ] },
+    zh_desc: '每当你的符消散、被引爆或随从阵亡时，获得 1 点力量与等量格挡。',
+    en_desc: 'Whenever a rune expires/detonates or a summon dies, gain 1 Strength and that much Block.',
+    power_template_zh: '每当你的符消散/被引爆或随从阵亡，获得 1 力量与 {stacks} 格挡。',
+    power_template_en: 'Whenever a rune/summon leaves play, gain 1 Strength and {stacks} Block.' },
   { id: 'summon_swift', zh: '疾符', en: 'Swift Seal', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
     zh_desc: '你的随从每回合首次攻击额外造成 X 点伤害。', en_desc: 'Your summons deal X extra damage on their first attack each turn.',
@@ -697,13 +708,13 @@ export const keywords = [
   { id: 'reborn', zh: '复活', en: 'Reborn', zh_desc: '阵亡后满血返回战场一次，之后失去该词条。', en_desc: 'Revive once at full Health when it dies.' },
   { id: 'mech', zh: '机械', en: 'Mech', zh_desc: '机械族随从，可被机械联动效果影响。', en_desc: 'A Mech, affected by Mech synergies.' },
   // v1.1.0：随从牌 20 项词条 + 七大常规种族与魔神
-  { id: 'wisdom', zh: '智慧', en: 'Wisdom', zh_desc: '在场时为玩家所有手牌减免等同括号内数字的费用。', en_desc: 'While on board, reduce the cost of all cards in hand.' },
+  { id: 'wisdom', zh: '智慧', en: 'Wisdom', zh_desc: '在场时为玩家所有手牌减免等同括号内数字的费用（最低降至 1 费）。', en_desc: 'While on board, reduce the cost of cards in hand (min 1).' },
   { id: 'coop', zh: '连携', en: 'Co-op', zh_desc: '玩家打出攻击牌时，协同发动一次攻击（不消耗随从行动次数）。', en_desc: 'Attacks along with your Attack cards without spending its action.' },
-  { id: 'shield_break', zh: '屏蔽', en: 'Shield Break', zh_desc: '在场时敌方全体增益会被暂时取消。', en_desc: 'While on board, enemy buffs are suppressed.' },
+  { id: 'shield_break', zh: '屏蔽', en: 'Shield Break', zh_desc: '在场时每回合开始随机清除敌方 1 个增益最多 2 层。', en_desc: 'At start of turn, remove up to 2 stacks of a random enemy buff.' },
   { id: 'brew', zh: '酿酒', en: 'Brew', zh_desc: '上场后为玩家补充 1 瓶随机药水。', en_desc: 'Gain a random potion when summoned.' },
   { id: 'appraise', zh: '鉴宝', en: 'Appraise', zh_desc: '每回合开始时提供一次免费发现（发现的卡牌带有消耗）。', en_desc: 'At start of turn, Discover a free Exhaust card.' },
-  { id: 'confuse', zh: '迷失', en: 'Confuse', zh_desc: '受到攻击后，使攻击者得到迷失 2 回合（正常/跳过/打自己各 1/3 概率）。', en_desc: 'When attacked, apply 2 Confused to the attacker.' },
-  { id: 'evade', zh: '遁形', en: 'Evade', zh_desc: '免疫物理伤害（不包括无视格挡的攻击）。', en_desc: 'Immune to normal physical attacks (not block-ignoring).' },
+  { id: 'confuse', zh: '迷失', en: 'Confuse', zh_desc: '受到攻击后，使攻击者陷入迷失 1 回合（攻击有 50% 概率落空）。', en_desc: 'When attacked, apply 1 Confused to the attacker (50% chance to miss).' },
+  { id: 'evade', zh: '遁形', en: 'Evade', zh_desc: '免疫前 2 次常规物理伤害（不包括无视格挡的攻击）。', en_desc: 'Negate the first 2 normal physical attacks (not block-ignoring).' },
   { id: 'bleed_hit', zh: '流血', en: 'Bleed On Hit', zh_desc: '攻击命中时附带流血层数。', en_desc: 'Attacks apply Bleed.' },
   { id: 'poison_hit', zh: '毒素', en: 'Poison On Hit', zh_desc: '攻击命中时附带中毒层数。', en_desc: 'Attacks apply Poison.' },
   { id: 'burn_hit', zh: '点燃', en: 'Burn On Hit', zh_desc: '攻击命中时附带灼烧层数。', en_desc: 'Attacks apply Burn.' },
@@ -714,7 +725,7 @@ export const keywords = [
   { id: 'dragon', zh: '龙族', en: 'Dragon', zh_desc: '龙族随从。', en_desc: 'Dragon race minion.' },
   { id: 'elemental', zh: '元素', en: 'Elemental', zh_desc: '元素族随从。', en_desc: 'Elemental race minion.' },
   { id: 'demon', zh: '恶魔', en: 'Demon', zh_desc: '恶魔族随从。', en_desc: 'Demon race minion.' },
-  { id: 'demongod', zh: '魔神', en: 'Demon God', zh_desc: '魔神族随从，全员 10 费传说且带有{绝对唯一}。', en_desc: '10-cost Legendary Demon God with Absolute Unique.' },
+  { id: 'demongod', zh: '魔神', en: 'Demon God', zh_desc: '魔神族随从，全员 10 费传说且带有{绝对唯一}与保留（手牌中每过 1 回合费用 -1，最低 6 费）。', en_desc: '10-cost Legendary Demon God with Absolute Unique and Retain (-1 cost per turn in hand, min 6).' },
 ];
 
 // ═══════════════════════ 全局平衡数值 ═══════════════════════
@@ -723,7 +734,7 @@ export const balance = {
 
   // 游戏版本号：自 v1.0.0 起采用 M.Y.X 语义化版本（界面与对局导出记录均直接展示）；
   // 末位 X 递增的小更新只上线不推 GitHub，次版本 Y 收口时统一推上 GitHub 并打标。
-  version: 'v1.1.0',
+  version: 'v1.3.5',
 
   combat: {
     // 2026-12 大改：能量改为炉石式法力曲线（玩家要求「费用从 3 涨到 10，每回合涨 1」）。
@@ -781,6 +792,8 @@ export const balance = {
   // 玩家反馈「随从牌出现概率过高」（m07073），改成 20%。
   card_pools: {
     minion_percent: 20,
+    race_affinity_bonus: 0.45,
+    race_affinity_cap: 3,
   },
 
   // 种族体系（v1.1.0）：七大常规种族 × 10 张 + 魔神 72 柱 = 142 张随从牌。
@@ -845,7 +858,7 @@ export const balance = {
     {
       id: 'demongod', zh: '魔神', en: 'Demon God', color: '#e0a94a', icon: '👑', expected_count: 72, unique_pool: true,
       tiers: [
-        { count: 1, zh: '全员 10 费传说且带有{绝对唯一}（牌组限带 1 张，打出后消耗）', en: '10-cost Legendaries with Absolute Unique (limit 1 in deck, Exhausts)' },
+        { count: 1, zh: '全员 10 费传说且带有{绝对唯一}，自带保留并在手牌中每过 1 回合费用 -1（最低 6 费）', en: '10-cost Legendaries with Absolute Unique & Retain (-1 cost each turn in hand, min 6)' },
       ],
     },
   ],

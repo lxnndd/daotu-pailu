@@ -19,7 +19,7 @@ const ROOT = path.resolve(HERE, '..'); // 04_M0原型
 const PROJECT = path.resolve(ROOT, '..'); // 卡牌对战游戏
 const DEFAULT_OUT = path.join(PROJECT, '_diag_icons', 'shots');
 
-const VALID_SCENES = ['map', 'map-mobile', 'deck', 'deck-mobile', 'hand', 'hand-mobile', 'shop', 'minions', 'reward', 'reward-mobile', 'event', 'event-mobile'];
+const VALID_SCENES = ['map', 'map-mobile', 'deck', 'deck-mobile', 'hand', 'hand-mobile', 'shop', 'minions', 'relics', 'relics-mobile', 'potions', 'potions-mobile', 'reward', 'reward-mobile', 'event', 'event-mobile'];
 
 function parseArgs(argv) {
   const out = {
@@ -455,21 +455,49 @@ async function runScene(cdp, scene, opts) {
       G.run.nodeCol = 0;
       beginBattle();
       hideOverlay();
+      const kwSumDef = [...data.summons.values()].find((s) => (s.keywords || []).some((k) => ['evade', 'confuse', 'shield_break', 'appraise', 'brew'].includes(k)) || (s.wisdom || 0) > 0);
+      if (kwSumDef && G.state) {
+        G.state.summons.push(makeSummon(data, kwSumDef.id));
+        render();
+      }
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const handCards = document.querySelectorAll('#hand .card');
       const orb = document.querySelector('#manaRow .mOrb');
       const pips = document.querySelectorAll('#manaRow .manaPips i.on');
+      const guideBar = document.getElementById('guideBar');
+      const badgeEl = document.querySelector('.unit.minion .ukwRow .ukw');
       return {
         handCount: handCards.length,
         orbVisible: !!orb && orb.getBoundingClientRect().width > 0,
         pipsOn: pips.length,
+        guideVisible: !!guideBar && guideBar.getBoundingClientRect().height > 0,
+        badgeCount: document.querySelectorAll('.unit.minion .ukwRow .ukw').length,
+        badgeText: badgeEl ? badgeEl.textContent : '',
         scrollW: document.documentElement.scrollWidth,
         innerW: window.innerWidth,
       };
     })()`);
     assert(info.handCount >= 4, `${scene}: 手牌数不足 (${info.handCount})`);
     assert(info.orbVisible && info.pipsOn >= 3, `${scene}: 法力匣或灵珠未正常渲染`);
+    assert(info.guideVisible, `${scene}: 首次战斗引导条 #guideBar 未显示`);
+    assert(info.badgeCount >= 1, `${scene}: 场上随从词条角标 .ukw 未渲染`);
     assert(info.scrollW <= info.innerW + 1, `${scene}: 横向溢出 ${info.scrollW} > ${info.innerW}`);
+
+    let shotPath = '';
+    if (opts.shots) {
+      shotPath = path.join(opts.outDir, `${scene}.png`);
+      await cdp.shot(shotPath);
+    }
+
+    const guideState = await cdp.evalJs(`(() => {
+      document.getElementById('btnGuideNext')?.click();
+      const step2 = document.querySelector('#guideBar .gStep')?.textContent || '';
+      document.getElementById('btnGuideSkip')?.click();
+      const gone = !document.getElementById('guideBar');
+      return { step2, gone };
+    })()`);
+    assert(/2\/3/.test(guideState.step2) && guideState.gone, `${scene}: 引导条下一步/跳过异常 (${JSON.stringify(guideState)})`);
+    return shotPath;
   } else if (scene === 'shop') {
     const info = await cdp.evalJs(`(async () => {
       document.getElementById('mapPanel')?.classList.remove('on');
@@ -497,7 +525,20 @@ async function runScene(cdp, scene, opts) {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const cards = [...document.querySelectorAll('#cmpBody .card.t-minion')];
       const imgs = cards.map((c) => c.querySelector('img.mfigImg')).filter(Boolean);
+      const allLazy = imgs.length === 142 && imgs.every((i) => i.getAttribute('loading') === 'lazy');
+      const firstIconVal = Object.values(data.minionIcons || {})[0] || '';
+      const externalUrlOk = typeof firstIconVal === 'string' && firstIconVal.length > 0 && !firstIconVal.startsWith('data:');
+      await Promise.all(imgs.map((img) => new Promise((resolve) => {
+        img.loading = 'eager';
+        if (img.complete && img.naturalWidth > 0) return resolve();
+        const done = () => resolve();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        setTimeout(done, 5000);
+      })));
       const broken = imgs.filter((i) => !i.complete || i.naturalWidth === 0).length;
+      const colPillText = document.querySelector('.cmpColPill')?.textContent || '';
+      const hasColBtn = !!document.getElementById('cmpColOnly');
       const dgBtn = document.querySelector('#cmpRaceTabs .cmpSubTab[data-r="demongod"]');
       if (dgBtn) dgBtn.click();
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -506,14 +547,151 @@ async function runScene(cdp, scene, opts) {
       if (drgBtn) drgBtn.click();
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const drgCount = document.querySelectorAll('#cmpBody .card.t-minion.race-dragon').length;
-      if (dgBtn) dgBtn.click();
+      const allBtn = document.querySelector('#cmpRaceTabs .cmpSubTab[data-r="all"]');
+      if (allBtn) allBtn.click();
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      return { count: cards.length, imgCount: imgs.length, broken, dgCount, drgCount };
+      const races = ['mech', 'nature', 'human', 'undead', 'dragon', 'elemental', 'demon', 'demongod'];
+      const ringImgs = races.map((r) => {
+        const ring = document.querySelector('#cmpBody .card.t-minion.race-' + r + ' .mfigRing');
+        return ring ? getComputedStyle(ring).backgroundImage : '';
+      });
+      const uniqueRings = new Set(ringImgs.filter((x) => x && x !== 'none')).size;
+      return { count: cards.length, imgCount: imgs.length, allLazy, externalUrlOk, broken, colPillText, hasColBtn, dgCount, drgCount, uniqueRings };
     })()`);
     assert(info.count === 142, `minions: 随从数应为 142，实际 ${info.count}`);
-    assert(info.imgCount >= 10 && info.broken === 0, `minions: 存在未加载图片 img=${info.imgCount} broken=${info.broken}`);
+    assert(info.allLazy && info.externalUrlOk, `minions: 随从图未正确外置懒加载 lazy=${info.allLazy} ext=${info.externalUrlOk}`);
+    assert(info.imgCount === 142 && info.broken === 0, `minions: 存在未加载图片 img=${info.imgCount} broken=${info.broken}`);
+    assert(/已收录/.test(info.colPillText) && info.hasColBtn, `minions: 图鉴收集计数或筛选按钮缺失 (${JSON.stringify(info)})`);
     assert(info.dgCount === 72, `minions: 魔神筛选数量应为 72，实际 ${info.dgCount}`);
     assert(info.drgCount === 10, `minions: 龙族筛选数量应为 10，实际 ${info.drgCount}`);
+    assert(info.uniqueRings === 8, `minions: 八大种族头像边框未全部区分（仅 ${info.uniqueRings}/8 种）`);
+  } else if (scene === 'relics' || scene === 'relics-mobile') {
+    const info = await cdp.evalJs(`(async () => {
+      document.getElementById('mapPanel')?.classList.remove('on');
+      CMP.relicTab = 'ancient';
+      CMP.relicSub = 'all';
+      showRelicCompendium();
+      await new Promise((r) => setTimeout(r, 80));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const cards = [...document.querySelectorAll('#relicBody .relicCmpCard')];
+      const imgs = cards.map((c) => c.querySelector('img.ri')).filter(Boolean);
+      await Promise.all(imgs.map((img) => new Promise((resolve) => {
+        img.loading = 'eager';
+        if (img.complete && img.naturalWidth > 0) return resolve();
+        const done = () => resolve();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        setTimeout(done, 4000);
+      })));
+      const broken = imgs.filter((i) => !i.complete || i.naturalWidth === 0).length;
+      return {
+        cmpMode: document.getElementById('ovBox')?.classList.contains('cmpMode'),
+        count: cards.length,
+        imgCount: imgs.length,
+        broken,
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      };
+    })()`);
+    assert(info.cmpMode, `${scene}: #ovBox 未挂 cmpMode`);
+    assert(info.count === 93, `${scene}: 先古遗物数应为 93，实际 ${info.count}`);
+    assert(info.broken === 0, `${scene}: 存在未加载遗物图标 broken=${info.broken}`);
+    assert(info.scrollW <= info.innerW + 1, `${scene}: 横向溢出 ${info.scrollW} > ${info.innerW}`);
+
+    let shotPath = '';
+    if (opts.shots) {
+      shotPath = path.join(opts.outDir, `${scene}.png`);
+      await cdp.shot(shotPath);
+    }
+
+    const inter = await cdp.evalJs(`(async () => {
+      const r1 = document.getElementById('ovBox')?.getBoundingClientRect();
+      document.querySelector('#relicTabs .cmpTab[data-rtab="starter"]')?.click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const r2 = document.getElementById('ovBox')?.getBoundingClientRect();
+      const starterCnt = document.querySelectorAll('#relicBody .relicCmpCard').length;
+      document.querySelector('#relicTabs .cmpTab[data-rtab="basic"]')?.click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const subCnt = document.querySelectorAll('#relicSubTabs .cmpSubTab').length;
+      const basicCnt = document.querySelectorAll('#relicBody .relicCmpCard').length;
+      document.querySelector('#relicBody .relicCmpCard')?.click();
+      const detOpen = !!document.getElementById('cmpDetailPop');
+      document.getElementById('cmpDetClose')?.click();
+      const detClosed = !document.getElementById('cmpDetailPop');
+      document.querySelector('.cmpSwBtn[data-cmpmode="potions"]')?.click();
+      const switchedToPotions = !!document.getElementById('potionBody');
+      document.getElementById('cmpBack')?.click();
+      const titleEncyc = !!document.getElementById('ovEncyclopedia')
+        && !document.getElementById('ovCards')
+        && !document.getElementById('ovRelics')
+        && !document.getElementById('ovPotions');
+      return {
+        topDelta: r1 && r2 ? Math.abs(r1.top - r2.top) : 999,
+        heightDelta: r1 && r2 ? Math.abs(r1.height - r2.height) : 999,
+        starterCnt, subCnt, basicCnt, detOpen, detClosed, switchedToPotions, titleEncyc,
+      };
+    })()`);
+    assert(inter.topDelta <= 1 && inter.heightDelta <= 1, `${scene}: 切换至短分类框体下沉/位移 topDelta=${inter.topDelta} heightDelta=${inter.heightDelta}`);
+    assert(inter.starterCnt === 10 && inter.subCnt === 4 && inter.basicCnt === 101, `${scene}: 遗物子筛选异常 (${JSON.stringify(inter)})`);
+    assert(inter.detOpen && inter.detClosed, `${scene}: 遗物详情弹层开关异常`);
+    assert(inter.switchedToPotions, `${scene}: 顶栏一键切换至药水图鉴失败`);
+    assert(inter.titleEncyc, `${scene}: 首页三入口未合并为单一「百科」按钮`);
+    return shotPath;
+  } else if (scene === 'potions' || scene === 'potions-mobile') {
+    const info = await cdp.evalJs(`(async () => {
+      document.getElementById('mapPanel')?.classList.remove('on');
+      CMP.potionTab = 'all';
+      showPotionCompendium();
+      await new Promise((r) => setTimeout(r, 80));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const cards = [...document.querySelectorAll('#potionBody .potionCmp')];
+      const imgs = cards.map((c) => c.querySelector('img.piImg')).filter(Boolean);
+      await Promise.all(imgs.map((img) => new Promise((resolve) => {
+        img.loading = 'eager';
+        if (img.complete && img.naturalWidth > 0) return resolve();
+        const done = () => resolve();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        setTimeout(done, 4000);
+      })));
+      const broken = imgs.filter((i) => !i.complete || i.naturalWidth === 0).length;
+      const txtAll = document.getElementById('potionBody')?.textContent || '';
+      return {
+        cmpMode: document.getElementById('ovBox')?.classList.contains('cmpMode'),
+        count: cards.length,
+        imgCount: imgs.length,
+        broken,
+        hasXianxiaNames: /离火丹液/.test(txtAll) && /气血琼露/.test(txtAll) && /蟠桃仙酿/.test(txtAll),
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      };
+    })()`);
+    assert(info.cmpMode, `${scene}: #ovBox 未挂 cmpMode`);
+    assert(info.count === 43, `${scene}: 药水总数应为 43，实际 ${info.count}`);
+    assert(info.hasXianxiaNames, `${scene}: 药水未切换为修仙特色名称`);
+    assert(info.broken === 0, `${scene}: 存在未加载药水图标 broken=${info.broken}`);
+    assert(info.scrollW <= info.innerW + 1, `${scene}: 横向溢出 ${info.scrollW} > ${info.innerW}`);
+
+    let shotPath = '';
+    if (opts.shots) {
+      shotPath = path.join(opts.outDir, `${scene}.png`);
+      await cdp.shot(shotPath);
+    }
+
+    const inter = await cdp.evalJs(`(async () => {
+      document.querySelector('#potionTabs .cmpTab[data-ptab="common"]')?.click();
+      const cCnt = document.querySelectorAll('#potionBody .potionCmp').length;
+      document.querySelector('#potionTabs .cmpTab[data-ptab="rare"]')?.click();
+      const rCnt = document.querySelectorAll('#potionBody .potionCmp').length;
+      document.querySelector('#potionBody .potionCmp')?.click();
+      const detOpen = !!document.getElementById('cmpDetailPop');
+      document.getElementById('cmpDetClose')?.click();
+      const detClosed = !document.getElementById('cmpDetailPop');
+      return { cCnt, rCnt, detOpen, detClosed };
+    })()`);
+    assert(inter.cCnt === 17 && inter.rCnt === 13, `${scene}: 药水稀有度筛选数量异常 (${JSON.stringify(inter)})`);
+    assert(inter.detOpen && inter.detClosed, `${scene}: 药水详情弹层开关异常`);
+    return shotPath;
   } else if (scene === 'reward' || scene === 'reward-mobile') {
     const setupExpr = `(() => {
       document.getElementById('mapPanel')?.classList.remove('on');

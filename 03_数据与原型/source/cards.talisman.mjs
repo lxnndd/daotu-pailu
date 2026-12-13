@@ -47,7 +47,7 @@ export const talismanCards = [
   {
     id: 'talisman_wall', zh: '符壁', en: 'Talisman Wall',
     type: 'skill', rarity: 'common', cost: 1, target: 'self',
-    effects: [B(9)], upgrade: { effects: [B(13)] },
+    effects: [B(8)], upgrade: { effects: [B(11)] },
   },
   {
     id: 'talisman_frost', zh: '霜符', en: 'Frost Rune',
@@ -97,8 +97,8 @@ export const talismanCards = [
   {
     id: 'talisman_guard', zh: '符阵护体', en: 'Warding Array',
     type: 'skill', rarity: 'uncommon', cost: 2, target: 'self',
-    effects: [B(18), ST('summon_regen', 3, 'self')],
-    upgrade: { effects: [B(24), ST('summon_regen', 4, 'self')] },
+    effects: [B(15), ST('summon_regen', 2, 'self')],
+    upgrade: { effects: [B(20), ST('summon_regen', 3, 'self')] },
   },
   {
     id: 'talisman_resonance', zh: '共鸣', en: 'Resonance',
@@ -160,7 +160,7 @@ export const talismanCards = [
   },
   {
     id: 'talisman_ascend', zh: '飞升符', en: 'Ascending Talisman',
-    type: 'power', rarity: 'rare', cost: 2, target: 'self',
+    type: 'power', rarity: 'rare', cost: 3, target: 'self',
     effects: [ST('summon_strength_up', 2, 'self')], upgrade: { effects: [ST('summon_strength_up', 3, 'self')] },
     tags: ['summon_synergy'],
   },
@@ -169,8 +169,8 @@ export const talismanCards = [
   {
     id: 'talisman_bolt', zh: '灵符弹', en: 'Talisman Bolt',
     type: 'attack', rarity: 'common', cost: 1, target: 'single_enemy',
-    effects: [COND(HAS_SUMMON, [D(13)], [D(6)])],
-    upgrade: { effects: [COND(HAS_SUMMON, [D(18)], [D(8)])] },
+    effects: [COND(HAS_SUMMON, [D(11)], [D(6)])],
+    upgrade: { effects: [COND(HAS_SUMMON, [D(15)], [D(8)])] },
   },
   {
     id: 'talisman_fury', zh: '符怒', en: 'Rune Fury',
@@ -200,8 +200,8 @@ export const talismanCards = [
   {
     id: 'talisman_grand', zh: '大衍符阵', en: 'Grand Rune Array',
     type: 'skill', rarity: 'rare', cost: 4, target: 'self',
-    effects: [{ op: 'summon_random', count: 6, kind: 'rune' }],
-    upgrade: { effects: [{ op: 'summon_random', count: 6, kind: 'rune' }, DR(2)] },
+    effects: [{ op: 'summon_random', count: 4, kind: 'rune' }],
+    upgrade: { effects: [{ op: 'summon_random', count: 5, kind: 'rune' }, DR(1)] },
     tags: ['rune'],
   },
 
@@ -209,14 +209,26 @@ export const talismanCards = [
   {
     id: 'talisman_bind', zh: '缚灵', en: 'Bind Spirit',
     type: 'skill', rarity: 'common', cost: 1, target: 'self',
-    effects: [COND({ type: 'summon_count', min: 0, max: 0 }, [ST('vulnerable', 1, 'all_enemies'), ST('weak', 1, 'all_enemies')], [])],
-    upgrade: { effects: [COND({ type: 'summon_count', min: 0, max: 0 }, [ST('vulnerable', 2, 'all_enemies'), ST('weak', 2, 'all_enemies')], [])] },
+    effects: [COND({ type: 'has_rune' }, [{ op: 'destroy_random_rune' }, B(5), ST('vulnerable', 2, 'all_enemies'), ST('weak', 2, 'all_enemies')], [ST('vulnerable', 1, 'all_enemies'), ST('weak', 1, 'all_enemies')])],
+    zh_desc: '引爆 1 个随机符，获得 5 点格挡并对所有敌人施加 2 层易伤与 2 层虚弱（无符时仅施加 1 层）。',
+    en_desc: 'Detonate 1 random Rune to gain 5 Block and apply 2 Vulnerable & 2 Weak to ALL enemies (1 stack if no Rune).',
+    upgrade: {
+      effects: [COND({ type: 'has_rune' }, [{ op: 'destroy_random_rune' }, B(7), ST('vulnerable', 3, 'all_enemies'), ST('weak', 3, 'all_enemies')], [ST('vulnerable', 2, 'all_enemies'), ST('weak', 2, 'all_enemies')])],
+      zh_desc: '引爆 1 个随机符，获得 7 点格挡并对所有敌人施加 3 层易伤与 3 层虚弱（无符时仅施加 2 层）。',
+      en_desc: 'Detonate 1 random Rune to gain 7 Block and apply 3 Vulnerable & 3 Weak to ALL enemies (2 stacks if no Rune).',
+    },
   },
   {
     id: 'talisman_sacrifice_slot', zh: '祭符', en: 'Ritual Talisman',
-    type: 'power', rarity: 'common', cost: 2, target: 'self',
-    effects: [{ op: 'reduce_summon_slot', amount: 1 }, ST('strength', 1, 'self'), ST('dexterity', 1, 'self')],
-    upgrade: { effects: [{ op: 'reduce_summon_slot', amount: 1 }, ST('strength', 2, 'self'), ST('dexterity', 1, 'self')] },
+    type: 'power', rarity: 'common', cost: 1, target: 'self',
+    effects: [ST('summon_death_buff', 4, 'self')],
+    zh_desc: '每当你的符消散、被引爆或随从阵亡时，获得 1 点力量与 4 点格挡。',
+    en_desc: 'Whenever a Rune expires/detonates or a summon dies, gain 1 Strength and 4 Block.',
+    upgrade: {
+      effects: [ST('summon_death_buff', 6, 'self')],
+      zh_desc: '每当你的符消散、被引爆或随从阵亡时，获得 1 点力量与 6 点格挡。',
+      en_desc: 'Whenever a Rune expires/detonates or a summon dies, gain 1 Strength and 6 Block.',
+    },
   },
   {
     id: 'talisman_blast', zh: '符爆', en: 'Rune Blast',
@@ -228,20 +240,26 @@ export const talismanCards = [
   {
     id: 'talisman_bigseal', zh: '巨符', en: 'Giant Talisman',
     type: 'attack', rarity: 'uncommon', cost: 2, target: 'single_enemy',
-    effects: [COND(NO_SUMMON, [D(24)], [D(0)])],
-    upgrade: { effects: [COND(NO_SUMMON, [D(30)], [D(0)])] },
+    effects: [COND({ type: 'has_rune' }, [{ op: 'destroy_random_rune' }, D(28)], [D(14)])],
+    zh_desc: '引爆 1 个随机符，造成 28 点伤害（无符时改为 14 点）。',
+    en_desc: 'Detonate 1 random Rune to deal 28 damage (14 if no Rune).',
+    upgrade: {
+      effects: [COND({ type: 'has_rune' }, [{ op: 'destroy_random_rune' }, D(36)], [D(18)])],
+      zh_desc: '引爆 1 个随机符，造成 36 点伤害（无符时改为 18 点）。',
+      en_desc: 'Detonate 1 random Rune to deal 36 damage (18 if no Rune).',
+    },
   },
   {
     id: 'talisman_unity', zh: '万法同源', en: 'One Origin',
     type: 'power', rarity: 'rare', cost: 3, target: 'self',
-    effects: [ST('summon_kind_bonus', 3, 'self')], upgrade: { effects: [ST('summon_kind_bonus', 4, 'self')] },
+    effects: [ST('summon_kind_bonus', 2, 'self')], upgrade: { effects: [ST('summon_kind_bonus', 3, 'self')] },
     tags: ['summon_synergy'],
   },
   {
     id: 'talisman_overload', zh: '灵爆', en: 'Spirit Detonation',
     type: 'attack', rarity: 'rare', cost: 2, target: 'all_enemies',
-    effects: [{ op: 'damage_per_summon', amount: 14, target: 'all_enemies' }],
-    upgrade: { effects: [{ op: 'damage_per_summon', amount: 18, target: 'all_enemies' }] },
+    effects: [{ op: 'damage_per_summon', amount: 10, target: 'all_enemies' }],
+    upgrade: { effects: [{ op: 'damage_per_summon', amount: 13, target: 'all_enemies' }] },
     tags: ['summon_synergy'],
   },
 ];

@@ -57,7 +57,7 @@ export const demonCards = [
   {
     id: 'demon_whip', zh: '血鞭', en: 'Blood Whip',
     type: 'attack', rarity: 'common', cost: 2, target: 'single_enemy',
-    effects: [D(9), HEAL(3)], upgrade: { effects: [D(12), HEAL(4)] }, tags: ['heal'],
+    effects: [D(11), HEAL(4)], upgrade: { effects: [D(15), HEAL(5)] }, tags: ['heal'],
   },
   {
     id: 'demon_peek', zh: '窥探', en: 'Pry',
@@ -131,7 +131,7 @@ export const demonCards = [
   },
   {
     id: 'demon_deathwish', zh: '死愿', en: 'Death Wish',
-    type: 'power', rarity: 'rare', cost: 3, target: 'self',
+    type: 'power', rarity: 'rare', cost: 2, target: 'self',
     effects: [ST('revive_with_strength', 5, 'self')],
     upgrade: { effects: [ST('revive_with_strength', 8, 'self')] },
     tags: ['comeback'],
@@ -165,7 +165,7 @@ export const demonCards = [
   {
     id: 'demon_bloodarmor', zh: '血甲', en: 'Blood Armor',
     type: 'skill', rarity: 'common', cost: 1, target: 'self',
-    effects: [LOSE(2), B(8)], upgrade: { effects: [LOSE(2), B(11)] }, tags: ['drawback'],
+    effects: [LOSE(2), B(10)], upgrade: { effects: [LOSE(2), B(14)] }, tags: ['drawback'],
   },
   {
     id: 'demon_thirst', zh: '嗜血', en: 'Blood Thirst',
@@ -191,8 +191,8 @@ export const demonCards = [
   {
     id: 'demon_bloodshield', zh: '魂盾', en: 'Soul Shield',
     type: 'skill', rarity: 'rare', cost: 2, target: 'self',
-    effects: [{ op: 'block_from_hp_lost', ratio: 0.5 }],
-    upgrade: { effects: [{ op: 'block_from_hp_lost', ratio: 0.7 }] },
+    effects: [{ op: 'block_from_hp_lost', ratio: 0.6 }],
+    upgrade: { effects: [{ op: 'block_from_hp_lost', ratio: 0.8 }] },
     tags: ['defense'],
   },
 
@@ -206,23 +206,35 @@ export const demonCards = [
   {
     id: 'demon_curse', zh: '魔咒', en: 'Demonic Curse',
     type: 'skill', rarity: 'common', cost: 1, target: 'self',
-    effects: [DR(2), { op: 'add_card', card_id: 'curse_obsession', to: 'deck', count: 1 }],
-    upgrade: { effects: [DR(3), { op: 'add_card', card_id: 'curse_obsession', to: 'deck', count: 1 }] },
+    effects: [B(5), DR(2), COND({ type: 'has_curse_in_hand' }, [EN(1)], [{ op: 'add_card', card_id: 'curse_obsession', to: 'discard_pile', count: 1 }])],
+    zh_desc: '获得 5 点格挡并抽 2 张牌；若手中已有诅咒则额外获得 1 点能量，否则将 1 张「诅咒·执念」加入弃牌堆。',
+    en_desc: 'Gain 5 Block and draw 2. Gain 1 Energy if you hold a Curse, else add 1 Curse of Obsession to discard.',
+    upgrade: {
+      effects: [B(7), DR(3), COND({ type: 'has_curse_in_hand' }, [EN(1)], [{ op: 'add_card', card_id: 'curse_obsession', to: 'discard_pile', count: 1 }])],
+      zh_desc: '获得 7 点格挡并抽 3 张牌；若手中已有诅咒则额外获得 1 点能量，否则将 1 张「诅咒·执念」加入弃牌堆。',
+      en_desc: 'Gain 7 Block and draw 3. Gain 1 Energy if you hold a Curse, else add 1 Curse of Obsession to discard.',
+    },
     tags: ['curse_synergy'],
   },
   {
     id: 'demon_ritual', zh: '黑暗仪式', en: 'Dark Ritual',
     type: 'skill', rarity: 'uncommon', cost: 1, target: 'self',
-    effects: [B(3), { op: 'block_per_curse', amount: 3 }],
-    upgrade: { effects: [B(5), { op: 'block_per_curse', amount: 5 }] },
+    effects: [B(6), { op: 'block_per_curse', amount: 3 }],
+    upgrade: { effects: [B(8), { op: 'block_per_curse', amount: 5 }] },
     tags: ['curse_synergy'],
   },
   {
     id: 'demon_erode', zh: '蚀命', en: 'Erode Life',
-    type: 'attack', rarity: 'uncommon', cost: 2, target: 'single_enemy',
-    effects: [COND({ type: 'has_status', status_id: 'weak', min_stacks: 1, target: 'target' }, [D(18)], [D(12)])],
-    upgrade: { effects: [COND({ type: 'has_status', status_id: 'weak', min_stacks: 1, target: 'target' }, [D(24)], [D(15)])] },
-    tags: ['debuff'],
+    type: 'attack', rarity: 'uncommon', cost: 1, target: 'single_enemy',
+    effects: [D(11), { op: 'discard_curses_draw_bonus', max_count: 2, draw_per: 1, damage_per: 8, target: 'target' }],
+    zh_desc: '造成 11 点伤害；弃置手中最多 2 张诅咒，每弃 1 张抽 1 张牌并额外造成 8 点伤害。',
+    en_desc: 'Deal 11 damage. Discard up to 2 Curses in hand: draw 1 and deal +8 damage per Curse.',
+    upgrade: {
+      effects: [D(15), { op: 'discard_curses_draw_bonus', max_count: 2, draw_per: 1, damage_per: 8, target: 'target' }],
+      zh_desc: '造成 15 点伤害；弃置手中最多 2 张诅咒，每弃 1 张抽 1 张牌并额外造成 8 点伤害。',
+      en_desc: 'Deal 15 damage. Discard up to 2 Curses in hand: draw 1 and deal +8 damage per Curse.',
+    },
+    tags: ['curse_synergy'],
   },
   {
     id: 'demon_darketernity', zh: '魔道永昌', en: 'Eternal Demonic Path',

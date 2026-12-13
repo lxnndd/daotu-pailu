@@ -57,10 +57,31 @@ const readIconJson = (name) => {
   const p = join(PROJECT, '03_数据与原型', '参考', name);
   return existsSync(p) ? readJson(p) : {};
 };
+const rawDataVer = readJson(join(DATA_DIR, 'balance.json')).version || 'v0';
+const verTag = encodeURIComponent(rawDataVer);
+
+// 外置随从头像（#4 首屏瘦身）：将 144 枚 base64 WebP 导出到 assets/minions/<id>.webp，icons.js 只存 URL 映射
+const rawMinionIcons = readIconJson('_minion-icons.json');
+const minionsAssetDir = join(ROOT, 'assets', 'minions');
+if (!existsSync(minionsAssetDir)) mkdirSync(minionsAssetDir, { recursive: true });
+const minionUrlMap = {};
+for (const [id, uri] of Object.entries(rawMinionIcons)) {
+  if (typeof uri === 'string' && uri.startsWith('data:image/webp;base64,')) {
+    const buf = Buffer.from(uri.slice('data:image/webp;base64,'.length), 'base64');
+    const outPng = join(minionsAssetDir, `${id}.webp`);
+    if (!existsSync(outPng) || Buffer.compare(readFileSync(outPng), buf) !== 0) {
+      writeFileSync(outPng, buf);
+    }
+    minionUrlMap[id] = `assets/minions/${id}.webp?v=${verTag}`;
+  } else if (typeof uri === 'string') {
+    minionUrlMap[id] = uri;
+  }
+}
+
 const iconBundle = {
   relicIcons: readIconJson('_relic-icons.json'),
   potionIcons: readIconJson('_potion-icons.json'),
-  minionIcons: readIconJson('_minion-icons.json'),
+  minionIcons: minionUrlMap,
 };
 const assetsDir = join(ROOT, 'assets');
 if (!existsSync(assetsDir)) mkdirSync(assetsDir, { recursive: true });
@@ -124,14 +145,28 @@ if (!existsSync(templatePath)) {
 }
 let html = readFileSync(templatePath, 'utf8');
 
-const verTag = encodeURIComponent(rawData.balance.version || 'v0');
+const loadPartsDir = (subDir, ext) => {
+  const dir = join(ROOT, 'web', subDir);
+  if (!existsSync(dir)) return '';
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(ext))
+    .sort((a, b) => a.localeCompare(b))
+    .map((f) => readFileSync(join(dir, f), 'utf8'))
+    .join('\r\n');
+};
+if (html.includes('<!--STYLE_BUNDLE-->')) {
+  html = html.replace('<!--STYLE_BUNDLE-->', () => loadPartsDir('styles', '.css'));
+}
+if (html.includes('<!--UI_BUNDLE-->')) {
+  html = html.replace('<!--UI_BUNDLE-->', () => loadPartsDir('ui', '.js'));
+}
 const bundle = `<script src="assets/icons.js?v=${verTag}">${'</script>'}\n<script>\n${coreJs}\n${dataJs}\n${'</script>'}`;
 // 占位符：<!--CORE_BUNDLE-->
 if (!html.includes('<!--CORE_BUNDLE-->')) {
   console.error('模板里缺少 <!--CORE_BUNDLE--> 占位符');
   process.exit(1);
 }
-html = html.replace('<!--CORE_BUNDLE-->', bundle);
+html = html.replace('<!--CORE_BUNDLE-->', () => bundle);
 
 // ── 构建后自检：把页面里**每一段内联脚本**都交给 V8 解析一遍 ──
 // 2026-10-21 线上白屏事故的教训：两处 TS 语法漏进产物（core 里的类型断言、模板 UI 脚本里的

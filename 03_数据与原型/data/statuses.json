@@ -304,8 +304,8 @@
     "is_debuff": true,
     "stacking": "intensity_then_expire",
     "decay": "turn_end_decrement",
-    "zh_desc": "攻击时在正常攻击、跳过攻击、攻击自己之间各占 1/3 概率。",
-    "en_desc": "When attacking, equal 1/3 chance to attack normally, skip attacking, or hit itself."
+    "zh_desc": "攻击时有 50% 概率落空。",
+    "en_desc": "50% chance for attacks to miss."
   },
   {
     "id": "strength_down",
@@ -805,8 +805,9 @@
       "on": "owner_turn_start",
       "effects": [
         {
-          "op": "damage",
-          "amount_from": "self.turn_start_damage_block",
+          "op": "damage_from_thorns",
+          "amount_base": 3,
+          "multiplier": 1,
           "target": "all_enemies"
         },
         {
@@ -816,10 +817,10 @@
         }
       ]
     },
-    "zh_desc": "每回合开始时对所有敌人造成等量伤害，并获得等量格挡。",
-    "en_desc": "At the start of each turn, deal that much damage to ALL enemies and gain that much Block.",
-    "power_template_zh": "每回合开始时对所有敌人造成 {stacks} 点伤害，并获得 {stacks} 点格挡。",
-    "power_template_en": "At the start of each turn, deal {stacks} damage to ALL enemies and gain {stacks} Block."
+    "zh_desc": "每回合开始时获得等量格挡，并对所有敌人造成「3 + 当前荆棘层数」点伤害。",
+    "en_desc": "At the start of your turn, gain that much Block and deal 3 + Thorns damage to ALL enemies.",
+    "power_template_zh": "每回合开始时获得 {stacks} 点格挡，并对所有敌人造成「3 + 当前荆棘层数」点伤害。",
+    "power_template_en": "At the start of each turn, gain {stacks} Block and deal 3 + Thorns damage to ALL enemies."
   },
   {
     "id": "hurt_to_strength",
@@ -851,10 +852,10 @@
     "is_debuff": false,
     "stacking": "intensity_permanent",
     "decay": "none",
-    "zh_desc": "你的治疗效果额外提高等量点。",
-    "en_desc": "Your healing is increased by that much.",
-    "power_template_zh": "你的治疗 +{stacks}。",
-    "power_template_en": "Your healing is increased by {stacks}."
+    "zh_desc": "你的治疗效果额外提高等量点；每次回血时对随机敌人造成等同于治疗量的伤害。",
+    "en_desc": "Your healing is increased by that much; whenever you heal, deal equal damage to a random enemy.",
+    "power_template_zh": "你的治疗 +{stacks}，且每次回血对随机敌人造成等量伤害。",
+    "power_template_en": "Your healing +{stacks}, and whenever you heal deal equal damage to a random enemy."
   },
   {
     "id": "dot_amp",
@@ -1201,6 +1202,34 @@
     "en_desc": "When a summon dies, deal that much damage to ALL enemies.",
     "power_template_zh": "你的随从死亡时，对所有敌人造成 {stacks} 点伤害。",
     "power_template_en": "When one of your summons dies, deal {stacks} damage to ALL enemies."
+  },
+  {
+    "id": "summon_death_buff",
+    "zh": "祭符",
+    "en": "Ritual Talisman",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "summon_dies",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 1,
+          "target": "self"
+        },
+        {
+          "op": "block",
+          "amount_from": "self.summon_death_buff",
+          "target": "self"
+        }
+      ]
+    },
+    "zh_desc": "每当你的符消散、被引爆或随从阵亡时，获得 1 点力量与等量格挡。",
+    "en_desc": "Whenever a rune expires/detonates or a summon dies, gain 1 Strength and that much Block.",
+    "power_template_zh": "每当你的符消散/被引爆或随从阵亡，获得 1 力量与 {stacks} 格挡。",
+    "power_template_en": "Whenever a rune/summon leaves play, gain 1 Strength and {stacks} Block."
   },
   {
     "id": "summon_swift",

@@ -391,9 +391,10 @@ const cards = SPECS.map((s) => ({
   type: 'minion', rarity: 'rare', cost: 10, target: 'self',
   race: 'demongod', atk: s.atk, hp: s.hp,
   effects: s.effects ?? [],
-  keywords: ['exhaust', 'absolute_unique'],
-  tags: ['minion', 'demongod', 'absolute_unique', ...(s.keywords ?? [])],
-  zh_desc: s.zh_desc, en_desc: s.en_desc,
+  keywords: ['retain', 'exhaust', 'absolute_unique'],
+  tags: ['minion', 'demongod', 'retain', 'absolute_unique', ...(s.keywords ?? [])],
+  zh_desc: s.zh_desc.replace(/^\{绝对唯一\}；/, '{绝对唯一}；保留（每回合 -1 费，最低 6）；'),
+  en_desc: s.en_desc.replace(/^Absolute Unique\.\s*/, 'Absolute Unique. Retain (-1 cost each turn in hand, min 6). '),
 }));
 
 const summons = [

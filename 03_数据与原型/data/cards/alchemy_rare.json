@@ -273,7 +273,7 @@
       {
         "op": "apply_status",
         "status": "heal_bonus",
-        "stacks": 3,
+        "stacks": 2,
         "target": "self"
       }
     ],
@@ -286,10 +286,12 @@
         {
           "op": "apply_status",
           "status": "heal_bonus",
-          "stacks": 4,
+          "stacks": 3,
           "target": "self"
         }
-      ]
+      ],
+      "zh_desc": "所有治疗额外 +3，且每次回血对随机敌人造成等量伤害。",
+      "en_desc": "Your healing increases by 3, and whenever you heal deal equal damage to a random enemy."
     },
     "art": "cards/alchemy_canon.webp"
   },

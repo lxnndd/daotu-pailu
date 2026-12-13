@@ -140,7 +140,7 @@
     "class": "talisman",
     "type": "power",
     "rarity": "rare",
-    "cost": 2,
+    "cost": 3,
     "target": "self",
     "effects": [
       {
@@ -209,7 +209,7 @@
     "effects": [
       {
         "op": "summon_random",
-        "count": 6,
+        "count": 4,
         "kind": "rune"
       }
     ],
@@ -221,12 +221,12 @@
       "effects": [
         {
           "op": "summon_random",
-          "count": 6,
+          "count": 5,
           "kind": "rune"
         },
         {
           "op": "draw",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -245,7 +245,7 @@
       {
         "op": "apply_status",
         "status": "summon_kind_bonus",
-        "stacks": 3,
+        "stacks": 2,
         "target": "self"
       }
     ],
@@ -258,7 +258,7 @@
         {
           "op": "apply_status",
           "status": "summon_kind_bonus",
-          "stacks": 4,
+          "stacks": 3,
           "target": "self"
         }
       ]
@@ -277,7 +277,7 @@
     "effects": [
       {
         "op": "damage_per_summon",
-        "amount": 14,
+        "amount": 10,
         "target": "all_enemies"
       }
     ],
@@ -289,7 +289,7 @@
       "effects": [
         {
           "op": "damage_per_summon",
-          "amount": 18,
+          "amount": 13,
           "target": "all_enemies"
         }
       ]

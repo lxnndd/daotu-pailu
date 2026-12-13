@@ -334,19 +334,21 @@
     "name_key": "card.sword_charge.name",
     "desc_key": "card.sword_charge.desc",
     "class": "sword",
-    "type": "attack",
+    "type": "skill",
     "rarity": "common",
     "cost": 2,
     "target": "self",
     "effects": [
       {
         "op": "block",
-        "amount": 6,
+        "amount": 8,
         "target": "self"
       },
       {
-        "op": "retaliate_next",
-        "amount": 12
+        "op": "apply_status",
+        "status": "vigor",
+        "stacks": 6,
+        "target": "self"
       }
     ],
     "keywords": [],
@@ -357,14 +359,18 @@
       "effects": [
         {
           "op": "block",
-          "amount": 8,
+          "amount": 10,
           "target": "self"
         },
         {
-          "op": "retaliate_next",
-          "amount": 16
+          "op": "apply_status",
+          "status": "vigor",
+          "stacks": 9,
+          "target": "self"
         }
-      ]
+      ],
+      "zh_desc": "获得 10 点格挡，下一张攻击牌额外造成 9 点伤害。",
+      "en_desc": "Gain 10 Block. Your next Attack deals 9 extra damage."
     },
     "art": "cards/sword_charge.webp"
   }

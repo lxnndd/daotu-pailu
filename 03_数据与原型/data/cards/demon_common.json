@@ -186,12 +186,12 @@
     "effects": [
       {
         "op": "damage",
-        "amount": 9,
+        "amount": 11,
         "target": "target"
       },
       {
         "op": "heal",
-        "amount": 3,
+        "amount": 4,
         "target": "self"
       }
     ],
@@ -203,12 +203,12 @@
       "effects": [
         {
           "op": "damage",
-          "amount": 12,
+          "amount": 15,
           "target": "target"
         },
         {
           "op": "heal",
-          "amount": 4,
+          "amount": 5,
           "target": "self"
         }
       ]
@@ -316,7 +316,7 @@
       },
       {
         "op": "block",
-        "amount": 8,
+        "amount": 10,
         "target": "self"
       }
     ],
@@ -334,7 +334,7 @@
         },
         {
           "op": "block",
-          "amount": 11,
+          "amount": 14,
           "target": "self"
         }
       ]
@@ -397,14 +397,33 @@
     "target": "self",
     "effects": [
       {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      },
+      {
         "op": "draw",
         "count": 2
       },
       {
-        "op": "add_card",
-        "card_id": "curse_obsession",
-        "to": "deck",
-        "count": 1
+        "op": "conditional",
+        "if": {
+          "type": "has_curse_in_hand"
+        },
+        "then": [
+          {
+            "op": "gain_energy",
+            "amount": 1
+          }
+        ],
+        "else": [
+          {
+            "op": "add_card",
+            "card_id": "curse_obsession",
+            "to": "discard_pile",
+            "count": 1
+          }
+        ]
       }
     ],
     "keywords": [],
@@ -414,16 +433,37 @@
     "upgrade": {
       "effects": [
         {
+          "op": "block",
+          "amount": 7,
+          "target": "self"
+        },
+        {
           "op": "draw",
           "count": 3
         },
         {
-          "op": "add_card",
-          "card_id": "curse_obsession",
-          "to": "deck",
-          "count": 1
+          "op": "conditional",
+          "if": {
+            "type": "has_curse_in_hand"
+          },
+          "then": [
+            {
+              "op": "gain_energy",
+              "amount": 1
+            }
+          ],
+          "else": [
+            {
+              "op": "add_card",
+              "card_id": "curse_obsession",
+              "to": "discard_pile",
+              "count": 1
+            }
+          ]
         }
-      ]
+      ],
+      "zh_desc": "获得 7 点格挡并抽 3 张牌；若手中已有诅咒则额外获得 1 点能量，否则将 1 张「诅咒·执念」加入弃牌堆。",
+      "en_desc": "Gain 7 Block and draw 3. Gain 1 Energy if you hold a Curse, else add 1 Curse of Obsession to discard."
     },
     "art": "cards/demon_curse.webp"
   }

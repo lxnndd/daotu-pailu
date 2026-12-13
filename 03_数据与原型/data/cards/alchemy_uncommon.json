@@ -217,6 +217,11 @@
         "op": "remove_one_debuff"
       },
       {
+        "op": "heal",
+        "amount": 3,
+        "target": "self"
+      },
+      {
         "op": "draw",
         "count": 1
       }
@@ -228,10 +233,17 @@
           "op": "remove_all_debuffs"
         },
         {
+          "op": "heal",
+          "amount": 5,
+          "target": "self"
+        },
+        {
           "op": "draw",
           "count": 1
         }
-      ]
+      ],
+      "zh_desc": "移除自身全部减益，回复 5 点生命，抽 1 张牌。",
+      "en_desc": "Remove all debuffs, heal 5 HP, draw 1 card."
     },
     "art": "cards/alchemy_extract.webp"
   },

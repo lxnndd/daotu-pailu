@@ -407,7 +407,7 @@
     "class": "body",
     "type": "skill",
     "rarity": "uncommon",
-    "cost": 2,
+    "cost": 1,
     "target": "self",
     "effects": [
       {
@@ -419,7 +419,7 @@
       "defense"
     ],
     "upgrade": {
-      "cost": 1
+      "cost": 0
     },
     "art": "cards/body_bonestrength.webp"
   },
@@ -431,11 +431,11 @@
     "type": "skill",
     "rarity": "uncommon",
     "cost": 2,
-    "target": "self",
+    "target": "all_enemies",
     "effects": [
       {
         "op": "lose_hp",
-        "amount": 3,
+        "amount": 2,
         "target": "self",
         "ignore_block": true
       },
@@ -444,6 +444,11 @@
         "status": "thorns",
         "stacks": 3,
         "target": "self"
+      },
+      {
+        "op": "damage_from_thorns",
+        "multiplier": 2,
+        "target": "all_enemies"
       }
     ],
     "keywords": [],
@@ -454,17 +459,24 @@
       "effects": [
         {
           "op": "lose_hp",
-          "amount": 3,
+          "amount": 2,
           "target": "self",
           "ignore_block": true
         },
         {
           "op": "apply_status",
           "status": "thorns",
-          "stacks": 4,
+          "stacks": 3,
           "target": "self"
+        },
+        {
+          "op": "damage_from_thorns",
+          "multiplier": 3,
+          "target": "all_enemies"
         }
-      ]
+      ],
+      "zh_desc": "失去 2 点生命，获得 3 层荆棘，并对所有敌人造成等同于自身荆棘 3 倍的伤害。",
+      "en_desc": "Lose 2 HP, gain 3 Thorns, and deal damage equal to 3× your Thorns to ALL enemies."
     },
     "art": "cards/body_ascetic.webp"
   },

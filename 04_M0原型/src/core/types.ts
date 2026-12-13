@@ -312,6 +312,8 @@ export interface CardInstance {
   retain?: boolean;
   /** 本副本带「消耗」：鉴宝发现的卡牌打出后自动消耗 */
   exhaust?: boolean;
+  /** 魔神保留降费：在手牌中每保留 1 回合费用 -1（最低 6 费） */
+  retainCostDiscount?: number;
 }
 
 export interface Combatant {
@@ -372,6 +374,8 @@ export interface SummonInstance {
   rebornUsed?: boolean;
   /** 金身已用（divine_shield 关键词，抵消一次伤害） */
   shieldUsed?: boolean;
+  /** 遁形剩余免疫次数（默认 2 次常规物理攻击） */
+  evadeCharges?: number;
   /** 运行时动态赋予的关键词（例如种族羁绊 / 战吼赋予突击或金身） */
   grantedKeywords?: string[];
 }

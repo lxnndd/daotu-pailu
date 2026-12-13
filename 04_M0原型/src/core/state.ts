@@ -40,6 +40,10 @@ export function computeCost(data: GameData, inst: CardInstance, state?: BattleSt
   }
   if (!state || base < 0) return base;
   let cost = base;
+  // 魔神保留降费：在手牌中每过 1 回合费用 -1（最低 6 费）
+  if (def.race === 'demongod' && (inst.retainCostDiscount ?? 0) > 0 && cost > 6) {
+    cost = Math.max(6, cost - inst.retainCostDiscount!);
+  }
   // 龙族 2 张羁绊：手牌中所有龙族牌费用 -1（最低为 1）
   if (def.race === 'dragon' && (state.raceCounts?.dragon ?? 0) >= 2 && cost > 1) {
     cost = Math.max(1, cost - 1);
@@ -48,9 +52,9 @@ export function computeCost(data: GameData, inst: CardInstance, state?: BattleSt
   if ((def.type === 'skill' || def.type === 'power') && (state.raceCounts?.elemental ?? 0) >= 3 && !state.elementalDiscountUsedTurn) {
     cost = Math.max(0, cost - 1);
   }
-  // 智慧(N)：场上存活随从为手牌减免费用
+  // 智慧(N)：场上存活随从为手牌减免费用（最低 1 费，原 0 费牌保持 0）
   const wis = boardWisdomReduction(data, state);
-  if (wis > 0) cost = Math.max(0, cost - wis);
+  if (wis > 0 && cost > 1) cost = Math.max(1, cost - wis);
   return cost;
 }
 
@@ -145,6 +149,7 @@ export function makeSummon(data: GameData, defId: string): SummonInstance {
     chargeTurns: def.action.type === 'charge' ? (def.action.turns ?? 0) : null,
     decayTurns: isRune ? (def.decay ?? 3) : null,
     untargetable: isRune,
+    ...(kw.includes('evade') ? { evadeCharges: 2 } : {}),
   };
 }
 

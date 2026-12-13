@@ -37,3 +37,6 @@ deploy-config.json
 *.pfx
 .env
 .env.*
+
+# 工作站生成的 1024×1024 原始随从大图（仓库已收录打包后的 WebP 立绘 04_M0原型/assets/minions/，原图仅本地保留）
+01_资料搜集/photo/随从/

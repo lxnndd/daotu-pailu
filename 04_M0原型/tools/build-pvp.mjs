@@ -58,9 +58,9 @@ function readJsonDir(dir) {
 // ── 数据（形状与 GameData 一致，数组存，运行时转 Map）──
 const rawData = {
   cards: readJsonDir(join(DATA_DIR, 'cards')),
-  potionIcons: (existsSync(join(PROJECT, '03_数据与原型', '参考', '_potion-icons.json')) ? JSON.parse(readFileSync(join(PROJECT, '03_数据与原型', '参考', '_potion-icons.json'), 'utf8')) : {}),
-  relicIcons: (existsSync(join(PROJECT, '03_数据与原型', '参考', '_relic-icons.json')) ? JSON.parse(readFileSync(join(PROJECT, '03_数据与原型', '参考', '_relic-icons.json'), 'utf8')) : {}),
-  minionIcons: (existsSync(join(PROJECT, '03_数据与原型', '参考', '_minion-icons.json')) ? JSON.parse(readFileSync(join(PROJECT, '03_数据与原型', '参考', '_minion-icons.json'), 'utf8')) : {}),
+  potionIcons: {},
+  relicIcons: {},
+  minionIcons: {},
   statuses: readJson(join(DATA_DIR, 'statuses.json')),
   summons: readJson(join(DATA_DIR, 'summons', 'summons.json')),
   relics: readJson(join(DATA_DIR, 'relics', 'relics.json')),

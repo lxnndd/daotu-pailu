@@ -202,8 +202,8 @@ export const enemiesAct3 = [
     "en": "Ancient Immortal Puppet",
     "kind": "normal",
     "hp": [
-      133,
-      148
+      124,
+      138
     ],
     "behavior": {
       "type": "conditional",
@@ -251,7 +251,7 @@ export const enemiesAct3 = [
         "zh": "镇压邪恶",
         "en": "Strike Down Evil",
         "intent": "attack",
-        "damage": 21
+        "damage": 18
       },
       {
         "id": "tongue_lash",
@@ -273,7 +273,7 @@ export const enemiesAct3 = [
         "zh": "甲虫冲锋",
         "en": "Beetle Charge",
         "intent": "attack",
-        "damage": 35
+        "damage": 28
       }
     ],
     "zh_tip": "① 共 4 招、最高单回合 35 点伤害，它没有格挡招式，可以放心进攻。② 它会给自己叠力量，拖得越久越痛——尽早击杀，别打消耗战。"
@@ -394,7 +394,7 @@ export const enemiesAct3 = [
         "zh": "审视",
         "en": "Magistrate Scrutiny",
         "intent": "attack",
-        "damage": 16
+        "damage": 14
       },
       {
         "id": "peck_assault",
@@ -402,21 +402,21 @@ export const enemiesAct3 = [
         "en": "Peck Assault",
         "intent": "attack",
         "damage": 4,
-        "times": 6
+        "times": 5
       },
       {
         "id": "judicial_flight",
         "zh": "审判飞行",
         "en": "Judicial Flight",
         "intent": "buff",
-        "damage": 16
+        "damage": 14
       },
       {
         "id": "verdict",
         "zh": "裁决",
         "en": "Verdict",
         "intent": "attack",
-        "damage": 33,
+        "damage": 26,
         "effects": [
           {
             "op": "apply_status",
@@ -435,8 +435,8 @@ export const enemiesAct3 = [
     "en": "Demonic General",
     "kind": "normal",
     "hp": [
-      139,
-      152
+      128,
+      140
     ],
     "behavior": {
       "type": "loop",
@@ -481,7 +481,7 @@ export const enemiesAct3 = [
         "zh": "窒息",
         "en": "Smother",
         "intent": "attack",
-        "damage": 30
+        "damage": 24
       },
       {
         "id": "furious_pummeling",
@@ -888,14 +888,14 @@ export const enemiesAct3 = [
         "zh": "灵魂燃烧",
         "en": "Soul Burn",
         "intent": "attack",
-        "damage": 29
+        "damage": 24
       },
       {
         "id": "maelstrom",
         "zh": "漩涡",
         "en": "Maelstrom",
         "intent": "attack",
-        "damage": 6,
+        "damage": 5,
         "times": 4
       },
       {
@@ -928,8 +928,8 @@ export const enemiesAct3 = [
     "en": "Sword Tomb Warden",
     "kind": "elite",
     "hp": [
-      199,
-      214
+      185,
+      200
     ],
     "behavior": {
       "type": "loop",
@@ -948,7 +948,7 @@ export const enemiesAct3 = [
         "zh": "冲锋",
         "en": "Charge",
         "intent": "attack",
-        "damage": 25
+        "damage": 21
       },
       {
         "id": "flamethrower",
@@ -977,7 +977,7 @@ export const enemiesAct3 = [
         "zh": "重劈",
         "en": "Heavy Cleave",
         "intent": "attack",
-        "damage": 35
+        "damage": 29
       }
     ],
     "zh_tip": "① 共 4 招、最高单回合 35 点伤害，它有格挡招式，别把伤害浪费在它的格挡上。② 它会给自己叠力量，拖得越久越痛——尽早击杀，别打消耗战。"
@@ -988,8 +988,8 @@ export const enemiesAct3 = [
     "en": "Incarnation of the Heavenly Dao",
     "kind": "boss",
     "hp": [
-      266,
-      288
+      255,
+      276
     ],
     "behavior": {
       "type": "conditional",
@@ -1030,7 +1030,7 @@ export const enemiesAct3 = [
         "zh": "傀儡丝",
         "en": "Puppet Strings",
         "intent": "buff",
-        "damage": 23,
+        "damage": 21,
         "ignore_block": true
       },
       {
@@ -1064,7 +1064,7 @@ export const enemiesAct3 = [
         "zh": "为我燃烧",
         "en": "Burn Bright for Me",
         "intent": "defend",
-        "damage": 23,
+        "damage": 21,
         "block": 9
       },
       {

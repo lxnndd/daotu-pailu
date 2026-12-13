@@ -1,6 +1,6 @@
 {
   "_note": "所有数值已按《杀戮尖塔》官方实测值校准；见 01_资料搜集/00_杀戮尖塔_官方Wiki核定数据.md",
-  "version": "v1.1.0",
+  "version": "v1.3.5",
   "combat": {
     "energy_start": 3,
     "energy_growth": 1,
@@ -56,7 +56,9 @@
     }
   },
   "card_pools": {
-    "minion_percent": 20
+    "minion_percent": 20,
+    "race_affinity_bonus": 0.45,
+    "race_affinity_cap": 3
   },
   "races": [
     {
@@ -245,8 +247,8 @@
       "tiers": [
         {
           "count": 1,
-          "zh": "全员 10 费传说且带有{绝对唯一}（牌组限带 1 张，打出后消耗）",
-          "en": "10-cost Legendaries with Absolute Unique (limit 1 in deck, Exhausts)"
+          "zh": "全员 10 费传说且带有{绝对唯一}，自带保留并在手牌中每过 1 回合费用 -1（最低 6 费）",
+          "en": "10-cost Legendaries with Absolute Unique & Retain (-1 cost each turn in hand, min 6)"
         }
       ]
     }

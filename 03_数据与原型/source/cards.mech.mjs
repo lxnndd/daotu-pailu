@@ -21,9 +21,9 @@ export const mechCards = [
   },
   {
     id: 'summon_chaos_smith', zh: '混乱的机械工匠', en: 'Chaos Smith',
-    type: 'minion', rarity: 'common', cost: 4, target: 'self',
+    type: 'minion', rarity: 'common', cost: 3, target: 'self',
     race: 'mech',
-    atk: 1, hp: 6, effects: [],
+    atk: 2, hp: 4, effects: [],
     action: { type: 'random_buff', stacks: 1 },
     tags: ['minion', 'mech'],
     zh_desc: '每回合：+1 力量或敏捷。', en_desc: 'Each turn: +1 Strength or Dexterity.',
@@ -55,9 +55,9 @@ export const mechCards = [
   },
   {
     id: 'summon_mech_bunny', zh: '机械蹦蹦兔', en: 'Mech Bunny',
-    type: 'minion', rarity: 'uncommon', cost: 1, target: 'self',
+    type: 'minion', rarity: 'uncommon', cost: 2, target: 'self',
     race: 'mech',
-    atk: 1, hp: 1, effects: [],
+    atk: 2, hp: 2, effects: [],
     tags: ['minion', 'mech'],
     zh_desc: '本场每用过一张蹦蹦兔，之后每张 +2/+2。', en_desc: 'Gain +2/+2 for each Mech Bunny played earlier this combat.',
   },

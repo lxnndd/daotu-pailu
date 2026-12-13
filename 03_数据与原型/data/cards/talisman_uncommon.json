@@ -128,13 +128,13 @@
     "effects": [
       {
         "op": "block",
-        "amount": 18,
+        "amount": 15,
         "target": "self"
       },
       {
         "op": "apply_status",
         "status": "summon_regen",
-        "stacks": 3,
+        "stacks": 2,
         "target": "self"
       }
     ],
@@ -143,13 +143,13 @@
       "effects": [
         {
           "op": "block",
-          "amount": 24,
+          "amount": 20,
           "target": "self"
         },
         {
           "op": "apply_status",
           "status": "summon_regen",
-          "stacks": 4,
+          "stacks": 3,
           "target": "self"
         }
       ]
@@ -443,21 +443,22 @@
       {
         "op": "conditional",
         "if": {
-          "type": "summon_count",
-          "min": 0,
-          "max": 0
+          "type": "has_rune"
         },
         "then": [
           {
+            "op": "destroy_random_rune"
+          },
+          {
             "op": "damage",
-            "amount": 24,
+            "amount": 28,
             "target": "target"
           }
         ],
         "else": [
           {
             "op": "damage",
-            "amount": 0,
+            "amount": 14,
             "target": "target"
           }
         ]
@@ -469,26 +470,29 @@
         {
           "op": "conditional",
           "if": {
-            "type": "summon_count",
-            "min": 0,
-            "max": 0
+            "type": "has_rune"
           },
           "then": [
             {
+              "op": "destroy_random_rune"
+            },
+            {
               "op": "damage",
-              "amount": 30,
+              "amount": 36,
               "target": "target"
             }
           ],
           "else": [
             {
               "op": "damage",
-              "amount": 0,
+              "amount": 18,
               "target": "target"
             }
           ]
         }
-      ]
+      ],
+      "zh_desc": "引爆 1 个随机符，造成 36 点伤害（无符时改为 18 点）。",
+      "en_desc": "Detonate 1 random Rune to deal 36 damage (18 if no Rune)."
     },
     "art": "cards/talisman_bigseal.webp"
   }

@@ -2880,8 +2880,8 @@ export const enemies = [
     "en": "Bandit",
     "kind": "normal",
     "hp": [
-      49,
-      57
+      54,
+      62
     ],
     "behavior": {
       "type": "loop",
@@ -2921,7 +2921,7 @@ export const enemies = [
         "zh": "窃笑",
         "en": "Hehe",
         "intent": "attack",
-        "damage": 8,
+        "damage": 10,
         "effects": [
           {
             "op": "apply_status",
@@ -3040,8 +3040,8 @@ export const enemies = [
     "en": "Skeleton Soldier",
     "kind": "normal",
     "hp": [
-      46,
-      54
+      52,
+      60
     ],
     "behavior": {
       "type": "loop",
@@ -3073,14 +3073,14 @@ export const enemies = [
         "zh": "暗袭",
         "en": "Dark Strike",
         "intent": "attack",
-        "damage": 4
+        "damage": 6
       },
       {
         "id": "blade",
         "zh": "骨刃",
         "en": "Bone Blade",
         "intent": "attack",
-        "damage": 8
+        "damage": 11
       }
     ],
     "zh_tip": "① 共 3 招、最高单回合 8 点伤害，它没有格挡招式，可以放心进攻。② 伤害曲线平稳，按格挡阈值留牌即可，不必抢节奏。"
@@ -3141,8 +3141,8 @@ export const enemies = [
     "en": "Gargoyle",
     "kind": "normal",
     "hp": [
-      61,
-      68
+      66,
+      74
     ],
     "behavior": {
       "type": "loop",
@@ -3160,7 +3160,7 @@ export const enemies = [
         "zh": "横扫",
         "en": "Swipe",
         "intent": "attack",
-        "damage": 13
+        "damage": 15
       },
       {
         "id": "stomp",
@@ -3193,8 +3193,8 @@ export const enemies = [
     "en": "Venom Spider",
     "kind": "normal",
     "hp": [
-      39,
-      46
+      46,
+      54
     ],
     "behavior": {
       "type": "loop",
@@ -3219,14 +3219,14 @@ export const enemies = [
         "zh": "啃咬",
         "en": "Chomp",
         "intent": "attack",
-        "damage": 7
+        "damage": 9
       },
       {
         "id": "stomp",
         "zh": "践踏",
         "en": "Stomp",
         "intent": "attack",
-        "damage": 13
+        "damage": 15
       }
     ],
     "zh_tip": "① 共 3 招、最高单回合 13 点伤害，它没有格挡招式，可以放心进攻。② 伤害曲线平稳，按格挡阈值留牌即可，不必抢节奏。"
@@ -3237,8 +3237,8 @@ export const enemies = [
     "en": "Bandit Leader",
     "kind": "elite",
     "hp": [
-      90,
-      90
+      102,
+      102
     ],
     "behavior": {
       "type": "weighted",
@@ -3302,7 +3302,7 @@ export const enemies = [
         "zh": "啄击",
         "en": "Peck",
         "intent": "attack",
-        "damage": 3,
+        "damage": 4,
         "times": 3
       },
       {
@@ -3310,7 +3310,7 @@ export const enemies = [
         "zh": "俯冲",
         "en": "Swoop",
         "intent": "attack",
-        "damage": 17
+        "damage": 19
       },
       {
         "id": "call",
@@ -3334,8 +3334,8 @@ export const enemies = [
     "en": "Iron Guard",
     "kind": "elite",
     "hp": [
-      102,
-      102
+      114,
+      114
     ],
     "behavior": {
       "type": "loop",
@@ -3381,7 +3381,7 @@ export const enemies = [
         "zh": "连斩",
         "en": "Slashes",
         "intent": "attack",
-        "damage": 13
+        "damage": 16
       }
     ],
     "zh_tip": "① 共 4 招、最高单回合 13 点伤害，它没有格挡招式，可以放心进攻。② 它会给自己叠力量，拖得越久越痛——尽早击杀，别打消耗战。"
@@ -3392,8 +3392,8 @@ export const enemies = [
     "en": "Fallen Sword Immortal",
     "kind": "boss",
     "hp": [
-      176,
-      176
+      194,
+      194
     ],
     "behavior": {
       "type": "conditional",
@@ -3432,14 +3432,14 @@ export const enemies = [
         "zh": "墨渍",
         "en": "Ink Blot",
         "intent": "attack",
-        "damage": 8
+        "damage": 10
       },
       {
         "id": "inky_lance",
         "zh": "墨枪",
         "en": "Inky Lance",
         "intent": "attack",
-        "damage": 6,
+        "damage": 7,
         "times": 2
       },
       {
@@ -3447,7 +3447,7 @@ export const enemies = [
         "zh": "肢解",
         "en": "Dismember",
         "intent": "attack",
-        "damage": 26,
+        "damage": 28,
         "ignore_block": true
       },
       {

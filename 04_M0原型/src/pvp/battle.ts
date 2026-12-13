@@ -13,7 +13,8 @@ import type {
   BattleState, CardInstance, Combatant, EnemyDef, EnemyInstance, GameData,
 } from '../core/types.ts';
 import { Rng } from '../core/rng.ts';
-import { createBattle, makeCard, makePlayer, computeCost } from '../core/state.ts';
+import { createBattle, makeCard, makePlayer, computeCost, getStatus } from '../core/state.ts';
+import { applyDamage } from '../core/damage.ts';
 import { countDeckRaces } from '../core/races.ts';
 import {
   startPlayerTurn, endPlayerTurn, minionAttack, newTracker, type Tracker,
@@ -393,7 +394,25 @@ export function applyAction(pvp: PvpBattle, seat: Seat, action: PvpAction): PvpA
     const target = action.targetId
       ? st.enemies.find((e) => e.id === action.targetId && e.hp > 0) ?? null
       : null;
-    isAttack = pvp.data.cards.get(card.defId)?.type === 'attack';
+    const defCard = pvp.data.cards.get(card.defId);
+    isAttack = defCard?.type === 'attack';
+    if (isAttack && getStatus(st.player, 'confused') > 0 && st.phase === 'player_action' && !st.pendingPick && !st.pendingCardChoose) {
+      const cost0 = computeCostOf(pvp.data, card, st);
+      const isX = defCard?.cost === 'X';
+      const needsTgt = !isX && defCard?.target === 'single_enemy' && (!target || target.hp <= 0);
+      if (!needsTgt && (isX || st.energy >= cost0)) {
+        if (pvp.rng.int(0, 1) === 1) {
+          const spent = isX ? st.energy : cost0;
+          st.energy -= spent;
+          st.hand.splice(action.handIndex, 1);
+          st.discardPile.push(card);
+          st.log.push(`迷失：攻击牌「${defCard?.zh ?? card.defId}」落空了`);
+          syncOut(pvp, seat);
+          checkFinish(pvp);
+          return { ok: true, finished: pvp.phase === 'finished', pendingChoice: false };
+        }
+      }
+    }
     const r = playCard(pvp.data, st, pvp.rng, card, target, pvp.tracker);
     result = { ok: r.ok, error: r.error };
   } else if (action.type === 'minion_attack') {
@@ -401,6 +420,18 @@ export function applyAction(pvp: PvpBattle, seat: Seat, action: PvpAction): PvpA
     if (!target) {
       result = { ok: false, error: `目标无效：${action.targetId}` };
     } else {
+      const attackerUnit = st.summons.find((u) => u.uid === action.uid && u.hp > 0 && u.kind === 'minion' && u.canAttack && !u.hasAttacked);
+      if (attackerUnit && getStatus(st.player, 'confused') > 0 && st.phase === 'player_action') {
+        if (pvp.rng.int(0, 1) === 1) {
+          attackerUnit.hasAttacked = true;
+          attackerUnit.canAttack = false;
+          const uzh = pvp.data.summons.get(attackerUnit.defId)?.zh ?? attackerUnit.defId;
+          st.log.push(`迷失：随从「${uzh}」攻击落空了`);
+          syncOut(pvp, seat);
+          checkFinish(pvp);
+          return { ok: true, finished: pvp.phase === 'finished', pendingChoice: false };
+        }
+      }
       const ok = minionAttack(pvp.data, st, pvp.rng, pvp.tracker, action.uid, target.id);
       isAttack = ok;
       result = ok ? { ok: true } : { ok: false, error: '随从攻击失败' };
@@ -492,7 +523,10 @@ export interface PvpSideView {
     rebornUsed?: boolean;
     hasAttacked?: boolean;
     race?: string;
+    evadeCharges?: number;
+    grantedKeywords?: string[];
   }[];
+  raceCounts?: Record<string, number>;
   /** 选牌待办：需要从手牌里弃掉 / 消耗若干张（仅自己可见） */
   pendingPick: {
     discard: number;
@@ -553,7 +587,10 @@ function sideView(data: GameData, side: PvpSide, revealHand: boolean): PvpSideVi
       rebornUsed: !!s.rebornUsed,
       hasAttacked: !!s.hasAttacked,
       race: s.race ?? '',
+      evadeCharges: s.evadeCharges ?? (data.summons.get(s.defId)?.keywords?.includes('evade') ? 2 : 0),
+      grantedKeywords: [...(s.grantedKeywords ?? [])],
     })),
+    raceCounts: { ...(st.raceCounts ?? {}) },
     pendingPick:
       revealHand && st.pendingPick
         ? {

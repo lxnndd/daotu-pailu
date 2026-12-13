@@ -42,8 +42,8 @@ export const bodyCards = [
   {
     id: 'body_taunt', zh: '挑衅', en: 'Taunt',
     type: 'skill', rarity: 'common', cost: 1, target: 'self',
-    effects: [B(5), ST('vulnerable', 1, 'all_enemies')],
-    upgrade: { effects: [B(7), ST('vulnerable', 1, 'all_enemies')] },
+    effects: [B(6), ST('vulnerable', 1, 'all_enemies')],
+    upgrade: { effects: [B(8), ST('vulnerable', 1, 'all_enemies')] },
   },
   {
     id: 'body_bonebreak', zh: '碎骨', en: 'Bone Breaker',
@@ -127,7 +127,7 @@ export const bodyCards = [
   {
     id: 'body_immovable', zh: '不动明王', en: 'Immovable Wisdom King',
     type: 'power', rarity: 'rare', cost: 4, target: 'self',
-    effects: [ST('block_on_turn_start', 5, 'self')], upgrade: { effects: [ST('block_on_turn_start', 7, 'self')] },
+    effects: [ST('block_on_turn_start', 4, 'self')], upgrade: { effects: [ST('block_on_turn_start', 6, 'self')] },
     tags: ['defense'],
   },
   {
@@ -173,21 +173,34 @@ export const bodyCards = [
   },
   {
     id: 'body_bonestrength', zh: '骨劲', en: 'Bone Strength',
-    type: 'skill', rarity: 'uncommon', cost: 2, target: 'self',
-    effects: [{ op: 'strength_from_block' }], upgrade: { cost: 1 },
+    type: 'skill', rarity: 'uncommon', cost: 1, target: 'self',
+    effects: [{ op: 'strength_from_block' }], upgrade: { cost: 0 },
     tags: ['defense'],
   },
   {
     id: 'body_ascetic', zh: '苦修', en: 'Asceticism',
-    type: 'skill', rarity: 'uncommon', cost: 2, target: 'self',
-    effects: [LOSE(3), ST('thorns', 3, 'self')], upgrade: { effects: [LOSE(3), ST('thorns', 4, 'self')] },
+    type: 'skill', rarity: 'uncommon', cost: 2, target: 'all_enemies',
+    effects: [LOSE(2), ST('thorns', 3, 'self'), { op: 'damage_from_thorns', multiplier: 2, target: 'all_enemies' }],
+    zh_desc: '失去 2 点生命，获得 3 层荆棘，并对所有敌人造成等同于自身荆棘 2 倍的伤害。',
+    en_desc: 'Lose 2 HP, gain 3 Thorns, and deal damage equal to 2× your Thorns to ALL enemies.',
+    upgrade: {
+      effects: [LOSE(2), ST('thorns', 3, 'self'), { op: 'damage_from_thorns', multiplier: 3, target: 'all_enemies' }],
+      zh_desc: '失去 2 点生命，获得 3 层荆棘，并对所有敌人造成等同于自身荆棘 3 倍的伤害。',
+      en_desc: 'Lose 2 HP, gain 3 Thorns, and deal damage equal to 3× your Thorns to ALL enemies.',
+    },
     tags: ['thorns'],
   },
   {
     id: 'body_invincible', zh: '万夫莫敌', en: 'Matchless',
-    type: 'power', rarity: 'rare', cost: 4, target: 'self',
-    effects: [ST('turn_start_damage_block', 3, 'self')],
-    upgrade: { effects: [ST('turn_start_damage_block', 4, 'self')] },
+    type: 'power', rarity: 'rare', cost: 3, target: 'self',
+    effects: [ST('turn_start_damage_block', 4, 'self')],
+    zh_desc: '每回合开始时获得 4 点格挡，并对所有敌人造成「3 + 当前荆棘层数」点伤害。',
+    en_desc: 'At turn start, gain 4 Block and deal 3 + Thorns damage to ALL enemies.',
+    upgrade: {
+      effects: [ST('turn_start_damage_block', 6, 'self')],
+      zh_desc: '每回合开始时获得 6 点格挡，并对所有敌人造成「3 + 当前荆棘层数」点伤害。',
+      en_desc: 'At turn start, gain 6 Block and deal 3 + Thorns damage to ALL enemies.',
+    },
     tags: ['thorns'],
   },
   {
@@ -207,7 +220,7 @@ export const bodyCards = [
   {
     id: 'body_bearhug', zh: '熊抱', en: 'Bear Hug',
     type: 'attack', rarity: 'common', cost: 2, target: 'single_enemy',
-    effects: [D(6), B(6)], upgrade: { effects: [D(9), B(8)] },
+    effects: [D(7), B(7)], upgrade: { effects: [D(10), B(10)] },
   },
   {
     id: 'body_mountain', zh: '山岳', en: 'Mountain',

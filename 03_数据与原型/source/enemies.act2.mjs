@@ -57,21 +57,21 @@ export const enemiesAct2 = [
         "zh": "偷窃",
         "en": "Thievery",
         "intent": "attack",
-        "damage": 17
+        "damage": 14
       },
       {
         "id": "nab",
         "zh": "顺走",
         "en": "Nab",
         "intent": "attack",
-        "damage": 14
+        "damage": 12
       },
       {
         "id": "hat_trick",
         "zh": "帽中戏法",
         "en": "Hat Trick",
         "intent": "attack",
-        "damage": 21
+        "damage": 17
       },
       {
         "id": "flutter",
@@ -651,8 +651,8 @@ export const enemiesAct2 = [
     "en": "Blood Asura Lord",
     "kind": "elite",
     "hp": [
-      145,
-      159
+      136,
+      148
     ],
     "behavior": {
       "type": "weighted",
@@ -726,14 +726,14 @@ export const enemiesAct2 = [
         "en": "Beeeees!",
         "intent": "attack",
         "damage": 3,
-        "times": 7
+        "times": 6
       },
       {
         "id": "spear",
         "zh": "长矛",
         "en": "Spear!",
         "intent": "attack",
-        "damage": 18
+        "damage": 16
       }
     ],
     "zh_tip": "① 共 3 招、最高单回合 21 点伤害，它没有格挡招式，可以放心进攻。② 它会给自己叠力量，拖得越久越痛——尽早击杀，别打消耗战。"
@@ -788,7 +788,7 @@ export const enemiesAct2 = [
         "zh": "魔弹",
         "en": "Magic Bomb",
         "intent": "attack",
-        "damage": 35
+        "damage": 28
       },
       {
         "id": "ram",
@@ -806,8 +806,8 @@ export const enemiesAct2 = [
     "en": "Iron Corpse Immortal",
     "kind": "elite",
     "hp": [
-      159,
-      178
+      148,
+      164
     ],
     "behavior": {
       "type": "loop",

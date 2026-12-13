@@ -5,7 +5,7 @@
 
 import type { GameData, Combatant, BattleState, SummonInstance } from './types.ts';
 import { getStatus, addStatus } from './state.ts';
-import { hasBoardShieldBreak, minionHasKeyword, sumBoardPassive } from './races.ts';
+import { minionHasKeyword, sumBoardPassive } from './races.ts';
 
 /** rules.mjs 里状态定义上的 modifier 块（「魔化」「不败」这类常驻乘区） */
 interface ModifierDef {
@@ -88,12 +88,9 @@ export function computeAttackDamage(input: AttackDamageInput): number {
   // v82：难度缩放先乘基础伤害（之后力量/虚弱/易伤按官方顺序结算，力量 -N 就是减 N）
   if (input.difficultyPct) v *= 1 + input.difficultyPct / 100;
 
-  const shieldBroken = !!(input.state && attacker !== input.state.player && hasBoardShieldBreak(input.data, input.state));
-  // FLAT_ADD：攻击方力量（屏蔽在场时抑制敌方正力量）
+  // FLAT_ADD：攻击方力量
   if (!noStr) {
-    let str = getStatus(attacker, 'strength');
-    if (shieldBroken && str > 0) str = 0;
-    v += str;
+    v += getStatus(attacker, 'strength');
   }
   // 魔神常驻光环：敌方全体攻击力下降
   if (input.state && attacker !== input.state.player) {
@@ -156,21 +153,25 @@ export function applyDamage(
     remaining = 0;
   }
 
-  // 遁形（evade）：免疫常规物理攻击（不包括无视格挡的伤害）
+  // 遁形（evade）：免疫前 2 次常规物理攻击（不包括无视格挡的伤害）
   if (remaining > 0 && opts.isAttack && !opts.ignoreBlock) {
     const inst = target as Partial<SummonInstance>;
     if (inst.defId && minionHasKeyword(data, state, inst as SummonInstance, 'evade')) {
-      state.log.push(`「${data.summons.get(inst.defId)?.zh ?? inst.defId}」遁形，免疫了 ${remaining} 点物理伤害`);
-      remaining = 0;
+      const left = inst.evadeCharges ?? 2;
+      if (left > 0) {
+        inst.evadeCharges = left - 1;
+        state.log.push(`「${data.summons.get(inst.defId)?.zh ?? inst.defId}」遁形，免疫了 ${remaining} 点物理伤害（剩余 ${inst.evadeCharges} 次）`);
+        remaining = 0;
+      }
     }
   }
 
-  // 迷失（confuse）：受到攻击后，使攻击者获得 2 层迷失
+  // 迷失（confuse）：受到攻击后，使攻击者获得 1 层迷失
   if (opts.isAttack && amount > 0 && opts.attacker) {
     const inst = target as Partial<SummonInstance>;
     if (inst.defId && minionHasKeyword(data, state, inst as SummonInstance, 'confuse')) {
-      addStatus(opts.attacker, 'confused', 2);
-      state.log.push(`「${data.summons.get(inst.defId)?.zh ?? inst.defId}」使攻击者陷入迷失（2 层）`);
+      addStatus(opts.attacker, 'confused', 1);
+      state.log.push(`「${data.summons.get(inst.defId)?.zh ?? inst.defId}」使攻击者陷入迷失（1 层）`);
     }
   }
 

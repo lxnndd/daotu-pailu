@@ -47,7 +47,7 @@
     "effects": [
       {
         "op": "block",
-        "amount": 9,
+        "amount": 8,
         "target": "self"
       }
     ],
@@ -56,7 +56,7 @@
       "effects": [
         {
           "op": "block",
-          "amount": 13,
+          "amount": 11,
           "target": "self"
         }
       ]
@@ -241,7 +241,7 @@
         "then": [
           {
             "op": "damage",
-            "amount": 13,
+            "amount": 11,
             "target": "target"
           }
         ],
@@ -266,7 +266,7 @@
           "then": [
             {
               "op": "damage",
-              "amount": 18,
+              "amount": 15,
               "target": "target"
             }
           ],
@@ -328,11 +328,31 @@
       {
         "op": "conditional",
         "if": {
-          "type": "summon_count",
-          "min": 0,
-          "max": 0
+          "type": "has_rune"
         },
         "then": [
+          {
+            "op": "destroy_random_rune"
+          },
+          {
+            "op": "block",
+            "amount": 5,
+            "target": "self"
+          },
+          {
+            "op": "apply_status",
+            "status": "vulnerable",
+            "stacks": 2,
+            "target": "all_enemies"
+          },
+          {
+            "op": "apply_status",
+            "status": "weak",
+            "stacks": 2,
+            "target": "all_enemies"
+          }
+        ],
+        "else": [
           {
             "op": "apply_status",
             "status": "vulnerable",
@@ -345,8 +365,7 @@
             "stacks": 1,
             "target": "all_enemies"
           }
-        ],
-        "else": []
+        ]
       }
     ],
     "keywords": [],
@@ -355,11 +374,31 @@
         {
           "op": "conditional",
           "if": {
-            "type": "summon_count",
-            "min": 0,
-            "max": 0
+            "type": "has_rune"
           },
           "then": [
+            {
+              "op": "destroy_random_rune"
+            },
+            {
+              "op": "block",
+              "amount": 7,
+              "target": "self"
+            },
+            {
+              "op": "apply_status",
+              "status": "vulnerable",
+              "stacks": 3,
+              "target": "all_enemies"
+            },
+            {
+              "op": "apply_status",
+              "status": "weak",
+              "stacks": 3,
+              "target": "all_enemies"
+            }
+          ],
+          "else": [
             {
               "op": "apply_status",
               "status": "vulnerable",
@@ -372,10 +411,11 @@
               "stacks": 2,
               "target": "all_enemies"
             }
-          ],
-          "else": []
+          ]
         }
-      ]
+      ],
+      "zh_desc": "引爆 1 个随机符，获得 7 点格挡并对所有敌人施加 3 层易伤与 3 层虚弱（无符时仅施加 2 层）。",
+      "en_desc": "Detonate 1 random Rune to gain 7 Block and apply 3 Vulnerable & 3 Weak to ALL enemies (2 stacks if no Rune)."
     },
     "art": "cards/talisman_bind.webp"
   },
@@ -386,23 +426,13 @@
     "class": "talisman",
     "type": "power",
     "rarity": "common",
-    "cost": 2,
+    "cost": 1,
     "target": "self",
     "effects": [
       {
-        "op": "reduce_summon_slot",
-        "amount": 1
-      },
-      {
         "op": "apply_status",
-        "status": "strength",
-        "stacks": 1,
-        "target": "self"
-      },
-      {
-        "op": "apply_status",
-        "status": "dexterity",
-        "stacks": 1,
+        "status": "summon_death_buff",
+        "stacks": 4,
         "target": "self"
       }
     ],
@@ -410,22 +440,14 @@
     "upgrade": {
       "effects": [
         {
-          "op": "reduce_summon_slot",
-          "amount": 1
-        },
-        {
           "op": "apply_status",
-          "status": "strength",
-          "stacks": 2,
-          "target": "self"
-        },
-        {
-          "op": "apply_status",
-          "status": "dexterity",
-          "stacks": 1,
+          "status": "summon_death_buff",
+          "stacks": 6,
           "target": "self"
         }
-      ]
+      ],
+      "zh_desc": "每当你的符消散、被引爆或随从阵亡时，获得 1 点力量与 6 点格挡。",
+      "en_desc": "Whenever a Rune expires/detonates or a summon dies, gain 1 Strength and 6 Block."
     },
     "art": "cards/talisman_sacrifice_slot.webp"
   }
