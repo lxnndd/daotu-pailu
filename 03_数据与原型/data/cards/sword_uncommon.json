@@ -499,5 +499,331 @@
       "en_desc": "Deal 13 damage. Double damage (26) if this is your first Attack this turn."
     },
     "art": "cards/sword_execute.webp"
+  },
+  {
+    "id": "sword_bleed_burst",
+    "name_key": "card.sword_bleed_burst.name",
+    "desc_key": "card.sword_bleed_burst.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 8,
+        "target": "target"
+      },
+      {
+        "op": "damage_per_status",
+        "status": "bleed",
+        "multiplier": 2,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "bleed"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 11,
+          "target": "target"
+        },
+        {
+          "op": "damage_per_status",
+          "status": "bleed",
+          "multiplier": 3,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "造成 11 点伤害，并额外造成等同于目标流血层数 3 倍的伤害。",
+      "en_desc": "Deal 11 damage plus 3 damage per Bleed on the target."
+    },
+    "art": "cards/sword_bleed_burst.webp"
+  },
+  {
+    "id": "sword_bleed_sweep",
+    "name_key": "card.sword_bleed_sweep.name",
+    "desc_key": "card.sword_bleed_sweep.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 7,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "bleed",
+        "stacks": 3,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "bleed",
+      "aoe"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 10,
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "bleed",
+          "stacks": 4,
+          "target": "all_enemies"
+        }
+      ],
+      "zh_desc": "对所有敌人造成 10 点伤害并施加 4 层流血。",
+      "en_desc": "Deal 10 damage and apply 4 Bleed to ALL enemies."
+    },
+    "art": "cards/sword_bleed_sweep.webp"
+  },
+  {
+    "id": "sword_fly_combo",
+    "name_key": "card.sword_fly_combo.name",
+    "desc_key": "card.sword_fly_combo.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "target"
+      },
+      {
+        "op": "add_card",
+        "card_id": "special_flying_sword",
+        "to": "hand",
+        "count": 1
+      },
+      {
+        "op": "conditional",
+        "if": {
+          "type": "cards_played_this_turn",
+          "min": 3
+        },
+        "then": [
+          {
+            "op": "draw",
+            "count": 1
+          },
+          {
+            "op": "gain_energy",
+            "amount": 1
+          }
+        ],
+        "else": []
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "flying_sword"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target"
+        },
+        {
+          "op": "add_card",
+          "card_id": "special_flying_sword",
+          "to": "hand",
+          "count": 1
+        },
+        {
+          "op": "conditional",
+          "if": {
+            "type": "cards_played_this_turn",
+            "min": 3
+          },
+          "then": [
+            {
+              "op": "draw",
+              "count": 1
+            },
+            {
+              "op": "gain_energy",
+              "amount": 1
+            }
+          ],
+          "else": []
+        }
+      ],
+      "zh_desc": "造成 9 点伤害并将 1 张「飞剑」加入手牌；若本回合已打出至少 3 张牌，额外抽 1 张牌并回 1 能量。",
+      "en_desc": "Deal 9 damage and add 1 Flying Sword. If 3+ cards played this turn, draw 1 and gain 1 Energy."
+    },
+    "art": "cards/sword_fly_combo.webp"
+  },
+  {
+    "id": "sword_fly_shadow",
+    "name_key": "card.sword_fly_shadow.name",
+    "desc_key": "card.sword_fly_shadow.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "flying_sword_bonus",
+        "stacks": 3,
+        "target": "self"
+      },
+      {
+        "op": "add_card",
+        "card_id": "special_flying_sword",
+        "to": "hand",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "flying_sword",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "flying_sword_bonus",
+          "stacks": 5,
+          "target": "self"
+        },
+        {
+          "op": "add_card",
+          "card_id": "special_flying_sword",
+          "to": "hand",
+          "count": 1
+        }
+      ],
+      "zh_desc": "你的「飞剑」额外造成 5 点伤害，并将 1 张「飞剑」加入手牌。",
+      "en_desc": "Your Flying Swords deal 5 extra damage. Add 1 Flying Sword to hand."
+    },
+    "art": "cards/sword_fly_shadow.webp"
+  },
+  {
+    "id": "sword_nurture_focus",
+    "name_key": "card.sword_nurture_focus.name",
+    "desc_key": "card.sword_nurture_focus.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 18,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "vigor",
+        "stacks": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "retain"
+    ],
+    "tags": [
+      "retain"
+    ],
+    "flags": {
+      "retain_grow_cost": 1
+    },
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 24,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "vigor",
+          "stacks": 7,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "造成 24 点伤害并使下一张攻击牌 +7 伤害；保留在手中每过 1 回合费用 -1。",
+      "en_desc": "Deal 24 damage and gain 7 Vigor. Retain: reduce cost by 1 each turn held."
+    },
+    "art": "cards/sword_nurture_focus.webp"
+  },
+  {
+    "id": "sword_nurture_wait",
+    "name_key": "card.sword_nurture_wait.name",
+    "desc_key": "card.sword_nurture_wait.desc",
+    "class": "sword",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 6,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "retain_this_turn",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [
+      "retain"
+    ],
+    "tags": [
+      "retain",
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 9,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "retain_this_turn",
+          "stacks": 1,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 2
+        }
+      ],
+      "zh_desc": "获得 9 点格挡并抽 2 张牌，本回合结束时保留所有手牌。",
+      "en_desc": "Gain 9 Block and draw 2 cards. Retain your hand at end of turn."
+    },
+    "art": "cards/sword_nurture_wait.webp"
   }
 ]

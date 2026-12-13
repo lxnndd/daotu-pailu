@@ -310,5 +310,303 @@
       ]
     },
     "art": "cards/body_perfection.webp"
+  },
+  {
+    "id": "body_quake_stun",
+    "name_key": "card.body_quake_stun.name",
+    "desc_key": "card.body_quake_stun.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 14,
+        "target": "target"
+      },
+      {
+        "op": "conditional",
+        "if": {
+          "type": "block_at_least",
+          "value": 12
+        },
+        "then": [
+          {
+            "op": "apply_status",
+            "status": "stun",
+            "stacks": 1,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "block",
+            "amount": 8,
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 19,
+          "target": "target"
+        },
+        {
+          "op": "conditional",
+          "if": {
+            "type": "block_at_least",
+            "value": 10
+          },
+          "then": [
+            {
+              "op": "apply_status",
+              "status": "stun",
+              "stacks": 1,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "block",
+              "amount": 11,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "造成 19 点伤害；若你的格挡不低于 10 点则击晕目标 1 回合（否则获得 11 点格挡）。消耗。",
+      "en_desc": "Deal 19 damage. If you have 10+ Block, Stun the target (else gain 11 Block). Exhaust."
+    },
+    "art": "cards/body_quake_stun.webp"
+  },
+  {
+    "id": "body_quake_collapse",
+    "name_key": "card.body_quake_collapse.name",
+    "desc_key": "card.body_quake_collapse.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 5,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 8,
+        "target": "self"
+      },
+      {
+        "op": "damage_from_block",
+        "multiplier": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "finisher"
+    ],
+    "upgrade": {
+      "cost": 4
+    },
+    "art": "cards/body_quake_collapse.webp"
+  },
+  {
+    "id": "body_vital_crush",
+    "name_key": "card.body_vital_crush.name",
+    "desc_key": "card.body_vital_crush.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_from_max_hp",
+        "pct": 16,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_from_max_hp",
+          "pct": 22,
+          "target": "target"
+        },
+        {
+          "op": "block",
+          "amount": 5,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 5 点格挡，并对目标造成等同于你最大生命 22% 的伤害。",
+      "en_desc": "Gain 5 Block. Deal damage equal to 22% of your Max HP."
+    },
+    "art": "cards/body_vital_crush.webp"
+  },
+  {
+    "id": "body_vital_immortal",
+    "name_key": "card.body_vital_immortal.name",
+    "desc_key": "card.body_vital_immortal.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 5,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "damage_reduction",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "artifact",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "damage_reduction",
+          "stacks": 2,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "artifact",
+          "stacks": 2,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "受到的所有伤害减少 2 点，并获得 2 层人工制品。",
+      "en_desc": "Reduce ALL damage taken by 2 and gain 2 Artifact."
+    },
+    "art": "cards/body_vital_immortal.webp"
+  },
+  {
+    "id": "body_martial_aura",
+    "name_key": "card.body_martial_aura.name",
+    "desc_key": "card.body_martial_aura.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "block_bonus_first",
+        "stacks": 2,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "damage_on_block",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "block_bonus_first",
+          "stacks": 3,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "damage_on_block",
+          "stacks": 2,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "每回合首次获得格挡时额外 +3 点，且每当你获得格挡时对随机敌人造成 2 点伤害。",
+      "en_desc": "First Block gained each turn +3; whenever you gain Block, deal 2 damage to a random enemy."
+    },
+    "art": "cards/body_martial_aura.webp"
+  },
+  {
+    "id": "body_martial_finale",
+    "name_key": "card.body_martial_finale.name",
+    "desc_key": "card.body_martial_finale.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 7,
+        "target": "target",
+        "times": 2
+      },
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "multi",
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target",
+          "times": 2
+        },
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "造成 2 次 9 点伤害并获得 8 点格挡。",
+      "en_desc": "Deal 9 damage 2 times and gain 8 Block."
+    },
+    "art": "cards/body_martial_finale.webp"
   }
 ]

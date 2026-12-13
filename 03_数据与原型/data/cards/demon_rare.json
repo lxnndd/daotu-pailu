@@ -333,5 +333,324 @@
       ]
     },
     "art": "cards/demon_curseburst.webp"
+  },
+  {
+    "id": "demon_soul_reap",
+    "name_key": "card.demon_soul_reap.name",
+    "desc_key": "card.demon_soul_reap.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 9,
+        "target": "target",
+        "lifesteal": true
+      },
+      {
+        "op": "on_kill",
+        "effects": [
+          {
+            "op": "max_hp",
+            "amount": 2
+          },
+          {
+            "op": "gain_energy",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "finisher",
+      "heal",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 12,
+          "target": "target",
+          "lifesteal": true
+        },
+        {
+          "op": "on_kill",
+          "effects": [
+            {
+              "op": "max_hp",
+              "amount": 3
+            },
+            {
+              "op": "gain_energy",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "造成 12 点伤害（附带吸血）；若击杀敌人，最大生命 +3 并回复 1 点能量。消耗。",
+      "en_desc": "Deal 12 damage (Lifesteal). On kill, gain 3 Max HP and 1 Energy. Exhaust."
+    },
+    "art": "cards/demon_soul_reap.webp"
+  },
+  {
+    "id": "demon_soul_feast",
+    "name_key": "card.demon_soul_feast.name",
+    "desc_key": "card.demon_soul_feast.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 7,
+        "target": "all_enemies",
+        "lifesteal": true
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "aoe",
+      "heal"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 10,
+          "target": "all_enemies",
+          "lifesteal": true
+        },
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 2,
+          "target": "self"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 2 点力量，对所有敌人造成 10 点伤害（附带吸血）。消耗。",
+      "en_desc": "Gain 2 Strength. Deal 10 damage with Lifesteal to ALL enemies. Exhaust."
+    },
+    "art": "cards/demon_soul_feast.webp"
+  },
+  {
+    "id": "demon_rot_aura",
+    "name_key": "card.demon_rot_aura.name",
+    "desc_key": "card.demon_rot_aura.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "debuff_damage_aura",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "debuff_damage_aura",
+          "stacks": 3,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "每回合末按敌人减益种类数造成 3 点/种伤害。",
+      "en_desc": "At end of turn, deal 3 damage per debuff type to each enemy."
+    },
+    "art": "cards/demon_rot_aura.webp"
+  },
+  {
+    "id": "demon_rot_abyss",
+    "name_key": "card.demon_rot_abyss.name",
+    "desc_key": "card.demon_rot_abyss.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 2,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 2,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "bleed",
+        "stacks": 2,
+        "target": "target"
+      },
+      {
+        "op": "damage_per_debuff",
+        "amount": 6,
+        "bonus": 4,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff",
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 2,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks": 2,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "bleed",
+          "stacks": 3,
+          "target": "target"
+        },
+        {
+          "op": "damage_per_debuff",
+          "amount": 8,
+          "bonus": 5,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "施加 2 层易伤、2 层虚弱与 3 层流血，然后造成「8 + 减益种类 × 5」点伤害。",
+      "en_desc": "Apply 2 Vulnerable, 2 Weak, 3 Bleed, then deal 8 damage (+5 per debuff type)."
+    },
+    "art": "cards/demon_rot_abyss.webp"
+  },
+  {
+    "id": "demon_burn_apocalypse",
+    "name_key": "card.demon_burn_apocalypse.name",
+    "desc_key": "card.demon_burn_apocalypse.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 5,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 20,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "finisher"
+    ],
+    "overload": 2,
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 26,
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 2,
+          "target": "all_enemies"
+        }
+      ],
+      "zh_desc": "对所有敌人造成 26 点伤害并施加 2 层易伤；过载 2。",
+      "en_desc": "Deal 26 damage and apply 2 Vulnerable to ALL enemies. Overload 2."
+    },
+    "art": "cards/demon_burn_apocalypse.webp"
+  },
+  {
+    "id": "demon_burn_pact",
+    "name_key": "card.demon_burn_pact.name",
+    "desc_key": "card.demon_burn_pact.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "reduce_hand_cost",
+        "amount": 1,
+        "this_turn": false
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "energy",
+      "exhaust"
+    ],
+    "overload": 2,
+    "upgrade": {
+      "cost": 2
+    },
+    "art": "cards/demon_burn_pact.webp"
   }
 ]

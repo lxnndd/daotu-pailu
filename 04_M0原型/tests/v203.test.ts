@@ -6,8 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { loadGameData } from '../src/data/loader.ts';
-import { createBattle, makeCard, makeSummon, addStatus, getStatus } from '../src/core/state.ts';
-import { startBattle, startPlayerTurn, enemyTurn, newTracker } from '../src/core/engine.ts';
+import { createBattle, makeCard, makeSummon, addStatus, getStatus, computeCost } from '../src/core/state.ts';
+import { startBattle, startPlayerTurn, enemyTurn, endOfRound, newTracker } from '../src/core/engine.ts';
 import { playCard } from '../src/core/effects.ts';
 import { createPvpBattle, applyAction, toView } from '../src/pvp/battle.ts';
 import { Rng } from '../src/core/rng.ts';
@@ -159,10 +159,22 @@ test('PvP：手牌视图费用反映 costOverride/turnCost，且非当前回合�
   assert.equal(pvp.winner, 0, 'seat 1 认输应判 seat 0 胜');
 });
 
-test('v1.3.5 五职业流派收口与严格 35 张同卡数校验', () => {
+test('v1.4.0 五职业各 53 张（含 15 个新增流派）与无未实现 op 校验', () => {
   for (const cls of ['sword', 'talisman', 'alchemy', 'body', 'demon']) {
-    const cnt = [...data.cards.values()].filter((c) => c.class === cls).length;
-    assert.equal(cnt, 35, `职业 ${cls} 卡牌数应严格为 35，实际 ${cnt}`);
+    const list = [...data.cards.values()].filter((c) => c.class === cls);
+    assert.equal(list.length, 53, `职业 ${cls} 卡牌数应严格为 53，实际 ${list.length}`);
+  }
+  assert.ok(data.cards.has('special_flying_sword'), '应包含衍生特殊牌 special_flying_sword');
+
+  // 符修红线：符修职业卡池只召唤符（kind === 'rune'），绝不凭空造随从
+  for (const c of data.cards.values()) {
+    if (c.class !== 'talisman') continue;
+    for (const e of c.effects) {
+      if (e.op === 'summon') {
+        const sd = data.summons.get(String(e.unit));
+        assert.equal(sd?.kind, 'rune', `符修卡 ${c.id} 只能召唤符箓，不可召唤随从`);
+      }
+    }
   }
 
   // 1) 符修：祭符 + 缚灵引爆符触发力量与格挡
@@ -263,5 +275,119 @@ test('v1.3.5 五职业流派收口与严格 35 张同卡数校验', () => {
     playCard(data, state, rng, er, enemy, tracker);
     assert.equal(enemy.hp, 100 - 11 - 16, '蚀命弃掉 2 张诅咒应造成 11 + 16 点伤害');
     assert.equal(state.hand.length, 2, '蚀命弃掉 2 张诅咒后应抽回 2 张牌');
+  }
+
+  // 6) v1.4.0 十五新流派核心机制实测 + 全 90 张新卡无未实现 op
+  {
+    // 剑修：饮血剑意 + 割裂 + 飞剑影 + 养剑保留成长
+    const { state, rng, tracker } = mkBattle('sword', 401);
+    const enemy = state.enemies[0]!;
+    enemy.hp = 120;
+    state.energy = 10;
+    const intent = makeCard('sword_bleed_intent');
+    const cut = makeCard('sword_bleed_cut');
+    const flyShadow = makeCard('sword_fly_shadow');
+    const nurture = makeCard('sword_nurture_blade');
+    state.hand = [intent, cut, flyShadow, nurture];
+    playCard(data, state, rng, intent, null, tracker);
+    playCard(data, state, rng, cut, enemy, tracker);
+    assert.ok(getStatus(enemy, 'bleed') >= 4, '饮血剑意与割裂应叠出多层流血');
+    playCard(data, state, rng, flyShadow, null, tracker);
+    const fly = state.hand.find((c) => c.defId === 'special_flying_sword');
+    assert.ok(fly, '剑影重重应将「飞剑」加入手牌');
+    const hpBeforeFly = enemy.hp;
+    playCard(data, state, rng, fly!, enemy, tracker);
+    assert.ok(hpBeforeFly - enemy.hp >= 9, '飞剑应享受剑影(+3)与力量(+2)加成');
+    assert.equal(tracker.unimplemented.size, 0);
+  }
+
+  {
+    // 符修：御灵令/引灵咒/万灵齐征 + 天劫引 + 聚阵破邪
+    const { state, rng, tracker } = mkBattle('talisman', 402);
+    const enemy = state.enemies[0]!;
+    enemy.hp = 120;
+    state.energy = 10;
+    state.drawPile = [makeCard('summon_wally')];
+    const callMinion = makeCard('talisman_spirit_call');
+    state.hand = [callMinion];
+    playCard(data, state, rng, callMinion, null, tracker);
+    const drawnMinion = state.hand.find((c) => c.defId === 'summon_wally');
+    assert.ok(drawnMinion && computeCost(data, drawnMinion, state) === 0, '引灵咒应从抽牌堆拉随从并减费至 0');
+
+    const wally = makeSummon(data, 'summon_wally');
+    state.summons = [wally, makeSummon(data, 'summon_frost_rune')];
+    const march = makeCard('talisman_spirit_march');
+    const bolt = makeCard('talisman_array_bolt');
+    state.hand = [march, bolt];
+    playCard(data, state, rng, march, null, tracker);
+    assert.ok(enemy.hp < 120, '万灵齐征应指挥场上随从攻击敌人');
+    const hpBeforeBolt = enemy.hp;
+    playCard(data, state, rng, bolt, enemy, tracker);
+    assert.equal(hpBeforeBolt - enemy.hp, 5 + 2 * 3, '聚阵破邪应按 2 种不同单位造成 5+6=11 点伤害');
+    assert.equal(tracker.unimplemented.size, 0);
+  }
+
+  {
+    // 丹修：三昧真火不衰减灼烧 + 药囊护身按药水计数
+    const { state, rng, tracker } = mkBattle('alchemy', 403);
+    const enemy = state.enemies[0]!;
+    enemy.hp = 120;
+    state.energy = 10;
+    state.potionCount = 2;
+    const samadhi = makeCard('alchemy_fire_samadhi');
+    const spark = makeCard('alchemy_fire_spark');
+    const ward = makeCard('alchemy_elixir_ward');
+    state.hand = [samadhi, spark, ward];
+    playCard(data, state, rng, samadhi, null, tracker);
+    playCard(data, state, rng, spark, enemy, tracker);
+    playCard(data, state, rng, ward, null, tracker);
+    assert.equal(state.player.block, 4 + 2 * 2, '药囊护身持 2 瓶药水应获得 8 点格挡');
+    const burnBefore = getStatus(enemy, 'burn');
+    endOfRound(data, state, rng, tracker);
+    assert.equal(getStatus(enemy, 'burn'), burnBefore, '三昧真火在场时敌人灼烧层数回合末不应衰减');
+    assert.equal(tracker.unimplemented.size, 0);
+  }
+
+  {
+    // 体修：盾击/锻骨经/连环寸劲
+    const { state, rng, tracker } = mkBattle('body', 404);
+    const enemy = state.enemies[0]!;
+    enemy.hp = 120;
+    state.energy = 10;
+    state.player.hp = 70;
+    state.player.block = 0;
+    const forging = makeCard('body_vital_forging');
+    const breath = makeCard('body_vital_breath');
+    const combo = makeCard('body_martial_combo');
+    state.hand = [forging, breath, combo];
+    playCard(data, state, rng, forging, null, tracker);
+    playCard(data, state, rng, breath, null, tracker);
+    assert.equal(getStatus(state.player, 'strength'), 1, '锻骨经后吐纳桩回血应获得 1 点力量');
+    const hpBefore = enemy.hp;
+    playCard(data, state, rng, combo, enemy, tracker);
+    assert.equal(hpBefore - enemy.hp, 9, '连环寸劲在打出技能后两段皆吃 1 力量（(4+1)+(3+1)=9）');
+    assert.equal(tracker.unimplemented.size, 0);
+  }
+
+  {
+    // 魔修：噬魂铠溢疗转盾 + 缠心咒延长减益 + 燃魂减费
+    const { state, rng, tracker } = mkBattle('demon', 405);
+    const enemy = state.enemies[0]!;
+    enemy.hp = 120;
+    state.energy = 10;
+    state.player.hp = state.player.maxHp - 2;
+    state.player.block = 0;
+    const soulArmor = makeCard('demon_soul_armor');
+    const bite = makeCard('demon_soul_bite');
+    const extend = makeCard('demon_rot_extend');
+    state.hand = [soulArmor, bite, extend];
+    playCard(data, state, rng, soulArmor, null, tracker);
+    playCard(data, state, rng, bite, enemy, tracker);
+    assert.ok(state.player.block >= 5, '噬魂铠溢出 3 点治疗+2 应转为至少 5 点格挡');
+    addStatus(enemy, 'weak', 1);
+    const wkBefore = getStatus(enemy, 'weak');
+    playCard(data, state, rng, extend, enemy, tracker);
+    assert.equal(getStatus(enemy, 'weak'), wkBefore + 1, '缠心咒应延长敌人减益 +1 层');
+    assert.equal(tracker.unimplemented.size, 0);
   }
 });

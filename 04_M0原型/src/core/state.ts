@@ -44,6 +44,10 @@ export function computeCost(data: GameData, inst: CardInstance, state?: BattleSt
   if (def.race === 'demongod' && (inst.retainCostDiscount ?? 0) > 0 && cost > 6) {
     cost = Math.max(6, cost - inst.retainCostDiscount!);
   }
+  // 养剑流保留降费：带有 retain_grow_cost 标记的牌在手中每保留 1 回合费用 -1（最低 0）
+  if (def.flags?.retain_grow_cost && (inst.retainCostDiscount ?? 0) > 0 && cost > 0) {
+    cost = Math.max(0, cost - inst.retainCostDiscount!);
+  }
   // 龙族 2 张羁绊：手牌中所有龙族牌费用 -1（最低为 1）
   if (def.race === 'dragon' && (state.raceCounts?.dragon ?? 0) >= 2 && cost > 1) {
     cost = Math.max(1, cost - 1);

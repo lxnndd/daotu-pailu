@@ -1,5 +1,5 @@
-// 丹修卡池源表 —— 2026-10-22 按 03_数据与原型/设定.md 重做（32 张）
-// 结构：起始 3 张（不进奖励）· 通用 20 张（普通 6 / 稀有 9 / 传说 5）· 特色 12 张（毒爆流 6 + 大丹流 6）
+// 丹修卡池源表 —— 2026-10-22 按 03_数据与原型/设定.md 重做（53 张）
+// 结构：起始 3 张（不进奖励）· 通用 20 张（普通 6 / 稀有 9 / 传说 5）· 特色 30 张（5 流派 × 6 张）
 //
 // 轴心：中毒 / 灼烧（DoT）+ 丹药（治疗/格挡/消耗）
 
@@ -249,5 +249,248 @@ export const alchemyCards = [
     type: 'power', rarity: 'rare', cost: 4, target: 'self',
     effects: [ST('dot_amp', 50, 'self')], upgrade: { effects: [ST('dot_amp', 75, 'self')] },
     tags: ['debuff'],
+  },
+
+  // ═══════════════ 特色 · 丹火流（6）═══════════════
+  {
+    id: 'alchemy_fire_spark', zh: '火引', en: 'Kindle Spark',
+    type: 'attack', rarity: 'common', cost: 1, target: 'single_enemy',
+    effects: [D(5), ST('burn', 2)],
+    zh_desc: '造成 5 点伤害，施加 2 层灼烧。',
+    en_desc: 'Deal 5 damage. Apply 2 Burn.',
+    upgrade: {
+      effects: [D(7), ST('burn', 3)],
+      zh_desc: '造成 7 点伤害，施加 3 层灼烧。',
+      en_desc: 'Deal 7 damage. Apply 3 Burn.',
+    },
+    tags: ['debuff'],
+  },
+  {
+    id: 'alchemy_fire_flare', zh: '炙炉', en: 'Blazing Crucible',
+    type: 'skill', rarity: 'common', cost: 1, target: 'single_enemy',
+    effects: [ST('burn', 2), B(3)],
+    zh_desc: '获得 3 点格挡，对目标施加 2 层灼烧。',
+    en_desc: 'Gain 3 Block. Apply 2 Burn.',
+    upgrade: {
+      effects: [ST('burn', 3), B(5)],
+      zh_desc: '获得 5 点格挡，对目标施加 3 层灼烧。',
+      en_desc: 'Gain 5 Block. Apply 3 Burn.',
+    },
+    tags: ['debuff', 'defense'],
+  },
+  {
+    id: 'alchemy_fire_blast', zh: '爆燃术', en: 'Deflagration',
+    type: 'skill', rarity: 'uncommon', cost: 2, target: 'all_enemies',
+    effects: [ST('burn', 1, 'all_enemies'), { op: 'trigger_dot_once', kind: 'burn', times: 1 }, EXH()],
+    keywords: ['exhaust'],
+    zh_desc: '对所有敌人施加 1 层灼烧，并立刻触发所有敌人身上的灼烧伤害 1 次。消耗。',
+    en_desc: 'Apply 1 Burn to ALL enemies and trigger Burn damage once. Exhaust.',
+    upgrade: {
+      effects: [ST('burn', 2, 'all_enemies'), { op: 'trigger_dot_once', kind: 'burn', times: 1 }, EXH()],
+      zh_desc: '对所有敌人施加 2 层灼烧，并立刻触发所有敌人身上的灼烧伤害 1 次。消耗。',
+      en_desc: 'Apply 2 Burn to ALL enemies and trigger Burn damage once. Exhaust.',
+    },
+    tags: ['debuff', 'aoe', 'exhaust'],
+  },
+  {
+    id: 'alchemy_fire_blaze', zh: '炎龙吐息', en: 'Flame Dragon Breath',
+    type: 'attack', rarity: 'uncommon', cost: 2, target: 'single_enemy',
+    effects: [COND({ type: 'has_status', status_id: 'burn', min_stacks: 1 }, [D(13), ST('burn', 2)], [D(8), ST('burn', 2)])],
+    zh_desc: '施加 2 层灼烧并造成 8 点伤害；若目标已有灼烧，改为造成 13 点伤害。',
+    en_desc: 'Apply 2 Burn and deal 8 damage (13 if target already has Burn).',
+    upgrade: {
+      effects: [COND({ type: 'has_status', status_id: 'burn', min_stacks: 1 }, [D(17), ST('burn', 2)], [D(11), ST('burn', 2)])],
+      zh_desc: '施加 2 层灼烧并造成 11 点伤害；若目标已有灼烧，改为造成 17 点伤害。',
+      en_desc: 'Apply 2 Burn and deal 11 damage (17 if target already has Burn).',
+    },
+    tags: ['debuff'],
+  },
+  {
+    id: 'alchemy_fire_samadhi', zh: '三昧真火', en: 'Samadhi True Fire',
+    type: 'power', rarity: 'rare', cost: 4, target: 'self',
+    effects: [ST('burn_no_decay', 1, 'self'), ST('burn_amp', 1, 'self')],
+    zh_desc: '敌人身上的灼烧不再衰减，且每层灼烧伤害 +1。',
+    en_desc: 'Enemy Burn no longer decays at end of turn, and deals +1 damage.',
+    upgrade: {
+      effects: [ST('burn_no_decay', 1, 'self'), ST('burn_amp', 2, 'self')],
+      zh_desc: '敌人身上的灼烧不再衰减，且每层灼烧伤害 +2。',
+      en_desc: 'Enemy Burn no longer decays at end of turn, and deals +2 damage.',
+    },
+    tags: ['debuff', 'scaling'],
+  },
+  {
+    id: 'alchemy_fire_nova', zh: '业火红莲', en: 'Karma Fire Lotus',
+    type: 'skill', rarity: 'rare', cost: 4, target: 'all_enemies',
+    effects: [ST('burn', 3, 'all_enemies'), { op: 'trigger_dot_once', kind: 'burn', times: 1 }, EXH()],
+    keywords: ['exhaust'],
+    zh_desc: '对所有敌人施加 3 层灼烧，并立刻触发所有敌人身上的灼烧伤害 1 次。消耗。',
+    en_desc: 'Apply 3 Burn to ALL enemies and trigger Burn damage once. Exhaust.',
+    upgrade: {
+      effects: [ST('burn', 4, 'all_enemies'), { op: 'trigger_dot_once', kind: 'burn', times: 2 }, EXH()],
+      zh_desc: '对所有敌人施加 4 层灼烧，并立刻触发所有敌人身上的灼烧伤害 2 次。消耗。',
+      en_desc: 'Apply 4 Burn to ALL enemies and trigger Burn damage 2 times. Exhaust.',
+    },
+    tags: ['debuff', 'aoe', 'finisher', 'exhaust'],
+  },
+
+  // ═══════════════ 特色 · 炼渣流（6）═══════════════
+  {
+    id: 'alchemy_slag_refine', zh: '化渣', en: 'Refine Dregs',
+    type: 'skill', rarity: 'common', cost: 1, target: 'self',
+    effects: [B(6), { op: 'exhaust', target: 'hand', count: 1 }, DR(1)],
+    zh_desc: '获得 6 点格挡，抽 1 张牌，消耗 1 张手牌。',
+    en_desc: 'Gain 6 Block and draw 1 card. Exhaust 1 card in hand.',
+    upgrade: {
+      effects: [B(9), { op: 'exhaust', target: 'hand', count: 1 }, DR(1)],
+      zh_desc: '获得 9 点格挡，抽 1 张牌，消耗 1 张手牌。',
+      en_desc: 'Gain 9 Block and draw 1 card. Exhaust 1 card in hand.',
+    },
+    tags: ['exhaust', 'defense'],
+  },
+  {
+    id: 'alchemy_slag_spark', zh: '炉渣飞溅', en: 'Slag Splash',
+    type: 'attack', rarity: 'common', cost: 1, target: 'single_enemy',
+    effects: [D(7), { op: 'exhaust', target: 'hand', count: 1 }, ST('poison', 2)],
+    zh_desc: '造成 7 点伤害并施加 2 层中毒，消耗 1 张手牌。',
+    en_desc: 'Deal 7 damage and apply 2 Poison. Exhaust 1 card in hand.',
+    upgrade: {
+      effects: [D(10), { op: 'exhaust', target: 'hand', count: 1 }, ST('poison', 3)],
+      zh_desc: '造成 10 点伤害并施加 3 层中毒，消耗 1 张手牌。',
+      en_desc: 'Deal 10 damage and apply 3 Poison. Exhaust 1 card in hand.',
+    },
+    tags: ['exhaust'],
+  },
+  {
+    id: 'alchemy_slag_armor', zh: '残丹护体', en: 'Dreg Shield',
+    type: 'power', rarity: 'uncommon', cost: 2, target: 'self',
+    effects: [ST('exhaust_block', 4, 'self')],
+    zh_desc: '每当你消耗 1 张牌时，获得 4 点格挡。',
+    en_desc: 'Whenever you Exhaust a card, gain 4 Block.',
+    upgrade: {
+      effects: [ST('exhaust_block', 6, 'self')],
+      zh_desc: '每当你消耗 1 张牌时，获得 6 点格挡。',
+      en_desc: 'Whenever you Exhaust a card, gain 6 Block.',
+    },
+    tags: ['exhaust', 'scaling'],
+  },
+  {
+    id: 'alchemy_slag_reclaim', zh: '回炉重炼', en: 'Reforge Pill',
+    type: 'skill', rarity: 'uncommon', cost: 1, target: 'self',
+    effects: [{ op: 'reclaim', count: 1 }, B(5), EXH()],
+    keywords: ['exhaust'],
+    zh_desc: '获得 5 点格挡，从消耗堆取回 1 张牌加入手牌。消耗。',
+    en_desc: 'Gain 5 Block. Return 1 card from your Exhaust pile to hand. Exhaust.',
+    upgrade: { cost: 0 },
+    tags: ['exhaust', 'reclaim'],
+  },
+  {
+    id: 'alchemy_slag_fire', zh: '薪火熔炉', en: 'Kindling Furnace',
+    type: 'power', rarity: 'rare', cost: 3, target: 'self',
+    effects: [ST('exhaust_burn', 2, 'self'), ST('exhaust_energy', 1, 'self')],
+    zh_desc: '每消耗 1 张牌，对所有敌人施加 2 层灼烧并回 1 点能量（每回合最多 2 点）。',
+    en_desc: 'Whenever you Exhaust a card, apply 2 Burn to ALL enemies and gain 1 Energy (max 2/turn).',
+    upgrade: {
+      effects: [ST('exhaust_burn', 3, 'self'), ST('exhaust_energy', 1, 'self')],
+      zh_desc: '每消耗 1 张牌，对所有敌人施加 3 层灼烧并回 1 点能量（每回合最多 2 点）。',
+      en_desc: 'Whenever you Exhaust a card, apply 3 Burn to ALL enemies and gain 1 Energy (max 2/turn).',
+    },
+    tags: ['exhaust', 'scaling'],
+  },
+  {
+    id: 'alchemy_slag_purify', zh: '百炼成丹', en: 'Hundred-Refined Elixir',
+    type: 'skill', rarity: 'rare', cost: 3, target: 'self',
+    effects: [{ op: 'exhaust_status_and_curses' }, HEAL(5), B(8), DR(2), EXH()],
+    keywords: ['exhaust'],
+    zh_desc: '消耗手中所有状态与诅咒牌，回复 5 点生命，获得 8 点格挡并抽 2 张牌。消耗。',
+    en_desc: 'Exhaust all Status/Curse cards in hand. Heal 5 HP, gain 8 Block, draw 2. Exhaust.',
+    upgrade: {
+      effects: [{ op: 'exhaust_status_and_curses' }, HEAL(8), B(11), DR(2), EXH()],
+      zh_desc: '消耗手中所有状态与诅咒牌，回复 8 点生命，获得 11 点格挡并抽 2 张牌。消耗。',
+      en_desc: 'Exhaust all Status/Curse cards in hand. Heal 8 HP, gain 11 Block, draw 2. Exhaust.',
+    },
+    tags: ['exhaust', 'heal'],
+  },
+
+  // ═══════════════ 特色 · 金丹流（6）═══════════════
+  {
+    id: 'alchemy_elixir_brew', zh: '凝丹术', en: 'Condense Elixir',
+    type: 'skill', rarity: 'common', cost: 2, target: 'self',
+    effects: [B(4), { op: 'grant_potion_battle' }, EXH()],
+    keywords: ['exhaust'],
+    zh_desc: '获得 4 点格挡并随机获得 1 瓶药水。消耗。',
+    en_desc: 'Gain 4 Block and 1 random potion in combat. Exhaust.',
+    upgrade: {
+      effects: [B(7), { op: 'grant_potion_battle' }, EXH()],
+      zh_desc: '获得 7 点格挡并随机获得 1 瓶药水。消耗。',
+      en_desc: 'Gain 7 Block and 1 random potion in combat. Exhaust.',
+    },
+    tags: ['potion'],
+  },
+  {
+    id: 'alchemy_elixir_ward', zh: '药囊护身', en: 'Pouch Ward',
+    type: 'skill', rarity: 'common', cost: 1, target: 'self',
+    effects: [{ op: 'bonus_per_potion', mode: 'block', base: 4, per_potion: 2 }],
+    zh_desc: '获得 4 点格挡；每持有 1 瓶药水额外获得 2 点格挡。',
+    en_desc: 'Gain 4 Block (+2 per potion held).',
+    upgrade: {
+      effects: [{ op: 'bonus_per_potion', mode: 'block', base: 6, per_potion: 3 }],
+      zh_desc: '获得 6 点格挡；每持有 1 瓶药水额外获得 3 点格挡。',
+      en_desc: 'Gain 6 Block (+3 per potion held).',
+    },
+    tags: ['potion', 'defense'],
+  },
+  {
+    id: 'alchemy_elixir_strike', zh: '丹气斩', en: 'Elixir Strike',
+    type: 'attack', rarity: 'uncommon', cost: 2, target: 'single_enemy',
+    effects: [{ op: 'bonus_per_potion', mode: 'damage', base: 7, per_potion: 3, target: 'target' }, ST('poison', 2)],
+    zh_desc: '造成 7 点伤害（每持有 1 瓶药水额外 +3），并施加 2 层中毒。',
+    en_desc: 'Deal 7 damage (+3 per potion held) and apply 2 Poison.',
+    upgrade: {
+      effects: [{ op: 'bonus_per_potion', mode: 'damage', base: 10, per_potion: 4, target: 'target' }, ST('poison', 3)],
+      zh_desc: '造成 10 点伤害（每持有 1 瓶药水额外 +4），并施加 3 层中毒。',
+      en_desc: 'Deal 10 damage (+4 per potion held) and apply 3 Poison.',
+    },
+    tags: ['potion'],
+  },
+  {
+    id: 'alchemy_elixir_purity', zh: '洗髓丹', en: 'Marrow-Cleansing Pill',
+    type: 'skill', rarity: 'uncommon', cost: 1, target: 'self',
+    effects: [{ op: 'cleanse', target: 'self' }, HEAL(5), DR(1), EXH()],
+    keywords: ['exhaust'],
+    zh_desc: '移除自身所有减益状态，回复 5 点生命并抽 1 张牌。消耗。',
+    en_desc: 'Remove ALL debuffs from yourself, heal 5 HP, and draw 1 card. Exhaust.',
+    upgrade: {
+      effects: [{ op: 'cleanse', target: 'self' }, HEAL(7), DR(2), EXH()],
+      zh_desc: '移除自身所有减益状态，回复 7 点生命并抽 2 张牌。消耗。',
+      en_desc: 'Remove ALL debuffs from yourself, heal 7 HP, and draw 2 cards. Exhaust.',
+    },
+    tags: ['heal', 'cleanse', 'exhaust'],
+  },
+  {
+    id: 'alchemy_elixir_golden', zh: '九转金丹', en: 'Nine-Turn Golden Pill',
+    type: 'skill', rarity: 'rare', cost: 3, target: 'self',
+    effects: [{ op: 'max_hp', amount: 3 }, HEAL(7), { op: 'grant_potion_battle' }, EXH()],
+    keywords: ['exhaust'],
+    zh_desc: '最大生命 +3，回复 7 点生命，并随机获得 1 瓶药水。消耗。',
+    en_desc: 'Gain 3 Max HP, heal 7 HP, and gain 1 random potion. Exhaust.',
+    upgrade: {
+      effects: [{ op: 'max_hp', amount: 4 }, HEAL(10), { op: 'grant_potion_battle' }, EXH()],
+      zh_desc: '最大生命 +4，回复 10 点生命，并随机获得 1 瓶药水。消耗。',
+      en_desc: 'Gain 4 Max HP, heal 10 HP, and gain 1 random potion. Exhaust.',
+    },
+    tags: ['heal', 'potion'],
+  },
+  {
+    id: 'alchemy_elixir_domain', zh: '丹道宗师', en: 'Grand Alchemist',
+    type: 'power', rarity: 'rare', cost: 4, target: 'self',
+    effects: [ST('dot_on_turn_start', 1, 'self'), ST('regen_per_turn', 2, 'self')],
+    zh_desc: '每回合开始时回复 2 点生命，并对所有敌人施加 1 层中毒与 1 层灼烧。',
+    en_desc: 'At the start of each turn, heal 2 HP and apply 1 Poison & 1 Burn to ALL enemies.',
+    upgrade: {
+      effects: [ST('dot_on_turn_start', 2, 'self'), ST('regen_per_turn', 2, 'self')],
+      zh_desc: '每回合开始时回复 2 点生命，并对所有敌人施加 2 层中毒与 2 层灼烧。',
+      en_desc: 'At the start of each turn, heal 2 HP and apply 2 Poison & 2 Burn to ALL enemies.',
+    },
+    tags: ['scaling', 'heal'],
   },
 ];

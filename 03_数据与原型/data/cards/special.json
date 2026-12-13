@@ -552,5 +552,47 @@
       ]
     },
     "art": "cards/special_enlightenment.webp"
+  },
+  {
+    "id": "special_flying_sword",
+    "name_key": "card.special_flying_sword.name",
+    "desc_key": "card.special_flying_sword.desc",
+    "class": "special",
+    "type": "attack",
+    "rarity": "special",
+    "cost": 0,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 4,
+        "target": "target"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "flying_sword",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "target"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ]
+    },
+    "art": "cards/special_flying_sword.webp"
   }
 ]

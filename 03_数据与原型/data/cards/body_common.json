@@ -414,5 +414,354 @@
       ]
     },
     "art": "cards/body_bearhug.webp"
+  },
+  {
+    "id": "body_quake_slam",
+    "name_key": "card.body_quake_slam.name",
+    "desc_key": "card.body_quake_slam.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_from_block",
+        "multiplier": 0.45,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_from_block",
+          "multiplier": 0.6,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "造成当前格挡值 60% 的伤害。",
+      "en_desc": "Deal damage equal to 60% of your current Block."
+    },
+    "art": "cards/body_quake_slam.webp"
+  },
+  {
+    "id": "body_quake_stomp",
+    "name_key": "card.body_quake_stomp.name",
+    "desc_key": "card.body_quake_stomp.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 8,
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks": 2,
+          "target": "all_enemies"
+        }
+      ],
+      "zh_desc": "对所有敌人造成 8 点伤害并施加 2 层虚弱。",
+      "en_desc": "Deal 8 damage and apply 2 Weak to ALL enemies."
+    },
+    "art": "cards/body_quake_stomp.webp"
+  },
+  {
+    "id": "body_vital_breath",
+    "name_key": "card.body_vital_breath.name",
+    "desc_key": "card.body_vital_breath.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      },
+      {
+        "op": "heal",
+        "amount": 3,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "heal",
+      "defense",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 6,
+          "target": "self"
+        },
+        {
+          "op": "heal",
+          "amount": 4,
+          "target": "self"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 6 点格挡，回复 4 点生命。消耗。",
+      "en_desc": "Gain 6 Block and heal 4 HP. Exhaust."
+    },
+    "art": "cards/body_vital_breath.webp"
+  },
+  {
+    "id": "body_vital_palm",
+    "name_key": "card.body_vital_palm.name",
+    "desc_key": "card.body_vital_palm.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "self_hp_at_least_pct",
+          "value": 75
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 8,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 5,
+            "target": "target"
+          },
+          {
+            "op": "block",
+            "amount": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "self_hp_at_least_pct",
+            "value": 75
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 11,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 7,
+              "target": "target"
+            },
+            {
+              "op": "block",
+              "amount": 4,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "zh_desc": "若生命不低于 75% 则造成 11 点伤害；否则造成 7 点伤害并获得 4 点格挡。",
+      "en_desc": "If >=75% HP deal 11 damage; else deal 7 damage & gain 4 Block."
+    },
+    "art": "cards/body_vital_palm.webp"
+  },
+  {
+    "id": "body_martial_stance",
+    "name_key": "card.body_martial_stance.name",
+    "desc_key": "card.body_martial_stance.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 3,
+        "target": "self"
+      },
+      {
+        "op": "conditional",
+        "if": {
+          "type": "played_attack_this_turn",
+          "min": 1
+        },
+        "then": [
+          {
+            "op": "block",
+            "amount": 2,
+            "target": "self"
+          }
+        ],
+        "else": [
+          {
+            "op": "apply_status",
+            "status": "attack_bonus_turn",
+            "stacks": 2,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 5,
+          "target": "self"
+        },
+        {
+          "op": "conditional",
+          "if": {
+            "type": "played_attack_this_turn",
+            "min": 1
+          },
+          "then": [
+            {
+              "op": "block",
+              "amount": 3,
+              "target": "self"
+            }
+          ],
+          "else": [
+            {
+              "op": "apply_status",
+              "status": "attack_bonus_turn",
+              "stacks": 4,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "zh_desc": "获得 5 点格挡；若本回合已出过攻击牌则额外 +3 格挡，否则本回合攻击 +4 伤害。",
+      "en_desc": "Gain 5 Block. If Attack played this turn: +3 Block; else +4 Attack damage this turn."
+    },
+    "art": "cards/body_martial_stance.webp"
+  },
+  {
+    "id": "body_martial_combo",
+    "name_key": "card.body_martial_combo.name",
+    "desc_key": "card.body_martial_combo.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 4,
+        "target": "target"
+      },
+      {
+        "op": "conditional",
+        "if": {
+          "type": "played_skill_this_turn",
+          "min": 1
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 3,
+            "target": "target"
+          }
+        ],
+        "else": []
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "multi"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 6,
+          "target": "target"
+        },
+        {
+          "op": "conditional",
+          "if": {
+            "type": "played_skill_this_turn",
+            "min": 1
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 4,
+              "target": "target"
+            }
+          ],
+          "else": []
+        }
+      ],
+      "zh_desc": "造成 6 点伤害；若本回合已出过技能牌，额外造成 4 点伤害。",
+      "en_desc": "Deal 6 damage. If a Skill was played this turn, deal 4 more damage."
+    },
+    "art": "cards/body_martial_combo.webp"
   }
 ]

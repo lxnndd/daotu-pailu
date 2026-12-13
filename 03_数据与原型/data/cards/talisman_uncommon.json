@@ -495,5 +495,338 @@
       "en_desc": "Detonate 1 random Rune to deal 36 damage (18 if no Rune)."
     },
     "art": "cards/talisman_bigseal.webp"
+  },
+  {
+    "id": "talisman_spirit_rush",
+    "name_key": "card.talisman_spirit_rush.name",
+    "desc_key": "card.talisman_spirit_rush.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "ready_minion",
+        "mode": "all"
+      },
+      {
+        "op": "buff_minion",
+        "mode": "all",
+        "atk": 2,
+        "hp": 0
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "ready_minion",
+          "mode": "all"
+        },
+        {
+          "op": "buff_minion",
+          "mode": "all",
+          "atk": 3,
+          "hp": 0
+        },
+        {
+          "op": "block",
+          "amount": 4,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ],
+      "zh_desc": "获得 4 点格挡并抽 1 张牌；使所有场上随从本回合可立刻攻击且 +3 攻击。",
+      "en_desc": "Gain 4 Block and draw 1 card. Ready all minions and give them +3 Attack."
+    },
+    "art": "cards/talisman_spirit_rush.webp"
+  },
+  {
+    "id": "talisman_spirit_shield",
+    "name_key": "card.talisman_spirit_shield.name",
+    "desc_key": "card.talisman_spirit_shield.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block_per_distinct_summon",
+        "amount": 6,
+        "bonus": 4
+      },
+      {
+        "op": "heal_summons",
+        "amount": 4
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy",
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block_per_distinct_summon",
+          "amount": 8,
+          "bonus": 5
+        },
+        {
+          "op": "heal_summons",
+          "amount": 6
+        }
+      ],
+      "zh_desc": "获得 8 点格挡，场上每有 1 种不同单位（符或随从）额外 +5 点格挡，并回复所有随从 6 点生命。",
+      "en_desc": "Gain 8 Block (+5 per distinct summon/rune) and heal all minions for 6 HP."
+    },
+    "art": "cards/talisman_spirit_shield.webp"
+  },
+  {
+    "id": "talisman_thunder_chain",
+    "name_key": "card.talisman_thunder_chain.name",
+    "desc_key": "card.talisman_thunder_chain.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 10,
+        "target": "all_enemies"
+      },
+      {
+        "op": "hasten_charge",
+        "amount": 1
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 14,
+          "target": "all_enemies"
+        },
+        {
+          "op": "hasten_charge",
+          "amount": 1
+        },
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 2,
+          "target": "all_enemies"
+        }
+      ],
+      "zh_desc": "对所有敌人造成 14 点伤害并施加 2 层易伤，且所有蓄能符倒计时减少 1 回合。",
+      "en_desc": "Deal 14 damage and apply 2 Vulnerable to ALL enemies. Hasten charging runes by 1 turn."
+    },
+    "art": "cards/talisman_thunder_chain.webp"
+  },
+  {
+    "id": "talisman_thunder_strike",
+    "name_key": "card.talisman_thunder_strike.name",
+    "desc_key": "card.talisman_thunder_strike.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "trigger_all_runes"
+      },
+      {
+        "op": "conditional",
+        "if": {
+          "type": "has_minion"
+        },
+        "then": [
+          {
+            "op": "heal_summons",
+            "amount": 4
+          },
+          {
+            "op": "block",
+            "amount": 5,
+            "target": "self"
+          }
+        ],
+        "else": [
+          {
+            "op": "block",
+            "amount": 7,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "trigger_all_runes"
+        },
+        {
+          "op": "conditional",
+          "if": {
+            "type": "has_minion"
+          },
+          "then": [
+            {
+              "op": "heal_summons",
+              "amount": 6
+            },
+            {
+              "op": "block",
+              "amount": 8,
+              "target": "self"
+            }
+          ],
+          "else": [
+            {
+              "op": "block",
+              "amount": 10,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "zh_desc": "立刻触发所有场上符的效果；若场上有随从，回复所有随从 6 点生命并获得 8 点格挡（否则获得 10 点格挡）。",
+      "en_desc": "Trigger ALL active runes. If you control minions, heal them 6 HP and gain 8 Block (else 10 Block)."
+    },
+    "art": "cards/talisman_thunder_strike.webp"
+  },
+  {
+    "id": "talisman_array_shield",
+    "name_key": "card.talisman_array_shield.name",
+    "desc_key": "card.talisman_array_shield.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block_per_distinct_summon",
+        "amount": 6,
+        "bonus": 3
+      },
+      {
+        "op": "conditional",
+        "if": {
+          "type": "distinct_rune_kinds",
+          "min": 2
+        },
+        "then": [
+          {
+            "op": "draw",
+            "count": 1
+          }
+        ],
+        "else": []
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense",
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block_per_distinct_summon",
+          "amount": 8,
+          "bonus": 4
+        },
+        {
+          "op": "conditional",
+          "if": {
+            "type": "distinct_rune_kinds",
+            "min": 2
+          },
+          "then": [
+            {
+              "op": "draw",
+              "count": 1
+            }
+          ],
+          "else": []
+        }
+      ],
+      "zh_desc": "获得 8 点格挡（每种不同单位额外 +4 格挡）；若场上有至少 2 种不同的符，抽 1 张牌。",
+      "en_desc": "Gain 8 Block (+4 per distinct unit). Draw 1 card if you have 2+ distinct Runes."
+    },
+    "art": "cards/talisman_array_shield.webp"
+  },
+  {
+    "id": "talisman_array_shift",
+    "name_key": "card.talisman_array_shift.name",
+    "desc_key": "card.talisman_array_shift.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "draw",
+        "count": 2
+      },
+      {
+        "op": "refresh_all_runes"
+      },
+      {
+        "op": "trigger_rune"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "draw",
+          "count": 3
+        },
+        {
+          "op": "refresh_all_runes"
+        },
+        {
+          "op": "trigger_rune"
+        }
+      ],
+      "zh_desc": "抽 3 张牌，补满所有符的持续回合数，并随机触发 1 张符的效果。",
+      "en_desc": "Draw 3 cards, refresh all Runes duration, and trigger 1 random Rune."
+    },
+    "art": "cards/talisman_array_shift.webp"
   }
 ]

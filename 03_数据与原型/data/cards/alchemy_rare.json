@@ -327,5 +327,335 @@
       ]
     },
     "art": "cards/alchemy_furnace.webp"
+  },
+  {
+    "id": "alchemy_fire_samadhi",
+    "name_key": "card.alchemy_fire_samadhi.name",
+    "desc_key": "card.alchemy_fire_samadhi.desc",
+    "class": "alchemy",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "burn_no_decay",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "burn_amp",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "burn_no_decay",
+          "stacks": 1,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "burn_amp",
+          "stacks": 2,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "敌人身上的灼烧不再衰减，且每层灼烧伤害 +2。",
+      "en_desc": "Enemy Burn no longer decays at end of turn, and deals +2 damage."
+    },
+    "art": "cards/alchemy_fire_samadhi.webp"
+  },
+  {
+    "id": "alchemy_fire_nova",
+    "name_key": "card.alchemy_fire_nova.name",
+    "desc_key": "card.alchemy_fire_nova.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 3,
+        "target": "all_enemies"
+      },
+      {
+        "op": "trigger_dot_once",
+        "kind": "burn",
+        "times": 1
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "debuff",
+      "aoe",
+      "finisher",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "burn",
+          "stacks": 4,
+          "target": "all_enemies"
+        },
+        {
+          "op": "trigger_dot_once",
+          "kind": "burn",
+          "times": 2
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "对所有敌人施加 4 层灼烧，并立刻触发所有敌人身上的灼烧伤害 2 次。消耗。",
+      "en_desc": "Apply 4 Burn to ALL enemies and trigger Burn damage 2 times. Exhaust."
+    },
+    "art": "cards/alchemy_fire_nova.webp"
+  },
+  {
+    "id": "alchemy_slag_fire",
+    "name_key": "card.alchemy_slag_fire.name",
+    "desc_key": "card.alchemy_slag_fire.desc",
+    "class": "alchemy",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "exhaust_burn",
+        "stacks": 2,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "exhaust_energy",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "exhaust_burn",
+          "stacks": 3,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "exhaust_energy",
+          "stacks": 1,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "每消耗 1 张牌，对所有敌人施加 3 层灼烧并回 1 点能量（每回合最多 2 点）。",
+      "en_desc": "Whenever you Exhaust a card, apply 3 Burn to ALL enemies and gain 1 Energy (max 2/turn)."
+    },
+    "art": "cards/alchemy_slag_fire.webp"
+  },
+  {
+    "id": "alchemy_slag_purify",
+    "name_key": "card.alchemy_slag_purify.name",
+    "desc_key": "card.alchemy_slag_purify.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "exhaust_status_and_curses"
+      },
+      {
+        "op": "heal",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 8,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 2
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "heal"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "exhaust_status_and_curses"
+        },
+        {
+          "op": "heal",
+          "amount": 8,
+          "target": "self"
+        },
+        {
+          "op": "block",
+          "amount": 11,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 2
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "消耗手中所有状态与诅咒牌，回复 8 点生命，获得 11 点格挡并抽 2 张牌。消耗。",
+      "en_desc": "Exhaust all Status/Curse cards in hand. Heal 8 HP, gain 11 Block, draw 2. Exhaust."
+    },
+    "art": "cards/alchemy_slag_purify.webp"
+  },
+  {
+    "id": "alchemy_elixir_golden",
+    "name_key": "card.alchemy_elixir_golden.name",
+    "desc_key": "card.alchemy_elixir_golden.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 3
+      },
+      {
+        "op": "heal",
+        "amount": 7,
+        "target": "self"
+      },
+      {
+        "op": "grant_potion_battle"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "heal",
+      "potion"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "max_hp",
+          "amount": 4
+        },
+        {
+          "op": "heal",
+          "amount": 10,
+          "target": "self"
+        },
+        {
+          "op": "grant_potion_battle"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "最大生命 +4，回复 10 点生命，并随机获得 1 瓶药水。消耗。",
+      "en_desc": "Gain 4 Max HP, heal 10 HP, and gain 1 random potion. Exhaust."
+    },
+    "art": "cards/alchemy_elixir_golden.webp"
+  },
+  {
+    "id": "alchemy_elixir_domain",
+    "name_key": "card.alchemy_elixir_domain.name",
+    "desc_key": "card.alchemy_elixir_domain.desc",
+    "class": "alchemy",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "dot_on_turn_start",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "regen_per_turn",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "scaling",
+      "heal"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "dot_on_turn_start",
+          "stacks": 2,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "regen_per_turn",
+          "stacks": 2,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "每回合开始时回复 2 点生命，并对所有敌人施加 2 层中毒与 2 层灼烧。",
+      "en_desc": "At the start of each turn, heal 2 HP and apply 2 Poison & 2 Burn to ALL enemies."
+    },
+    "art": "cards/alchemy_elixir_domain.webp"
   }
 ]

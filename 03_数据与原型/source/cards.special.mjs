@@ -118,4 +118,12 @@ export const specialCards = [
     tags: ['skill', 'engine', 'exhaust'],
     upgrade: { effects: [{ op: 'hand_cost_set', cost: 1, this_combat: true }] },
   },
+  {
+    id: 'special_flying_sword', zh: '飞剑', en: 'Flying Sword',
+    type: 'attack', rarity: 'special', cost: 0, target: 'single_enemy',
+    effects: [D(4), EXH()],
+    keywords: ['exhaust'],
+    tags: ['flying_sword', 'exhaust'],
+    upgrade: { effects: [D(6), EXH()] },
+  },
 ];

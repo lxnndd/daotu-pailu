@@ -525,5 +525,337 @@
       ]
     },
     "art": "cards/alchemy_recover.webp"
+  },
+  {
+    "id": "alchemy_fire_blast",
+    "name_key": "card.alchemy_fire_blast.name",
+    "desc_key": "card.alchemy_fire_blast.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 1,
+        "target": "all_enemies"
+      },
+      {
+        "op": "trigger_dot_once",
+        "kind": "burn",
+        "times": 1
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "debuff",
+      "aoe",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "burn",
+          "stacks": 2,
+          "target": "all_enemies"
+        },
+        {
+          "op": "trigger_dot_once",
+          "kind": "burn",
+          "times": 1
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "对所有敌人施加 2 层灼烧，并立刻触发所有敌人身上的灼烧伤害 1 次。消耗。",
+      "en_desc": "Apply 2 Burn to ALL enemies and trigger Burn damage once. Exhaust."
+    },
+    "art": "cards/alchemy_fire_blast.webp"
+  },
+  {
+    "id": "alchemy_fire_blaze",
+    "name_key": "card.alchemy_fire_blaze.name",
+    "desc_key": "card.alchemy_fire_blaze.desc",
+    "class": "alchemy",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "has_status",
+          "status_id": "burn",
+          "min_stacks": 1
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 13,
+            "target": "target"
+          },
+          {
+            "op": "apply_status",
+            "status": "burn",
+            "stacks": 2,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 8,
+            "target": "target"
+          },
+          {
+            "op": "apply_status",
+            "status": "burn",
+            "stacks": 2,
+            "target": "target"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "has_status",
+            "status_id": "burn",
+            "min_stacks": 1
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 17,
+              "target": "target"
+            },
+            {
+              "op": "apply_status",
+              "status": "burn",
+              "stacks": 2,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 11,
+              "target": "target"
+            },
+            {
+              "op": "apply_status",
+              "status": "burn",
+              "stacks": 2,
+              "target": "target"
+            }
+          ]
+        }
+      ],
+      "zh_desc": "施加 2 层灼烧并造成 11 点伤害；若目标已有灼烧，改为造成 17 点伤害。",
+      "en_desc": "Apply 2 Burn and deal 11 damage (17 if target already has Burn)."
+    },
+    "art": "cards/alchemy_fire_blaze.webp"
+  },
+  {
+    "id": "alchemy_slag_armor",
+    "name_key": "card.alchemy_slag_armor.name",
+    "desc_key": "card.alchemy_slag_armor.desc",
+    "class": "alchemy",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "exhaust_block",
+        "stacks": 4,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "exhaust_block",
+          "stacks": 6,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "每当你消耗 1 张牌时，获得 6 点格挡。",
+      "en_desc": "Whenever you Exhaust a card, gain 6 Block."
+    },
+    "art": "cards/alchemy_slag_armor.webp"
+  },
+  {
+    "id": "alchemy_slag_reclaim",
+    "name_key": "card.alchemy_slag_reclaim.name",
+    "desc_key": "card.alchemy_slag_reclaim.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "reclaim",
+        "count": 1
+      },
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "reclaim"
+    ],
+    "upgrade": {
+      "cost": 0
+    },
+    "art": "cards/alchemy_slag_reclaim.webp"
+  },
+  {
+    "id": "alchemy_elixir_strike",
+    "name_key": "card.alchemy_elixir_strike.name",
+    "desc_key": "card.alchemy_elixir_strike.desc",
+    "class": "alchemy",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "bonus_per_potion",
+        "mode": "damage",
+        "base": 7,
+        "per_potion": 3,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 2,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "potion"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "bonus_per_potion",
+          "mode": "damage",
+          "base": 10,
+          "per_potion": 4,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "poison",
+          "stacks": 3,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "造成 10 点伤害（每持有 1 瓶药水额外 +4），并施加 3 层中毒。",
+      "en_desc": "Deal 10 damage (+4 per potion held) and apply 3 Poison."
+    },
+    "art": "cards/alchemy_elixir_strike.webp"
+  },
+  {
+    "id": "alchemy_elixir_purity",
+    "name_key": "card.alchemy_elixir_purity.name",
+    "desc_key": "card.alchemy_elixir_purity.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "cleanse",
+        "target": "self"
+      },
+      {
+        "op": "heal",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "heal",
+      "cleanse",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "cleanse",
+          "target": "self"
+        },
+        {
+          "op": "heal",
+          "amount": 7,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 2
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "移除自身所有减益状态，回复 7 点生命并抽 2 张牌。消耗。",
+      "en_desc": "Remove ALL debuffs from yourself, heal 7 HP, and draw 2 cards. Exhaust."
+    },
+    "art": "cards/alchemy_elixir_purity.webp"
   }
 ]

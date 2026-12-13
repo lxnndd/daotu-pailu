@@ -424,5 +424,292 @@
       ]
     },
     "art": "cards/alchemy_dregs.webp"
+  },
+  {
+    "id": "alchemy_fire_spark",
+    "name_key": "card.alchemy_fire_spark.name",
+    "desc_key": "card.alchemy_fire_spark.desc",
+    "class": "alchemy",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 2,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 7,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "burn",
+          "stacks": 3,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "造成 7 点伤害，施加 3 层灼烧。",
+      "en_desc": "Deal 7 damage. Apply 3 Burn."
+    },
+    "art": "cards/alchemy_fire_spark.webp"
+  },
+  {
+    "id": "alchemy_fire_flare",
+    "name_key": "card.alchemy_fire_flare.name",
+    "desc_key": "card.alchemy_fire_flare.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "burn",
+        "stacks": 2,
+        "target": "target"
+      },
+      {
+        "op": "block",
+        "amount": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff",
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "burn",
+          "stacks": 3,
+          "target": "target"
+        },
+        {
+          "op": "block",
+          "amount": 5,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 5 点格挡，对目标施加 3 层灼烧。",
+      "en_desc": "Gain 5 Block. Apply 3 Burn."
+    },
+    "art": "cards/alchemy_fire_flare.webp"
+  },
+  {
+    "id": "alchemy_slag_refine",
+    "name_key": "card.alchemy_slag_refine.name",
+    "desc_key": "card.alchemy_slag_refine.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 6,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "hand",
+        "count": 1
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust",
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 9,
+          "target": "self"
+        },
+        {
+          "op": "exhaust",
+          "target": "hand",
+          "count": 1
+        },
+        {
+          "op": "draw",
+          "count": 1
+        }
+      ],
+      "zh_desc": "获得 9 点格挡，抽 1 张牌，消耗 1 张手牌。",
+      "en_desc": "Gain 9 Block and draw 1 card. Exhaust 1 card in hand."
+    },
+    "art": "cards/alchemy_slag_refine.webp"
+  },
+  {
+    "id": "alchemy_slag_spark",
+    "name_key": "card.alchemy_slag_spark.name",
+    "desc_key": "card.alchemy_slag_spark.desc",
+    "class": "alchemy",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 7,
+        "target": "target"
+      },
+      {
+        "op": "exhaust",
+        "target": "hand",
+        "count": 1
+      },
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 2,
+        "target": "target"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 10,
+          "target": "target"
+        },
+        {
+          "op": "exhaust",
+          "target": "hand",
+          "count": 1
+        },
+        {
+          "op": "apply_status",
+          "status": "poison",
+          "stacks": 3,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "造成 10 点伤害并施加 3 层中毒，消耗 1 张手牌。",
+      "en_desc": "Deal 10 damage and apply 3 Poison. Exhaust 1 card in hand."
+    },
+    "art": "cards/alchemy_slag_spark.webp"
+  },
+  {
+    "id": "alchemy_elixir_brew",
+    "name_key": "card.alchemy_elixir_brew.name",
+    "desc_key": "card.alchemy_elixir_brew.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      },
+      {
+        "op": "grant_potion_battle"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "potion"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 7,
+          "target": "self"
+        },
+        {
+          "op": "grant_potion_battle"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 7 点格挡并随机获得 1 瓶药水。消耗。",
+      "en_desc": "Gain 7 Block and 1 random potion in combat. Exhaust."
+    },
+    "art": "cards/alchemy_elixir_brew.webp"
+  },
+  {
+    "id": "alchemy_elixir_ward",
+    "name_key": "card.alchemy_elixir_ward.name",
+    "desc_key": "card.alchemy_elixir_ward.desc",
+    "class": "alchemy",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "bonus_per_potion",
+        "mode": "block",
+        "base": 4,
+        "per_potion": 2
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "potion",
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "bonus_per_potion",
+          "mode": "block",
+          "base": 6,
+          "per_potion": 3
+        }
+      ],
+      "zh_desc": "获得 6 点格挡；每持有 1 瓶药水额外获得 3 点格挡。",
+      "en_desc": "Gain 6 Block (+3 per potion held)."
+    },
+    "art": "cards/alchemy_elixir_ward.webp"
   }
 ]

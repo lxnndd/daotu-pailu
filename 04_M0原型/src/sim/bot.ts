@@ -223,9 +223,17 @@ function botEvalCond(state: BattleState, cond: any, target: EnemyInstance | null
   if (t === 'block_at_least') {
     return state.player.block >= (cond.value ?? 1);
   }
-  if (t === 'played_attack_this_turn' || t === 'attacks_played') {
-    return state.attacksPlayedThisTurn >= (cond.min ?? 1);
+  if (t === 'played_attack_this_turn' || t === 'attacks_played' || t === 'cards_played_this_turn') {
+    const n = cond.card_type === 'attack' || t !== 'cards_played_this_turn' ? state.attacksPlayedThisTurn : state.cardsPlayedThisTurn;
+    return n >= (cond.min ?? 1);
   }
+  if (t === 'has_minion') return state.summons.some((s) => s.kind === 'minion' && s.hp > 0);
+  if (t === 'distinct_rune_kinds') return new Set(state.summons.filter((s) => s.kind === 'rune' && s.hp > 0).map((s) => s.defId)).size >= (cond.min ?? 1);
+  if (t === 'played_skill_this_turn') return state.skillsPlayedThisTurn >= (cond.min ?? 1);
+  if (t === 'no_hp_lost_last_turn') return !(state.lostHpLastTurn > 0);
+  if (t === 'self_hp_at_least_pct') return (state.player.hp / Math.max(1, state.player.maxHp)) * 100 >= (cond.value ?? 50);
+  if (t === 'has_rune') return state.summons.some((s) => s.kind === 'rune' && s.hp > 0);
+  if (t === 'has_curse_in_hand') return state.hand.some((ci) => state.hand.length > 0 && ci.defId.startsWith('curse_'));
   return true;
 }
 
@@ -245,6 +253,24 @@ function estimateDamage(data: GameData, state: BattleState, card: CardInstance, 
         if (t) dmg += getStatus(t, e.status) * (e.multiplier ?? 1);
       } else if (e.op === 'damage_per_summon') {
         dmg += state.summons.filter((s) => s.hp > 0).length * (e.amount ?? 0);
+      } else if (e.op === 'damage_per_distinct_summon') {
+        const kinds = new Set(state.summons.filter((s) => s.hp > 0).map((s) => s.defId)).size;
+        const mult = e.target === 'all_enemies' ? state.enemies.filter((x) => x.hp > 0).length : 1;
+        dmg += ((e.amount ?? 0) + kinds * (e.bonus ?? 0)) * mult;
+      } else if (e.op === 'command_minions_attack') {
+        const ms = state.summons.filter((s) => s.kind === 'minion' && s.hp > 0);
+        dmg += ms.reduce((sum, s) => sum + (s.atk ?? 0) + (e.bonus_atk ?? 0), 0);
+      } else if (e.op === 'damage_from_max_hp') {
+        dmg += Math.floor(state.player.maxHp * ((e.pct ?? 20) / 100));
+      } else if (e.op === 'damage_per_debuff') {
+        if (t) {
+          const kinds = [...t.statuses.entries()].filter(([id, n]) => n > 0 && data.statuses.get(id)?.is_debuff).length;
+          const mult = e.target === 'all_enemies' ? state.enemies.filter((x) => x.hp > 0).length : 1;
+          dmg += ((e.amount ?? 0) + kinds * (e.bonus ?? 0)) * mult;
+        }
+      } else if (e.op === 'bonus_per_potion' && e.mode !== 'block') {
+        const pc = Number(state.potionCount ?? 0) + (state.potionsGranted?.length ?? 0);
+        dmg += (e.base ?? 0) + pc * (e.per_potion ?? 0);
       } else if (e.op === 'damage_from_status') {
         dmg += getStatus(state.player, e.status) * (e.multiplier ?? 1);
       } else if (e.op === 'damage_per_block') {
@@ -483,7 +509,63 @@ function scoreExtra(data: GameData, state: BattleState, e: any, ec: ScoreCtx): n
       return state.summons.filter((s) => s.hp > 0).length * ((e.stacks as number) ?? 1) * 5;
     case 'reclaim':
       return Math.min((e.count as number) ?? 1, state.exhaustPile.length) * 8;
-    case 'add_card': return ((e.count as number) ?? 1) * 8;
+    case 'add_card':
+      return ((e.count as number) ?? 1) * (e.card_id === 'special_flying_sword' ? 6 : 8);
+    case 'damage_per_distinct_summon': {
+      const kinds = new Set(state.summons.filter((s) => s.hp > 0).map((s) => s.defId)).size;
+      const mult = e.target === 'all_enemies' ? state.enemies.filter((x) => x.hp > 0).length : 1;
+      return (((e.amount as number) ?? 0) + kinds * ((e.bonus as number) ?? 0)) * mult * 1.1;
+    }
+    case 'block_per_distinct_summon': {
+      const kinds = new Set(state.summons.filter((s) => s.hp > 0).map((s) => s.defId)).size;
+      return (((e.amount as number) ?? 0) + kinds * ((e.bonus as number) ?? 0)) * bm;
+    }
+    case 'command_minions_attack': {
+      const ms = state.summons.filter((s) => s.kind === 'minion' && s.hp > 0);
+      if (!ms.length) return e.fallback ? sub((e.fallback as any[]) ?? []) : -8;
+      return ms.reduce((sum, s) => sum + (s.atk ?? 0) + ((e.bonus_atk as number) ?? 0), 0) * 1.2;
+    }
+    case 'reduce_minion_hand_cost': {
+      const hasMinionCard = [...state.hand, ...state.drawPile].some((c) => data.cards.get(c.defId)?.type === 'minion');
+      return hasMinionCard ? ((e.amount as number) ?? 2) * 5 + 6 : (e.fallback ? sub((e.fallback as any[]) ?? []) : 0);
+    }
+    case 'damage_from_max_hp':
+      return Math.floor(state.player.maxHp * (((e.pct as number) ?? 20) / 100)) * 1.1;
+    case 'extend_debuffs': {
+      const mult = e.target === 'all_enemies' ? state.enemies.filter((x) => x.hp > 0).length : 1;
+      return ((e.amount as number) ?? 1) * 4 * mult;
+    }
+    case 'bonus_per_potion': {
+      const pc = Number(state.potionCount ?? 0) + (state.potionsGranted?.length ?? 0);
+      const val = ((e.base as number) ?? 0) + pc * ((e.per_potion as number) ?? 0);
+      return e.mode === 'block' ? val * bm : val * 1.1;
+    }
+    case 'trigger_dot_once': {
+      const kind = String(e.kind ?? 'burn');
+      const mult = kind === 'burn' ? 2 : 1;
+      let tot = 0;
+      for (const foe of state.enemies) {
+        if (foe.hp > 0) tot += getStatus(foe, kind) * mult * ((e.times as number) ?? 1);
+      }
+      return tot * 1.1;
+    }
+    case 'reduce_hand_cost':
+      return Math.max(1, state.hand.length - 1) * ((e.amount as number) ?? 1) * (e.this_turn ? 3.5 : 5);
+    case 'buff_minion':
+    case 'buff_all_summons': {
+      const ms = state.summons.filter((s) => s.kind === 'minion' && s.hp > 0).length;
+      if (!ms) return -8;
+      return ms * (((e.atk as number) ?? 0) * 3 + ((e.hp as number) ?? 0) * 1.5);
+    }
+    case 'ready_minion':
+      return state.summons.filter((s) => s.kind === 'minion' && s.hp > 0).length * 7;
+    case 'exhaust_status_and_curses':
+      return state.hand.filter((c) => { const t = data.cards.get(c.defId)?.type; return t === 'status' || t === 'curse'; }).length * 7;
+    case 'damage_per_debuff': {
+      const kinds = ec.target ? [...ec.target.statuses.entries()].filter(([id, n]) => n > 0 && data.statuses.get(id)?.is_debuff).length : 0;
+      const mult = e.target === 'all_enemies' ? state.enemies.filter((x) => x.hp > 0).length : 1;
+      return (((e.amount as number) ?? 0) + kinds * ((e.bonus as number) ?? 0)) * mult * 1.1;
+    }
     case 'add_random_card': return 9;
     case 'copy_card_in_hand': return state.hand.length > 0 ? 7 : 0;
     case 'upgrade_card': {

@@ -2014,5 +2014,135 @@
     "en_desc": "Your first Attack each turn deals X% more damage, but you lose 3 HP.",
     "power_template_zh": "每回合首次攻击额外造成 {stacks}% 伤害，但失去 3 点生命。",
     "power_template_en": "Your first Attack each turn deals {stacks}% more damage, but you lose 3 HP."
+  },
+  {
+    "id": "bleed_on_attack",
+    "zh": "饮血剑意",
+    "en": "Bloodletting Intent",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每次攻击对目标额外施加等量流血。",
+    "en_desc": "Your attacks apply that much additional Bleed.",
+    "power_template_zh": "每次攻击对目标额外施加 {stacks} 层流血。",
+    "power_template_en": "Your attacks apply {stacks} additional Bleed."
+  },
+  {
+    "id": "flying_sword_turn_start",
+    "zh": "御剑匣",
+    "en": "Flying Sword Rack",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_start",
+      "effects": [
+        {
+          "op": "add_card",
+          "card_id": "special_flying_sword",
+          "to": "hand",
+          "count_from": "self.flying_sword_turn_start"
+        }
+      ]
+    },
+    "zh_desc": "每回合开始时将等量「飞剑」加入手牌。",
+    "en_desc": "At the start of each turn, add that many Flying Swords to your hand.",
+    "power_template_zh": "每回合开始时将 {stacks} 张「飞剑」加入手牌。",
+    "power_template_en": "At the start of each turn, add {stacks} Flying Sword(s) to your hand."
+  },
+  {
+    "id": "flying_sword_bonus",
+    "zh": "剑影",
+    "en": "Sword Shadows",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "你的「飞剑」额外造成等量伤害。",
+    "en_desc": "Your Flying Swords deal that much extra damage.",
+    "power_template_zh": "你的「飞剑」额外造成 {stacks} 点伤害。",
+    "power_template_en": "Your Flying Swords deal {stacks} extra damage."
+  },
+  {
+    "id": "retain_grow_power",
+    "zh": "养剑诀",
+    "en": "Sword Tempering",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每当手牌在回合结束时被保留，其本场伤害与格挡永久 +X。",
+    "en_desc": "Whenever a card is Retained at end of turn, permanently increase its damage and Block by X this combat.",
+    "power_template_zh": "每当手牌在回合末被保留，其本场伤害与格挡永久 +{stacks}。",
+    "power_template_en": "Whenever a card is Retained, increase its damage and Block by {stacks} this combat."
+  },
+  {
+    "id": "burn_no_decay",
+    "zh": "三昧真火",
+    "en": "Samadhi Fire",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "zh_desc": "敌人身上的灼烧在回合结束时不再衰减。",
+    "en_desc": "Burn on enemies no longer decreases at end of turn.",
+    "power_template_zh": "敌人身上的灼烧在回合结束时不再衰减。",
+    "power_template_en": "Burn on enemies no longer decreases at the end of turn."
+  },
+  {
+    "id": "heal_to_strength",
+    "zh": "锻骨经",
+    "en": "Bone Forging",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每当你回复生命时，获得等量力量。",
+    "en_desc": "Whenever you heal HP, gain that much Strength.",
+    "power_template_zh": "每当你回复生命时，获得 {stacks} 点力量。",
+    "power_template_en": "Whenever you heal HP, gain {stacks} Strength."
+  },
+  {
+    "id": "overheal_to_block",
+    "zh": "噬魂铠",
+    "en": "Soul Armor",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "每当你回复生命时，溢出治疗量转为格挡并额外获得等量格挡。",
+    "en_desc": "Whenever you heal, overhealing becomes Block plus that much extra Block.",
+    "power_template_zh": "每次回血时溢出量转为格挡并额外获得 {stacks} 点格挡。",
+    "power_template_en": "Whenever you heal, excess healing becomes Block plus {stacks} extra Block."
+  },
+  {
+    "id": "thunder_amp",
+    "zh": "天劫引",
+    "en": "Tribulation Conduit",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "zh_desc": "雷符引爆时额外对所有敌人造成等量伤害。",
+    "en_desc": "When a Thunder Rune triggers, deal that much extra damage to ALL enemies.",
+    "power_template_zh": "雷符引爆时额外对所有敌人造成 {stacks} 点伤害。",
+    "power_template_en": "Whenever a Thunder Rune triggers, deal {stacks} extra damage to ALL enemies."
+  },
+  {
+    "id": "debuff_damage_aura",
+    "zh": "蚀心大咒",
+    "en": "Soul-Rotting Hex",
+    "is_debuff": false,
+    "stacking": "intensity_permanent",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "damage_per_debuff",
+          "amount": 0,
+          "bonus_from": "self.debuff_damage_aura",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    "zh_desc": "每回合结束时，敌人每有 1 种减益状态，对其造成等量伤害。",
+    "en_desc": "At end of turn, deal that much damage to each enemy per debuff type on it.",
+    "power_template_zh": "每回合结束时，敌人每有 1 种减益对其造成 {stacks} 点伤害。",
+    "power_template_en": "At end of turn, deal {stacks} damage to each enemy per debuff type on it."
   }
 ]

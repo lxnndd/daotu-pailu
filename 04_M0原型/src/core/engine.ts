@@ -101,10 +101,14 @@ function resolveDot(ctx: EffectContext, holder: Combatant, timing = 'owner_turn_
 }
 
 /** 状态衰减 */
-function decayStatuses(data: GameData, holder: Combatant | SummonInstance): void {
+function decayStatuses(data: GameData, holder: Combatant | SummonInstance, state?: BattleState): void {
   for (const [id, stacks] of [...holder.statuses.entries()]) {
     const def = data.statuses.get(id);
     if (!def) continue;
+    // 丹修「三昧真火」：敌人身上的灼烧回合末不衰减
+    if (id === 'burn' && state && holder !== state.player && getStatus(state.player, 'burn_no_decay') > 0) {
+      continue;
+    }
     if (def.decay === 'turn_end_decrement') {
       setStatus(holder, id, stacks - 1);
     } else if (def.decay === 'turn_end_clear') {
@@ -565,6 +569,23 @@ export function endPlayerTurn(data: GameData, state: BattleState, rng: Rng, trac
         card.retainCostDiscount = (card.retainCostDiscount ?? 0) + 1;
         state.log.push(`保留：${def.zh} 费用 -1（当前 ${Math.max(6, Number(def.cost) - card.retainCostDiscount)} 费）`);
       }
+      // 养剑流：保留成长（伤害/格挡/减费 + 全局养剑诀）
+      if (def?.flags?.retain_grow_dmg) {
+        const inc = card.upgraded && def.flags.retain_grow_dmg_up ? Number(def.flags.retain_grow_dmg_up) : Number(def.flags.retain_grow_dmg);
+        card.retainDamageBonus = (card.retainDamageBonus ?? 0) + inc;
+      }
+      if (def?.flags?.retain_grow_blk) {
+        const inc = card.upgraded && def.flags.retain_grow_blk_up ? Number(def.flags.retain_grow_blk_up) : Number(def.flags.retain_grow_blk);
+        card.retainBlockBonus = (card.retainBlockBonus ?? 0) + inc;
+      }
+      if (def?.flags?.retain_grow_cost) {
+        card.retainCostDiscount = (card.retainCostDiscount ?? 0) + 1;
+      }
+      const rgp = getStatus(state.player, 'retain_grow_power');
+      if (rgp > 0) {
+        card.retainDamageBonus = (card.retainDamageBonus ?? 0) + rgp;
+        card.retainBlockBonus = (card.retainBlockBonus ?? 0) + rgp;
+      }
       keep.push(card);
     } else { state.discardPile.push(card); discardedAtTurnEnd++; }
   }
@@ -637,6 +658,12 @@ export function summonPhase(data: GameData, state: BattleState, rng: Rng, tracke
           if (s.chargeTurns <= 0) {
             const ctx = baseCtx(data, state, rng, state.player, tracker);
             runEffects(ctx, def.action.effects ?? []);
+            const tamp = getStatus(state.player, 'thunder_amp');
+            if (tamp > 0) {
+              for (const foe of state.enemies) {
+                if (foe.hp > 0) applyDamage(data, state, foe, tamp, { ignoreBlock: false });
+              }
+            }
             s.hp = 0;
             reapSummons(data, state, rng, tracker);
             continue;
@@ -813,7 +840,7 @@ export function endOfRound(data: GameData, state: BattleState, rng: Rng, tracker
     if (e.hp <= 0) continue;
     const ctx = baseCtx(data, state, rng, e, tracker);
     triggerStatuses(ctx, e, 'owner_turn_end');   // 其它回合末能力（仪式 / 铁血 / 甲壳 等）
-    decayStatuses(data, e);
+    decayStatuses(data, e, state);
   }
 
   // 召唤物存活检查（含不朽符复活与舍身死亡触发）

@@ -466,5 +466,300 @@
       "en_desc": "Gain 7 Block and draw 3. Gain 1 Energy if you hold a Curse, else add 1 Curse of Obsession to discard."
     },
     "art": "cards/demon_curse.webp"
+  },
+  {
+    "id": "demon_soul_bite",
+    "name_key": "card.demon_soul_bite.name",
+    "desc_key": "card.demon_soul_bite.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "target",
+        "lifesteal": true
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "heal",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 7,
+          "target": "target",
+          "lifesteal": true
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "造成 7 点伤害（回复等同于造成伤害的生命）。消耗。",
+      "en_desc": "Deal 7 damage (Lifesteal). Exhaust."
+    },
+    "art": "cards/demon_soul_bite.webp"
+  },
+  {
+    "id": "demon_soul_harvest",
+    "name_key": "card.demon_soul_harvest.name",
+    "desc_key": "card.demon_soul_harvest.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "target"
+      },
+      {
+        "op": "on_kill",
+        "effects": [
+          {
+            "op": "heal",
+            "amount": 2,
+            "target": "self"
+          },
+          {
+            "op": "apply_status",
+            "status": "strength",
+            "stacks": 1,
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "finisher",
+      "heal",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target"
+        },
+        {
+          "op": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 3,
+              "target": "self"
+            },
+            {
+              "op": "apply_status",
+              "status": "strength",
+              "stacks": 1,
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "造成 9 点伤害；若击杀敌人，回复 3 点生命并获得 1 点力量。消耗。",
+      "en_desc": "Deal 9 damage. On kill, heal 3 HP and gain 1 Strength. Exhaust."
+    },
+    "art": "cards/demon_soul_harvest.webp"
+  },
+  {
+    "id": "demon_rot_hex",
+    "name_key": "card.demon_rot_hex.name",
+    "desc_key": "card.demon_rot_hex.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_per_debuff",
+        "amount": 3,
+        "bonus": 2,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 1,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_per_debuff",
+          "amount": 5,
+          "bonus": 2,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks": 1,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "施加 1 层虚弱，并造成「5 + 目标减益种类数 × 2」点伤害。",
+      "en_desc": "Apply 1 Weak. Deal 5 damage (+2 per debuff type)."
+    },
+    "art": "cards/demon_rot_hex.webp"
+  },
+  {
+    "id": "demon_rot_whisper",
+    "name_key": "card.demon_rot_whisper.name",
+    "desc_key": "card.demon_rot_whisper.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 1,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 1,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 2,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks": 1,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "对目标施加 2 层易伤与 1 层虚弱。",
+      "en_desc": "Apply 2 Vulnerable & 1 Weak."
+    },
+    "art": "cards/demon_rot_whisper.webp"
+  },
+  {
+    "id": "demon_burn_surge",
+    "name_key": "card.demon_burn_surge.name",
+    "desc_key": "card.demon_burn_surge.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "gain_energy",
+        "amount": 3
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "energy",
+      "exhaust"
+    ],
+    "overload": 2,
+    "upgrade": {
+      "cost": 0,
+      "effects": [
+        {
+          "op": "gain_energy",
+          "amount": 2
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 2 点能量；过载 2。消耗。",
+      "en_desc": "Gain 2 Energy. Overload 2. Exhaust."
+    },
+    "art": "cards/demon_burn_surge.webp"
+  },
+  {
+    "id": "demon_burn_clash",
+    "name_key": "card.demon_burn_clash.name",
+    "desc_key": "card.demon_burn_clash.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 8,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "overload"
+    ],
+    "overload": 2,
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 11,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "造成 11 点伤害；过载 2（下回合锁定 2 点能量）。",
+      "en_desc": "Deal 11 damage. Overload 2."
+    },
+    "art": "cards/demon_burn_clash.webp"
   }
 ]

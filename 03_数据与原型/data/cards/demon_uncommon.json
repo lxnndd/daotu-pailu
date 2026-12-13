@@ -531,5 +531,252 @@
       "en_desc": "Deal 15 damage. Discard up to 2 Curses in hand: draw 1 and deal +8 damage per Curse."
     },
     "art": "cards/demon_erode.webp"
+  },
+  {
+    "id": "demon_soul_drain",
+    "name_key": "card.demon_soul_drain.name",
+    "desc_key": "card.demon_soul_drain.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 4,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "all_enemies",
+        "lifesteal": true
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "aoe",
+      "heal",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 7,
+          "target": "all_enemies",
+          "lifesteal": true
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "对所有敌人造成 7 点伤害（附带吸血）。消耗。",
+      "en_desc": "Deal 7 damage with Lifesteal to ALL enemies. Exhaust."
+    },
+    "art": "cards/demon_soul_drain.webp"
+  },
+  {
+    "id": "demon_soul_armor",
+    "name_key": "card.demon_soul_armor.name",
+    "desc_key": "card.demon_soul_armor.desc",
+    "class": "demon",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "overheal_to_block",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "heal",
+      "defense",
+      "scaling"
+    ],
+    "upgrade": {
+      "cost": 2,
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "overheal_to_block",
+          "stacks": 3,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "每次回血时溢出治疗转为格挡并额外 +3 格挡。",
+      "en_desc": "Excess healing becomes Block (+3 extra)."
+    },
+    "art": "cards/demon_soul_armor.webp"
+  },
+  {
+    "id": "demon_rot_extend",
+    "name_key": "card.demon_rot_extend.name",
+    "desc_key": "card.demon_rot_extend.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "extend_debuffs",
+        "amount": 1,
+        "target": "all_enemies"
+      },
+      {
+        "op": "block",
+        "amount": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "extend_debuffs",
+          "amount": 2,
+          "target": "all_enemies"
+        },
+        {
+          "op": "block",
+          "amount": 4,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 4 点格挡，并使所有敌人身上已有的全部减益层数 +2。",
+      "en_desc": "Gain 4 Block. Increase all existing debuff stacks on ALL enemies by 2."
+    },
+    "art": "cards/demon_rot_extend.webp"
+  },
+  {
+    "id": "demon_rot_burst",
+    "name_key": "card.demon_rot_burst.name",
+    "desc_key": "card.demon_rot_burst.desc",
+    "class": "demon",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage_per_debuff",
+        "amount": 3,
+        "bonus": 2,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "poison",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "debuff",
+      "aoe"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_per_debuff",
+          "amount": 5,
+          "bonus": 3,
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "poison",
+          "stacks": 2,
+          "target": "all_enemies"
+        }
+      ],
+      "zh_desc": "对所有敌人造成「5 + 每种减益 × 3」点伤害，并施加 2 层中毒。",
+      "en_desc": "Deal 5 damage (+3 per debuff type) and apply 2 Poison to ALL enemies."
+    },
+    "art": "cards/demon_rot_burst.webp"
+  },
+  {
+    "id": "demon_burn_reduce",
+    "name_key": "card.demon_burn_reduce.name",
+    "desc_key": "card.demon_burn_reduce.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "reduce_hand_cost",
+        "amount": 1,
+        "this_turn": true
+      },
+      {
+        "op": "draw",
+        "count": 1
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "energy",
+      "exhaust"
+    ],
+    "overload": 1,
+    "upgrade": {
+      "cost": 1
+    },
+    "art": "cards/demon_burn_reduce.webp"
+  },
+  {
+    "id": "demon_burn_barrier",
+    "name_key": "card.demon_burn_barrier.name",
+    "desc_key": "card.demon_burn_barrier.desc",
+    "class": "demon",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 11,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "overload": 2,
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 14,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 14 点格挡；过载 2（下回合锁定 2 点能量）。",
+      "en_desc": "Gain 14 Block. Overload 2."
+    },
+    "art": "cards/demon_burn_barrier.webp"
   }
 ]

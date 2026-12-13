@@ -450,5 +450,337 @@
       "en_desc": "Whenever a Rune expires/detonates or a summon dies, gain 1 Strength and 6 Block."
     },
     "art": "cards/talisman_sacrifice_slot.webp"
+  },
+  {
+    "id": "talisman_spirit_order",
+    "name_key": "card.talisman_spirit_order.name",
+    "desc_key": "card.talisman_spirit_order.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "has_minion"
+        },
+        "then": [
+          {
+            "op": "buff_minion",
+            "mode": "random",
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "op": "block",
+            "amount": 4,
+            "target": "self"
+          }
+        ],
+        "else": [
+          {
+            "op": "block",
+            "amount": 7,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "has_minion"
+          },
+          "then": [
+            {
+              "op": "buff_minion",
+              "mode": "random",
+              "atk": 3,
+              "hp": 3
+            },
+            {
+              "op": "block",
+              "amount": 5,
+              "target": "self"
+            }
+          ],
+          "else": [
+            {
+              "op": "block",
+              "amount": 10,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "zh_desc": "若场上有随从，使 1 个随机随从 +3/+3 并获得 5 点格挡；否则获得 10 点格挡。",
+      "en_desc": "If you control a minion, give 1 random minion +3/+3 and gain 5 Block; else gain 10 Block."
+    },
+    "art": "cards/talisman_spirit_order.webp"
+  },
+  {
+    "id": "talisman_spirit_call",
+    "name_key": "card.talisman_spirit_call.name",
+    "desc_key": "card.talisman_spirit_call.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "reduce_minion_hand_cost",
+        "draw_minion": true,
+        "amount": 2,
+        "fallback": [
+          {
+            "op": "summon",
+            "unit": "summon_frost_rune",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "reduce_minion_hand_cost",
+          "draw_minion": true,
+          "amount": 3,
+          "fallback": [
+            {
+              "op": "summon",
+              "unit": "summon_frost_rune",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "op": "block",
+          "amount": 6,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 6 点格挡；从抽牌堆或手牌中令 1 张随从牌费用 -3（无随从牌时改为召唤 1 个霜符）。",
+      "en_desc": "Gain 6 Block. Draw/pick a Minion card and reduce its cost by 3 (summon a Frost Rune if none)."
+    },
+    "art": "cards/talisman_spirit_call.webp"
+  },
+  {
+    "id": "talisman_thunder_spark",
+    "name_key": "card.talisman_thunder_spark.name",
+    "desc_key": "card.talisman_thunder_spark.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 6,
+        "target": "target"
+      },
+      {
+        "op": "summon",
+        "unit": "summon_thunder_seal",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 9,
+          "target": "target"
+        },
+        {
+          "op": "summon",
+          "unit": "summon_thunder_seal",
+          "count": 1
+        }
+      ],
+      "zh_desc": "造成 9 点伤害，并召唤 1 个「雷符」。",
+      "en_desc": "Deal 9 damage and summon a Thunder Seal."
+    },
+    "art": "cards/talisman_thunder_spark.webp"
+  },
+  {
+    "id": "talisman_thunder_hasten",
+    "name_key": "card.talisman_thunder_hasten.name",
+    "desc_key": "card.talisman_thunder_hasten.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "hasten_charge",
+        "amount": 1
+      },
+      {
+        "op": "block",
+        "amount": 6,
+        "target": "self"
+      },
+      {
+        "op": "conditional",
+        "if": {
+          "type": "has_minion"
+        },
+        "then": [
+          {
+            "op": "buff_minion",
+            "mode": "all",
+            "atk": 1,
+            "hp": 1
+          }
+        ],
+        "else": []
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "hasten_charge",
+          "amount": 1
+        },
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        },
+        {
+          "op": "conditional",
+          "if": {
+            "type": "has_minion"
+          },
+          "then": [
+            {
+              "op": "buff_minion",
+              "mode": "all",
+              "atk": 2,
+              "hp": 2
+            }
+          ],
+          "else": []
+        }
+      ],
+      "zh_desc": "所有蓄能符倒计时减少 1 回合并获得 8 点格挡；若场上有随从，使所有随从 +2/+2。",
+      "en_desc": "Hasten charging runes by 1 turn and gain 8 Block. If you control minions, give them +2/+2."
+    },
+    "art": "cards/talisman_thunder_hasten.webp"
+  },
+  {
+    "id": "talisman_array_step",
+    "name_key": "card.talisman_array_step.name",
+    "desc_key": "card.talisman_array_step.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      },
+      {
+        "op": "discard",
+        "target": "hand",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 7,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 2
+        },
+        {
+          "op": "discard",
+          "target": "hand",
+          "count": 1
+        }
+      ],
+      "zh_desc": "获得 7 点格挡，抽 2 张牌，弃 1 张牌。",
+      "en_desc": "Gain 7 Block. Draw 2 cards, then discard 1 card."
+    },
+    "art": "cards/talisman_array_step.webp"
+  },
+  {
+    "id": "talisman_array_bolt",
+    "name_key": "card.talisman_array_bolt.name",
+    "desc_key": "card.talisman_array_bolt.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage_per_distinct_summon",
+        "amount": 5,
+        "bonus": 3,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_per_distinct_summon",
+          "amount": 7,
+          "bonus": 4,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "造成 7 点伤害，场上每有 1 种不同单位（符或随从）额外造成 4 点伤害。",
+      "en_desc": "Deal 7 damage (+4 per distinct rune/minion on board)."
+    },
+    "art": "cards/talisman_array_bolt.webp"
   }
 ]

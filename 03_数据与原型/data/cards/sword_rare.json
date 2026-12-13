@@ -362,5 +362,277 @@
       ]
     },
     "art": "cards/sword_condemn.webp"
+  },
+  {
+    "id": "sword_bleed_intent",
+    "name_key": "card.sword_bleed_intent.name",
+    "desc_key": "card.sword_bleed_intent.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "bleed_on_attack",
+        "stacks": 2,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "bleed",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "bleed_on_attack",
+          "stacks": 3,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 3,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 3 点力量；每次攻击对目标额外施加 3 层流血。",
+      "en_desc": "Gain 3 Strength. Your attacks apply 3 extra Bleed."
+    },
+    "art": "cards/sword_bleed_intent.webp"
+  },
+  {
+    "id": "sword_bleed_execute",
+    "name_key": "card.sword_bleed_execute.name",
+    "desc_key": "card.sword_bleed_execute.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 4,
+        "target": "target",
+        "times": 4
+      },
+      {
+        "op": "apply_status",
+        "status": "bleed",
+        "stacks": 4,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "bleed",
+      "multi"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 5,
+          "target": "target",
+          "times": 5
+        },
+        {
+          "op": "apply_status",
+          "status": "bleed",
+          "stacks": 5,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "造成 5 次 5 点伤害，并施加 5 层流血。",
+      "en_desc": "Deal 5 damage 5 times. Apply 5 Bleed."
+    },
+    "art": "cards/sword_bleed_execute.webp"
+  },
+  {
+    "id": "sword_fly_rack",
+    "name_key": "card.sword_fly_rack.name",
+    "desc_key": "card.sword_fly_rack.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "flying_sword_turn_start",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "flying_sword",
+      "scaling"
+    ],
+    "upgrade": {
+      "cost": 2
+    },
+    "art": "cards/sword_fly_rack.webp"
+  },
+  {
+    "id": "sword_fly_storm",
+    "name_key": "card.sword_fly_storm.name",
+    "desc_key": "card.sword_fly_storm.desc",
+    "class": "sword",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "add_card",
+        "card_id": "special_flying_sword",
+        "to": "hand",
+        "count": 4
+      },
+      {
+        "op": "apply_status",
+        "status": "flying_sword_bonus",
+        "stacks": 2,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "flying_sword",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "add_card",
+          "card_id": "special_flying_sword",
+          "to": "hand",
+          "count": 5
+        },
+        {
+          "op": "apply_status",
+          "status": "flying_sword_bonus",
+          "stacks": 3,
+          "target": "self"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "将 5 张「飞剑」加入手牌，且本场「飞剑」额外造成 3 点伤害。消耗。",
+      "en_desc": "Add 5 Flying Swords to hand. Flying Swords deal +3 damage this combat. Exhaust."
+    },
+    "art": "cards/sword_fly_storm.webp"
+  },
+  {
+    "id": "sword_nurture_art",
+    "name_key": "card.sword_nurture_art.name",
+    "desc_key": "card.sword_nurture_art.desc",
+    "class": "sword",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "retain_grow_power",
+        "stacks": 3,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "retain"
+    ],
+    "tags": [
+      "retain",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "retain_grow_power",
+          "stacks": 4,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "每当手牌在回合结束时被保留，其本场伤害与格挡永久 +4。",
+      "en_desc": "Whenever a card is Retained at end of turn, permanently increase its damage and Block by 4."
+    },
+    "art": "cards/sword_nurture_art.webp"
+  },
+  {
+    "id": "sword_nurture_one",
+    "name_key": "card.sword_nurture_one.name",
+    "desc_key": "card.sword_nurture_one.desc",
+    "class": "sword",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 24,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 2,
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "retain"
+    ],
+    "tags": [
+      "retain",
+      "finisher"
+    ],
+    "flags": {
+      "retain_grow_dmg": 6,
+      "retain_grow_dmg_up": 8,
+      "retain_grow_cost": 1
+    },
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 30,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 3,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "造成 30 点伤害并获得 3 点力量；保留在手中每过 1 回合伤害 +8 且费用 -1。",
+      "en_desc": "Deal 30 damage and gain 3 Strength. Retain: +8 damage and -1 cost each turn held."
+    },
+    "art": "cards/sword_nurture_one.webp"
   }
 ]

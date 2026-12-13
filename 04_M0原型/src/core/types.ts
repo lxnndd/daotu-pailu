@@ -49,7 +49,7 @@ export interface CardDef {
   /** 超限：打出后下回合开始锁定等量能量（如机械「战争机器」） */
   overload?: number;
   unplayable?: boolean;
-  flags?: Record<string, boolean>;
+  flags?: Record<string, boolean | number>;
   upgrade?: CardUpgrade;
   art?: string;
 }
@@ -314,6 +314,9 @@ export interface CardInstance {
   exhaust?: boolean;
   /** 魔神保留降费：在手牌中每保留 1 回合费用 -1（最低 6 费） */
   retainCostDiscount?: number;
+  /** 养剑流保留成长：手牌每保留 1 回合伤害/格挡永久加成 */
+  retainDamageBonus?: number;
+  retainBlockBonus?: number;
 }
 
 export interface Combatant {

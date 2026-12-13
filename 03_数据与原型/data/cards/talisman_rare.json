@@ -295,5 +295,254 @@
       ]
     },
     "art": "cards/talisman_overload.webp"
+  },
+  {
+    "id": "talisman_spirit_march",
+    "name_key": "card.talisman_spirit_march.name",
+    "desc_key": "card.talisman_spirit_march.desc",
+    "class": "talisman",
+    "type": "skill",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "buff_all_summons",
+        "atk": 2,
+        "hp": 2
+      },
+      {
+        "op": "command_minions_attack",
+        "bonus_atk": 0,
+        "fallback": [
+          {
+            "op": "summon",
+            "unit": "summon_thunder_seal",
+            "count": 1
+          },
+          {
+            "op": "block",
+            "amount": 10,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "buff_all_summons",
+          "atk": 3,
+          "hp": 3
+        },
+        {
+          "op": "command_minions_attack",
+          "bonus_atk": 2,
+          "fallback": [
+            {
+              "op": "summon",
+              "unit": "summon_thunder_seal",
+              "count": 1
+            },
+            {
+              "op": "block",
+              "amount": 14,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "zh_desc": "场上所有单位 +3/+3，并号令所有随从额外 +2 攻齐攻 1 次（无随从时改为召唤 1 个雷符并获得 14 点格挡）。",
+      "en_desc": "Give all summons +3/+3 and command minions to strike with +2 ATK (Thunder Seal + 14 Block if none)."
+    },
+    "art": "cards/talisman_spirit_march.webp"
+  },
+  {
+    "id": "talisman_spirit_ascend",
+    "name_key": "card.talisman_spirit_ascend.name",
+    "desc_key": "card.talisman_spirit_ascend.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "summon_swift",
+        "stacks": 4,
+        "target": "self"
+      },
+      {
+        "op": "buff_all_summons",
+        "atk": 1,
+        "hp": 2,
+        "grant_keywords": [
+          "lifesteal"
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy",
+      "scaling"
+    ],
+    "upgrade": {
+      "cost": 2
+    },
+    "art": "cards/talisman_spirit_ascend.webp"
+  },
+  {
+    "id": "talisman_thunder_tribulation",
+    "name_key": "card.talisman_thunder_tribulation.name",
+    "desc_key": "card.talisman_thunder_tribulation.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "thunder_amp",
+        "stacks": 12,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy",
+      "scaling"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "thunder_amp",
+          "stacks": 16,
+          "target": "self"
+        }
+      ],
+      "zh_desc": "每当蓄能符引爆时，额外对所有敌人造成 16 点伤害。",
+      "en_desc": "Whenever a charging Rune detonates, deal 16 extra damage to ALL enemies."
+    },
+    "art": "cards/talisman_thunder_tribulation.webp"
+  },
+  {
+    "id": "talisman_thunder_heaven",
+    "name_key": "card.talisman_thunder_heaven.name",
+    "desc_key": "card.talisman_thunder_heaven.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "summon",
+        "unit": "summon_thunder_seal",
+        "count": 1
+      },
+      {
+        "op": "hasten_charge",
+        "amount": 2
+      },
+      {
+        "op": "trigger_all_runes"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "finisher"
+    ],
+    "upgrade": {
+      "cost": 3
+    },
+    "art": "cards/talisman_thunder_heaven.webp"
+  },
+  {
+    "id": "talisman_array_grand",
+    "name_key": "card.talisman_array_grand.name",
+    "desc_key": "card.talisman_array_grand.desc",
+    "class": "talisman",
+    "type": "power",
+    "rarity": "rare",
+    "cost": 4,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "on_summon_aoe",
+        "stacks": 5,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "summon_limit_up",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "summon",
+        "unit": "summon_ward_rune",
+        "count": 1
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "summon_synergy",
+      "scaling"
+    ],
+    "upgrade": {
+      "cost": 3
+    },
+    "art": "cards/talisman_array_grand.webp"
+  },
+  {
+    "id": "talisman_array_finale",
+    "name_key": "card.talisman_array_finale.name",
+    "desc_key": "card.talisman_array_finale.desc",
+    "class": "talisman",
+    "type": "attack",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage_per_distinct_summon",
+        "amount": 10,
+        "bonus": 7,
+        "target": "all_enemies"
+      },
+      {
+        "op": "trigger_all_runes"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "finisher"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage_per_distinct_summon",
+          "amount": 14,
+          "bonus": 9,
+          "target": "all_enemies"
+        },
+        {
+          "op": "trigger_all_runes"
+        }
+      ],
+      "zh_desc": "对所有敌人造成 14 点伤害（每种不同单位额外 +9），并立刻触发所有场上符的效果。",
+      "en_desc": "Deal 14 damage to ALL enemies (+9 per distinct unit) and trigger ALL active runes."
+    },
+    "art": "cards/talisman_array_finale.webp"
   }
 ]

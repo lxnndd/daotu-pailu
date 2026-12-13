@@ -555,5 +555,357 @@
       ]
     },
     "art": "cards/body_protect.webp"
+  },
+  {
+    "id": "body_quake_breaker",
+    "name_key": "card.body_quake_breaker.name",
+    "desc_key": "card.body_quake_breaker.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 4,
+        "target": "self"
+      },
+      {
+        "op": "damage_from_block",
+        "multiplier": 0.6,
+        "target": "target"
+      },
+      {
+        "op": "apply_status",
+        "status": "vulnerable",
+        "stacks": 1,
+        "target": "target"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 6,
+          "target": "self"
+        },
+        {
+          "op": "damage_from_block",
+          "multiplier": 0.75,
+          "target": "target"
+        },
+        {
+          "op": "apply_status",
+          "status": "vulnerable",
+          "stacks": 2,
+          "target": "target"
+        }
+      ],
+      "zh_desc": "获得 6 点格挡，随后造成当前格挡值 75% 的伤害并施加 2 层易伤。",
+      "en_desc": "Gain 6 Block, then deal damage equal to 75% of your Block and apply 2 Vulnerable."
+    },
+    "art": "cards/body_quake_breaker.webp"
+  },
+  {
+    "id": "body_quake_shock",
+    "name_key": "card.body_quake_shock.name",
+    "desc_key": "card.body_quake_shock.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "op": "damage",
+        "amount": 5,
+        "target": "all_enemies"
+      },
+      {
+        "op": "damage_per_block",
+        "per": 8,
+        "amount": 2,
+        "target": "all_enemies"
+      },
+      {
+        "op": "apply_status",
+        "status": "weak",
+        "stacks": 1,
+        "target": "all_enemies"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "aoe",
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 7,
+          "target": "all_enemies"
+        },
+        {
+          "op": "damage_per_block",
+          "per": 8,
+          "amount": 3,
+          "target": "all_enemies"
+        },
+        {
+          "op": "apply_status",
+          "status": "weak",
+          "stacks": 2,
+          "target": "all_enemies"
+        }
+      ],
+      "zh_desc": "对所有敌人造成 7 点伤害并施加 2 层虚弱；每有 8 点格挡额外造成 3 点群体伤害。",
+      "en_desc": "Deal 7 damage + 3 per 8 Block and apply 2 Weak to ALL enemies."
+    },
+    "art": "cards/body_quake_shock.webp"
+  },
+  {
+    "id": "body_vital_temper",
+    "name_key": "card.body_vital_temper.name",
+    "desc_key": "card.body_vital_temper.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "max_hp",
+        "amount": 1
+      },
+      {
+        "op": "heal",
+        "amount": 3,
+        "target": "self"
+      },
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "heal",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "max_hp",
+          "amount": 2
+        },
+        {
+          "op": "heal",
+          "amount": 4,
+          "target": "self"
+        },
+        {
+          "op": "block",
+          "amount": 7,
+          "target": "self"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "最大生命 +2，回复 4 点生命并获得 7 点格挡。消耗。",
+      "en_desc": "Gain 2 Max HP, heal 4 HP, and gain 7 Block. Exhaust."
+    },
+    "art": "cards/body_vital_temper.webp"
+  },
+  {
+    "id": "body_vital_forging",
+    "name_key": "card.body_vital_forging.name",
+    "desc_key": "card.body_vital_forging.desc",
+    "class": "body",
+    "type": "power",
+    "rarity": "uncommon",
+    "cost": 3,
+    "target": "self",
+    "effects": [
+      {
+        "op": "apply_status",
+        "status": "heal_to_strength",
+        "stacks": 1,
+        "target": "self"
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "heal",
+      "scaling"
+    ],
+    "upgrade": {
+      "cost": 2
+    },
+    "art": "cards/body_vital_forging.webp"
+  },
+  {
+    "id": "body_martial_perfect",
+    "name_key": "card.body_martial_perfect.name",
+    "desc_key": "card.body_martial_perfect.desc",
+    "class": "body",
+    "type": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "single_enemy",
+    "effects": [
+      {
+        "op": "conditional",
+        "if": {
+          "type": "no_hp_lost_last_turn"
+        },
+        "then": [
+          {
+            "op": "damage",
+            "amount": 11,
+            "target": "target"
+          }
+        ],
+        "else": [
+          {
+            "op": "damage",
+            "amount": 7,
+            "target": "target"
+          },
+          {
+            "op": "block",
+            "amount": 4,
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "keywords": [],
+    "tags": [
+      "defense"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "conditional",
+          "if": {
+            "type": "no_hp_lost_last_turn"
+          },
+          "then": [
+            {
+              "op": "damage",
+              "amount": 14,
+              "target": "target"
+            }
+          ],
+          "else": [
+            {
+              "op": "damage",
+              "amount": 9,
+              "target": "target"
+            },
+            {
+              "op": "block",
+              "amount": 6,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "zh_desc": "若上回合未受生命伤害则造成 14 伤，否则造成 9 伤并获得 6 点格挡。",
+      "en_desc": "If you took no HP damage last turn, deal 14 damage; else deal 9 & gain 6 Block."
+    },
+    "art": "cards/body_martial_perfect.webp"
+  },
+  {
+    "id": "body_martial_tempo",
+    "name_key": "card.body_martial_tempo.name",
+    "desc_key": "card.body_martial_tempo.desc",
+    "class": "body",
+    "type": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "effects": [
+      {
+        "op": "block",
+        "amount": 5,
+        "target": "self"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      },
+      {
+        "op": "apply_status",
+        "status": "strength",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "dexterity",
+        "stacks": 1,
+        "target": "self"
+      },
+      {
+        "op": "exhaust",
+        "target": "self"
+      }
+    ],
+    "keywords": [
+      "exhaust"
+    ],
+    "tags": [
+      "scaling",
+      "defense",
+      "exhaust"
+    ],
+    "upgrade": {
+      "effects": [
+        {
+          "op": "block",
+          "amount": 8,
+          "target": "self"
+        },
+        {
+          "op": "draw",
+          "count": 1
+        },
+        {
+          "op": "apply_status",
+          "status": "strength",
+          "stacks": 1,
+          "target": "self"
+        },
+        {
+          "op": "apply_status",
+          "status": "dexterity",
+          "stacks": 1,
+          "target": "self"
+        },
+        {
+          "op": "exhaust",
+          "target": "self"
+        }
+      ],
+      "zh_desc": "获得 8 点格挡，抽 1 张牌，并获得 1 点力量与 1 点敏捷。消耗。",
+      "en_desc": "Gain 8 Block, draw 1 card, and gain 1 Strength and 1 Dexterity. Exhaust."
+    },
+    "art": "cards/body_martial_tempo.webp"
   }
 ]

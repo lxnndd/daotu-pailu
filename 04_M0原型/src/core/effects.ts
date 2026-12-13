@@ -44,6 +44,8 @@ export interface EffectContext {
   cardId?: string;
   /** 正在打出的卡牌是否已升级 */
   cardUpgraded?: boolean;
+  /** 正在打出的卡牌实例（用于保留永久成长伤害/格挡） */
+  cardInst?: CardInstance;
   /** 全局未实现 op 收集器 */
   tracker: { unimplemented: Set<string>; warnings: string[] };
 }
@@ -182,6 +184,13 @@ export function runRuneAction(ctx: EffectContext, s: SummonInstance): void {
   const act = def.action as { type?: string; damage?: number; target?: string; status?: string; stacks?: number; amount?: number; effects?: unknown[] };
   if (act.type === 'charge') {
     runEffects(ctx, (act.effects ?? []) as never);
+    const tamp = getStatus(player, 'thunder_amp');
+    if (tamp > 0) {
+      for (const foe of aliveEnemies(state)) {
+        applyDamage(data, state, foe, tamp, { ignoreBlock: false });
+      }
+      checkBattleEnd(state);
+    }
     return;
   }
   if (act.type === 'attack') {
@@ -397,6 +406,18 @@ export function evalCondition(ctx: EffectContext, cond: unknown): boolean {
       return state.summons.some((s) => s.kind === 'rune' && s.hp > 0);
     case 'has_curse_in_hand':
       return state.hand.some((ci) => data.cards.get(ci.defId)?.type === 'curse');
+    case 'has_minion':
+      return state.summons.some((s) => s.kind === 'minion' && s.hp > 0);
+    case 'distinct_rune_kinds':
+      return new Set(state.summons.filter((s) => s.kind === 'rune' && s.hp > 0).map((s) => s.defId)).size >= (c.min ?? 1);
+    case 'played_skill_this_turn':
+      return state.skillsPlayedThisTurn >= (c.min ?? 1);
+    case 'played_attack_this_turn':
+      return state.attacksPlayedThisTurn >= (c.min ?? 1);
+    case 'no_hp_lost_last_turn':
+      return !(state.lostHpLastTurn > 0);
+    case 'self_hp_at_least_pct':
+      return state.player.hp * 100 >= state.player.maxHp * (c.value ?? 50);
     default:
       ctx.tracker.warnings.push(`未实现的条件: ${c.type}`);
       return false;
@@ -434,7 +455,35 @@ function evalCount(ctx: EffectContext, spec: Record<string, any>): number {
   }
 }
 
-// ─────────────── 伤害辅助 ───────────────
+// ─────────────── 治疗与伤害辅助 ───────────────
+function onPlayerHealed(ctx: EffectContext, rawAmount: number, actualGained: number): void {
+  const { data, state } = ctx;
+  if (rawAmount <= 0) return;
+  const bonus = getStatus(state.player, 'heal_bonus');
+  if (bonus > 0) {
+    const alive = aliveEnemies(state);
+    if (alive.length) {
+      const foe = ctx.rng.pick(alive);
+      applyDamage(data, state, foe, rawAmount, { ignoreBlock: false });
+      state.log.push(`药王真经：回血引动药力，对敌人造成 ${rawAmount} 点伤害`);
+      checkBattleEnd(state);
+    }
+  }
+  const hts = getStatus(state.player, 'heal_to_strength');
+  if (hts > 0) {
+    addStatus(state.player, 'strength', hts);
+    state.log.push(`锻骨经：回血获得 ${hts} 点力量`);
+  }
+  const otb = getStatus(state.player, 'overheal_to_block');
+  if (otb > 0) {
+    const excess = Math.max(0, rawAmount - actualGained);
+    const blk = excess + otb;
+    gainBlock(data, state, blk);
+    onPlayerGainsBlock(ctx, blk);
+    state.log.push(`噬魂铠：回血转化 ${blk} 点格挡`);
+  }
+}
+
 function dealAttackDamage(ctx: EffectContext, target: Combatant, base: number, times = 1, lifesteal = false, noStrength = false): number {
   let totalHp = 0;
   const P = ctx.state.relicPassives;
@@ -448,6 +497,11 @@ function dealAttackDamage(ctx: EffectContext, target: Combatant, base: number, t
       const def = ctx.data.cards.get(ctx.cardId);
       if (def?.tags?.includes('strike')) relicFlat += strikeFlat;
     }
+  }
+  if (ctx.cardInst?.retainDamageBonus) relicFlat += ctx.cardInst.retainDamageBonus;
+  if (ctx.cardId === 'special_flying_sword') {
+    const fsb = getStatus(ctx.state.player, 'flying_sword_bonus');
+    if (fsb > 0) relicFlat += fsb;
   }
   // 赤牛（Akabeko）：本场下一张攻击牌额外 +8（活力，用掉即失效）
   if (ctx.state.relics.includes('relic_akabeko') && !ctx.state.relicCounters.has('__akabeko')) {
@@ -481,8 +535,14 @@ function dealAttackDamage(ctx: EffectContext, target: Combatant, base: number, t
     }
     totalHp += lost;
   }
+  if (ctx.self === ctx.state.player && target !== ctx.state.player && target.hp > 0) {
+    const boa = getStatus(ctx.state.player, 'bleed_on_attack');
+    if (boa > 0) addStatus(target, 'bleed', boa);
+  }
   if (lifesteal && totalHp > 0) {
-    ctx.state.player.hp = Math.min(ctx.state.player.maxHp, ctx.state.player.hp + totalHp);
+    const beforeHp = ctx.state.player.hp;
+    ctx.state.player.hp = Math.min(ctx.state.player.maxHp, beforeHp + totalHp);
+    onPlayerHealed(ctx, totalHp, ctx.state.player.hp - beforeHp);
   }
   return totalHp;
 }
@@ -599,18 +659,13 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
         const amount = num('amount', typeof e.amount_from === 'string'
           ? getStatus(ctx.self, (e.amount_from as string).replace('self.', ''))
           : 0);
-        // 丹修「药王真经」：玩家的所有治疗额外 +N，且每次回血对随机敌人造成等量伤害
+        // 丹修「药王真经」：玩家的所有治疗额外 +N，且触发回血联动
         const bonus = t === state.player ? getStatus(state.player, 'heal_bonus') : 0;
-        const gained = Math.max(0, amount + bonus);
-        t.hp = Math.min(t.maxHp, t.hp + gained);
-        if (t === state.player && bonus > 0 && gained > 0) {
-          const alive = aliveEnemies(state);
-          if (alive.length) {
-            const foe = ctx.rng.pick(alive);
-            applyDamage(data, state, foe, gained, { ignoreBlock: false });
-            state.log.push(`药王真经：回血引动药力，对敌人造成 ${gained} 点伤害`);
-            checkBattleEnd(state);
-          }
+        const rawHeal = Math.max(0, amount + bonus);
+        const beforeHp = t.hp;
+        t.hp = Math.min(t.maxHp, beforeHp + rawHeal);
+        if (t === state.player && rawHeal > 0) {
+          onPlayerHealed(ctx, rawHeal, t.hp - beforeHp);
         }
       }
       break;
@@ -623,7 +678,9 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
     case 'heal_pct_max': {
       // 龙涎香：回复最大生命值的 N%
       const amt = Math.ceil(state.player.maxHp * (num('pct', 50) / 100));
-      state.player.hp = Math.min(state.player.maxHp, state.player.hp + amt);
+      const beforeHp = state.player.hp;
+      state.player.hp = Math.min(state.player.maxHp, beforeHp + amt);
+      if (amt > 0) onPlayerHealed(ctx, amt, state.player.hp - beforeHp);
       break;
     }
     case 'extra_turn': {
@@ -638,8 +695,9 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
       let amount = num('amount');
       if (typeof e.amount_from === 'string') amount = getStatus(ctx.self, (e.amount_from as string).replace('self.', ''));
       if (e.condition && !evalCondition(ctx, e.condition)) break;
-      // STS2 附魔「伶俐」：格挡牌额外格挡
+      // STS2 附魔「伶俐」与保留成长格挡
       amount += ctx.enchantBlock ?? 0;
+      if (ctx.self === state.player && ctx.cardInst?.retainBlockBonus) amount += ctx.cardInst.retainBlockBonus;
       // 应急按钮（Panic Button）：接下来 N 回合无法从卡牌获得格挡
       if (ctx.source === 'card' && getStatus(state.player, 'no_card_block') > 0) {
         state.log.push('应急按钮：本回合无法从卡牌获得格挡');
@@ -896,11 +954,17 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
       break;
     }
     case 'add_card': {
-      for (let i = 0; i < num('count', 1); i++) {
+      let cnt = num('count', 1);
+      if (typeof e.count_from === 'string' && e.count_from.startsWith('self.')) {
+        cnt = getStatus(ctx.self, e.count_from.slice(5));
+      }
+      for (let i = 0; i < cnt; i++) {
         const inst = makeCard(String(e.card_id));
         const to = String(e.to ?? 'discard_pile');
-        if (to === 'hand') state.hand.push(inst);
-        else if (to === 'draw_pile') state.drawPile.push(inst);
+        if (to === 'hand') {
+          if (state.hand.length < state.handLimit) state.hand.push(inst);
+          else state.discardPile.push(inst);
+        } else if (to === 'draw_pile') state.drawPile.push(inst);
         else state.discardPile.push(inst);
       }
       break;
@@ -1454,11 +1518,15 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
       break;
     }
     case 'damage_per_debuff': {
-      // STS2「裂伤」：基础伤害 + 目标身上每 1 种减益额外伤害
+      // STS2「裂伤」+ 蚀心大咒：基础伤害 + 目标身上每 1 种减益额外伤害
+      let bonusPer = num('bonus', 0);
+      if (typeof e.bonus_from === 'string' && e.bonus_from.startsWith('self.')) {
+        bonusPer += getStatus(ctx.self, e.bonus_from.slice(5));
+      }
       for (const t of resolveTargets(ctx, e.target)) {
         const kinds = [...t.statuses.entries()]
           .filter(([id, n]) => n > 0 && data.statuses.get(id)?.is_debuff).length;
-        const base = num('amount', 0) + kinds * num('bonus', 0);
+        const base = num('amount', 0) + kinds * bonusPer;
         if (base > 0) dealAttackDamage(ctx, t, base);
       }
       break;
@@ -2055,6 +2123,81 @@ export function executeOne(ctx: EffectContext, e: Effect, depth: number): void {
       }
       break;
     }
+    case 'damage_per_distinct_summon': {
+      const kinds = new Set(state.summons.filter((s) => s.hp > 0).map((s) => s.defId)).size;
+      const dmg = num('amount', 0) + kinds * num('bonus', 0);
+      if (dmg > 0) for (const t of resolveTargets(ctx, e.target)) dealAttackDamage(ctx, t, dmg);
+      break;
+    }
+    case 'block_per_distinct_summon': {
+      const kinds = new Set(state.summons.filter((s) => s.hp > 0).map((s) => s.defId)).size;
+      const blk = num('amount', 0) + kinds * num('bonus', 0);
+      if (blk > 0) { gainBlock(data, state, blk); onPlayerGainsBlock(ctx, blk); }
+      break;
+    }
+    case 'command_minions_attack': {
+      const minions = state.summons.filter((s) => s.kind === 'minion' && s.hp > 0);
+      if (!minions.length) {
+        if (Array.isArray(e.fallback)) runEffects(ctx, e.fallback);
+        break;
+      }
+      const bonusAtk = num('bonus_atk', 0);
+      for (const m of minions) {
+        const alive = aliveEnemies(state);
+        if (!alive.length) break;
+        const foe = ctx.rng.pick(alive);
+        const dmg = Math.max(0, (m.atk || 0) + getStatus(m, 'strength') + bonusAtk);
+        if (dmg > 0) applyDamage(data, state, foe, dmg, { isAttack: true });
+      }
+      checkBattleEnd(state);
+      break;
+    }
+    case 'reduce_minion_hand_cost': {
+      const amt = Math.max(1, num('amount', 2));
+      let picked = null;
+      if (e.draw_minion) {
+        const idx = state.drawPile.findIndex((c) => data.cards.get(c.defId)?.type === 'minion');
+        if (idx >= 0) {
+          picked = state.drawPile.splice(idx, 1)[0];
+          if (state.hand.length < state.handLimit) state.hand.push(picked);
+          else state.discardPile.push(picked);
+        }
+      }
+      if (!picked) {
+        picked = state.hand.find((c) => data.cards.get(c.defId)?.type === 'minion') || null;
+      }
+      if (picked) {
+        const cur = computeCost(data, picked, state);
+        if (cur >= 0) picked.costOverride = Math.max(0, cur - amt);
+      } else if (Array.isArray(e.fallback)) {
+        runEffects(ctx, e.fallback);
+      }
+      break;
+    }
+    case 'damage_from_max_hp': {
+      const dmg = Math.floor(state.player.maxHp * (num('pct', 20) / 100));
+      if (dmg > 0) for (const t of resolveTargets(ctx, e.target)) dealAttackDamage(ctx, t, dmg);
+      break;
+    }
+    case 'extend_debuffs': {
+      const amt = Math.max(1, num('amount', 1));
+      for (const t of resolveTargets(ctx, e.target)) {
+        for (const [id, st] of [...t.statuses.entries()]) {
+          if (st > 0 && data.statuses.get(id)?.is_debuff) addStatus(t, id, amt);
+        }
+      }
+      break;
+    }
+    case 'bonus_per_potion': {
+      const pCount = Number(state.potionCount || 0) + (state.potionsGranted ? state.potionsGranted.length : 0);
+      const val = num('base', 0) + pCount * num('per_potion', 0);
+      if (e.mode === 'block') {
+        if (val > 0) { gainBlock(data, state, val); onPlayerGainsBlock(ctx, val); }
+      } else if (val > 0) {
+        for (const t of resolveTargets(ctx, e.target)) dealAttackDamage(ctx, t, val);
+      }
+      break;
+    }
 
     default:
       ctx.tracker.unimplemented.add(e.op);
@@ -2638,7 +2781,7 @@ export function playCardWithoutCost(
   const alive = state.enemies.filter((e) => e.hp > 0);
   const target = alive.length ? alive[rng.int(0, alive.length - 1)]! : null;
   const ctx = {
-    data, state, rng, self: state.player, cardTarget: target, source: 'card' as const, tracker,
+    data, state, rng, self: state.player, cardTarget: target, source: 'card' as const, cardInst: card, tracker,
   };
   state.lastPlayedCardId = def.id;
   state.lastPlayedCost = 0;
@@ -2744,6 +2887,7 @@ export function playCard(
     perEnergy: isX ? energySpent : undefined,
     cardId: def.id,
     cardUpgraded: card.upgraded,
+    cardInst: card,
     // STS2 附魔：锋利（攻击牌额外伤害）/ 伶俐（格挡牌额外格挡）
     // v86：锋芒（sharp）与活力（vigorous，第一次打出额外伤害）
     enchantAtk: (() => {
