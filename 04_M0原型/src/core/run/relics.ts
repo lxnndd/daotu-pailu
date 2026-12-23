@@ -167,6 +167,7 @@ export function applyRelicRunEffect(
       for (let i = 0; i < n; i++) {
         const pick = rng.pick(curses);
         addCardToRunDeck(data, run, pick.id);
+        run.lastGainedCards = [...(run.lastGainedCards ?? []), pick.id];
         run.log.push(`遗物「${relic.zh}」：加入诅咒「${pick.zh}」`);
       }
       return true;
@@ -182,7 +183,10 @@ export function applyRelicRunEffect(
       }
       if (!id) return false;
       const ok = addCardToRunDeck(data, run, id);
-      if (ok) run.log.push(`遗物「${relic.zh}」：加入「${cardLabel(data, id)}」`);
+      if (ok) {
+        run.lastGainedCards = [...(run.lastGainedCards ?? []), id];
+        run.log.push(`遗物「${relic.zh}」：加入「${cardLabel(data, id)}」`);
+      }
       return ok;
     }
     case 'add_random_card': {
@@ -523,7 +527,9 @@ export function upgradeRandomCards(data: GameData, run: RunState, rng: Rng, coun
   return picked;
 }
 
-/** 把一件遗物加入局内状态，并结算拾取效果 */
+let addRelicDepth = 0;
+
+/** 把一件遗物加入局内状态，并结算拾取效果（递归栈帧隔离每件遗物自身的反馈） */
 export function addRelic(data: GameData, run: RunState, rng: Rng, relic: RelicDef, opts?: { force?: boolean }): void {
   if (relic.hidden && !opts?.force) {
     run.log.push(`遗物「${relic.zh}」暂未开放（待核对）`);
@@ -541,8 +547,14 @@ export function addRelic(data: GameData, run: RunState, rng: Rng, relic: RelicDe
       run.log.push(`药水栏 +${extraSlots}（现 ${run.potionSlots} 个）`);
     }
   }
+  const meta = {
+    id: relic.id,
+    upgraded: [] as string[],
+    transformed: [] as { from: string; to: string }[],
+    gainedCards: [] as string[],
+  };
   run.pendingRelicShow = [...(run.pendingRelicShow ?? []), relic.id];
-  run.lastUpgraded = [];
+  run.pendingRelicShowMeta = [...(run.pendingRelicShowMeta ?? []), meta];
   run.lastRelic = relic.id;
   if (relic.id === 'relic_winged_boots') {
     run.flags = run.flags ?? {};
@@ -569,13 +581,32 @@ export function addRelic(data: GameData, run: RunState, rng: Rng, relic: RelicDe
     run.flags.silverCrucibleLeft = 3;
     run.flags.firstChestEmpty = true;
   }
-  const isPickup = !relic.trigger || relic.trigger === 'pick_up';
-  if (isPickup) {
-    for (const e of relic.effects) applyRelicRunEffect(data, run, rng, e, relic);
-  }
-  for (const ex of relic.extra_triggers ?? []) {
-    if (ex.trigger !== 'pick_up') continue;
-    for (const e of ex.effects) applyRelicRunEffect(data, run, rng, e, relic);
+  const prevUpgraded = run.lastUpgraded;
+  const prevTransformed = run.lastTransformed;
+  const prevGained = run.lastGainedCards;
+  run.lastUpgraded = [];
+  run.lastTransformed = [];
+  run.lastGainedCards = [];
+  addRelicDepth++;
+  try {
+    const isPickup = !relic.trigger || relic.trigger === 'pick_up';
+    if (isPickup) {
+      for (const e of relic.effects) applyRelicRunEffect(data, run, rng, e, relic);
+    }
+    for (const ex of relic.extra_triggers ?? []) {
+      if (ex.trigger !== 'pick_up') continue;
+      for (const e of ex.effects) applyRelicRunEffect(data, run, rng, e, relic);
+    }
+    meta.upgraded = [...(run.lastUpgraded ?? [])];
+    meta.transformed = [...(run.lastTransformed ?? [])];
+    meta.gainedCards = [...(run.lastGainedCards ?? [])];
+  } finally {
+    addRelicDepth--;
+    if (addRelicDepth > 0) {
+      run.lastUpgraded = prevUpgraded;
+      run.lastTransformed = prevTransformed;
+      run.lastGainedCards = prevGained;
+    }
   }
 }
 

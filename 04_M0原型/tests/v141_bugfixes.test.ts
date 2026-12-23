@@ -11,6 +11,7 @@ import {
   createRun, cardPoolOf, addCardToRunDeck, resolveDuplicate, applyRunEffects,
   rollRelicChoices, finishBattle, canRemoveCard, buyFromShop, buildShop,
 } from '../src/core/run.ts';
+import { addRelic } from '../src/core/run/relics.ts';
 import { Rng } from '../src/core/rng.ts';
 
 const data = loadGameData();
@@ -249,4 +250,20 @@ test('13. finishBattle 清空战前残留的 lastUpgraded（如开局涅奥护�
   run.currentType = 'battle';
   finishBattle(data, run, rng, true, run.hp, run.gold, run.maxHp);
   assert.deepEqual(run.lastUpgraded, [], '战斗结算应清空战前残留的 lastUpgraded');
+});
+
+test('14. 连锁遗物（涅奥骨骰）拾取反馈按栈帧各自隔离', () => {
+  const rng = new Rng(505);
+  const run = createRun(data, { classId: 'sword', seed: 505, rng });
+  run.pendingRelicShow = [];
+  run.pendingRelicShowMeta = [];
+  const bones = data.relics.get('relic_neows_bones')!;
+  assert.ok(bones);
+  addRelic(data, run, rng, bones, { force: true });
+  const metas = run.pendingRelicShowMeta ?? [];
+  assert.ok(metas.length >= 2, '骨骰及其授予的子遗物应各自拥有 meta');
+  assert.equal(metas[0]!.id, 'relic_neows_bones', '首个弹窗应为涅奥骨骰');
+  assert.equal((metas[0]!.transformed ?? []).length, 0, '子遗物的变化记录不应串到骨骰上');
+  assert.equal((metas[0]!.upgraded ?? []).length, 0, '子遗物的升级记录不应串到骨骰上');
+  assert.ok((metas[0]!.gainedCards ?? []).length >= 1, '骨骰自身的诅咒应记录在骨骰 meta 上');
 });

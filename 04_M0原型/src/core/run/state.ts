@@ -83,6 +83,12 @@ export interface RunState {
   lastGainedCards?: string[];
   lastTransformed?: { from: string; to: string }[];
   pendingRelicShow?: string[];
+  pendingRelicShowMeta?: {
+    id: string;
+    upgraded?: string[];
+    transformed?: { from: string; to: string }[];
+    gainedCards?: string[];
+  }[];
   pendingEventBattle?: {
     enemyIds: string[];
     onWin?: { op: string; [k: string]: unknown }[];

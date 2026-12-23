@@ -18,10 +18,21 @@ function showTreasure() {
 /** v70：把队列里的「获得遗物」依次弹完（巨大扭蛋一次给多件时逐个弹） */
 function showPendingRelics(next) {
   const q = (G.run && G.run.pendingRelicShow) ? G.run.pendingRelicShow : [];
-  if (!q.length) { G.run.lastRelic = null; next(); return; }
+  if (!q.length) {
+    G.run.lastRelic = null;
+    if (G.run) G.run.pendingRelicShowMeta = [];
+    next();
+    return;
+  }
   const id = q.shift();
+  const mq = (G.run && G.run.pendingRelicShowMeta) ? G.run.pendingRelicShowMeta : [];
+  let meta = null;
+  if (mq.length) {
+    const mi = mq.findIndex((m) => m && m.id === id);
+    if (mi >= 0) meta = mq.splice(mi, 1)[0];
+  }
   G.run.lastRelic = null;
-  showRelicGained(id, () => showPendingRelics(next));
+  showRelicGained(id, () => showPendingRelics(next), meta);
 }
 
 const RELIC_RARITY_ZH = { starter: '初始', relic: '遗物', basic: '初始', common: '普通', uncommon: '罕见', rare: '稀有', boss: 'Boss', shop: '商店', event: '事件', ancient: '先古', special: '特殊' };
@@ -57,21 +68,22 @@ function enchantBadgeOf(cardOrId, allowRunLookup = false) {
   }).join('') + '</div>';
 }
 /** v85：「变化卡牌」结果明细（事件/遗物大量使用 transform，之前玩家看不到发生了什么） */
-function transformedHtml() {
-  const list = (G.run && G.run.lastTransformed) || [];
+function transformedHtml(listOverride) {
+  const list = listOverride ?? ((G.run && G.run.lastTransformed) || []);
   if (!list.length) return '';
   return '<div class="transBox">'
     + '<div class="transTitle">变化结果</div>'
+    + '<div class="transRows">'
     + list.map((t) => `<div class="transRow">${renderPreviewCardHtml(t.from, false)}<span class="transArrow">→</span>${renderPreviewCardHtml(t.to, false)}</div>`).join('')
-    + '</div>';
+    + '</div></div>';
 }
 
-function gainedCardsHtml() {
-  const list = (G.run && G.run.lastGainedCards) ? G.run.lastGainedCards : [];
+function gainedCardsHtml(listOverride) {
+  const list = listOverride ?? ((G.run && G.run.lastGainedCards) ? G.run.lastGainedCards : []);
   if (!list.length) return '';
   return `<div class="gainBox"><div class="gainTitle">同时获得卡牌</div><div class="gainCards">${list.map((id) => renderPreviewCardHtml(id, false)).join('')}</div></div>`;
 }
-function showRelicGained(id, next) {
+function showRelicGained(id, next, meta) {
   const r = data.relics.get(id);
   if (!r) { (next ?? afterNode)(); return; }
   // 玩家反馈：「第一层打完一间后还是会弹出之前选的遗物」——
@@ -80,11 +92,10 @@ function showRelicGained(id, next) {
   G.run.lastRelic = null;
   // v76：显示官方品质（rarity_key），旧数据回退到 rarity
   const rar = r.rarity_key ?? r.rarity ?? 'common';
-  const hasExtras = !!(
-    (G.run.lastUpgraded && G.run.lastUpgraded.length)
-    || (G.run.lastTransformed && G.run.lastTransformed.length)
-    || (G.run.lastGainedCards && G.run.lastGainedCards.length)
-  );
+  const ups = meta ? (meta.upgraded || []) : (G.run.lastUpgraded || []);
+  const trans = meta ? (meta.transformed || []) : (G.run.lastTransformed || []);
+  const gained = meta ? (meta.gainedCards || []) : (G.run.lastGainedCards || []);
+  const hasExtras = !!(ups.length || trans.length || gained.length);
   showOverlay(`<div class="rgHead"><span class="rgTag">获得遗物</span></div>
     <div class="relicBig r-${rar} ${rar}">
       <div class="rbPedestal">${relicMark(id, 'big')}</div>
@@ -92,14 +103,21 @@ function showRelicGained(id, next) {
       <div class="rbName">${escapeHtml(relicName(id))}</div>
       <div class="rbDesc">${escapeHtml(relicDesc(id) || '（无说明）')}</div>
     </div>
-    ${upgradedNoteHtml()}
-    ${transformedHtml()}
-    ${gainedCardsHtml()}
+    ${upgradedNoteHtml(ups)}
+    ${transformedHtml(trans)}
+    ${gainedCardsHtml(gained)}
     <div class="rgFoot"><button class="rwBtn gold" id="ovNext">收下</button></div>`);
   const ob = document.getElementById('ovBox');
   ob.classList.add('relicGainMode');
   if (hasExtras) ob.classList.add('hasExtras');
-  document.getElementById('ovNext').onclick = () => { G.run.lastUpgraded = []; G.run.lastGainedCards = null; G.run.lastTransformed = null; (next ?? afterNode)(); };
+  document.getElementById('ovNext').onclick = () => {
+    if (!(G.run.pendingRelicShow || []).length) {
+      G.run.lastUpgraded = [];
+      G.run.lastGainedCards = null;
+      G.run.lastTransformed = null;
+    }
+    (next ?? afterNode)();
+  };
 }
 
 /**
@@ -107,8 +125,8 @@ function showRelicGained(id, next) {
  * 玩家反馈「残卷捡起并没有升级两张」—— 除了效果本身是空壳，生效了也没有任何提示，
  * 所以这里必须把具体升了哪两张写出来。
  */
-function upgradedNoteHtml() {
-  const ids = (G.run.lastUpgraded ?? []).filter((id) => data.cards.get(id));
+function upgradedNoteHtml(idsOverride) {
+  const ids = (idsOverride ?? (G.run.lastUpgraded ?? [])).filter((id) => data.cards.get(id));
   if (!ids.length) return '';
   return `<p style="color:#86e0a4;font-size:14.5px;font-weight:600">随机升级了：${ids.map((id) => cardName(id, true)).join('、')}</p>`;
 }

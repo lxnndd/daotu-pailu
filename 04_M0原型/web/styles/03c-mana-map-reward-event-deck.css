@@ -619,7 +619,14 @@
     border:1.5px solid rgba(224,185,96,.48);
     box-shadow:0 24px 64px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,244,210,.18);
   }
-  #ovBox.relicGainMode.hasExtras{max-width:680px;width:min(680px,95vw)}
+  #ovBox.relicGainMode.hasExtras{max-width:840px;width:min(840px,95vw);padding:16px 18px 14px}
+  #ovBox.relicGainMode.hasExtras .relicBig{margin:6px auto 8px;padding:14px 18px 12px;gap:6px}
+  #ovBox.relicGainMode.hasExtras .rbPedestal{width:68px;height:68px}
+  #ovBox.relicGainMode.hasExtras .rbPedestal .ri{width:46px;height:46px}
+  #ovBox.relicGainMode.hasExtras .rbPedestal .remoji{font-size:34px}
+  #ovBox.relicGainMode.hasExtras .rbName{font-size:20px}
+  #ovBox.relicGainMode.hasExtras .rbDesc{padding:8px 11px;font-size:13px}
+  .transRows{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px}
   #ovBox.relicGainMode .relicBig{
     --rg-accent:#d9b25f;--rg-bg:rgba(44,36,20,.65);
     width:100%;max-width:410px;margin:12px auto 10px;padding:22px 20px 18px;border-radius:14px;
