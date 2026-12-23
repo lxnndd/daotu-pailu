@@ -52,12 +52,12 @@
   /* ── 拖拽出牌 ──
      用户 m06114：「卡牌改为拖动，攻击是拖到敌人身上，能力技能和随从都是向上拖动释放」。
      拖动距离小于阈值仍然当点击处理，所以原来「先点牌再点敌人」的手感没有被破坏。 */
-  .card.ghost{position:fixed;z-index:900;pointer-events:none;margin:0!important;
+  .card.ghost{position:fixed!important;z-index:900;pointer-events:none;margin:0!important;
               transform:rotate(-3deg) scale(1.06);box-shadow:0 18px 40px rgba(0,0,0,.62);
               opacity:.95;transition:none}
   .card.dragging{opacity:.22}
   #dropZone{position:fixed;left:50%;transform:translateX(-50%);z-index:880;display:none;
-            padding:16px 44px;border-radius:14px;border:2px dashed #55607a;
+            padding:12px 32px;max-width:min(340px,88vw);white-space:nowrap;border-radius:14px;border:2px dashed #55607a;
             background:rgba(30,36,54,.88);color:var(--fg3);font-size:16.5px;font-weight:700;
             letter-spacing:.08em;pointer-events:none;text-align:center}
   #dropZone.on{display:block}
@@ -493,6 +493,8 @@
   #turnBanner{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:36px;font-weight:800;
               letter-spacing:.14em;color:var(--accent);opacity:0;pointer-events:none;z-index:60;
               text-shadow:0 4px 26px #000,0 0 8px rgba(0,0,0,.9);white-space:nowrap}
+  #turnBanner.enemy{color:#ff8f8f;text-shadow:0 4px 26px #000,0 0 14px rgba(224,60,60,.65)}
+  #turnBanner.player{color:#f5d684;text-shadow:0 4px 26px #000,0 0 14px rgba(224,169,74,.55)}
   #turnBanner.on{animation:bannerIn .85s ease-out}
   @keyframes hurtPulse{
     0%,100%{box-shadow:none}

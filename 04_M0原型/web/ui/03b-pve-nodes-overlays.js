@@ -80,17 +80,25 @@ function showRelicGained(id, next) {
   G.run.lastRelic = null;
   // v76：显示官方品质（rarity_key），旧数据回退到 rarity
   const rar = r.rarity_key ?? r.rarity ?? 'common';
-  showOverlay(`<h2>获得遗物</h2>
-    <div class="relicBig ${rar}">
-      <div class="rbRarity">${RELIC_RARITY_ZH[rar] ?? rar}</div>
-      <div class="rbIcon">${relicMark(id, 'big')}</div>
-      <div class="rbName">${relicName(id)}</div>
-      <div class="rbDesc">${relicDesc(id)}</div>
+  const hasExtras = !!(
+    (G.run.lastUpgraded && G.run.lastUpgraded.length)
+    || (G.run.lastTransformed && G.run.lastTransformed.length)
+    || (G.run.lastGainedCards && G.run.lastGainedCards.length)
+  );
+  showOverlay(`<div class="rgHead"><span class="rgTag">获得遗物</span></div>
+    <div class="relicBig r-${rar} ${rar}">
+      <div class="rbPedestal">${relicMark(id, 'big')}</div>
+      <span class="rbRarity">${RELIC_RARITY_ZH[rar] ?? rar}</span>
+      <div class="rbName">${escapeHtml(relicName(id))}</div>
+      <div class="rbDesc">${escapeHtml(relicDesc(id) || '（无说明）')}</div>
     </div>
     ${upgradedNoteHtml()}
     ${transformedHtml()}
     ${gainedCardsHtml()}
-    <button class="primary" id="ovNext">收下</button>`);
+    <div class="rgFoot"><button class="rwBtn gold" id="ovNext">收下</button></div>`);
+  const ob = document.getElementById('ovBox');
+  ob.classList.add('relicGainMode');
+  if (hasExtras) ob.classList.add('hasExtras');
   document.getElementById('ovNext').onclick = () => { G.run.lastGainedCards = null; G.run.lastTransformed = null; (next ?? afterNode)(); };
 }
 

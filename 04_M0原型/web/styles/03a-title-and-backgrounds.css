@@ -66,7 +66,7 @@
   body[data-cls]::before,body[data-cls]::after{content:'';position:fixed;inset:0;pointer-events:none;background-repeat:no-repeat;background-size:cover}
   body[data-cls]::before{z-index:0}
   body[data-cls]::after{z-index:0}
-  body[data-cls]>:not(#ov):not(#mapPanel):not(#tip):not(.deckCmpBackdrop):not(.cmpDetailBackdrop):not(#bgFx):not(#flash){position:relative;z-index:1}
+  body[data-cls]>#top,body[data-cls]>#relicStrip,body[data-cls]>#board,body[data-cls]>#handArea{position:relative;z-index:1}
   body[data-cls] #board{background:transparent}
   body[data-cls] #handArea{background:linear-gradient(180deg,rgba(8,11,18,.62),rgba(4,7,12,.9))}
   body[data-cls] #top{background:rgba(12,16,24,.72)}

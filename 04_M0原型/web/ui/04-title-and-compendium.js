@@ -5,7 +5,7 @@ function showOverlay(html, titleMode) {
   closeCmpDetail();
   const _ob = document.getElementById('ovBox');
   _ob.innerHTML = html;
-  _ob.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode', 'cmpMode');
+  _ob.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode', 'cmpMode', 'relicPickMode', 'relicGainMode', 'hasExtras');
   const ov = document.getElementById('ov');
   ov.classList.add('on');
   ov.classList.toggle('titleMode', !!titleMode);
@@ -15,7 +15,7 @@ function hideOverlay() {
   closeDeckCompare();
   closeCmpDetail();
   document.getElementById('ov').classList.remove('on');
-  document.getElementById('ovBox')?.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode', 'cmpMode');
+  document.getElementById('ovBox')?.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode', 'cmpMode', 'relicPickMode', 'relicGainMode', 'hasExtras');
 }
 
 /**
@@ -31,6 +31,8 @@ function playerStartPending(next) {
   if (run.pendingPacks) { showPackChoice(() => playerStartPending(next)); return; }
   if ((run.pendingRareChoice || []).length) { showRareChoice(() => playerStartPending(next)); return; }
   if (run.pendingChoice) { showRemovalPick(() => playerStartPending(next)); return; }
+  if (run.pendingPotion) { maybeShowPotionReplace(() => playerStartPending(next)); return; }
+  hideOverlay();
   next();
 }
 

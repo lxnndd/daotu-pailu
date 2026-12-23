@@ -67,8 +67,16 @@ function showReward() {
 
   const relicHtml = relicChoices.length ? `<div class="rwSection rwRelic">
     <div class="rwSecHead"><span class="rwSecTitle">先古遗物 · 择一随行</span></div>
-    <div class="relicPickRow" id="ovRelicPick">${relicChoices.map((id, i) =>
-      `<button class="relicPick" data-i="${i}" data-tip="<b>${relicName(id)}</b>${relicDesc(id).replace(/"/g, '&quot;')}">${relicMark(id, 'big')}<span class="rpName">${relicName(id)}</span></button>`).join('')}</div>
+    <div class="relicPickRow ancPickRow" id="ovRelicPick">${relicChoices.map((id, i) => {
+      const desc = escapeHtml(relicDesc(id) || '（无说明）');
+      const tip = `<b>${relicName(id)}</b>${relicDesc(id)}`.replace(/"/g, '&quot;');
+      return `<button class="relicPick ancCard inReward" data-i="${i}" data-tip="${tip}">
+        <div class="rpIconWrap">${relicMark(id, 'big')}</div>
+        <div class="rpName">${escapeHtml(relicName(id))}</div>
+        <div class="rpDesc">${desc}</div>
+        <span class="rpChoose">选择随行</span>
+      </button>`;
+    }).join('')}</div>
   </div>` : '';
 
   const rerollBtnHtml = (run.flags && run.flags.driftwoodRerolls > 0)
@@ -261,7 +269,7 @@ function showUpgraded(id, onDone) {
   const done = onDone || afterNode;
   document.getElementById('ovUpDone').onclick = () => {
     if (G.run.pendingChoice && (G.run.pendingChoice.count ?? 0) > 0) showRemovalPick(done);
-    else done();
+    else { hideOverlay(); done(); }
   };
 }
 
@@ -276,7 +284,7 @@ let pickShowUpgrade = false;
 function showRemovalPick(onDone) {
   const run = G.run;
   const pc = run.pendingChoice;
-  if (!pc || pc.count <= 0) { pickShowUpgrade = false; onDone(); return; }
+  if (!pc || pc.count <= 0) { pickShowUpgrade = false; hideOverlay(); onDone(); return; }
   // 「移除 / 复制 / 升级」共用这个卡组选择面板
   const isDup = pc.kind === 'duplicate';
   const isUp = pc.kind === 'upgrade';
@@ -338,7 +346,7 @@ function showRemovalPick(onDone) {
           recStep('deck_choice', { choiceKind: 'duplicate', cardId: id, upgraded: up });
           renderTop();
           if (G.run.pendingChoice) showRemovalPick(onDone);
-          else onDone();
+          else { hideOverlay(); onDone(); }
         }
         return;
       }
@@ -360,7 +368,7 @@ function showRemovalPick(onDone) {
           recStep('deck_choice', { choiceKind: 'enchant', cardId: id, upgraded: up });
           renderTop();
           if (G.run.pendingChoice) showRemovalPick(onDone);
-          else onDone();
+          else { hideOverlay(); onDone(); }
         }
         return;
       }

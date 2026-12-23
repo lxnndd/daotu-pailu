@@ -332,11 +332,12 @@ function flyCard(el) {
   setTimeout(() => c.remove(), 380);
 }
 
-function banner(text) {
+function banner(text, tone) {
   const b = document.getElementById('turnBanner');
   if (!b) return;
   b.textContent = text;
-  b.classList.remove('on');
+  b.classList.remove('on', 'enemy', 'player');
+  if (tone === 'enemy' || tone === 'player') b.classList.add(tone);
   void b.offsetWidth;
   b.classList.add('on');
 }

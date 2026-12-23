@@ -18,10 +18,18 @@ function showRelicPick(next) {
   const run = G.run;
   const picks = run.relicChoices ?? [];
   if (!picks.length) { next(); return; }
-  showOverlay(`<h2>先古遗物 · 选一件</h2>
-    <p>从这些先古遗物里带走一件，它会一路跟着你。</p>
-    <div class="relicPickRow" id="ovStartRelics">${picks.map((id, i) =>
-      `<button class="relicPick" data-i="${i}" data-tip="<b>${relicName(id)}</b>${relicDesc(id)}">${relicMark(id, 'big')}<span class="rpName">${relicName(id)}</span></button>`).join('')}</div>`);
+  showOverlay(`<div class="ancHead"><span class="ancTag">先古赐福</span><h2>择一先古遗物</h2></div>
+    <div class="relicPickRow ancPickRow" id="ovStartRelics">${picks.map((id, i) => {
+      const desc = escapeHtml(relicDesc(id) || '（无说明）');
+      const tip = `<b>${relicName(id)}</b>${relicDesc(id)}`.replace(/"/g, '&quot;');
+      return `<button class="relicPick ancCard" data-i="${i}" data-tip="${tip}">
+        <div class="rpIconWrap">${relicMark(id, 'big')}</div>
+        <div class="rpName">${escapeHtml(relicName(id))}</div>
+        <div class="rpDesc">${desc}</div>
+        <span class="rpChoose">选择随行</span>
+      </button>`;
+    }).join('')}</div>`);
+  document.getElementById('ovBox').classList.add('relicPickMode');
   document.querySelectorAll('#ovStartRelics .relicPick').forEach((el) => {
     el.onclick = () => {
       const chosenId = G.run.relicChoices[Number(el.dataset.i)];
@@ -44,6 +52,8 @@ function showMap() {
   const run = G.run;
   const map = run.maps[run.act - 1];
   if (!map) return;
+  if (!G.battleMapOpen) hideOverlay();
+  document.getElementById('logPanel')?.classList.remove('on');
   document.getElementById('mapTitle').textContent = ACT_NAMES[run.act - 1] ?? '';
   document.getElementById('mapHint').textContent =
     '';

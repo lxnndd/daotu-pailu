@@ -406,13 +406,13 @@ function endTurn() {
   }
   // 额外回合（佩尔之眼/龙涎香）或中止：phase 仍为 player_action，不进入敌方回合
   if (st.phase === 'player_action') {
-    banner('额外回合 ✨');
+    banner('额外回合 ✨', 'player');
     return;
   }
   // 第二段：留出一拍让"敌人回合"看得见，再结算敌方行动
   G.busy = true;
   render();
-  banner('敌人回合 ⚔');
+  banner('敌人回合 ⚔', 'enemy');
   if (G._turnTimer) clearTimeout(G._turnTimer);
   G._turnTimer = setTimeout(() => {
     G._turnTimer = null;
@@ -428,12 +428,14 @@ function endTurn() {
       return;
     }
     showFx(b2, { absorb: true });
+    banner('你的回合 · 第 ' + st.turn + ' 回合', 'player');
   }, 520);
 }
 
 function onBattleEnd() {
   const st = G.state;
   if (!st) return;
+  document.getElementById('logPanel')?.classList.remove('on');
   // v87：测试平台 —— 战斗结束直接显示结果并返回测试台
   if (G.testMode) {
     const victory = st.phase === 'victory';
