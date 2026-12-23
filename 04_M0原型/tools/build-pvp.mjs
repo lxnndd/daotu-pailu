@@ -23,11 +23,25 @@ const FILES = [
   'core/state.ts',
   'core/races.ts',
   'core/damage.ts',
-  'core/effects.ts',
+  'core/effects/helpers.ts',
+  'core/effects/hooks.ts',
+  'core/effects/ops-combat.ts',
+  'core/effects/ops-summon.ts',
+  'core/effects/ops-cards.ts',
+  'core/effects/play.ts',
   'core/enemyAI.ts',
-  'core/engine.ts',
-  'core/run.ts',
-  'sim/bot.ts',
+  'core/engine/turn.ts',
+  'core/engine/phases.ts',
+  'core/run/map.ts',
+  'core/run/state.ts',
+  'core/run/relics.ts',
+  'core/run/rewards.ts',
+  'core/run/events.ts',
+  'core/run/shop.ts',
+  'core/run/progression.ts',
+  'sim/bot/eval.ts',
+  'sim/bot/scoring.ts',
+  'sim/bot/runner.ts',
   'pvp/battle.ts',
 ];
 
@@ -39,7 +53,7 @@ function transpile(rel) {
   js = js.replace(/^[ \t]*import\s+['"][^'"]+['"];?[ \t]*$/gm, '');
   // 剥离 export 关键字与导出列表
   js = js.replace(/^[ \t]*export\s+(const|let|var|function|class|async)\b/gm, '$1');
-  js = js.replace(/^[ \t]*export\s*\{[^}]*\};?[ \t]*$/gm, '');
+  js = js.replace(/^[ \t]*export\s*\{[^}]*\}(?:\s*from\s*['"][^'"]+['"])?;?[ \t]*$/gm, '');
   return js.trim();
 }
 

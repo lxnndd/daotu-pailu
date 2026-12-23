@@ -503,7 +503,7 @@
     "type": "attack",
     "rarity": "uncommon",
     "cost": 0,
-    "target": "all_enemies",
+    "target": "single_enemy",
     "effects": [
       {
         "op": "attack_damage_aoe",
@@ -863,7 +863,7 @@
     "type": "attack",
     "rarity": "uncommon",
     "cost": 1,
-    "target": "target",
+    "target": "single_enemy",
     "effects": [
       {
         "op": "damage",
@@ -1112,7 +1112,7 @@
     "type": "attack",
     "rarity": "uncommon",
     "cost": 1,
-    "target": "target",
+    "target": "single_enemy",
     "effects": [
       {
         "op": "damage",
@@ -1359,7 +1359,7 @@
     "type": "attack",
     "rarity": "rare",
     "cost": 0,
-    "target": "target",
+    "target": "single_enemy",
     "effects": [
       {
         "op": "damage",
@@ -1592,7 +1592,7 @@
     "type": "attack",
     "rarity": "rare",
     "cost": 3,
-    "target": "target",
+    "target": "single_enemy",
     "effects": [
       {
         "op": "damage",
@@ -1816,7 +1816,7 @@
     "type": "attack",
     "rarity": "rare",
     "cost": 1,
-    "target": "target",
+    "target": "single_enemy",
     "effects": [
       {
         "op": "damage",

@@ -335,7 +335,7 @@
         "amount": 4,
         "target": "target",
         "times_from": "attacks_played_this_turn",
-        "times_bonus": 1,
+        "times_bonus": 0,
         "times_cap": 5
       }
     ],
@@ -350,7 +350,7 @@
           "amount": 4,
           "target": "target",
           "times_from": "attacks_played_this_turn",
-          "times_bonus": 1,
+          "times_bonus": 0,
           "times_cap": 6
         }
       ]

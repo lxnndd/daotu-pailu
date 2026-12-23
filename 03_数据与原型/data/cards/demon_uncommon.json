@@ -719,13 +719,13 @@
     "target": "self",
     "effects": [
       {
+        "op": "draw",
+        "count": 1
+      },
+      {
         "op": "reduce_hand_cost",
         "amount": 1,
         "this_turn": true
-      },
-      {
-        "op": "draw",
-        "count": 1
       },
       {
         "op": "exhaust",

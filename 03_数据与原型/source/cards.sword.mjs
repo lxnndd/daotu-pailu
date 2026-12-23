@@ -166,15 +166,15 @@ export const swordCards = [
   {
     id: 'sword_chase', zh: '追风剑', en: 'Wind-Chasing Sword',
     type: 'attack', rarity: 'common', cost: 3, target: 'single_enemy',
-    effects: [COND(ALL_ATTACK, [D(9, 'target', { times: 2 })], [D(6, 'target', { times: 2 })])],
-    upgrade: { effects: [COND(ALL_ATTACK, [D(11, 'target', { times: 2 })], [D(8, 'target', { times: 2 })])] },
+    effects: [COND({ type: 'cards_played_this_turn', card_type: 'attack', min: 2 }, [D(9, 'target', { times: 2 })], [D(6, 'target', { times: 2 })])],
+    upgrade: { effects: [COND({ type: 'cards_played_this_turn', card_type: 'attack', min: 2 }, [D(11, 'target', { times: 2 })], [D(8, 'target', { times: 2 })])] },
     tags: ['multi'],
   },
   {
     id: 'sword_gale', zh: '狂风连打', en: 'Gale Barrage',
     type: 'attack', rarity: 'uncommon', cost: 2, target: 'single_enemy',
-    effects: [{ op: 'damage', amount: 4, target: 'target', times_from: 'attacks_played_this_turn', times_bonus: 1, times_cap: 5 }],
-    upgrade: { effects: [{ op: 'damage', amount: 4, target: 'target', times_from: 'attacks_played_this_turn', times_bonus: 1, times_cap: 6 }] },
+    effects: [{ op: 'damage', amount: 4, target: 'target', times_from: 'attacks_played_this_turn', times_bonus: 0, times_cap: 5 }],
+    upgrade: { effects: [{ op: 'damage', amount: 4, target: 'target', times_from: 'attacks_played_this_turn', times_bonus: 0, times_cap: 6 }] },
     tags: ['multi'],
   },
   {

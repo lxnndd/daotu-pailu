@@ -5,7 +5,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,19 +20,23 @@ test('页面不含任何战斗中/顶栏导出按钮或旧录制器弹窗', () =
 });
 
 test('导出按钮 ovTrace 仅在胜利与失败结算面板出现，且导出结构为 daotu-human-trace-v1 JSON', () => {
-  const tmpl = readFileSync(join(ROOT, 'web', 'template.html'), 'utf8');
-  assert.ok(tmpl.includes("id=\"ovTrace\">导出对局记录</button>"));
-  assert.ok(tmpl.includes("format: 'daotu-human-trace-v1'"));
+  const uiDir = join(ROOT, 'web', 'ui');
+  const uiSrc = [
+    readFileSync(join(ROOT, 'web', 'template.html'), 'utf8'),
+    ...readdirSync(uiDir).filter((f) => f.endsWith('.js')).sort().map((f) => readFileSync(join(uiDir, f), 'utf8')),
+  ].join('\n');
+  assert.ok(uiSrc.includes("id=\"ovTrace\">导出对局记录</button>"));
+  assert.ok(uiSrc.includes("format: 'daotu-human-trace-v1'"));
 
   // traceHtml 只被调用在 showVictory 和 showDefeat（外加 traceHtml 定义本身，共 3 处）
-  const matches = tmpl.match(/\btraceHtml\b/g) ?? [];
+  const matches = uiSrc.match(/\btraceHtml\b/g) ?? [];
   assert.equal(matches.length, 3, `traceHtml 仅应在定义 + 胜利 + 失败 共 3 处出现，实际 ${matches.length}`);
-  assert.ok(tmpl.includes("wireTrace('victory')"));
-  assert.ok(tmpl.includes("wireTrace('defeat')"));
-  assert.ok(tmpl.includes("recStep('play_card'"));
-  assert.ok(tmpl.includes("recStep('choose_map_node'"));
-  assert.ok(tmpl.includes("recStep('event_choice'"));
-  assert.ok(tmpl.includes("recStep('shop_buy'"));
+  assert.ok(uiSrc.includes("wireTrace('victory')"));
+  assert.ok(uiSrc.includes("wireTrace('defeat')"));
+  assert.ok(uiSrc.includes("recStep('play_card'"));
+  assert.ok(uiSrc.includes("recStep('choose_map_node'"));
+  assert.ok(uiSrc.includes("recStep('event_choice'"));
+  assert.ok(uiSrc.includes("recStep('shop_buy'"));
 });
 
 test('三层试玩.html 内嵌脚本纯 JS 零语法错误', () => {

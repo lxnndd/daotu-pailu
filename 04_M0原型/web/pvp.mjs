@@ -115,6 +115,7 @@ function validateDeck(classId, deck) {
     return { ok: false, error: '卡组必须是 30 张' };
   }
   const count = new Map();
+  let uniqueCount = 0;
   for (const id of deck) {
     if (typeof id !== 'string') return { ok: false, error: '卡牌 id 必须是字符串' };
     const def = DATA.cards.get(id);
@@ -126,6 +127,10 @@ function validateDeck(classId, deck) {
     // PvP 允许：本职业牌、中立牌、随从牌（随从是符修等流派的核心，M0 已确认可安全投影）
     if (def.class !== classId && def.class !== 'neutral' && def.class !== 'minion') {
       return { ok: false, error: `卡牌 ${id} 不属于该职业` };
+    }
+    if (def.keywords?.includes('absolute_unique') || def.race === 'demongod') {
+      uniqueCount += 1;
+      if (uniqueCount > 1) return { ok: false, error: '绝对唯一（魔神）牌最多携带 1 张' };
     }
     const n = (count.get(id) ?? 0) + 1;
     const cap = def.rarity === 'rare' ? 1 : 2;

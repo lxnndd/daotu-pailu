@@ -418,16 +418,16 @@
     "target": "all_enemies",
     "effects": [
       {
-        "op": "damage",
-        "amount": 7,
-        "target": "all_enemies",
-        "lifesteal": true
-      },
-      {
         "op": "apply_status",
         "status": "strength",
         "stacks": 1,
         "target": "self"
+      },
+      {
+        "op": "damage",
+        "amount": 7,
+        "target": "all_enemies",
+        "lifesteal": true
       },
       {
         "op": "exhaust",
@@ -444,16 +444,16 @@
     "upgrade": {
       "effects": [
         {
-          "op": "damage",
-          "amount": 10,
-          "target": "all_enemies",
-          "lifesteal": true
-        },
-        {
           "op": "apply_status",
           "status": "strength",
           "stacks": 2,
           "target": "self"
+        },
+        {
+          "op": "damage",
+          "amount": 10,
+          "target": "all_enemies",
+          "lifesteal": true
         },
         {
           "op": "exhaust",

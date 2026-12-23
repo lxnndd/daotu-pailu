@@ -28,6 +28,7 @@ export function makeStartingDeck(data: GameData, classId: string): CardInstance[
 export function computeCost(data: GameData, inst: CardInstance, state?: BattleState | null): number {
   const def = data.cards.get(inst.defId);
   if (!def) throw new Error(`未知卡牌: ${inst.defId}`);
+  if (def.cost === 'X') return -1;
   let base: number;
   if (inst.costOverride !== null && inst.costOverride !== undefined) {
     base = inst.costOverride;
@@ -341,7 +342,7 @@ export function drawCards(data: GameData, state: BattleState, count: number, rng
         const bag = [...state.drawPile];
         const picks: string[] = [];
         for (let k = 0; k < 3 && bag.length; k++) picks.push(bag.splice(rng.int(0, bag.length - 1), 1)[0]!.defId);
-        state.pendingCardChoose = { choices: picks };
+        state.pendingCardChoose = { choices: picks, fromDrawPile: true };
         state.log.push('计策：洗牌，从抽牌堆随机 3 张中选择 1 张');
       }
     }
@@ -360,8 +361,9 @@ export function drawCards(data: GameData, state: BattleState, count: number, rng
         state.log.push('自动化：本局已抽 10 张牌，获得 1 点能量');
       }
     }
-    // 异蛇之眼（Snecko Eye）：抽到的牌费用随机（0~3），离开手牌时恢复
-    if (P?.confused) card.costOverride = rng.int(0, 3);
+    // 异蛇之眼（Snecko Eye）：抽到的牌费用随机（0~3），跳过 X 费牌
+    const drawnDef = data.cards.get(card.defId);
+    if (P?.confused && drawnDef?.cost !== 'X') card.costOverride = rng.int(0, 3);
     if (state.hand.length >= state.handLimit) {
       state.discardPile.push(card);
       state.log.push(`手牌已满，${card.defId} 直接进入弃牌堆`);
@@ -369,7 +371,6 @@ export function drawCards(data: GameData, state: BattleState, count: number, rng
       state.hand.push(card);
     }
     // 战争机器：抽到机械随从时自身 +3/+3（mech.data.mjs 的 on_draw_mech）
-    const drawnDef = data.cards.get(card.defId);
     if (drawnDef?.type === 'minion' && drawnDef.race === 'mech') {
       for (const u of state.summons) {
         if (u.hp <= 0) continue;

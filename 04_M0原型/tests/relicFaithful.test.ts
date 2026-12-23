@@ -277,7 +277,7 @@ test('佩尔之牙：移除的牌在战斗结束后返还 1 张（已升级）',
   const run = createRun(data, { classId: 'sword', seed: 20260501, ascension: 0, rng });
   run.relics.push('relic_paels_tooth');
   const deckBefore = run.deck.length;
-  run.pendingChoice = { kind: 'remove', count: 1 } as never;
+  run.pendingChoice = { kind: 'remove', count: 1, source: 'paels_tooth' } as never;
   assert.equal(resolveRemove(data, run, 'sword_strike'), true, '应能移除一张剑击');
   assert.equal(run.deck.length, deckBefore - 1);
   assert.deepEqual(run.flags?.paelsToothRemoved, ['sword_strike']);
@@ -386,7 +386,7 @@ test('烦人机关盒：随机 1 张牌加入手牌且仅本回合免费', () =>
   assert.equal(state.hand.length, before + 1);
   const added = state.hand[state.hand.length - 1]!;
   assert.equal(added.freeThisTurn, true, '新牌应标记「本回合免费」');
-  assert.equal(added.costOverride, 0, '新牌本回合费用应为 0');
+  assert.equal(added.turnCost, 0, '新牌本回合费用应为 0');
 });
 
 test('浮木：每场卡牌奖励可重掷 1 次', () => {
@@ -739,6 +739,7 @@ test('乱战：每回合开始打出抽牌堆顶部的牌', () => {
   enemy.hp = 300;
   enemy.maxHp = 300;
   state.player.statuses.set('mayhem', 1);
+  state.drawPerTurn = 0;
   state.drawPile = [makeCard('sword_strike')];
   const hp0 = enemy.hp;
   startPlayerTurn(data, state, rng, tracker);
@@ -835,10 +836,11 @@ test('发现：3 张候选、本回合免费', () => {
   playCard(data, state, rng, c, null, tracker);
   const pc = state.pendingCardChoose;
   assert.ok(pc && pc.choices.length === 3, '应产生 3 张候选');
-  assert.equal(pc.free, true, '候选牌本回合免费');
+  assert.equal(pc.freeTurn, true, '候选牌本回合免费');
   choosePendingCard(data, state, rng, pc.choices[0]!);
   const picked = state.hand[state.hand.length - 1]!;
-  assert.equal(picked.costOverride, 0, '选中的牌费用应为 0');
+  assert.equal(picked.turnCost, 0, '选中的牌本回合费用应为 0');
+  assert.equal(picked.freeThisTurn, true, '选中的牌应标记本回合免费');
 });
 
 test('飞溅：候选限定其他职业攻击牌', () => {
@@ -1003,7 +1005,7 @@ test('无休手斧：下回合开始回到手牌', () => {
   state.hand = [c];
   state.energy = 99;
   playCard(data, state, rng, c, enemy, tracker);
-  assert.ok((state.returnToHandNextTurn ?? []).includes('neutral_thrumming_hatchet'), '应记录回手');
+  assert.ok((state.returnToHandNextTurn ?? []).some((x) => (typeof x === 'string' ? x : x.defId) === 'neutral_thrumming_hatchet'), '应记录回手');
   startPlayerTurn(data, state, rng, tracker);
   assert.ok(state.hand.some((x) => x.defId === 'neutral_thrumming_hatchet'), '下回合应回到手牌');
 });

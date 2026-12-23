@@ -291,6 +291,7 @@ function absorbGuardDamage(pvp: PvpBattle, seat: Seat, foeHpBefore: number): voi
 function beginTurn(pvp: PvpBattle, seat: Seat): void {
   const st = pvp.sides[seat].state;
 
+  syncIn(pvp, seat);
   // 先把对方的亡语结算掉（随从在上一回合阵亡，延迟到持有者回合开始触发）
   if (st.pendingDeathrattles.length) {
     const ctx: EffectContext = {
@@ -299,8 +300,6 @@ function beginTurn(pvp: PvpBattle, seat: Seat): void {
     };
     processDeathrattles(ctx);
   }
-
-  syncIn(pvp, seat);
   // 先手补偿：只有 seat0 的第 1 回合少抽 1 张
   const saved = st.drawPerTurn;
   if (seat === 0 && st.turn === 0) st.drawPerTurn = Math.max(1, saved - 1);
@@ -608,7 +607,7 @@ function sideView(data: GameData, side: PvpSide, revealHand: boolean): PvpSideVi
 
 function computeCostOf(data: GameData, c: CardInstance, st?: BattleState): number {
   const cost = computeCost(data, c, st);
-  return cost < 0 ? 0 : cost;
+  return cost < 0 ? -1 : cost;
 }
 
 export function toView(pvp: PvpBattle, seat: Seat): PvpView {

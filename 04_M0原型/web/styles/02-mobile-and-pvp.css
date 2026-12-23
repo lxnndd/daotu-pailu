@@ -156,8 +156,7 @@
   }
   @media (max-width: 820px) and (max-height: 680px){
     .card{min-height:98px}
-    .card .cd{display:none}          /* 极矮时手牌只留费用/名字/类型，说明靠长按看 */
-    .potions{display:none}           /* 药水挤不下就整行收起（顶栏仍有「药水 n/m」计数可查） */
+    #hand .card .cd{display:none}    /* 极矮时手牌只留费用/名字/类型，说明靠长按看 */
     .unit{width:72px}
   }
   /* 极矮屏（横屏手机、小窗口）：把战场再压一点，保证手牌和结束回合永远露在外面 */

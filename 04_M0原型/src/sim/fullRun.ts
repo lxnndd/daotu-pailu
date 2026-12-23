@@ -437,6 +437,7 @@ export function runFullRun(data: GameData, opts: FullRunOptions): FullRunResult 
         deckCardIds: [...run.deck],
         upgradedIds: [...run.upgraded],
         startHp: Math.max(1, run.hp - battleStartDmg),
+        maxHp: run.maxHp,
         relicIds: [...run.relics],
         ascension: run.mods,
         reviveAllowed: !run.reviveUsed,
@@ -460,8 +461,8 @@ export function runFullRun(data: GameData, opts: FullRunOptions): FullRunResult 
         if (run.potions.length < run.potionSlots) run.potions.push(pid);
         else if (!run.pendingPotion) run.pendingPotion = { id: pid };
       }
-      finishBattle(data, run, rng, result.victory, result.hpLeft, result.goldLeft);
-      if (run.phase === 'defeat') break;
+      finishBattle(data, run, rng, result.victory, result.hpLeft, result.goldLeft, result.maxHp);
+      if (run.phase === 'defeat' || run.phase === 'victory') break;
       chooseRelicChoice(data, run, rng);
       if (run.rewardChoices.length) {
         const pick = chooseReward(data, run);
@@ -508,16 +509,33 @@ export function runFullRun(data: GameData, opts: FullRunOptions): FullRunResult 
               relicIds: run.relics,
               ascension: run.mods,
               startHp: run.hp,
+              maxHp: run.maxHp,
               reviveAllowed: !run.reviveUsed,
               potionIds: [...run.potions],
               startGold: run.gold,
               potionCount: run.potions.length,
+              pumpkinExpired: !!run.flags?.pumpkinExpired,
+              enchants: [...(run.enchants ?? [])],
+              afterRest: run.flags?.restedLastNode === true,
+              teaDiscourtesy: run.flags?.teaDiscourtesy === true,
+              boneTea: run.flags?.boneTea === true,
+              giryaStrength: Number(run.flags?.giryaStrength ?? 0),
+              eliteBuffStrength: Number(run.flags?.eliteBuffStrength ?? 0),
             });
-            run.hp = res.hpLeft;
+            run.reviveUsed = run.reviveUsed || res.reviveUsed;
+            for (const pid of res.potionsUsed) {
+              const pi = run.potions.indexOf(pid);
+              if (pi >= 0) run.potions.splice(pi, 1);
+            }
+            for (const pid of res.potionsGranted ?? []) {
+              if (run.potions.length < run.potionSlots) run.potions.push(pid);
+            }
+            if (typeof res.maxHp === 'number' && res.maxHp > 0) run.maxHp = res.maxHp;
+            run.hp = Math.min(run.maxHp, res.hpLeft);
             if (typeof res.goldLeft === 'number') run.gold = res.goldLeft;
             resolveEventBattle(data, run, rng, res.victory);
             log(`  事件战斗：${res.victory ? '胜利' : '失败'}（${res.turns} 回合）`);
-            if (!res.victory) break;
+            if ((run.phase as string) === 'defeat') break;
           }
         }
       }

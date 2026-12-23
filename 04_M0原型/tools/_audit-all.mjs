@@ -1,5 +1,5 @@
 // 全量数据审计：找出所有「引擎不支持 / 描述缺失 / 数据不一致」的问题
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,8 +7,18 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
 
 // 1) 引擎支持的 op / 条件 / trigger / 状态（从源码提取）
-const core = readFileSync(join(ROOT, '04_M0原型', 'src', 'core', 'effects.ts'), 'utf8');
-const engine = readFileSync(join(ROOT, '04_M0原型', 'src', 'core', 'engine.ts'), 'utf8');
+function readCoreTree(subDir) {
+  const base = join(ROOT, '04_M0原型', 'src', 'core');
+  const dir = join(base, subDir);
+  return [
+    readFileSync(join(base, `${subDir}.ts`), 'utf8'),
+    ...(existsSync(dir)
+      ? readdirSync(dir).filter((f) => f.endsWith('.ts')).sort().map((f) => readFileSync(join(dir, f), 'utf8'))
+      : []),
+  ].join('\n');
+}
+const core = readCoreTree('effects');
+const engine = readCoreTree('engine');
 const opCases = new Set([...core.matchAll(/case '([a-z0-9_]+)':\s*\{?/g)].map((m) => m[1]));
 const condCases = new Set([...core.matchAll(/case '([a-z0-9_]+)':/g)].map((m) => m[1]));
 const relicWhen = new Set([...core.matchAll(/\| '([a-z_]+)'/g)].map((m) => m[1]));

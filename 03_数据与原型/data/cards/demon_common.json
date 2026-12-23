@@ -601,15 +601,15 @@
     "target": "single_enemy",
     "effects": [
       {
-        "op": "damage_per_debuff",
-        "amount": 3,
-        "bonus": 2,
-        "target": "target"
-      },
-      {
         "op": "apply_status",
         "status": "weak",
         "stacks": 1,
+        "target": "target"
+      },
+      {
+        "op": "damage_per_debuff",
+        "amount": 3,
+        "bonus": 2,
         "target": "target"
       }
     ],
@@ -620,15 +620,15 @@
     "upgrade": {
       "effects": [
         {
-          "op": "damage_per_debuff",
-          "amount": 5,
-          "bonus": 2,
-          "target": "target"
-        },
-        {
           "op": "apply_status",
           "status": "weak",
           "stacks": 1,
+          "target": "target"
+        },
+        {
+          "op": "damage_per_debuff",
+          "amount": 5,
+          "bonus": 2,
           "target": "target"
         }
       ],
@@ -716,15 +716,15 @@
       "effects": [
         {
           "op": "gain_energy",
-          "amount": 2
+          "amount": 3
         },
         {
           "op": "exhaust",
           "target": "self"
         }
       ],
-      "zh_desc": "获得 2 点能量；过载 2。消耗。",
-      "en_desc": "Gain 2 Energy. Overload 2. Exhaust."
+      "zh_desc": "获得 3 点能量；过载 2。消耗。",
+      "en_desc": "Gain 3 Energy. Overload 2. Exhaust."
     },
     "art": "cards/demon_burn_surge.webp"
   },

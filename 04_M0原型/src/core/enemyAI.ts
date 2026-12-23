@@ -4,8 +4,9 @@
 
 import type { GameData, BattleState, EnemyInstance, EnemyDef, EnemyMoveDef, EnemyBehavior, EnemyReactiveRule, WeightedMove } from './types.ts';
 import type { Rng } from './rng.ts';
-import { resolveTargets, runEffects, fireRelicTrigger, tryRevive, triggerStatuses, type EffectContext } from './effects.ts';
+import { resolveTargets, runEffects, fireRelicTrigger, tryRevive, triggerStatuses, onPlayerLosesHp, type EffectContext } from './effects.ts';
 import { computeAttackDamage, applyDamage, tryMinionReborn } from './damage.ts';
+import { minionHasKeyword } from './races.ts';
 import { getStatus } from './state.ts';
 
 function enemyRecordChoice(enemy: EnemyInstance, chosen: string): string {
@@ -93,11 +94,20 @@ export function rollNextMove(data: GameData, state: BattleState, enemy: EnemyIns
     }
   }
 
-  // ④ 固定循环
+  // ④ 固定循环（遵守 max_uses）
   if (b.type === 'loop' && b.seq?.length) {
-    const id = b.seq[enemy.seqIndex % b.seq.length]!;
+    const counts = enemy.moveUseCounts ?? {};
+    const maxUses = b.max_uses ?? {};
+    for (let k = 0; k < b.seq.length; k++) {
+      const id = b.seq[enemy.seqIndex % b.seq.length]!;
+      enemy.seqIndex++;
+      if ((counts[id] ?? 0) < (maxUses[id] ?? Infinity)) {
+        return enemyRecordChoice(enemy, id);
+      }
+    }
+    const fallback = b.seq[enemy.seqIndex % b.seq.length]!;
     enemy.seqIndex++;
-    return enemyRecordChoice(enemy, id);
+    return enemyRecordChoice(enemy, fallback);
   }
 
   // ⑤ 血线阶段条件循环（切阶段时重置 seqIndex）
@@ -209,12 +219,15 @@ export function executeMove(
       (s) => s.hp > 0 && s.kind === 'minion',
     );
     const tauntMinions = () => attackableMinions().filter(
-      (s) => data.summons.get(s.defId)?.keywords?.includes('taunt'),
+      (s) => minionHasKeyword(data, state, s, 'taunt'),
     );
-    /** 随从挨打：走 applyDamage（含金身/遁形/迷失），并结算不朽符 / 复活 / 亡语（死歌） */
-    const damageMinion = (victim: typeof state.summons[number], raw: number, moveZh: string) => {
-      const dmg = Math.max(0, raw);
-      const lost = applyDamage(data, state, victim as never, dmg, { isAttack: true, attacker: enemy });
+    const enemyDmgPct = ((enemy.kind === 'boss' ? state.mods?.boss_dmg : enemy.kind === 'elite' ? state.mods?.elite_dmg : state.mods?.enemy_dmg) ?? 0) * 100;
+    /** 随从挨打：走 computeAttackDamage + applyDamage（含虚弱/难度缩放/金身/遁形/迷失），并结算不朽符 / 复活 / 亡语（死歌） */
+    const damageMinion = (victim: typeof state.summons[number], moveZh: string) => {
+      const dmg = computeAttackDamage({
+        data, attacker: enemy, defender: victim as never, base: move.damage!, difficultyPct: enemyDmgPct, relics: state.relics, state,
+      });
+      const lost = applyDamage(data, state, victim as never, dmg, { isAttack: true, ignoreBlock, attacker: enemy });
       const vDef = data.summons.get(victim.defId);
       const vName = vDef?.zh ?? '随从';
       state.log.push(`${def.zh}「${moveZh}」击中随从「${vName}」，造成 ${lost} 点伤害`);
@@ -244,7 +257,7 @@ export function executeMove(
       if (hitSummons) {
         const aliveSummons = attackableMinions();
         if (aliveSummons.length > 0) {
-          damageMinion(rng.pick(aliveSummons), move.damage + enemyStr, move.zh);
+          damageMinion(rng.pick(aliveSummons), move.zh);
           continue; // 有随从时该段不打玩家
         }
       }
@@ -252,22 +265,20 @@ export function executeMove(
       // 嘲讽：玩家场上有活着的嘲讽随从时，这次攻击被它拦下（炉石的嘲讽语义）。
       const taunts = tauntMinions();
       if (taunts.length > 0) {
-        damageMinion(rng.pick(taunts), move.damage + enemyStr, move.zh);
+        damageMinion(rng.pick(taunts), move.zh);
         continue;
       }
 
       const minions = attackableMinions();
       if (minions.length > 0 && rng.int(0, minions.length) > 0) {
         const victim = minions[rng.int(0, minions.length - 1)]!;
-        damageMinion(victim, move.damage + enemyStr, move.zh);
+        damageMinion(victim, move.zh);
         continue;
       }
 
       // 难度阶梯：敌人伤害按 kind 分档加成（普通/精英/Boss 三档独立）
-      const m = state.mods;
-      const pct = ((enemy.kind === 'boss' ? m?.boss_dmg : enemy.kind === 'elite' ? m?.elite_dmg : m?.enemy_dmg) ?? 0) * 100;
       const dmg = computeAttackDamage({
-        data, attacker: enemy, defender: state.player, base: move.damage, difficultyPct: pct, relics: state.relics, state,
+        data, attacker: enemy, defender: state.player, base: move.damage, difficultyPct: enemyDmgPct, relics: state.relics, state,
       });
       const blockBeforeHit = state.player.block;
       const lost = applyDamage(data, state, state.player, dmg, { isAttack: true, ignoreBlock, attacker: enemy });
@@ -275,29 +286,35 @@ export function executeMove(
       if (move.damage) {
         state.log.push(`${def.zh}「${move.zh}」造成 ${dmg} 点伤害（你的格挡 ${blockBeforeHit} → ${state.player.block}，生命 -${lost}）`);
       }
-      if (lost > 0) triggerStatuses(ctx, state.player, 'damaged_by_attack');
-      if (lost > 0) triggerStatuses(ctx, state.player, 'owner_hurt');
-      // 遗物：受到伤害后触发（血刃「受到伤害后获得 2 点力量，每回合 1 次」）
       if (lost > 0) {
+        triggerStatuses(ctx, state.player, 'damaged_by_attack');
+        onPlayerLosesHp({ ...ctx, self: state.player, source: 'enemy' }, lost);
         fireRelicTrigger(ctx, 'on_hurt');
         tryRevive(ctx);
       }
     }
   }
 
+  // 被荆棘反杀的敌人不再继续加盾或释放后续效果
+  if (enemy.hp <= 0) return;
+
   // 格挡
   if (move.block) enemy.block += move.block;
 
-  if (move.effects) {
+  if (move.effects && move.effects.length) {
     const taunts = state.summons.filter(
-      (s) => s.hp > 0 && s.kind === 'minion' && data.summons.get(s.defId)?.keywords?.includes('taunt'),
+      (s) => s.hp > 0 && s.kind === 'minion' && minionHasKeyword(data, state, s, 'taunt'),
     );
-    const blocked = taunts.length > 0 && move.effects.some((e) => isHostileToPlayer(e as Record<string, unknown>, data));
-    if (blocked) {
-      const victim = rng.pick(taunts);
-      const vn = data.summons.get(victim.defId)?.zh ?? '随从';
-      state.log.push(`${def.zh}「${move.zh}」的效果被嘲讽随从「${vn}」挡下`);
-    } else if (move.effects.length) {
+    if (taunts.length > 0) {
+      const hostile = move.effects.filter((e) => isHostileToPlayer(e as Record<string, unknown>, data));
+      const nonHostile = move.effects.filter((e) => !isHostileToPlayer(e as Record<string, unknown>, data));
+      if (hostile.length) {
+        const victim = rng.pick(taunts);
+        const vn = data.summons.get(victim.defId)?.zh ?? '随从';
+        state.log.push(`${def.zh}「${move.zh}」的敌意效果被嘲讽随从「${vn}」挡下`);
+      }
+      if (nonHostile.length) runEffects(ctx, nonHostile);
+    } else {
       runEffects(ctx, move.effects);
     }
   }

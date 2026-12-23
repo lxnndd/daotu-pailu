@@ -44,8 +44,10 @@ export const statuses = [
     stacking: 'counter', decay: 'none',
     zh_desc: '免疫下一次受到的负面效果。', en_desc: 'Negates the next debuff applied to you.' },
   { id: 'intangible', zh: '无相', en: 'Intangible', is_debuff: false,
-    stacking: 'duration_only', decay: 'turn_end_decrement',
-    zh_desc: '受到的所有伤害降为 1。', en_desc: 'Reduce ALL damage taken to 1.' },
+    stacking: 'intensity_then_expire', decay: 'turn_start_decrement',
+    zh_desc: '受到的所有伤害降为 1，下回合开始时减少 1 层。', en_desc: 'Reduce ALL damage taken to 1. Decreases by 1 at start of your next turn.',
+    power_template_zh: '接下来 {stacks} 回合内受到的所有伤害降为 1 点。',
+    power_template_en: 'For the next {stacks} turn(s), all damage taken is reduced to 1.' },
 
   // ── 基础减益 ──
   { id: 'vulnerable', zh: '易伤', en: 'Vulnerable', is_debuff: true,
@@ -177,13 +179,6 @@ export const statuses = [
     zh_desc: '抵消下一次受到的伤害，然后减少 1 层。', en_desc: 'Prevent the next damage you would take, then lose 1 stack.',
     power_template_zh: '抵消接下来 {stacks} 次伤害。',
     power_template_en: 'Prevent the next {stacks} instance(s) of damage.' },
-  // 灵体（Apparition，先古牌）：本回合受到的所有伤害降为 1，回合结束清除。
-  // 结算点在 core/damage.ts 的 applyDamage（对所有伤害来源生效，不止攻击）。
-  { id: 'intangible', zh: '无相', en: 'Intangible', is_debuff: false,
-    stacking: 'duration_only', decay: 'turn_end_clear',
-    zh_desc: '本回合内你受到的所有伤害降为 1 点。', en_desc: 'All damage you take this turn is reduced to 1.',
-    power_template_zh: '本回合受到的所有伤害降为 1 点。',
-    power_template_en: 'All damage taken this turn is reduced to 1.' },
   // 眩晕（Stun）：跳过下一次行动。吹哨对敌人施加，敌人眩晕时跳过其下个回合行动。
   { id: 'stun', zh: '眩晕', en: 'Stun', is_debuff: true,
     stacking: 'intensity_permanent', decay: 'none',
@@ -327,6 +322,13 @@ export const statuses = [
       { op: 'apply_status', status: 'temp_strength', stacks_from: 'self.temp_strength', target: 'self', negative: true },
     ] },
     zh_desc: '回合结束时失去等量力量。', en_desc: 'At end of turn, lose that much Strength.' },
+  { id: 'temp_dexterity', zh: '临时敏捷', en: 'Temporary Dexterity', is_debuff: false,
+    stacking: 'duration_only', decay: 'none',
+    trigger: { on: 'owner_turn_end', effects: [
+      { op: 'apply_status', status: 'dexterity', stacks_from: 'self.temp_dexterity', target: 'self', negative: true },
+      { op: 'apply_status', status: 'temp_dexterity', stacks_from: 'self.temp_dexterity', target: 'self', negative: true },
+    ] },
+    zh_desc: '回合结束时失去等量敏捷。', en_desc: 'At end of turn, lose that much Dexterity.' },
   { id: 'half_damage_low_hp', zh: '不败', en: 'Unbroken', is_debuff: false,
     stacking: 'duration_only', decay: 'none',
     modifier: { stage: 'MULTIPLY', applies_to: 'incoming_all_damage', value: 0.5, condition: { type: 'self_hp_below_pct', value: 50 } },
@@ -791,7 +793,7 @@ export const balance = {
 
   // 游戏版本号：自 v1.0.0 起采用 M.Y.X 语义化版本（界面与对局导出记录均直接展示）；
   // 末位 X 递增的小更新只上线不推 GitHub，次版本 Y 收口时统一推上 GitHub 并打标。
-  version: 'v1.4.0',
+  version: 'v1.4.1',
 
   combat: {
     // 2026-12 大改：能量改为炉石式法力曲线（玩家要求「费用从 3 涨到 10，每回合涨 1」）。

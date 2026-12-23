@@ -146,7 +146,10 @@ export const potions = [
   },
   {
     id: 'potion_speed', zh: '御风神行露', en: 'Speed Potion', rarity: 'common', target: 'none',
-    effects: [{ op: 'apply_status', status: 'dexterity', stacks: 5, target: 'self' }],
+    effects: [
+      { op: 'apply_status', status: 'dexterity', stacks: 5, target: 'self' },
+      { op: 'apply_status', status: 'temp_dexterity', stacks: 5, target: 'self' },
+    ],
   },
   {
     id: 'potion_blessing_forge', zh: '百炼淬锋液', en: 'Blessing of the Forge', rarity: 'uncommon', target: 'none',
@@ -158,7 +161,7 @@ export const potions = [
   },
   {
     id: 'potion_stable_serum', zh: '定心凝神露', en: 'Stable Serum', rarity: 'uncommon', target: 'none',
-    effects: [{ op: 'apply_status', status: 'retain_hand', stacks: 2, target: 'self' }],
+    effects: [{ op: 'apply_status', status: 'retain_this_turn', stacks: 1, target: 'self' }],
   },
   {
     id: 'potion_radiant_tincture', zh: '紫气初阳露', en: 'Radiant Tincture', rarity: 'uncommon', target: 'none',

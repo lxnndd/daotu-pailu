@@ -130,6 +130,9 @@
       "comeback",
       "finisher"
     ],
+    "play_condition": {
+      "type": "lost_hp_last_turn"
+    },
     "upgrade": {
       "effects": [
         {

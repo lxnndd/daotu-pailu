@@ -1,5 +1,6 @@
 // ─────────── 覆盖层与工具 ───────────
 function showOverlay(html, titleMode) {
+  G.potionReplaceOpen = false;
   closeDeckCompare();
   closeCmpDetail();
   const _ob = document.getElementById('ovBox');
@@ -10,6 +11,7 @@ function showOverlay(html, titleMode) {
   ov.classList.toggle('titleMode', !!titleMode);
 }
 function hideOverlay() {
+  G.potionReplaceOpen = false;
   closeDeckCompare();
   closeCmpDetail();
   document.getElementById('ov').classList.remove('on');
@@ -34,6 +36,8 @@ function playerStartPending(next) {
 
 /** 节点处理完毕：推进并进入下一个 */
 function afterNode() {
+  G.battleMapOpen = false;
+  G.mapFromReward = false;
   hideOverlay();
   // ① 刚拾到遗物：先弹一次放大的确认面板，玩家点「收下」才真正推进节点。
   //    放在最前面 —— 它比「选了哪张牌」更值得被看到，而且必须在 advanceNode
@@ -48,6 +52,8 @@ function afterNode() {
   if ((G.run.pendingCardRewards ?? []).length) { render(); showCardRewardPick(); return; }
   if (G.run.pendingPacks) { render(); showPackChoice(); return; }
   if ((G.run.pendingRareChoice ?? []).length) { render(); showRareChoice(); return; }
+  if (G.run.pendingChoice) { render(); showRemovalPick(() => afterNode()); return; }
+  if (G.run.pendingPotion) { render(); maybeShowPotionReplace(() => afterNode()); return; }
   advanceNode(data, G.run);
   render();
   if (G.run.phase === 'victory') { showVictory(); return; }
@@ -664,7 +670,7 @@ if (touchMode()) {
   });
 }
 window.addEventListener('resize', () => { layoutForScreen(); if (G.state) render(); });
-document.getElementById('btnRestart').onclick = () => { hideOverlay(); G.run = null; G.state = null; showClassSelect(); };
+document.getElementById('btnRestart').onclick = () => { resetUiTransientState(); hideOverlay(); G.run = null; G.state = null; showClassSelect(); };
 document.getElementById('btnMap').onclick = showBattleMap;
 document.getElementById('btnDeck').onclick = showDeck;
 document.querySelectorAll('.pileBtn').forEach((b) => { b.onclick = () => showPile(b.dataset.pile); });
@@ -710,7 +716,7 @@ document.addEventListener('keydown', (e) => {
     if (st.pendingPick) { onHandPick(idx); return; }
     const def = data.cards.get(card.defId);
     if (!def || def.unplayable) { flash('这张牌不能打出'); return; }
-    const cost = computeCost(data, card);
+    const cost = effectiveCardCost(card, st);
     if (cost !== -1 && st.energy < cost) { flash('法力不够'); return; }
     if (getStatus(st.player, 'entangle') > 0 && def.type === 'attack') { flash('纠缠状态本回合不能打出攻击牌'); return; }
     if (G.sel && G.sel.uid === card.uid) {

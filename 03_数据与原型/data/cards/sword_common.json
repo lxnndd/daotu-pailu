@@ -247,7 +247,7 @@
         "if": {
           "type": "cards_played_this_turn",
           "card_type": "attack",
-          "min": 1
+          "min": 2
         },
         "then": [
           {
@@ -278,7 +278,7 @@
           "if": {
             "type": "cards_played_this_turn",
             "card_type": "attack",
-            "min": 1
+            "min": 2
           },
           "then": [
             {

@@ -417,6 +417,12 @@
         "status": "dexterity",
         "stacks": 5,
         "target": "self"
+      },
+      {
+        "op": "apply_status",
+        "status": "temp_dexterity",
+        "stacks": 5,
+        "target": "self"
       }
     ]
   },
@@ -456,8 +462,8 @@
     "effects": [
       {
         "op": "apply_status",
-        "status": "retain_hand",
-        "stacks": 2,
+        "status": "retain_this_turn",
+        "stacks": 1,
         "target": "self"
       }
     ]

@@ -478,6 +478,12 @@ export interface BattleState {
   gold?: number;
   /** 战斗构建时玩家持有的药水数量（腰带扣：没有药水时 +2 敏捷） */
   potionCount?: number;
+  /** 战斗中持有的药水 ID 列表（用于瓶中仙致死自动复活） */
+  potions?: string[];
+  /** 战斗中自动消耗的药水（如瓶中仙），战后同步回 run.potions */
+  potionsAutoUsed?: string[];
+  /** 本回合通过「无尽丹」等获得的能量（上限 2） */
+  exhaustEnergyThisTurn?: number;
   /** 自动化（Automation）：本局已抽牌数计数（每 10 张 +1 能量） */
   automationDrawCount?: number;
   /** 待派发的「玩家失去生命」次数（血溅等 owner_loses_hp 状态）：applyDamage 里攒，
@@ -511,8 +517,8 @@ export interface BattleState {
   nextTurnBlock?: number;
   /** 战斗内获得的药水（炼制药水）：战斗结束回写 run.potions */
   potionsGranted?: string[];
-  /** 下一回合开始时回到手牌（无休手斧/流星锤） */
-  returnToHandNextTurn?: string[];
+  /** 下一回合开始时回到手牌（无休手斧/流星锤；存完整实例以保留升级与附魔） */
+  returnToHandNextTurn?: (CardInstance | string)[];
   /** 怀旧：本回合是否已经触发过 */
   nostalgiaUsedThisTurn?: boolean;
   /** 下回合额外抽牌（放松 Relax） */
@@ -563,7 +569,7 @@ export interface BattleState {
    * 待玩家从「候选牌」里选 1 张加入手牌（v41：工具箱 / 选择悖论）。
    * 与 pendingPick 不同，它不是从手牌里挑，而是从面板里挑 —— 选完之前不能出牌/结束回合。
    */
-  pendingCardChoose?: { choices: string[]; free?: boolean; retain?: boolean; upgraded?: boolean; exhaustOnPlay?: boolean } | null;
+  pendingCardChoose?: { choices: string[]; free?: boolean; freeTurn?: boolean; retain?: boolean; upgraded?: boolean; exhaustOnPlay?: boolean; fromDrawPile?: boolean } | null;
   /** 结算队列深度保护 */
   effectDepth: number;
   /** 难度阶梯修正（敌人伤害与生命都读这里；缺省视为无修正） */

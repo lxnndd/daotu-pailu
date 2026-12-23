@@ -68,10 +68,37 @@ const DESC_KEYWORDS = [
 ];
 const escapeHtml = (x) => x.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const highlightDescKeywords = (escaped) => {
-  let out = escaped;
+  let out = escaped.replace(/\{绝对唯一\}/g, '绝对唯一');
   for (const kw of DESC_KEYWORDS) out = out.split(kw).join(`<span class="kw">${kw}</span>`);
   return out;
 };
+/** 统一计算手牌实际可打出费用（含尖刺护手 +1 能力费 与 璀璨围巾第 5 张免费） */
+function effectiveCardCost(card, st) {
+  const def = data.cards.get(card.defId);
+  if (!def) return 0;
+  let cost = computeCost(data, card, st);
+  if (!st || cost < 0) return cost;
+  const P = st.relicPassives || {};
+  if ((P.power_cost_plus || 0) > 0 && def.type === 'power') cost += Number(P.power_cost_plus);
+  if ((P.nth_card_free || 0) > 0 && st.cardsPlayedThisTurn + 1 === Number(P.nth_card_free)) cost = 0;
+  return cost;
+}
+/** 统一清理前端临时状态与延迟定时器（重开 / 新开局时调用） */
+function resetUiTransientState() {
+  if (G._endTimer) { clearTimeout(G._endTimer); G._endTimer = null; }
+  if (G._turnTimer) { clearTimeout(G._turnTimer); G._turnTimer = null; }
+  G.testMode = false;
+  G.battleMapOpen = false;
+  G.mapFromReward = false;
+  G.potionReplaceOpen = false;
+  G.chooseOpen = false;
+  G.atkMinion = null;
+  G.potionSel = null;
+  G.sel = null;
+  G.busy = false;
+  const mp = document.getElementById('mapPanel');
+  if (mp) mp.classList.remove('on');
+}
 const descHtml = (id, up) => {
   const text = cardDesc(id, up);
   if (!text) return '';
@@ -165,13 +192,15 @@ function previewAttackDmg(st, cardInst, base, defender) {
   let ench = 0;
   if (cardInst.enchant?.type === 'sharp') ench += cardInst.enchant.value;
   if (cardInst.enchant?.type === 'vigorous' && !st.relicCounters.has('__vig_' + cardInst.uid)) ench += cardInst.enchant.value;
+  if (cardInst.retainDamageBonus) ench += cardInst.retainDamageBonus;
+  if (cardInst.defId === 'special_flying_sword') ench += getStatus(st.player, 'flying_sword_bonus');
   const maul = cardInst.defId === 'neutral_maul' ? getStatus(st.player, 'maul_bonus') : 0;
   const bonus = getStatus(st.player, 'attack_bonus_turn');
   const pct = getStatus(st.player, 'first_attack_bonus') + (st.attacksPlayedThisTurn === 0 ? getStatus(st.player, 'first_attack_bonus_hp_cost') : 0);
   const tgt = defender || { hp: 100, maxHp: 100, block: 0, statuses: new Map() };
   let dmg = computeAttackDamage({
     data, attacker: st.player, defender: tgt,
-    base: base + ench + maul + bonus, flatBonus: relicFlat, pctBonus: pct, relics: st.relics,
+    base: base + ench + maul + bonus, flatBonus: relicFlat, pctBonus: pct, relics: st.relics, state: st,
   });
   const bootMin = P?.boot_min ?? 0;
   if (bootMin > 0 && dmg > 0 && dmg < bootMin) dmg = bootMin;
@@ -181,6 +210,7 @@ function previewAttackDmg(st, cardInst, base, defender) {
 function previewBlockGain(st, cardInst, base) {
   let amt = base;
   if (cardInst.enchant?.type === 'nimble') amt += cardInst.enchant.value;
+  if (cardInst.retainBlockBonus) amt += cardInst.retainBlockBonus;
   if (getStatus(st.player, 'no_card_block') > 0) return 0;
   const def = data.cards.get(cardInst.defId);
   const fasten = getStatus(st.player, 'defense_block_bonus');
@@ -191,15 +221,20 @@ function previewBlockGain(st, cardInst, base) {
   let dex = getStatus(st.player, 'dexterity');
   const dnp = Number(P?.dex_when_no_potion ?? 0);
   if (dnp > 0 && Number(st.potionCount ?? 0) === 0) dex += dnp;
-  return amt > 0 ? Math.max(0, amt + dex) : 0;
+  if (amt <= 0) return 0;
+  let total = amt + dex;
+  if (getStatus(st.player, 'frail') > 0) total = Math.floor(total * 0.75);
+  return Math.max(0, total);
 }
 function liveDescHtml(cardInst, defender) {
   const st = G.state;
   if (!st || !cardInst) return descHtml(cardInst.defId, cardInst.upgraded);
-  const text = cardDesc(cardInst.defId, cardInst.upgraded);
+  const def0 = data.cards.get(cardInst.defId);
+  const useUp = cardInst.upgraded || (st.relics.includes('relic_razor_tooth') && (def0?.type === 'attack' || def0?.type === 'skill'));
+  const text = cardDesc(cardInst.defId, useUp);
   if (!text) return '';
-  let out = escapeHtml(text);
-  const ops = collectCardNumOps(effectsOf(data, cardInst));
+  let out = escapeHtml(text).replace(/\{绝对唯一\}/g, '绝对唯一');
+  const ops = collectCardNumOps(effectsOf(data, useUp ? { ...cardInst, upgraded: true } : cardInst));
   const dmgSet = new Set(ops.dmgs.map((d) => d.base));
   const blkSet = new Set(ops.blks);
   if (dmgSet.size > 0) {
@@ -214,6 +249,24 @@ function liveDescHtml(cardInst, defender) {
       if (val === base) return full;
       const cls = val > base ? 'numUp' : 'numDown';
       return `造成 <span class="${cls}">${val}</span> 点伤害`;
+    });
+    out = out.replace(/造成 (\d+) 次 (\d+) 点伤害/g, (full, tStr, nStr) => {
+      const base = Number(nStr);
+      if (!dmgSet.has(base)) return full;
+      const tgt = defender || loneEnemy();
+      const val = previewAttackDmg(st, cardInst, base, tgt);
+      if (val === base) return full;
+      const cls = val > base ? 'numUp' : 'numDown';
+      return `造成 ${tStr} 次 <span class="${cls}">${val}</span> 点伤害`;
+    });
+    out = out.replace(/造成 (\d+) 伤/g, (full, nStr) => {
+      const base = Number(nStr);
+      if (!dmgSet.has(base)) return full;
+      const tgt = defender || loneEnemy();
+      const val = previewAttackDmg(st, cardInst, base, tgt);
+      if (val === base) return full;
+      const cls = val > base ? 'numUp' : 'numDown';
+      return `造成 <span class="${cls}">${val}</span> 伤`;
     });
   }
   if (blkSet.size > 0) {
@@ -432,8 +485,8 @@ function recBattleObs(st) {
     discardCount: st.discardPile.length,
     exhaustCount: st.exhaustPile.length,
     summons: st.summons.filter((s) => s.hp > 0).map((s) => ({
-      id: s.defId, kind: s.kind, hp: s.hp, atk: s.attack || 0,
-      canAtk: s.kind === 'minion' && !s.summonedThisTurn && !s.attackedThisTurn,
+      id: s.defId, kind: s.kind, hp: s.hp, atk: s.atk || 0,
+      canAtk: s.kind === 'minion' && !!s.canAttack && !s.hasAttacked,
     })),
     enemies: st.enemies.map((e, idx) => ({
       idx, id: e.defId, hp: e.hp, maxHp: e.maxHp, block: e.block,

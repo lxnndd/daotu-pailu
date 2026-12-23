@@ -10,7 +10,7 @@
 //
 // 用法：node tools/audit-content.ts [--verbose]
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadGameData } from '../src/data/loader.ts';
@@ -20,9 +20,19 @@ const SRC = join(HERE, '..', 'src', 'core');
 const VERBOSE = process.argv.includes('--verbose');
 
 const data = loadGameData();
-const effectsSrc = readFileSync(join(SRC, 'effects.ts'), 'utf8');
-const runSrc = readFileSync(join(SRC, 'run.ts'), 'utf8');
-const engineSrc = readFileSync(join(SRC, 'engine.ts'), 'utf8');
+function readModuleTree(baseDir: string, name: string): string {
+  const dir = join(baseDir, name);
+  return [
+    readFileSync(join(baseDir, `${name}.ts`), 'utf8'),
+    ...(existsSync(dir)
+      ? readdirSync(dir).filter((f) => f.endsWith('.ts')).sort().map((f) => readFileSync(join(dir, f), 'utf8'))
+      : []),
+  ].join('\n');
+}
+
+const effectsSrc = readModuleTree(SRC, 'effects');
+const runSrc = readModuleTree(SRC, 'run');
+const engineSrc = readModuleTree(SRC, 'engine');
 const enemySrc = readFileSync(join(SRC, 'enemyAI.ts'), 'utf8');
 const allSrc = [effectsSrc, runSrc, engineSrc, enemySrc].join('\n');
 

@@ -91,7 +91,7 @@
           "id": "illusion",
           "zh": "幻影",
           "en": "Illusory Spores",
-          "intent": "unknown",
+          "intent": "attack",
           "damage": 6
         },
         {
@@ -230,7 +230,7 @@
           "id": "goop",
           "zh": "黏液",
           "en": "Goop",
-          "intent": "debuff",
+          "intent": "attack",
           "damage": 3
         },
         {
@@ -543,7 +543,7 @@
           "id": "haunt",
           "zh": "缠魂",
           "en": "Haunt",
-          "intent": "buff",
+          "intent": "debuff",
           "effects": [
             {
               "op": "apply_status",
@@ -580,7 +580,7 @@
           "id": "shrinker",
           "zh": "收缩",
           "en": "Shrinker",
-          "intent": "buff",
+          "intent": "attack",
           "damage": 5
         },
         {
@@ -721,7 +721,7 @@
           "id": "sleep",
           "zh": "沉睡",
           "en": "Sleep",
-          "intent": "unknown",
+          "intent": "attack",
           "damage": 8
         },
         {
@@ -742,7 +742,7 @@
           "id": "sleep_move_2",
           "zh": "沉睡",
           "en": "Sleep Move 2",
-          "intent": "unknown",
+          "intent": "attack",
           "damage": 8
         },
         {

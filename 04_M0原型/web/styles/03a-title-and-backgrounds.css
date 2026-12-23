@@ -1,0 +1,335 @@
+  /* ══════════ v141 标题画面 / 开始界面 ══════════ */
+  #ov.titleMode{background:
+    radial-gradient(1100px 560px at 50% 8%, rgba(224,169,74,.13), rgba(0,0,0,0) 62%),
+    radial-gradient(820px 460px at 50% 104%, rgba(90,156,224,.10), rgba(0,0,0,0) 66%),
+    linear-gradient(180deg,#0b0d13,#08090d)}
+  #ov.titleMode::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'><g fill='none' stroke='%23e0a94a' stroke-opacity='0.35' stroke-width='1'><path d='M0 250 Q60 214 120 246 T240 242 T360 250'/><path d='M0 286 Q60 250 120 282 T240 278 T360 286'/><path d='M0 322 Q60 286 120 318 T240 314 T360 322'/><circle cx='300' cy='70' r='26' stroke-opacity='0.22'/><circle cx='300' cy='70' r='15' stroke-opacity='0.18'/></g></svg>");
+    background-size:360px 360px}
+  #ov.titleMode #ovBox{background:transparent;border:0;box-shadow:none;max-width:1080px;padding:10px 18px 84px}
+  .titleWrap{position:relative}
+  .titleRule{width:120px;height:1px;margin:2px auto 10px;
+    background:linear-gradient(90deg,rgba(224,169,74,0),rgba(224,169,74,.85),rgba(224,169,74,0))}
+  .gameTitle{font-size:46px;font-weight:800;letter-spacing:16px;text-indent:16px;text-align:center;
+    color:#f6e3b6;text-shadow:0 0 26px rgba(224,169,74,.5),0 0 60px rgba(224,169,74,.22),0 3px 0 #4a3413}
+  .titleSub{margin:4px 0 16px;text-align:center;font-size:12.5px;letter-spacing:7px;color:#b6a478}
+  .titleSub .verTag{margin-left:10px;letter-spacing:1px;color:#6d7590;font-size:11px}
+  .classCards{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:4px 0 14px}
+  .classCard{position:relative;width:172px;padding:14px 12px 12px;border-radius:14px;cursor:pointer;text-align:center;
+    background:linear-gradient(180deg,#1b2130 0%,#141822 100%);border:1px solid #2c3346;color:var(--fg);
+    transition:transform .16s ease,border-color .16s,box-shadow .16s}
+  .classCard:hover{transform:translateY(-5px);border-color:rgba(224,169,74,.85);
+    box-shadow:0 12px 26px rgba(0,0,0,.55),inset 0 0 0 1px rgba(224,169,74,.28)}
+  .classCard .seal{width:68px;height:68px;margin:0 auto 9px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:800;color:#241a06;
+    background:radial-gradient(circle at 35% 28%,#f4d79c,#c8993f 70%,#9d7526);
+    box-shadow:0 0 18px rgba(224,169,74,.32),inset 0 -2px 6px rgba(0,0,0,.35)}
+  .classCard .cname{font-size:16.5px;font-weight:700;letter-spacing:3px;margin-bottom:5px}
+  .classCard .cdesc{font-size:11.5px;line-height:1.55;color:#8f97ab}
+  .titleAsc{margin:6px auto 12px;max-width:660px;text-align:left;border:1px solid #262c3c;border-radius:12px;
+    background:rgba(22,26,36,.72)}
+  .titleAsc>summary{cursor:pointer;padding:8px 14px;font-size:13px;color:#b9c0d2;list-style:none;
+    display:flex;align-items:center;gap:6px}
+  .titleAsc>summary::-webkit-details-marker{display:none}
+  .titleAsc>summary::after{content:'▾';margin-left:auto;color:#6d7590;transition:transform .15s}
+  .titleAsc[open]>summary::after{transform:rotate(180deg)}
+  .titleAsc>summary .ascIco{color:var(--accent)}
+  .titleAsc>summary b{color:#e8cf94;font-weight:700}
+  .titleAsc .ascHint,.titleAsc .ascRow,.titleAsc .ascDesc{margin:0 14px 10px}
+  .titleAsc .ascHint{font-size:11.5px;color:#7b839a}
+  .titleActions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:2px}
+  .tBtn{padding:9px 18px;border-radius:10px;font-size:13px;cursor:pointer;
+    background:linear-gradient(180deg,#1c2231,#161a26);color:#c9d0e2;border:1px solid #313a52;
+    transition:border-color .15s,color .15s,background .15s}
+  .tBtn:hover{border-color:rgba(224,169,74,.8);color:#f0d9a4;background:linear-gradient(180deg,#232a3c,#1a1f2c)}
+  .tBtn.accent{border-color:rgba(224,169,74,.7);color:#f2d9a1;
+    background:linear-gradient(180deg,#2a2418,#1d1a12)}
+  .tBtn.accent:hover{background:linear-gradient(180deg,#3a301c,#241f14)}
+  @media (max-width:820px){
+    .gameTitle{font-size:32px;letter-spacing:9px;text-indent:9px}
+    .classCard{width:142px}
+  }
+
+  .titlePoem{text-align:center;font-size:12px;letter-spacing:5px;color:#8a7a56;margin:-10px 0 16px}
+
+  /* ══════════ v207 五职业与怪物头像 ══════════ */
+  .cAvatar{display:block;width:100%;height:100%;line-height:0;position:relative}
+  .cAvatar.hasImg img,.eAvatar img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;pointer-events:none;-webkit-user-drag:none}
+  .avFallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-weight:800;font-size:28px;color:#f6e2c0}
+  .classCard .seal{overflow:hidden;border:2px solid rgba(224,169,74,.72);box-shadow:0 0 16px rgba(224,169,74,.28),0 4px 12px rgba(0,0,0,.5)}
+  #player.pveFight .eAvatar.me .cAvatar{width:100%;height:100%}
+  .pvpHero .portrait .cAvatar{width:100%;height:100%;border-radius:50%;overflow:hidden}
+
+  /* ══════════ v145 五职业动态战斗背景 ══════════ */
+  html{background:#0b0e15}
+  body{background:transparent}
+  body[data-cls]::before,body[data-cls]::after{content:'';position:fixed;inset:0;pointer-events:none;background-repeat:no-repeat;background-size:cover}
+  body[data-cls]::before{z-index:0}
+  body[data-cls]::after{z-index:0}
+  body[data-cls]>:not(#ov):not(#mapPanel):not(#tip):not(.deckCmpBackdrop):not(.cmpDetailBackdrop):not(#bgFx):not(#flash){position:relative;z-index:1}
+  body[data-cls] #board{background:transparent}
+  body[data-cls] #handArea{background:linear-gradient(180deg,rgba(8,11,18,.62),rgba(4,7,12,.9))}
+  body[data-cls] #top{background:rgba(12,16,24,.72)}
+  #board #manaRow{z-index:2}
+  .titleVer{position:fixed;left:20px;bottom:14px;font-size:11px;letter-spacing:2px;color:#5d6478;font-family:ui-monospace,Consolas,monospace;z-index:5}
+  /* 剑修 · 原画背景 + 分层动态特效 */
+  body[data-cls="sword"]{
+    background:linear-gradient(150deg,#0d1830 0%,#16224a 40%,#0a0c1c 100%)}
+  body[data-cls="sword"]::before{
+    background-image:url("assets/bg-sword.jpg");
+    background-size:cover;background-position:center 20%;
+    filter:saturate(1.02) contrast(1.02) brightness(.68)}
+  body[data-cls="sword"]::after{display:none}
+  /* 符修 · 原画背景（女道士 / 符箓 / 铜钱 / 鼎） */
+  body[data-cls="talisman"]{
+    background:linear-gradient(180deg,#121826 0%,#1a1b22 60%,#0a0a0e 100%)}
+  body[data-cls="talisman"]::before{
+    background-image:url("assets/bg-talisman.jpg?v=206");
+    background-size:cover;background-position:center 20%;
+    filter:brightness(.64) saturate(1.04) contrast(1.02)}
+  body[data-cls="talisman"]::after{display:none}
+  /* 丹修 · 原画背景（丹炉 / 还阳丹 / 云雾楼阁） */
+  body[data-cls="alchemy"]{
+    background:linear-gradient(180deg,#161c2a 0%,#1a1e26 58%,#080a0e 100%)}
+  body[data-cls="alchemy"]::before{
+    background-image:url("assets/bg-alchemy.jpg?v=206");
+    background-size:cover;background-position:center 20%;
+    filter:brightness(.68) saturate(1.06) contrast(1.02)}
+  body[data-cls="alchemy"]::after{display:none}
+  /* 体修 · 原画背景（金身武僧 / 佛珠 / 金光） */
+  body[data-cls="body"]{
+    background:linear-gradient(180deg,#1a1408 0%,#181208 58%,#080603 100%)}
+  body[data-cls="body"]::before{
+    background-image:url("assets/bg-body.jpg?v=206");
+    background-size:cover;background-position:center 20%;
+    filter:brightness(.62) saturate(1.08) contrast(1.04)}
+  body[data-cls="body"]::after{display:none}
+  /* 魔修 · 原画背景（血修符阵，横构图铺满） */
+  body[data-cls="demon"]{
+    background:linear-gradient(180deg,#160406 0%,#100305 60%,#070102 100%)}
+  body[data-cls="demon"]::before{
+    background-image:url("assets/bg-demon.jpg?v=206");
+    background-size:cover;background-position:center 20%;
+    filter:brightness(.74) saturate(1.06) contrast(1.06)}
+  body[data-cls="demon"]::after{display:none}
+  /* ── v207 Canvas2D 背景动态特效层 + 受击/格挡冲击特效 ── */
+  #bgFx{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;overflow:hidden}
+  body[data-cls] #bgFx{display:block}
+  #bgFxCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #bgFx .veil{position:absolute;inset:0;background:
+    radial-gradient(92% 72% at 50% 44%, rgba(0,0,0,.04) 24%, rgba(4,8,16,.54) 76%, rgba(3,6,12,.84) 100%),
+    linear-gradient(180deg, rgba(6,10,18,.32) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 64%, rgba(4,7,13,.74) 100%)}
+  body[data-cls="sword"] #bgFx .veil{background:
+    radial-gradient(92% 72% at 50% 44%, rgba(8,24,46,.04) 24%, rgba(4,10,22,.56) 76%, rgba(2,6,14,.86) 100%),
+    linear-gradient(180deg, rgba(6,12,24,.34) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 64%, rgba(4,8,16,.74) 100%)}
+  body[data-cls="talisman"] #bgFx .veil{background:
+    radial-gradient(92% 72% at 50% 44%, rgba(6,26,28,.04) 24%, rgba(5,12,18,.56) 76%, rgba(3,8,12,.86) 100%),
+    linear-gradient(180deg, rgba(6,12,18,.34) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 64%, rgba(4,9,14,.74) 100%)}
+  body[data-cls="alchemy"] #bgFx .veil{background:
+    radial-gradient(92% 72% at 50% 44%, rgba(22,18,8,.04) 24%, rgba(8,10,16,.56) 76%, rgba(4,6,10,.86) 100%),
+    linear-gradient(180deg, rgba(8,10,16,.34) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 64%, rgba(5,7,12,.74) 100%)}
+  body[data-cls="body"] #bgFx .veil{background:
+    radial-gradient(92% 72% at 50% 44%, rgba(28,18,4,.04) 24%, rgba(12,9,4,.56) 76%, rgba(6,4,2,.86) 100%),
+    linear-gradient(180deg, rgba(12,9,4,.34) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 64%, rgba(6,4,2,.74) 100%)}
+  body[data-cls="demon"] #bgFx .veil{background:
+    radial-gradient(92% 72% at 50% 44%, rgba(30,4,8,.04) 24%, rgba(14,3,6,.56) 76%, rgba(7,1,3,.86) 100%),
+    linear-gradient(180deg, rgba(14,3,6,.34) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 64%, rgba(7,2,4,.74) 100%)}
+  .fxBurst,.fxSlash{position:absolute;inset:-14px;border-radius:50%;pointer-events:none;z-index:12}
+  .fxBurst.dmg{border:2.5px solid rgba(255,112,96,.92);box-shadow:0 0 22px rgba(255,80,68,.65),inset 0 0 16px rgba(255,100,80,.4);animation:fxBurstAnim .38s ease-out forwards}
+  .fxBurst.blk{border:2.5px solid rgba(118,196,255,.92);box-shadow:0 0 20px rgba(90,168,255,.65),inset 0 0 16px rgba(120,200,255,.4);animation:fxBurstAnim .42s ease-out forwards}
+  .fxBurst.heal{border:2.5px solid rgba(108,224,132,.92);box-shadow:0 0 20px rgba(96,214,120,.6),inset 0 0 16px rgba(110,224,130,.38);animation:fxBurstAnim .42s ease-out forwards}
+  .fxSlash{border-radius:0;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,190,150,.96) 50%,rgba(255,255,255,0) 100%);height:4px;top:50%;bottom:auto;left:-18px;right:-18px;transform-origin:center;filter:drop-shadow(0 0 8px rgba(255,95,80,.9));animation:fxSlashAnim .3s ease-out forwards}
+  @keyframes fxBurstAnim{0%{transform:scale(.62);opacity:.96}100%{transform:scale(1.36);opacity:0}}
+  @keyframes fxSlashAnim{0%{transform:translateY(-2px) rotate(-28deg) scaleX(.2);opacity:1}45%{transform:translateY(-2px) rotate(-28deg) scaleX(1.1);opacity:1}100%{transform:translateY(-2px) rotate(-28deg) scaleX(1.25);opacity:0}}
+  .resumeDock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(660px,94vw);
+    display:flex;flex-direction:column;gap:8px;z-index:6;pointer-events:none}
+  .resumeDock>*{pointer-events:auto}
+  .resumeDock .resumeBox{margin:0}
+  .resumeDock .classRow{margin:0}
+  /* v154 卷轴箱：两包卡牌二选一 */
+  .packRow{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .packCol{cursor:pointer;border:1px solid var(--line2);border-radius:14px;padding:12px 14px 14px;
+    background:linear-gradient(180deg,rgba(28,32,44,.9),rgba(18,22,30,.94));
+    transition:transform .16s,border-color .16s,box-shadow .16s}
+  .packCol:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+  .packTitle{font:600 14px/1.4 var(--font-head);color:var(--accent);text-align:center;margin-bottom:10px;letter-spacing:2px}
+  .packCards{display:flex;gap:8px}
+  .packCol .card{width:132px}
+  .packCol .card .cd{font-size:10.5px}
+  /* v1.0.1 卡组面板：卡面样式 + 多张时数量角标 */
+  .deckGrid.deckGridCard{gap:12px;align-items:flex-start}
+  .deckCardWrap{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
+  .deckCount{position:absolute;right:6px;bottom:6px;font:800 11.5px/1 var(--font-body,#e6e9f2);color:#1a1206;
+    background:linear-gradient(180deg,#f2cb72,#bc872e);border:1px solid rgba(255,244,210,.7);
+    border-radius:8px;padding:3px 7px;box-shadow:0 2px 8px rgba(0,0,0,.5);z-index:8}
+  .relicChip{position:relative}
+  .relicChip .relicN{position:absolute;right:-3px;bottom:-3px;font-style:normal;font-size:10px;line-height:1;padding:2px 4px;border-radius:7px;background:var(--accent);color:#231a06;font-weight:700}
+  #top #btnLog,#top #btnRestart{border:1px solid var(--line2);border-radius:8px;background:var(--panel2);padding:6px 12px;color:var(--fg2);font-size:13px;cursor:pointer}
+  #top #btnLog:hover,#top #btnRestart:hover{border-color:var(--accent);color:var(--fg)}
+  .mBtn{border:1px solid var(--line2);border-radius:8px;background:var(--panel2);padding:5px 12px;color:var(--fg2);font-size:13px;cursor:pointer;margin-left:8px}
+  .mBtn:hover{border-color:var(--accent);color:var(--fg)}
+  .unit.rune[data-rune="summon_rune_totem"]{background-image:url(assets/rune-totem.webp);background-size:contain;background-position:center;background-repeat:no-repeat;border-color:rgba(224,169,74,.4);box-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .unit.rune[data-rune="summon_charging_seal"]{background-image:url(assets/rune-charging.webp);background-size:contain;background-position:center;background-repeat:no-repeat;border-color:rgba(224,169,74,.4);box-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .unit.rune[data-rune="summon_thunder_seal"]{background-image:url(assets/rune-thunder.webp);background-size:contain;background-position:center;background-repeat:no-repeat;border-color:rgba(224,169,74,.4);box-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .unit.rune[data-rune="summon_frost_rune"]{background-image:url(assets/rune-frost.webp);background-size:contain;background-position:center;background-repeat:no-repeat;border-color:rgba(224,169,74,.4);box-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .unit.rune[data-rune="summon_blood_rune"]{background-image:url(assets/rune-blood.webp);background-size:contain;background-position:center;background-repeat:no-repeat;border-color:rgba(224,169,74,.4);box-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .unit.rune[data-rune="summon_ward_rune"]{background-image:url(assets/rune-ward.webp);background-size:contain;background-position:center;background-repeat:no-repeat;border-color:rgba(224,169,74,.4);box-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .gainBox{margin:12px auto 0;max-width:520px;border:1px solid var(--line2);border-radius:10px;background:rgba(30,36,50,.6);padding:10px 14px}
+  .gainTitle{color:var(--accent);font-size:13px;margin-bottom:8px}
+  .gainList{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .gainChip{border:1px solid var(--line2);border-radius:8px;background:var(--panel2);padding:4px 10px;font-size:13px;color:var(--fg)}
+  .potionIcon.hasImg{background:none;border:none;box-shadow:none}
+  .potionIcon .piImg{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+  .potionIcon{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:22px;background:radial-gradient(70% 70% at 50% 30%,rgba(255,255,255,.10),rgba(255,255,255,0) 70%),#1a2030;
+    border:1px solid var(--line2);box-shadow:0 2px 6px rgba(0,0,0,.35);position:relative;cursor:help;flex:0 0 auto}
+  .potionIcon.r-common{border-color:#6f7a93}
+  .potionIcon.r-uncommon{border-color:#7cc0f5;box-shadow:0 0 8px rgba(90,156,224,.35)}
+  .potionIcon.r-rare{border-color:#ffd35c;box-shadow:0 0 10px rgba(255,200,90,.4)}
+  .potionIcon.sm{width:34px;height:34px;font-size:17px;border-radius:9px}
+  .shopIconCard{position:relative;border:1px solid rgba(218,176,92,.34);border-radius:10px;
+    background:radial-gradient(circle at 50% 34%,rgba(54,44,58,.78),rgba(20,16,24,.9));
+    padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:0;
+    transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+  .shopIconCard:not(.sold):not(.cantAfford):hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  .shopIconCard.sold{opacity:.28;filter:grayscale(.75);pointer-events:none}
+  .shopIconCard .sicPrice{font-size:11.5px;font-weight:700;color:#ffd479;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+  .shopIconCard .sicPrice .orig{text-decoration:line-through;color:#9ea6bc;font-size:10px;margin-right:3px;font-weight:500}
+  .shopIconCard .sicMark{font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;height:42px}
+  .shopIconCard .sicMark .ri{width:40px;height:40px;border-radius:9px;object-fit:cover}
+  .shopIconCard .sicMark .remoji{font-size:34px;line-height:1}
+  .upDiffBox{margin:12px auto 0;max-width:520px;border:1px solid var(--line2);border-radius:10px;background:rgba(30,36,50,.6);padding:10px 14px;text-align:left}
+  .upDiffTitle{color:var(--accent);font-size:13px;margin-bottom:6px}
+  .upDiffBody{font-size:13px;color:var(--fg2);line-height:1.6;white-space:pre-wrap}
+  .cmpPotionGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;justify-content:center;max-width:1180px;margin:0 auto}
+  .potionCmp{border:1px solid var(--line2);border-radius:12px;background:linear-gradient(180deg,rgba(28,34,48,.9),rgba(18,22,32,.95));padding:12px 10px 10px;text-align:center;display:flex;flex-direction:column;align-items:stretch;gap:5px;height:232px;box-sizing:border-box;overflow:hidden}
+  .potionCmp .pcIcon{display:flex;justify-content:center;margin-bottom:2px;flex:none}
+  .potionCmp .potionIcon.hasImg{width:62px;height:62px;border:0;background:none}
+  .potionCmp .potionIcon.hasImg .piImg{width:62px;height:62px;border-radius:12px}
+  .potionCmp .pcName{font-size:14px;font-weight:700;color:#f2e6c8;flex:none;line-height:1.3}
+  .potionCmp.r-common .pcName{color:#e6ebf5}
+  .potionCmp.r-uncommon .pcName{color:#7cc0f5}
+  .potionCmp.r-rare .pcName{color:#ffd35c}
+  .potionCmp .pcRar{font-size:11px;color:var(--fg3);letter-spacing:1px;flex:none}
+  .potionCmp .pcDesc{font-size:12px;color:var(--fg2);line-height:1.5;margin-top:2px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;word-break:break-word;white-space:normal;text-align:center;display:flex;align-items:flex-start;justify-content:center;padding:0 2px}
+  .potionCmp .pcDesc::-webkit-scrollbar{display:none}
+  .pickGrid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:12px}
+  .pickWrap{position:relative;cursor:pointer;transition:transform .12s,filter .12s}
+  .pickWrap:hover{transform:translateY(-4px)}
+  .pickWrap.no{filter:grayscale(.7) brightness(.62);cursor:not-allowed}
+  .pickWrap.no:hover{transform:none}
+  .pickWrap .pickCount{position:absolute;right:-4px;bottom:6px;background:#1b2030;border:1px solid var(--accent);color:var(--accent);border-radius:9px;font-size:12px;padding:1px 7px}
+  .gainCards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+  .gainCards .card,.transRow .card{width:132px;min-height:196px;font-size:12px}
+  .gainCards .card .cd,.transRow .card .cd{font-size:11px;line-height:1.4}
+  .transBox{margin-top:12px;padding:10px;border:1px solid #3a3550;border-radius:10px;background:rgba(120,90,200,.12)}
+  .transTitle{color:#c8b0ff;font-weight:700;margin-bottom:8px;text-align:center}
+  .transRow{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0}
+  .transArrow{font-size:22px;color:#c8b0ff}
+  .potion{width:56px;height:64px;padding:4px;display:flex;align-items:center;justify-content:center}
+  .potion .potionIcon.hasImg{width:52px;height:52px;border:0;background:none;padding:0}
+  .potion .potionIcon.hasImg .piImg{width:52px;height:52px;border-radius:9px}
+  .potion .pSlot{font-size:24px;line-height:1}
+  .eb.used{opacity:.45;filter:grayscale(1)}
+
+  /* ── v182 手机战斗手牌：v119 卡面（168×246）在手机上占掉半屏、遮住敌我信息 → 收一档 ──
+     只在 ≤820px 生效，桌面卡面完全不动。宽度 104px 时 390 屏一行约 3.4 张、可横向滑动。 */
+  @media (max-width: 820px){
+    #hand{min-height:0;padding:4px 4px 2px;gap:7px}
+    #hand .card,#hand .card.t-minion{width:clamp(82px,24.5vw,104px);border-radius:10px}
+    #hand .card{min-height:0;height:clamp(106px,32.2vw,140px);padding:20px 4px 3px}
+    #hand .card::before{left:5px;right:5px;top:23px;height:38px;border-radius:6px;border-width:2px}
+    #hand .card::after{left:5px;right:5px;top:23px;height:38px;font-size:21px}
+    #hand .card .cost{width:20px;height:20px;font-size:11px;left:3px;top:3px}
+    #hand .card .cn{left:25px;right:4px;top:3px;height:18px;font-size:10.5px;border-radius:4px}
+    #hand .card .ct{margin:42px auto 0;font-size:8.5px;padding:1px 6px;border-radius:3px}
+    #hand .card .cd{margin:2px 0 0;font-size:9px;line-height:1.2;max-height:38px;overflow:hidden}
+    /* 随从牌：绝对版式按比例收 */
+    #hand .card.t-minion{height:clamp(106px,32.2vw,140px);min-height:0;padding:0}
+    #hand .card.t-minion::before,#hand .card.t-minion .mfig{left:50%;width:46px;margin-left:-23px;right:auto;top:6px;height:46px;border-width:0}
+    #hand .card.t-minion .mfig{font-size:18px}
+    #hand .card.t-minion .mfig .mfigImg{width:36px;height:36px}
+    #hand .card.t-minion .cn{left:4px;right:4px;top:55px;height:15px;font-size:9.5px}
+    #hand .card.t-minion::after{right:6px;top:5px;width:9px;height:9px;border-radius:2px}
+    #hand .card.t-minion .cd{left:4px;right:4px;top:70px;bottom:26px;padding:0 2px;font-size:8px;line-height:1.2;max-height:64px}
+    #hand .card.t-minion .ct{left:12px;right:12px;bottom:3px;font-size:7.5px}
+    #hand .card.t-minion .matk,#hand .card.t-minion .mhp{width:19px;height:19px;font-size:11px;bottom:3px}
+    #hand .card.t-minion .matk{left:3px}
+    #hand .card.t-minion .mhp{right:3px}
+    /* v192：手机卡小，v122 的 66px 单剑装饰会盖住描述区 → 缩到 34px 并贴角 */
+    #hand .card.t-minion .mstats::after,#pvpHand .card.t-minion .mstats::after{left:-5px;bottom:-6px;width:34px;height:34px}
+    /* v208 商店手机端排版：上排横向顺滑滚动、下排双无色卡 + 货架 + 横向删牌条 */
+    #ovBox.shopMode{padding:4px 4px 10px}
+    .shopTopBar{padding:8px 10px;gap:8px;margin-bottom:8px}
+    .shopHeadMeta h2{font-size:18px}
+    .shopRug{padding:12px 10px 12px}
+    .shopRug::before,.shopRug::after{display:none}
+    .shopRowTop{display:flex;overflow-x:auto;gap:10px;padding:8px 2px 4px;scroll-snap-type:x proximity;scrollbar-width:none}
+    .shopRowTop::-webkit-scrollbar{display:none}
+    .shopRowTop .shopCardSlot{flex:0 0 132px;scroll-snap-align:start}
+    .shopRowBot{display:flex;flex-direction:column;gap:12px}
+    .shopNeutralPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    #ovBox.shopMode .shopCard:not(.t-minion),#ovBox.shopMode .shopCard.t-minion{min-height:198px}
+    .shopCard .cd{max-height:104px;overflow:hidden}
+    .shopMidShelf{min-height:0}
+    .shopRemoveCard{max-width:none;min-height:0;flex-direction:row;padding:10px 14px;gap:12px}
+    .shopRmSeal{width:46px;height:46px}
+    .choiceRow .card{zoom:.84}
+    .choiceRow .card .cd{max-height:92px;overflow:hidden}
+    #handArea .potion .piImg{width:36px;height:36px}
+    #handArea .potion{min-height:36px;padding:4px 4px 3px}
+    /* 底栏一行放下：牌堆计数不换行、药水槽缩到 34、按钮更薄 */
+    #handSide .pile{font-size:10.5px;gap:6px;white-space:nowrap}
+    #handSide .pile span{gap:2px}
+    #handSide .potion{width:32px;height:32px;min-height:0;padding:0}
+    #handSide .potion .piImg{width:28px;height:28px}
+    #handSide > #btnEnd{min-height:30px;font-size:12.5px;padding:4px 10px}
+    /* 战场头像按手机屏收一档，保证玩家血量球/力量/法力不被手牌压住 */
+    #board .enemy .eAvWrap,#player.pveFight .eAvWrap{width:68px;height:68px}
+    #board .enemy .eAvatar,#player.pveFight .eAvatar{width:68px;height:68px;font-size:26px}
+    #board .enemy.kind-boss .eAvWrap,#board .enemy.kind-boss .eAvatar{width:76px;height:76px}
+    #board .enemy .hpOrb,#player.pveFight .hpOrb{width:34px;height:34px;right:-10px;bottom:-2px}
+    #board .enemy .hpOrb span,#player.pveFight .hpOrb span{font-size:10.5px}
+    #board .enemy .blk,#player.pveFight .blk{width:34px;height:34px;min-width:34px;left:-10px;bottom:-2px;font-size:12px}
+    #board .enemy .enm,#player.pveFight .enm{font-size:12px;margin-top:5px;padding:0 34px}
+    #board .enemy .eIntent{font-size:11px;padding:2px 7px}
+    #board .enemy .eIntentFx{font-size:10px}
+    .manaPips i{width:10px;height:10px}
+    /* 玩家法力：人物下方左侧竖成一列（横排改竖排） */
+    body #board #manaRow{position:absolute!important;left:6px!important;right:auto!important;bottom:8px!important;width:max-content!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;z-index:3}
+    body #board #manaRow .mLbl{display:none!important}
+    body #board #manaRow .manaPips{display:flex!important;flex-direction:column!important;gap:3px!important;margin:0!important;grid-template-columns:none!important}
+    body #board #manaRow .manaPips i{width:13px!important;height:13px!important}
+    #playerRow{gap:6px}
+    #tapPreview.on{display:flex;flex-direction:column;gap:4px;width:calc(100% - 12px);max-width:390px;margin:0 auto 4px;padding:7px 11px;border-radius:10px;background:rgba(16,20,30,.92);border:1px solid rgba(224,169,74,.55);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+    #tapPreview .tpHead{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#f2e6c8}
+    #tapPreview .tpCost{width:20px;height:20px;border-radius:50%;background:var(--accent);color:#241a06;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex:none}
+    #tapPreview .tpType{font-size:11px;color:var(--fg3);margin-left:auto}
+    #tapPreview .tpDesc{font-size:12.5px;line-height:1.45;color:var(--fg2)}
+    #tapPreview .tpStats{font-size:12px;font-weight:700;color:#f0c46a}
+  }
+
+  /* v201 首页背景：Qwen 生成的水墨远山横幅（无文字，避免与页面标题重影） */
+  #ov.titleMode{
+    background:
+      radial-gradient(1100px 560px at 50% 8%, rgba(224,169,74,.14), rgba(0,0,0,0) 62%),
+      radial-gradient(820px 460px at 50% 104%, rgba(90,156,224,.10), rgba(0,0,0,0) 66%),
+      linear-gradient(180deg, rgba(7,9,15,.46) 0%, rgba(7,9,15,.28) 30%, rgba(7,9,15,.46) 52%, rgba(7,9,15,.34) 74%, rgba(7,9,15,.74) 100%),
+      url("assets/bg-title.webp") center center / cover no-repeat,
+      linear-gradient(180deg,#0b0d13,#08090d);
+    background-color:#0b0d13;
+  }
+
+  /* v205：手牌实时演算变色 / 瞄准弧线 / 商店买不起置灰 / 静音 / 手机预览兜底 */
+  .card .cd .numUp,.tpDesc .numUp{color:#7fd6a0;font-weight:800}
+  .card .cd .numDown,.tpDesc .numDown{color:#ff8f8f;font-weight:800}
+  #aimSvg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:905;display:none}
+  #aimSvg.on{display:block}
+  #aimPath{fill:none;stroke:rgba(240,196,106,.9);stroke-width:4;stroke-dasharray:10 8;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(240,196,106,.45))}
+  #aimHead{fill:#f0c46a;filter:drop-shadow(0 0 6px rgba(240,196,106,.5))}
+  #aimSvg.hot #aimPath{stroke:#ff7a6b;filter:drop-shadow(0 0 10px rgba(255,110,95,.75))}
+  #aimSvg.hot #aimHead{fill:#ff7a6b;filter:drop-shadow(0 0 10px rgba(255,110,95,.8))}
+  .shopCard.cantAfford,.shopIconCard.cantAfford,.shopRemoveCard.cantAfford{opacity:.54;filter:saturate(.6)}
+  .shopIconCard.cantAfford .sicPrice{color:var(--red)}
+  #btnMute{padding:4px 8px;min-width:34px}
+  #tapPreview{display:none}

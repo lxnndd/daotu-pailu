@@ -25,6 +25,7 @@ function freshState(seed = 12345) {
   state.phase = 'player_action';
   state.turn = 1;
   state.energy = 99;
+  state.lostHpLastTurn = 5;
   return { state, rng };
 }
 

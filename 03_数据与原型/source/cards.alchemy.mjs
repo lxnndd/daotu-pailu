@@ -337,11 +337,11 @@ export const alchemyCards = [
   {
     id: 'alchemy_slag_refine', zh: '化渣', en: 'Refine Dregs',
     type: 'skill', rarity: 'common', cost: 1, target: 'self',
-    effects: [B(6), { op: 'exhaust', target: 'hand', count: 1 }, DR(1)],
+    effects: [B(6), DR(1), { op: 'exhaust', target: 'hand', count: 1 }],
     zh_desc: '获得 6 点格挡，抽 1 张牌，消耗 1 张手牌。',
     en_desc: 'Gain 6 Block and draw 1 card. Exhaust 1 card in hand.',
     upgrade: {
-      effects: [B(9), { op: 'exhaust', target: 'hand', count: 1 }, DR(1)],
+      effects: [B(9), DR(1), { op: 'exhaust', target: 'hand', count: 1 }],
       zh_desc: '获得 9 点格挡，抽 1 张牌，消耗 1 张手牌。',
       en_desc: 'Gain 9 Block and draw 1 card. Exhaust 1 card in hand.',
     },

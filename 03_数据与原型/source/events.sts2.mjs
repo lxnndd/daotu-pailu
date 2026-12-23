@@ -296,7 +296,7 @@ export const sts2Events = [
     id: 'sts2_mushroom_hunger', act: 2, zh: '蘑菇饥渴', en: 'Mushroom Hunger',
     zh_text: '温馨营地的火上烤着各种蘑菇，你饿得连旁边的死者都没注意到。', en_text: 'Mushrooms roast over a campfire; you are starving.',
     options: [
-            { id: 'big', zh: '吃下大蘑菇', en: 'Eat the Big Mushroom', effects: [SPECIFIC_RELIC('relic_big_mushroom'), { op: 'max_hp', amount: 20 }], zh_result: '获得「大蘑菇」并 +20 最大生命。', en_result: 'Gain Big Mushroom and +20 Max HP.' },
+            { id: 'big', zh: '吃下大蘑菇', en: 'Eat the Big Mushroom', effects: [SPECIFIC_RELIC('relic_big_mushroom')], zh_result: '获得「大蘑菇」（+20 最大生命）。', en_result: 'Gain Big Mushroom (+20 Max HP).' },
       { id: 'fragrant', zh: '芳香蘑菇', en: 'Fragrant Mushroom', effects: [HURT(15), UP(2)], zh_result: '失去 15 点生命，随机升级 2 张牌。', en_result: 'Lose 15 HP. Upgrade 2 cards.' },
     ],
   },

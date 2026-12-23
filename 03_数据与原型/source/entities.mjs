@@ -498,10 +498,11 @@ export const relics = [
     id: 'relic_pantograph', zh: "缩放仪", en: "Pantograph", rarity: 'relic',
     rarity_key: "uncommon", pool: "shared",
     trigger: 'turn_start',
+    limit: { once_per_combat: true },
     condition: {"type":"enemy_is_boss"},
     effects: [{"op":"heal","amount":25,"target":"self"}],
-    note: "忠实：Boss 战开始时回复 25 点生命（改为 Boss 战首次回合开始）",
-    zh_desc: "缩放仪：Boss 战开始时回复 25 点生命（改为 Boss 战首次回合开始）",
+    note: "忠实：Boss 战开始时回复 25 点生命（每场一次）",
+    zh_desc: "缩放仪：Boss 战开始时回复 25 点生命（每场一次）",
     en_desc: "Pantograph",
   },
   {
@@ -592,6 +593,7 @@ export const relics = [
     id: 'relic_self_forming_clay', zh: "自成型黏土", en: "Self-Forming Clay", rarity: 'relic',
     rarity_key: "uncommon", pool: "shared",
     trigger: 'on_lose_hp',
+    limit: { per_turn: true },
     effects: [{"op":"block_next_turn","amount":3}],
     note: "忠实：每回合首次失血 → 下回合 3 格挡（block_next_turn）",
     zh_desc: "每回合第一次失去生命时，下回合获得 3 点格挡。",
@@ -883,7 +885,7 @@ export const relics = [
     id: 'relic_rainbow_ring', zh: "彩虹戒指", en: "Rainbow Ring", rarity: 'relic',
     rarity_key: "rare", pool: "shared",
     trigger: 'passive',
-    extra_triggers: [{"trigger":"on_card_played","condition":{"type":"card_type_first_this_turn","value":"attack"},"effects":[{"op":"apply_status","status":"strength","stacks":1,"target":"self"},{"op":"apply_status","status":"dexterity","stacks":1,"target":"self"}]},{"trigger":"on_card_played","condition":{"type":"card_type_first_this_turn","value":"skill"},"effects":[{"op":"apply_status","status":"strength","stacks":1,"target":"self"},{"op":"apply_status","status":"dexterity","stacks":1,"target":"self"}]},{"trigger":"on_card_played","condition":{"type":"card_type_first_this_turn","value":"power"},"effects":[{"op":"apply_status","status":"strength","stacks":1,"target":"self"},{"op":"apply_status","status":"dexterity","stacks":1,"target":"self"}]}],
+    extra_triggers: [{"trigger":"on_card_played","limit":{"per_turn":true},"condition":{"type":"card_type_first_this_turn","value":"attack"},"effects":[{"op":"apply_status","status":"strength","stacks":1,"target":"self"},{"op":"apply_status","status":"dexterity","stacks":1,"target":"self"}]},{"trigger":"on_card_played","limit":{"per_turn":true},"condition":{"type":"card_type_first_this_turn","value":"skill"},"effects":[{"op":"apply_status","status":"strength","stacks":1,"target":"self"},{"op":"apply_status","status":"dexterity","stacks":1,"target":"self"}]},{"trigger":"on_card_played","limit":{"per_turn":true},"condition":{"type":"card_type_first_this_turn","value":"power"},"effects":[{"op":"apply_status","status":"strength","stacks":1,"target":"self"},{"op":"apply_status","status":"dexterity","stacks":1,"target":"self"}]}],
     effects: [],
     note: "忠实：每回合各类型首张牌 +1 力量 +1 敏捷（3 条 extra_triggers）",
     zh_desc: "每回合首次各打出 1 张攻击/技能/能力牌时，获得 1 点力量和 1 点敏捷。",
@@ -1060,6 +1062,7 @@ export const relics = [
     id: 'relic_burning_sticks', zh: "燃烧木棍", en: "Burning Sticks", rarity: 'relic',
     rarity_key: "shop", pool: "shop",
     trigger: 'on_exhaust',
+    limit: { once_per_combat: true },
     condition: {"type":"card_type","value":"skill"},
     effects: [{"op":"copy_last_exhausted_card"}],
     note: "忠实：本场首次消耗技能牌 → 复制入手",
@@ -1202,8 +1205,8 @@ export const relics = [
     rarity_key: "shop", pool: "shop",
     trigger: 'turn_start',
     condition: {"type":"turn_number","value":1},
-    effects: [{"op":"apply_status","status":"retain_hand","stacks":1,"target":"self"}],
-    zh_desc: "三角铃鼓",
+    effects: [{"op":"apply_status","status":"retain_this_turn","stacks":1,"target":"self"}],
+    zh_desc: "第一回合结束时保留所有手牌。",
     en_desc: "Ringing Triangle",
   },
   {
@@ -1575,7 +1578,7 @@ export const relics = [
     trigger: 'pick_up',
     ancient_group: "orobas",
     ancient_act: 2,
-    effects: [{"op":"transform_cards","count":1}],
+    effects: [{"op":"transform_cards","count":1,"scope":"basic"}],
     note: "忠实：变化 1 张基础牌",
     zh_desc: "古老牙齿：变化 1 张基础牌",
     en_desc: "Archaic Tooth",
@@ -1594,7 +1597,7 @@ export const relics = [
   {
     id: 'relic_beautiful_bracelet', zh: "华美手镯", en: "Beautiful Bracelet", rarity: 'relic',
     rarity_key: "ancient", pool: "ancient",
-    trigger: 'combat_start',
+    trigger: 'pick_up',
     ancient_group: "nonupeipe",
     ancient_act: 3,
     effects: [{"op":"enchant_random","type":"swift","value":3,"count":3}],
@@ -2010,6 +2013,7 @@ export const relics = [
     id: 'relic_music_box', zh: "音乐盒", en: "Music Box", rarity: 'relic',
     rarity_key: "ancient", pool: "ancient",
     trigger: 'on_attack_played',
+    limit: { per_turn: true },
     ancient_group: "vakuu",
     ancient_act: 3,
     effects: [{"op":"copy_played_card_ethereal"}],
@@ -2612,9 +2616,9 @@ export const relics = [
     id: 'relic_talisman_pouch_plus', zh: "百符囊·千符", en: "Pouch: Thousand Talismans", rarity: 'relic',
     rarity_key: "starter", pool: "starter",
     trigger: 'combat_start',
-    effects: [{"op":"summon","unit":"summon_rune_totem","count":2},{"op":"summon","unit":"summon_frost_rune","count":1},{"op":"apply_status","status":"summon_limit_up","stacks":3,"target":"self"},{"op":"block","amount":4,"target":"self"}],
-    note: "忠实：欧洛巴斯之触的强化版初始遗物（比本体多召唤 1 个随从；描述不提符上限）",
-    zh_desc: "每场战斗开始时召唤 2 个力符与 1 个霜符，获得 4 点格挡。",
+    effects: [{"op":"summon","unit":"summon_rune_totem","count":1},{"op":"summon","unit":"summon_frost_rune","count":1},{"op":"summon","unit":"summon_ward_rune","count":1},{"op":"apply_status","status":"summon_limit_up","stacks":3,"target":"self"},{"op":"block","amount":4,"target":"self"}],
+    note: "忠实：欧洛巴斯之触的强化版初始遗物（比本体多召唤 1 个护符，避免同名符去重）",
+    zh_desc: "每场战斗开始时召唤力符、霜符与护符各 1 个，获得 4 点格挡。",
     en_desc: "Pouch: Thousand Talismans",
   },
   {
@@ -2722,7 +2726,7 @@ export const enemies = [
         "id": "illusion",
         "zh": "幻影",
         "en": "Illusory Spores",
-        "intent": "unknown",
+        "intent": "attack",
         "damage": 6
       },
       {
@@ -2861,7 +2865,7 @@ export const enemies = [
         "id": "goop",
         "zh": "黏液",
         "en": "Goop",
-        "intent": "debuff",
+        "intent": "attack",
         "damage": 3
       },
       {
@@ -3174,7 +3178,7 @@ export const enemies = [
         "id": "haunt",
         "zh": "缠魂",
         "en": "Haunt",
-        "intent": "buff",
+        "intent": "debuff",
         "effects": [
           {
             "op": "apply_status",
@@ -3211,7 +3215,7 @@ export const enemies = [
         "id": "shrinker",
         "zh": "收缩",
         "en": "Shrinker",
-        "intent": "buff",
+        "intent": "attack",
         "damage": 5
       },
       {
@@ -3352,7 +3356,7 @@ export const enemies = [
         "id": "sleep",
         "zh": "沉睡",
         "en": "Sleep",
-        "intent": "unknown",
+        "intent": "attack",
         "damage": 8
       },
       {
@@ -3373,7 +3377,7 @@ export const enemies = [
         "id": "sleep_move_2",
         "zh": "沉睡",
         "en": "Sleep Move 2",
-        "intent": "unknown",
+        "intent": "attack",
         "damage": 8
       },
       {

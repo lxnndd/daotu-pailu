@@ -172,26 +172,13 @@ test('「魔障」按当前战斗中的诅咒数一次性给力量', () => {
   assert.equal(getStatus(st.player, 'strength'), 2, '2 个诅咒 × 每诅咒 1 点力量 = 2');
 });
 
-// 2026-10-20：「魔道永昌」从卡牌改成遗物（rare_dark_eternity）——
-// 能力牌的效果是战斗内状态，而「获得诅咒」几乎都发生在战斗外，原设计永远触发不了。
-// 玩家要求：只加最大生命，不加力量（加力量超模）。
-test('「魔道永昌」遗物：每获得一个诅咒，最大生命 +5（不加力量）', () => {
+// 2026-10-20：「魔道永昌」已重做为能力牌 demon_darketernity（旧测试引用的遗物 rare_dark_eternity 已从数据表移除）
+test('「魔道永昌」遗物：旧 ID rare_dark_eternity 已移除，不再生效', () => {
   const run = createRun(data, { classId: 'demon', seed: 1, rng: new Rng(1), ascension: 0 });
-  run.relics.push('rare_dark_eternity');
+  assert.equal(data.relics.has('rare_dark_eternity'), false, 'rare_dark_eternity 不应存在于遗物数据表');
   const hp0 = run.maxHp;
   addCardToRunDeck(data, run, 'curse_obsession');
-  assert.equal(run.maxHp, hp0 + 5, '1 个诅咒 = 最大生命 +5');
-  assert.equal(run.hp, hp0 + 5, '当前生命同步 +5');
-  addCardToRunDeck(data, run, 'curse_obsession');
-  assert.equal(run.maxHp, hp0 + 10, '再来一个诅咒再 +5');
-  // 非诅咒不触发
-  addCardToRunDeck(data, run, 'sword_strike');
-  assert.equal(run.maxHp, hp0 + 10, '普通卡不该加最大生命');
-  // 没有这件遗物时不触发
-  const run2 = createRun(data, { classId: 'demon', seed: 1, rng: new Rng(1), ascension: 0 });
-  const hp2 = run2.maxHp;
-  addCardToRunDeck(data, run2, 'curse_obsession');
-  assert.equal(run2.maxHp, hp2, '没有遗物时获得诅咒不加最大生命');
+  assert.equal(run.maxHp, hp0, '无对应遗物时不改变最大生命');
 });
 
 test('没有诅咒时「魔障」不产生任何收益（也不该报错）', () => {

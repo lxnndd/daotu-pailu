@@ -137,10 +137,12 @@
     "zh": "无相",
     "en": "Intangible",
     "is_debuff": false,
-    "stacking": "duration_only",
-    "decay": "turn_end_decrement",
-    "zh_desc": "受到的所有伤害降为 1。",
-    "en_desc": "Reduce ALL damage taken to 1."
+    "stacking": "intensity_then_expire",
+    "decay": "turn_start_decrement",
+    "zh_desc": "受到的所有伤害降为 1，下回合开始时减少 1 层。",
+    "en_desc": "Reduce ALL damage taken to 1. Decreases by 1 at start of your next turn.",
+    "power_template_zh": "接下来 {stacks} 回合内受到的所有伤害降为 1 点。",
+    "power_template_en": "For the next {stacks} turn(s), all damage taken is reduced to 1."
   },
   {
     "id": "vulnerable",
@@ -567,18 +569,6 @@
     "power_template_en": "Prevent the next {stacks} instance(s) of damage."
   },
   {
-    "id": "intangible",
-    "zh": "无相",
-    "en": "Intangible",
-    "is_debuff": false,
-    "stacking": "duration_only",
-    "decay": "turn_end_clear",
-    "zh_desc": "本回合内你受到的所有伤害降为 1 点。",
-    "en_desc": "All damage you take this turn is reduced to 1.",
-    "power_template_zh": "本回合受到的所有伤害降为 1 点。",
-    "power_template_en": "All damage taken this turn is reduced to 1."
-  },
-  {
     "id": "stun",
     "zh": "眩晕",
     "en": "Stun",
@@ -924,6 +914,35 @@
     },
     "zh_desc": "回合结束时失去等量力量。",
     "en_desc": "At end of turn, lose that much Strength."
+  },
+  {
+    "id": "temp_dexterity",
+    "zh": "临时敏捷",
+    "en": "Temporary Dexterity",
+    "is_debuff": false,
+    "stacking": "duration_only",
+    "decay": "none",
+    "trigger": {
+      "on": "owner_turn_end",
+      "effects": [
+        {
+          "op": "apply_status",
+          "status": "dexterity",
+          "stacks_from": "self.temp_dexterity",
+          "target": "self",
+          "negative": true
+        },
+        {
+          "op": "apply_status",
+          "status": "temp_dexterity",
+          "stacks_from": "self.temp_dexterity",
+          "target": "self",
+          "negative": true
+        }
+      ]
+    },
+    "zh_desc": "回合结束时失去等量敏捷。",
+    "en_desc": "At end of turn, lose that much Dexterity."
   },
   {
     "id": "half_damage_low_hp",

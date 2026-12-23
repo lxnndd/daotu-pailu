@@ -77,14 +77,14 @@ export const enemiesAct2 = [
         "id": "flutter",
         "zh": "振翅",
         "en": "Flutter",
-        "intent": "buff",
+        "intent": "attack",
         "damage": 5
       },
       {
         "id": "escape",
         "zh": "逃遁",
         "en": "Escape",
-        "intent": "unknown",
+        "intent": "attack",
         "damage": 5
       }
     ],
@@ -112,7 +112,7 @@ export const enemiesAct2 = [
         "id": "toxic",
         "zh": "毒性",
         "en": "Toxic Cornucopia",
-        "intent": "debuff",
+        "intent": "attack",
         "damage": 7
       },
       {
@@ -167,7 +167,7 @@ export const enemiesAct2 = [
         "id": "snore",
         "zh": "鼾声",
         "en": "Snore",
-        "intent": "unknown",
+        "intent": "attack",
         "damage": 8
       },
       {
@@ -484,7 +484,7 @@ export const enemiesAct2 = [
         "id": "forbidden_incantation",
         "zh": "禁忌咒唱",
         "en": "Forbidden Incantation",
-        "intent": "buff",
+        "intent": "attack",
         "damage": 7
       },
       {
@@ -531,7 +531,7 @@ export const enemiesAct2 = [
         "id": "guard",
         "zh": "守御",
         "en": "Guard",
-        "intent": "defend",
+        "intent": "attack",
         "damage": 6,
         "block": 7
       },
@@ -574,7 +574,7 @@ export const enemiesAct2 = [
         "id": "wire_bind",
         "zh": "傀丝缠",
         "en": "Wire Bind",
-        "intent": "debuff",
+        "intent": "attack",
         "damage": 3,
         "effects": [
           {
@@ -610,7 +610,7 @@ export const enemiesAct2 = [
         "id": "distract",
         "zh": "扰乱",
         "en": "Distract",
-        "intent": "debuff",
+        "intent": "attack",
         "damage": 3
       },
       {
@@ -772,14 +772,14 @@ export const enemiesAct2 = [
         "id": "dampen",
         "zh": "压制",
         "en": "Dampen",
-        "intent": "buff",
+        "intent": "attack",
         "damage": 11
       },
       {
         "id": "prep",
         "zh": "蓄势",
         "en": "Prep",
-        "intent": "defend",
+        "intent": "attack",
         "damage": 11,
         "block": 4
       },

@@ -175,7 +175,7 @@ export const enemiesAct3 = [
         "id": "hex",
         "zh": "咒术",
         "en": "Hex",
-        "intent": "buff",
+        "intent": "attack",
         "damage": 15
       },
       {
@@ -350,7 +350,7 @@ export const enemiesAct3 = [
         "id": "fabricate",
         "zh": "制造",
         "en": "Fabricate",
-        "intent": "unknown",
+        "intent": "attack",
         "damage": 10
       },
       {
@@ -408,7 +408,7 @@ export const enemiesAct3 = [
         "id": "judicial_flight",
         "zh": "审判飞行",
         "en": "Judicial Flight",
-        "intent": "buff",
+        "intent": "attack",
         "damage": 14
       },
       {
@@ -453,14 +453,14 @@ export const enemiesAct3 = [
         "id": "vomit_ichor",
         "zh": "呕吐腐液",
         "en": "Vomit Ichor",
-        "intent": "debuff",
+        "intent": "attack",
         "damage": 15
       },
       {
         "id": "leeching_hug",
         "zh": "汲取拥抱",
         "en": "Leeching Hug",
-        "intent": "buff",
+        "intent": "debuff",
         "effects": [
           {
             "op": "apply_status",
@@ -707,7 +707,7 @@ export const enemiesAct3 = [
         "id": "noise",
         "zh": "噪音",
         "en": "Noise",
-        "intent": "debuff",
+        "intent": "attack",
         "damage": 8
       },
       {
@@ -954,7 +954,7 @@ export const enemiesAct3 = [
         "id": "flamethrower",
         "zh": "火焰喷射",
         "en": "Flamethrower",
-        "intent": "debuff",
+        "intent": "attack",
         "damage": 16
       },
       {
@@ -1029,7 +1029,7 @@ export const enemiesAct3 = [
         "id": "puppet_strings",
         "zh": "傀儡丝",
         "en": "Puppet Strings",
-        "intent": "buff",
+        "intent": "attack",
         "damage": 21,
         "ignore_block": true
       },
@@ -1037,7 +1037,7 @@ export const enemiesAct3 = [
         "id": "you_are_mine",
         "zh": "你属于我",
         "en": "You Are Mine",
-        "intent": "buff",
+        "intent": "debuff",
         "effects": [
           {
             "op": "apply_status",
@@ -1063,7 +1063,7 @@ export const enemiesAct3 = [
         "id": "burn_bright_for_me",
         "zh": "为我燃烧",
         "en": "Burn Bright for Me",
-        "intent": "defend",
+        "intent": "attack",
         "damage": 21,
         "block": 9
       },

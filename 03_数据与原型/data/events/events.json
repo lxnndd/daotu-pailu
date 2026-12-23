@@ -1318,14 +1318,10 @@
             {
               "op": "grant_specific_relic",
               "relic_id": "relic_big_mushroom"
-            },
-            {
-              "op": "max_hp",
-              "amount": 20
             }
           ],
-          "zh_result": "获得「大蘑菇」并 +20 最大生命。",
-          "en_result": "Gain Big Mushroom and +20 Max HP."
+          "zh_result": "获得「大蘑菇」（+20 最大生命）。",
+          "en_result": "Gain Big Mushroom (+20 Max HP)."
         },
         {
           "id": "fragrant",

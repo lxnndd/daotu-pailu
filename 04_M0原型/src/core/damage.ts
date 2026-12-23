@@ -4,7 +4,7 @@
 // 禁止在其它文件里散落伤害计算。
 
 import type { GameData, Combatant, BattleState, SummonInstance } from './types.ts';
-import { getStatus, addStatus } from './state.ts';
+import { getStatus, addStatus, setStatus } from './state.ts';
 import { minionHasKeyword, sumBoardPassive } from './races.ts';
 
 /** rules.mjs 里状态定义上的 modifier 块（「魔化」「不败」这类常驻乘区） */
@@ -103,17 +103,19 @@ export function computeAttackDamage(input: AttackDamageInput): number {
   v += getStatus(attacker, 'vigor');
   // 额外加算（遗物 / 首次攻击等）
   v += input.flatBonus ?? 0;
-  // 红头骨（Red Skull）：生命 ≤50% 时攻击牌常驻 +3 伤害
-  if (input.relics?.includes('relic_red_skull') && attacker.hp * 100 <= attacker.maxHp * 50) v += 3;
+  // 红头骨（Red Skull）：仅玩家生命 ≤50% 时玩家攻击牌常驻 +3 伤害
+  const isPlayerAtk = input.state ? attacker === input.state.player : true;
+  const isPlayerDef = input.state ? defender === input.state.player : false;
+  if (isPlayerAtk && input.relics?.includes('relic_red_skull') && attacker.hp * 100 <= attacker.maxHp * 50) v += 3;
 
-  // MULTIPLY：攻击方虚弱（纸鹤：40% 而非 25% 减伤）
+  // MULTIPLY：攻击方虚弱（纸鹤：敌方虚弱时 40% 而非 25% 减伤）
   if (getStatus(attacker, 'weak') > 0) {
-    const weakMul = input.relics?.includes('relic_paper_krane') ? 0.6 : 0.75;
+    const weakMul = (!isPlayerAtk && input.relics?.includes('relic_paper_krane')) ? 0.6 : 0.75;
     v *= weakMul;
   }
-  // MULTIPLY：防御方易伤（纸青蛙：75% 而非 50% 增伤）
+  // MULTIPLY：防御方易伤（纸青蛙：敌方易伤时 75% 而非 50% 增伤）
   if (getStatus(defender, 'vulnerable') > 0) {
-    const vulMul = input.relics?.includes('relic_paper_phrog') ? 1.75 : 1.5;
+    const vulMul = (!isPlayerDef && input.relics?.includes('relic_paper_phrog')) ? 1.75 : 1.5;
     v *= vulMul;
   }
   // MULTIPLY：额外百分比（狂战之魂 / 魔化）
@@ -145,14 +147,6 @@ export function applyDamage(
     state.pendingAttacker = opts.attacker ?? state.enemies.find((e) => e.hp > 0) ?? null;
   }
 
-  // 缓冲（Buffer，照搬杀戮尖塔）：抵消下一次受到的任何伤害
-  const buf = getStatus(target, 'buffer');
-  if (buf > 0 && remaining > 0) {
-    target.statuses.set('buffer', buf - 1);
-    state.log.push(`${target === state.player ? '你' : '敌人'}的「缓冲」抵消了 ${remaining} 点伤害`);
-    remaining = 0;
-  }
-
   // 遁形（evade）：免疫前 2 次常规物理攻击（不包括无视格挡的伤害）
   if (remaining > 0 && opts.isAttack && !opts.ignoreBlock) {
     const inst = target as Partial<SummonInstance>;
@@ -166,11 +160,12 @@ export function applyDamage(
     }
   }
 
-  // 迷失（confuse）：受到攻击后，使攻击者获得 1 层迷失
+  // 迷失（confuse）：受到攻击后，使攻击者获得 1 层迷失（标记施加回合防止当回合末立即衰减归零）
   if (opts.isAttack && amount > 0 && opts.attacker) {
     const inst = target as Partial<SummonInstance>;
     if (inst.defId && minionHasKeyword(data, state, inst as SummonInstance, 'confuse')) {
       addStatus(opts.attacker, 'confused', 1);
+      (opts.attacker as { __confusedAppliedTurn?: number }).__confusedAppliedTurn = state.turn;
       state.log.push(`「${data.summons.get(inst.defId)?.zh ?? inst.defId}」使攻击者陷入迷失（1 层）`);
     }
   }
@@ -258,8 +253,20 @@ export function applyDamage(
   }
 
 
+  // 缓冲（Buffer，照搬杀戮尖塔）：格挡吸收后仍会掉血时才抵消
+  const buf = getStatus(target, 'buffer');
+  if (buf > 0 && remaining > 0) {
+    setStatus(target, 'buffer', buf - 1);
+    state.log.push(`${target === state.player ? '你' : '敌人'}的「缓冲」抵消了 ${remaining} 点伤害`);
+    remaining = 0;
+  }
+
   const hpLost = Math.min(target.hp, remaining);
   target.hp -= hpLost;
+  // 甲壳（Plated Armor）：每次受到攻击且实际掉血时减少 1 层
+  if (opts.isAttack && hpLost > 0 && getStatus(target, 'plated') > 0) {
+    setStatus(target, 'plated', getStatus(target, 'plated') - 1);
+  }
   // 孤注一掷（The Gambit）：受到未被格挡的攻击伤害 → 立刻死亡
   if (opts.isAttack && target === state.player && hpLost > 0 && getStatus(state.player, 'gambit') > 0) {
     state.log.push('孤注一掷：受到未被格挡的攻击伤害，立刻死亡');
@@ -285,12 +292,12 @@ export function applyDamage(
       // 体修「荆棘之王」：荆棘伤害翻倍
       const mult = getStatus(target, 'thorns_double') > 0 ? 2 : 1;
       const reflect = thorns * mult;
-      const src = opts.attacker ?? (target === state.player ? state.enemies.find((e) => e.hp > 0) : state.player);
+      const src = opts.attacker ?? (target === state.player ? state.enemies.find((e) => e.hp > 0) : null);
       if (src) {
         const before = src.hp;
         src.hp = Math.max(0, src.hp - reflect);
         state.log.push(`荆棘反弹 ${reflect} 点给 ${src.id}`);
-        if (before > 0 && src.hp <= 0) state.killsThisCombat++;
+        if (before > 0 && src.hp <= 0 && target === state.player) state.killsThisCombat++;
       }
     }
   }
@@ -298,16 +305,23 @@ export function applyDamage(
   return hpLost;
 }
 
-/** 玩家获得格挡（统一入口，便于触发「获得格挡时」类效果） */
-export function gainBlock(data: GameData, state: BattleState, amount: number): void {
+/** 玩家获得格挡（统一入口，便于触发「获得格挡时」类效果；fromCard=true 时受敏捷与脆弱影响） */
+export function gainBlock(data: GameData, state: BattleState, amount: number, fromCard = true): void {
   if (amount <= 0) return;
-  // 敏捷加成
-  let dex = getStatus(state.player, 'dexterity');
-  // 腰带扣（Belt Buckle）：没有药水时额外 +N 敏捷
-  const dnp = Number((state.relicPassives as { dex_when_no_potion?: number } | undefined)?.dex_when_no_potion ?? 0);
-  if (dnp > 0 && Number(state.potionCount ?? 0) === 0) dex += dnp;
-  state.player.block += amount + dex;
-  state.gainedBlockThisTurn += amount + dex;
+  let total = amount;
+  if (fromCard) {
+    // 敏捷加成
+    let dex = getStatus(state.player, 'dexterity');
+    // 腰带扣（Belt Buckle）：没有药水时额外 +N 敏捷
+    const dnp = Number((state.relicPassives as { dex_when_no_potion?: number } | undefined)?.dex_when_no_potion ?? 0);
+    if (dnp > 0 && Number(state.potionCount ?? 0) === 0) dex += dnp;
+    total = amount + dex;
+    // 脆弱（Frail）：从卡牌获得的格挡降低 25%
+    if (getStatus(state.player, 'frail') > 0) total = Math.floor(total * 0.75);
+  }
+  total = Math.max(0, total);
+  state.player.block += total;
+  state.gainedBlockThisTurn += total;
 }
 
 export function gainBlockFor(target: Combatant, amount: number): void {

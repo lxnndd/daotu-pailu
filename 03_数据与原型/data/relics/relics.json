@@ -777,7 +777,7 @@
     ],
     "note": "忠实：每消耗 5 张抽 1（count_trigger cards_exhausted）",
     "zh_desc": "每消耗 5 张牌，抽 1 张牌。",
-    "en_desc": "Every 5 cards exhausted you play, Draw 1 card(s)",
+    "en_desc": "Every 5 cards you exhaust, Draw 1 card(s)",
     "hidden": false
   },
   {
@@ -985,6 +985,9 @@
     "rarity_key": "uncommon",
     "pool": "shared",
     "trigger": "turn_start",
+    "limit": {
+      "once_per_combat": true
+    },
     "condition": {
       "type": "enemy_is_boss"
     },
@@ -995,9 +998,9 @@
         "target": "self"
       }
     ],
-    "note": "忠实：Boss 战开始时回复 25 点生命（改为 Boss 战首次回合开始）",
-    "zh_desc": "缩放仪：Boss 战开始时回复 25 点生命（改为 Boss 战首次回合开始）",
-    "en_desc": "At the start of each turn If [undescribed condition: enemy_is_boss], Heal 25 HP",
+    "note": "忠实：Boss 战开始时回复 25 点生命（每场一次）",
+    "zh_desc": "缩放仪：Boss 战开始时回复 25 点生命（每场一次）",
+    "en_desc": "At the start of each turn  (once per combat) If [undescribed condition: enemy_is_boss], Heal 25 HP",
     "hidden": false
   },
   {
@@ -1191,6 +1194,9 @@
     "rarity_key": "uncommon",
     "pool": "shared",
     "trigger": "on_lose_hp",
+    "limit": {
+      "per_turn": true
+    },
     "effects": [
       {
         "op": "block_next_turn",
@@ -1199,7 +1205,7 @@
     ],
     "note": "忠实：每回合首次失血 → 下回合 3 格挡（block_next_turn）",
     "zh_desc": "每回合第一次失去生命时，下回合获得 3 点格挡。",
-    "en_desc": "When you lose HP Gain 3 Block at the start of your next turn",
+    "en_desc": "When you lose HP  (once per turn) Gain 3 Block at the start of your next turn",
     "hidden": false
   },
   {
@@ -1824,6 +1830,9 @@
     "extra_triggers": [
       {
         "trigger": "on_card_played",
+        "limit": {
+          "per_turn": true
+        },
         "condition": {
           "type": "card_type_first_this_turn",
           "value": "attack"
@@ -1845,6 +1854,9 @@
       },
       {
         "trigger": "on_card_played",
+        "limit": {
+          "per_turn": true
+        },
         "condition": {
           "type": "card_type_first_this_turn",
           "value": "skill"
@@ -1866,6 +1878,9 @@
       },
       {
         "trigger": "on_card_played",
+        "limit": {
+          "per_turn": true
+        },
         "condition": {
           "type": "card_type_first_this_turn",
           "value": "power"
@@ -1889,7 +1904,7 @@
     "effects": [],
     "note": "忠实：每回合各类型首张牌 +1 力量 +1 敏捷（3 条 extra_triggers）",
     "zh_desc": "每回合首次各打出 1 张攻击/技能/能力牌时，获得 1 点力量和 1 点敏捷。",
-    "en_desc": " When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity",
+    "en_desc": " When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity (once per turn)  When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity (once per turn)  When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity (once per turn) ",
     "hidden": false
   },
   {
@@ -2256,6 +2271,9 @@
     "rarity_key": "shop",
     "pool": "shop",
     "trigger": "on_exhaust",
+    "limit": {
+      "once_per_combat": true
+    },
     "condition": {
       "type": "card_type",
       "value": "skill"
@@ -2267,7 +2285,7 @@
     ],
     "note": "忠实：本场首次消耗技能牌 → 复制入手",
     "zh_desc": "每场战斗第一次消耗技能牌时，将其复制品加入手牌。",
-    "en_desc": "When you exhaust a card If [undescribed condition: card_type], [undescribed: copy_last_exhausted_card]",
+    "en_desc": "When you exhaust a card  (once per combat) If [undescribed condition: card_type], [undescribed: copy_last_exhausted_card]",
     "hidden": false
   },
   {
@@ -2556,13 +2574,13 @@
     "effects": [
       {
         "op": "apply_status",
-        "status": "retain_hand",
+        "status": "retain_this_turn",
         "stacks": 1,
         "target": "self"
       }
     ],
-    "zh_desc": "每回合开始时，若这是第 1 回合，获得 1 层符文金字塔",
-    "en_desc": "At the start of each turn If it is turn 1, Gain 1 Runic Pyramid",
+    "zh_desc": "第一回合结束时保留所有手牌。",
+    "en_desc": "At the start of each turn If it is turn 1, Gain 1 Retain Hand",
     "hidden": false
   },
   {
@@ -3364,7 +3382,8 @@
     "effects": [
       {
         "op": "transform_cards",
-        "count": 1
+        "count": 1,
+        "scope": "basic"
       }
     ],
     "note": "忠实：变化 1 张基础牌",
@@ -3401,7 +3420,7 @@
     "rarity": "relic",
     "rarity_key": "ancient",
     "pool": "ancient",
-    "trigger": "combat_start",
+    "trigger": "pick_up",
     "ancient_group": "nonupeipe",
     "ancient_act": 3,
     "effects": [
@@ -3414,7 +3433,7 @@
     ],
     "note": "忠实：拾取时给 3 张牌附魔「迅捷 3」（第一次打出抽 3 张牌）",
     "zh_desc": "拾取时，为 3 张牌附魔「迅捷 3」。",
-    "en_desc": "At the start of combat Enchant 3 random cards with Sharp 3.",
+    "en_desc": "On pickup Enchant 3 random cards with Sharp 3.",
     "hidden": false
   },
   {
@@ -4304,6 +4323,9 @@
     "rarity_key": "ancient",
     "pool": "ancient",
     "trigger": "on_attack_played",
+    "limit": {
+      "per_turn": true
+    },
     "ancient_group": "vakuu",
     "ancient_act": 3,
     "effects": [
@@ -4313,7 +4335,7 @@
     ],
     "note": "忠实：每回合首张攻击牌的虚无复制品入手",
     "zh_desc": "本回合打出第 1 张攻击牌时，将其「虚无」复制品加入手牌。",
-    "en_desc": "When you play an Attack [undescribed: copy_played_card_ethereal]",
+    "en_desc": "When you play an Attack  (once per turn) [undescribed: copy_played_card_ethereal]",
     "hidden": false
   },
   {
@@ -5547,11 +5569,16 @@
       {
         "op": "summon",
         "unit": "summon_rune_totem",
-        "count": 2
+        "count": 1
       },
       {
         "op": "summon",
         "unit": "summon_frost_rune",
+        "count": 1
+      },
+      {
+        "op": "summon",
+        "unit": "summon_ward_rune",
         "count": 1
       },
       {
@@ -5566,9 +5593,9 @@
         "target": "self"
       }
     ],
-    "note": "忠实：欧洛巴斯之触的强化版初始遗物（比本体多召唤 1 个随从；描述不提符上限）",
-    "zh_desc": "每场战斗开始时召唤 2 个力符与 1 个霜符，获得 4 点格挡。",
-    "en_desc": "At the start of combat Summon 2 Force Rune（Each turn, grant you 1 Strength. Decays after 3 turns. Untargetable. Unique）; Summon 1 Frost Rune（Each turn, deal 8 damage to a random enemy. Decays after 6 turns. Untargetable）; Summon limit +3; Gain 4 Block",
+    "note": "忠实：欧洛巴斯之触的强化版初始遗物（比本体多召唤 1 个护符，避免同名符去重）",
+    "zh_desc": "每场战斗开始时召唤力符、霜符与护符各 1 个，获得 4 点格挡。",
+    "en_desc": "At the start of combat Summon 1 Force Rune（Each turn, grant you 1 Strength. Decays after 3 turns. Untargetable. Unique）; Summon 1 Frost Rune（Each turn, deal 8 damage to a random enemy. Decays after 6 turns. Untargetable）; Summon 1 Ward Rune（Each turn, grant you 9 Block. Decays after 5 turns. Untargetable）; Summon limit +3; Gain 4 Block",
     "hidden": false
   },
   {

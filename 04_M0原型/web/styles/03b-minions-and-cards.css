@@ -1,0 +1,556 @@
+  /* ══════════ v211 随从卡面与战场随从 UI 美化 ══════════ */
+  .card.t-minion{
+    --mrim:#7c8ba6;
+    --mrimGlow:rgba(124,139,166,.22);
+    position:relative;padding:0!important;border-radius:13px;overflow:visible;
+    background:
+      radial-gradient(120% 56% at 50% 6%,rgba(232,188,88,.14),rgba(0,0,0,0) 62%),
+      linear-gradient(180deg,#242838 0%,#161923 58%,#0f1118 100%)!important;
+    border:1.5px solid var(--mrim)!important;
+    box-shadow:inset 0 1px 0 rgba(255,244,210,.22),inset 0 0 0 1px rgba(10,12,18,.88),0 10px 24px rgba(0,0,0,.55),0 0 16px var(--mrimGlow)!important;
+  }
+  .card.t-minion.r-common{--mrim:#7d8ca8;--mrimGlow:rgba(125,140,168,.20)}
+  .card.t-minion.r-uncommon{--mrim:#4ea4e0;--mrimGlow:rgba(78,164,224,.30)}
+  .card.t-minion.r-rare{--mrim:#e6b84c;--mrimGlow:rgba(230,184,76,.36)}
+  .card.t-minion.r-special{--mrim:#b984eb;--mrimGlow:rgba(185,132,235,.30)}
+  .card.t-minion::before,.card.t-minion::after,.card.t-minion .mstats::after{content:none!important;display:none!important}
+
+  /* 左上六边形费用压在齿轮边外沿，不遮中心立绘 */
+  .card.t-minion .cost{left:5px;top:5px;z-index:8}
+  /* 卡组数量角标移到右上角空白处，避开血量徽章 */
+  .card.t-minion .deckCount{top:6px;right:6px;bottom:auto;left:auto;z-index:8}
+
+  /* 中央金属齿轮圆窗立绘 + 下缘稀有度宝石（彻底解决手牌重叠遮挡） */
+  .card.t-minion .mfig{
+    position:absolute;left:50%;top:10px;width:92px;height:92px;margin-left:-46px;
+    display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;
+  }
+  .card.t-minion .mfigRing{
+    position:absolute;inset:0;border-radius:50%;
+    background:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'45.5'%20stroke%3D'%23d8ad4e'%20stroke-width%3D'6.5'%20stroke-dasharray%3D'9%207.2'%20stroke-linecap%3D'butt'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'40'%20stroke%3D'%23f0cf7b'%20stroke-width%3D'2'%20opacity%3D'.92'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'36.5'%20stroke%3D'%236e4d16'%20stroke-width%3D'1.5'%20opacity%3D'.85'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
+    filter:drop-shadow(0 3px 8px rgba(0,0,0,.7));pointer-events:none;z-index:1;
+  }
+  .card.t-minion .mfigPort{
+    position:relative;width:68px;height:68px;border-radius:50%;overflow:hidden;
+    background:radial-gradient(circle at 42% 35%,#222736 0%,#121520 68%,#090b10 100%);
+    display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1;z-index:2;
+    box-shadow:0 3px 10px rgba(0,0,0,.78);
+  }
+  .card.t-minion .mfigPort::after{
+    content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3;
+    box-shadow:inset 0 0 11px 4px rgba(8,10,16,.72),inset 0 0 0 2.5px var(--rar,#7d8ca8);
+  }
+  .card.t-minion .mfig .mfigImg{
+    width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;
+    filter:brightness(.94) contrast(1.06) saturate(1.06);user-select:none;
+  }
+  .card.t-minion .mGem{
+    position:absolute;left:50%;bottom:1px;width:11px;height:11px;
+    transform:translateX(-50%) rotate(45deg);border-radius:2.5px;z-index:5;
+    background:linear-gradient(135deg,#dfe6f4,#7d8ca8);
+    border:1px solid rgba(255,255,255,.68);
+    box-shadow:0 2px 6px rgba(0,0,0,.85),0 0 8px var(--mrimGlow);
+  }
+  .card.t-minion.r-uncommon .mGem{background:linear-gradient(135deg,#bae4ff,#3a93d4);box-shadow:0 2px 6px rgba(0,0,0,.85),0 0 10px rgba(78,164,224,.85)}
+  .card.t-minion.r-rare .mGem{background:linear-gradient(135deg,#fff2b2,#d99a24);box-shadow:0 2px 6px rgba(0,0,0,.85),0 0 12px rgba(242,190,72,.92)}
+  .card.t-minion.r-special .mGem{background:linear-gradient(135deg,#efd7ff,#9b59d8);box-shadow:0 2px 6px rgba(0,0,0,.85),0 0 10px rgba(185,132,235,.85)}
+
+  /* 古铜绶带卡名 + 内凹暗色铭文框 + 底部胶囊 */
+  .card.t-minion .cn{
+    position:absolute;left:8px;right:8px;top:107px;height:24px;margin:0;padding:0 6px;
+    display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;letter-spacing:.03em;
+    color:#f2e5c6;text-shadow:0 1px 3px rgba(0,0,0,.95);border-radius:6px;z-index:3;
+    background:linear-gradient(90deg,rgba(12,14,20,.12),rgba(28,24,18,.9) 18%,rgba(34,28,18,.94) 50%,rgba(28,24,18,.9) 82%,rgba(12,14,20,.12));
+    border-top:1px solid rgba(224,185,96,.38);border-bottom:1px solid rgba(224,185,96,.28);
+  }
+  .card.t-minion.r-uncommon .cn{color:#8ad0ff}
+  .card.t-minion.r-rare .cn{color:#ffd86b}
+  .card.t-minion.r-special .cn{color:#d7b3ff}
+
+  .card.t-minion .cd{
+    position:absolute;left:9px;right:9px;top:135px;bottom:39px;margin:0;padding:6px 7px;
+    border-radius:7px;background:rgba(8,10,16,.62);border:1px solid rgba(224,185,96,.16);
+    box-shadow:inset 0 2px 7px rgba(0,0,0,.55);
+    display:block;
+    font-size:10.2px;line-height:1.32;color:#e3e9f6;text-align:center;
+    word-break:break-word;overflow-wrap:anywhere;overflow:hidden;z-index:2;
+  }
+  .card.t-minion .ct{
+    position:absolute;left:50%;right:auto;top:auto;bottom:8px;transform:translateX(-50%);
+    width:max-content;margin:0;padding:1.5px 10px;border-radius:999px;
+    background:linear-gradient(180deg,rgba(42,34,22,.92),rgba(20,16,12,.95));
+    border:1px solid rgba(212,168,58,.36);color:#e4cfa0;font-size:10px;font-weight:700;letter-spacing:.1em;z-index:3;
+  }
+  /* ── v1.1.1 八大种族专属外框配色与异形立绘边框（机械齿轮 / 自然藤叶 / 人类纹章 / 亡灵骨刺 / 龙族龙鳞 / 元素晶阵 / 恶魔双角 / 魔神金印） ── */
+  .card.t-minion.race-nature{
+    background:radial-gradient(120% 58% at 50% 6%,rgba(74,196,108,.18),transparent 62%),linear-gradient(180deg,#162b1d 0%,#0f1c14 58%,#09120c 100%)!important;
+    border-color:color-mix(in srgb,var(--mrim) 65%,#43a85f 35%)!important;
+  }
+  .card.t-minion.race-nature .cn{background:linear-gradient(90deg,rgba(10,20,14,.1),rgba(20,44,28,.92) 20%,rgba(26,56,34,.95) 50%,rgba(20,44,28,.92) 80%,rgba(10,20,14,.1));border-color:rgba(92,204,122,.4)}
+  .card.t-minion.race-nature .cd{border-color:rgba(92,204,122,.2)}
+  .card.t-minion.race-nature .ct{background:linear-gradient(180deg,rgba(26,58,34,.92),rgba(14,32,20,.96));border-color:rgba(92,204,122,.46);color:#a7f0b9}
+  .card.t-minion.race-nature .mfigRing{
+    background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'43'%20stroke%3D'%233aa65a'%20stroke-width%3D'4'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'38'%20stroke%3D'%237ce697'%20stroke-width%3D'1.5'%20stroke-dasharray%3D'6%204'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%2359c878'%20stroke%3D'%23194726'%20stroke-width%3D'1'%3E%3Cpath%20d%3D'M50%202%20Q56%208%2050%2014%20Q44%208%2050%202Z'%2F%3E%3Cpath%20d%3D'M50%2086%20Q56%2092%2050%2098%20Q44%2092%2050%2086Z'%2F%3E%3Cpath%20d%3D'M2%2050%20Q8%2044%2014%2050%20Q8%2056%202%2050Z'%2F%3E%3Cpath%20d%3D'M86%2050%20Q92%2044%2098%2050%20Q92%2056%2086%2050Z'%2F%3E%3Cpath%20d%3D'M16%2016%20Q24%2016%2024%2024%20Q16%2024%2016%2016Z'%2F%3E%3Cpath%20d%3D'M84%2016%20Q84%2024%2076%2024%20Q76%2016%2084%2016Z'%2F%3E%3Cpath%20d%3D'M16%2084%20Q16%2076%2024%2076%20Q24%2084%2016%2084Z'%2F%3E%3Cpath%20d%3D'M84%2084%20Q76%2084%2076%2076%20Q84%2076%2084%2084Z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+
+  .card.t-minion.race-human{
+    background:radial-gradient(120% 58% at 50% 6%,rgba(86,158,240,.20),transparent 62%),linear-gradient(180deg,#18263c 0%,#101929 58%,#0a101b 100%)!important;
+    border-color:color-mix(in srgb,var(--mrim) 65%,#549be8 35%)!important;
+  }
+  .card.t-minion.race-human .cn{background:linear-gradient(90deg,rgba(10,16,28,.1),rgba(24,42,68,.92) 20%,rgba(30,52,82,.95) 50%,rgba(24,42,68,.92) 80%,rgba(10,16,28,.1));border-color:rgba(116,178,245,.42)}
+  .card.t-minion.race-human .cd{border-color:rgba(116,178,245,.2)}
+  .card.t-minion.race-human .ct{background:linear-gradient(180deg,rgba(30,54,88,.92),rgba(16,28,46,.96));border-color:rgba(116,178,245,.48);color:#b8dcff}
+  .card.t-minion.race-human .mfigRing{
+    background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'43'%20stroke%3D'%236caee8'%20stroke-width%3D'4'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'37.5'%20stroke%3D'%23e8c978'%20stroke-width%3D'1.8'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23e8c978'%20stroke%3D'%23223b5c'%20stroke-width%3D'1'%3E%3Cpolygon%20points%3D'50%2C1%2055%2C10%2050%2C15%2045%2C10'%2F%3E%3Cpolygon%20points%3D'50%2C99%2055%2C90%2050%2C85%2045%2C90'%2F%3E%3Cpolygon%20points%3D'1%2C50%2010%2C45%2015%2C50%2010%2C55'%2F%3E%3Cpolygon%20points%3D'99%2C50%2090%2C45%2085%2C50%2090%2C55'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+
+  .card.t-minion.race-undead{
+    background:radial-gradient(120% 58% at 50% 6%,rgba(155,104,228,.20),transparent 62%),linear-gradient(180deg,#231933 0%,#151020 58%,#0d0914 100%)!important;
+    border-color:color-mix(in srgb,var(--mrim) 65%,#9564db 35%)!important;
+  }
+  .card.t-minion.race-undead .cn{background:linear-gradient(90deg,rgba(14,10,22,.1),rgba(40,26,60,.92) 20%,rgba(50,32,74,.95) 50%,rgba(40,26,60,.92) 80%,rgba(14,10,22,.1));border-color:rgba(168,124,235,.42)}
+  .card.t-minion.race-undead .cd{border-color:rgba(168,124,235,.2)}
+  .card.t-minion.race-undead .ct{background:linear-gradient(180deg,rgba(52,32,76,.92),rgba(24,16,38,.96));border-color:rgba(168,124,235,.48);color:#dec4ff}
+  .card.t-minion.race-undead .mfigRing{
+    background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'43'%20stroke%3D'%238e5cd4'%20stroke-width%3D'3.5'%20stroke-dasharray%3D'15%204%206%204'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'37.5'%20stroke%3D'%23d7c6f5'%20stroke-width%3D'1.5'%20opacity%3D'.85'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23cbb5ed'%20stroke%3D'%232b1945'%20stroke-width%3D'1'%3E%3Cpolygon%20points%3D'50%2C1%2053%2C10%2047%2C10'%2F%3E%3Cpolygon%20points%3D'50%2C99%2053%2C90%2047%2C90'%2F%3E%3Cpolygon%20points%3D'1%2C50%2010%2C47%2010%2C53'%2F%3E%3Cpolygon%20points%3D'99%2C50%2090%2C47%2090%2C53'%2F%3E%3Cpolygon%20points%3D'15%2C15%2023%2C19%2019%2C23'%2F%3E%3Cpolygon%20points%3D'85%2C15%2081%2C23%2077%2C19'%2F%3E%3Cpolygon%20points%3D'15%2C85%2019%2C77%2023%2C81'%2F%3E%3Cpolygon%20points%3D'85%2C85%2077%2C81%2081%2C77'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+
+  .card.t-minion.race-dragon{
+    background:radial-gradient(120% 58% at 50% 6%,rgba(232,96,56,.22),transparent 62%),linear-gradient(180deg,#301915 0%,#1d100d 58%,#120908 100%)!important;
+    border-color:color-mix(in srgb,var(--mrim) 65%,#dc5e3c 35%)!important;
+  }
+  .card.t-minion.race-dragon .cn{background:linear-gradient(90deg,rgba(22,10,8,.1),rgba(58,24,18,.92) 20%,rgba(72,30,22,.95) 50%,rgba(58,24,18,.92) 80%,rgba(22,10,8,.1));border-color:rgba(240,124,78,.45)}
+  .card.t-minion.race-dragon .cd{border-color:rgba(240,124,78,.22)}
+  .card.t-minion.race-dragon .ct{background:linear-gradient(180deg,rgba(78,30,20,.92),rgba(38,14,10,.96));border-color:rgba(245,138,76,.5);color:#ffd2b0}
+  .card.t-minion.race-dragon .mfigRing{
+    background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'42'%20stroke%3D'%23d94f34'%20stroke-width%3D'4.5'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'37'%20stroke%3D'%23ffb954'%20stroke-width%3D'1.8'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23ffb44c'%20stroke%3D'%23611d11'%20stroke-width%3D'1'%3E%3Cpolygon%20points%3D'50%2C0%2054%2C10%2046%2C10'%2F%3E%3Cpolygon%20points%3D'75%2C7%2073%2C16%2067%2C12'%2F%3E%3Cpolygon%20points%3D'93%2C25%2084%2C29%2088%2C22'%2F%3E%3Cpolygon%20points%3D'100%2C50%2090%2C54%2090%2C46'%2F%3E%3Cpolygon%20points%3D'93%2C75%2088%2C78%2084%2C71'%2F%3E%3Cpolygon%20points%3D'75%2C93%2067%2C88%2073%2C84'%2F%3E%3Cpolygon%20points%3D'50%2C100%2046%2C90%2054%2C90'%2F%3E%3Cpolygon%20points%3D'25%2C93%2027%2C84%2033%2C88'%2F%3E%3Cpolygon%20points%3D'7%2C75%2016%2C71%2012%2C78'%2F%3E%3Cpolygon%20points%3D'0%2C50%2010%2C46%2010%2C54'%2F%3E%3Cpolygon%20points%3D'7%2C25%2012%2C22%2016%2C29'%2F%3E%3Cpolygon%20points%3D'25%2C7%2033%2C12%2027%2C16'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+
+  .card.t-minion.race-elemental{
+    background:radial-gradient(120% 58% at 50% 6%,rgba(68,202,235,.20),transparent 62%),linear-gradient(180deg,#132a36 0%,#0c1c25 58%,#071117 100%)!important;
+    border-color:color-mix(in srgb,var(--mrim) 65%,#42bede 35%)!important;
+  }
+  .card.t-minion.race-elemental .cn{background:linear-gradient(90deg,rgba(8,20,28,.1),rgba(18,48,62,.92) 20%,rgba(22,60,78,.95) 50%,rgba(18,48,62,.92) 80%,rgba(8,20,28,.1));border-color:rgba(98,214,242,.42)}
+  .card.t-minion.race-elemental .cd{border-color:rgba(98,214,242,.22)}
+  .card.t-minion.race-elemental .ct{background:linear-gradient(180deg,rgba(20,58,76,.92),rgba(10,30,40,.96));border-color:rgba(98,214,242,.5);color:#bdf3ff}
+  .card.t-minion.race-elemental .mfigRing{
+    background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Crect%20x%3D'15'%20y%3D'15'%20width%3D'70'%20height%3D'70'%20rx%3D'4'%20stroke%3D'%2347c9e8'%20stroke-width%3D'2.5'%2F%3E%3Crect%20x%3D'15'%20y%3D'15'%20width%3D'70'%20height%3D'70'%20rx%3D'4'%20transform%3D'rotate(45%2050%2050)'%20stroke%3D'%23a8f0ff'%20stroke-width%3D'2'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'38'%20stroke%3D'%2362d9f5'%20stroke-width%3D'2'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+
+  .card.t-minion.race-demon{
+    background:radial-gradient(120% 58% at 50% 6%,rgba(218,58,96,.22),transparent 62%),linear-gradient(180deg,#2e141d 0%,#1b0c12 58%,#10070a 100%)!important;
+    border-color:color-mix(in srgb,var(--mrim) 65%,#cf3c60 35%)!important;
+  }
+  .card.t-minion.race-demon .cn{background:linear-gradient(90deg,rgba(20,8,12,.1),rgba(54,18,30,.92) 20%,rgba(68,22,38,.95) 50%,rgba(54,18,30,.92) 80%,rgba(20,8,12,.1));border-color:rgba(232,88,120,.45)}
+  .card.t-minion.race-demon .cd{border-color:rgba(232,88,120,.22)}
+  .card.t-minion.race-demon .ct{background:linear-gradient(180deg,rgba(68,20,36,.92),rgba(34,10,18,.96));border-color:rgba(232,88,120,.5);color:#ffc2cf}
+  .card.t-minion.race-demon .mfigRing{
+    background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'41'%20stroke%3D'%23cf3458'%20stroke-width%3D'4'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'36.5'%20stroke%3D'%23ff7a94'%20stroke-width%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23e8466a'%20stroke%3D'%233d0b18'%20stroke-width%3D'1'%3E%3Cpath%20d%3D'M18%2026%20Q6%2010%2012%202%20Q18%2012%2028%2018Z'%2F%3E%3Cpath%20d%3D'M82%2026%20Q94%2010%2088%202%20Q82%2012%2072%2018Z'%2F%3E%3Cpolygon%20points%3D'50%2C99%2054%2C89%2046%2C89'%2F%3E%3Cpolygon%20points%3D'22%2C86%2029%2C80%2025%2C77'%2F%3E%3Cpolygon%20points%3D'78%2C86%2071%2C80%2075%2C77'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+
+  .card.t-minion.race-demongod{
+    --mrim:#ebc154;--mrimGlow:rgba(240,196,88,.48);
+    background:radial-gradient(120% 60% at 50% 8%,rgba(242,196,82,.26),transparent 62%),linear-gradient(180deg,#281e0c 0%,#151008 58%,#0b0804 100%)!important;
+    border:1.5px solid #e6bc50!important;
+    box-shadow:inset 0 1px 0 rgba(255,240,185,.35),inset 0 0 0 1px rgba(212,162,56,.25),0 10px 26px rgba(0,0,0,.68),0 0 18px rgba(232,186,74,.28)!important;
+  }
+  .card.t-minion.race-demongod .cn{background:linear-gradient(90deg,rgba(18,13,5,.1),rgba(52,38,14,.95) 20%,rgba(68,49,18,.98) 50%,rgba(52,38,14,.95) 80%,rgba(18,13,5,.1));border-color:rgba(244,202,94,.58);color:#ffe48f}
+  .card.t-minion.race-demongod .cd{background:rgba(10,8,4,.72);border-color:rgba(240,196,88,.3)}
+  .card.t-minion.race-demongod .ct{background:linear-gradient(180deg,rgba(78,56,20,.95),rgba(34,24,8,.98));border-color:rgba(244,202,94,.65);color:#ffe699}
+  .card.t-minion.race-demongod .mfigRing{
+    background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'45'%20stroke%3D'%23f5cf64'%20stroke-width%3D'2'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'39'%20stroke%3D'%23c7922c'%20stroke-width%3D'2.5'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'35'%20stroke%3D'%23ffe596'%20stroke-width%3D'1'%20stroke-dasharray%3D'3%203'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23f7d46c'%20stroke%3D'%23523708'%20stroke-width%3D'.8'%3E%3Cpolygon%20points%3D'50%2C0%2053.5%2C8%2046.5%2C8'%2F%3E%3Cpolygon%20points%3D'75%2C6.7%2073%2C14.5%2067.5%2C10.5'%2F%3E%3Cpolygon%20points%3D'93.3%2C25%2085.5%2C29%2089.5%2C22.5'%2F%3E%3Cpolygon%20points%3D'100%2C50%2092%2C53.5%2092%2C46.5'%2F%3E%3Cpolygon%20points%3D'93.3%2C75%2089.5%2C77.5%2085.5%2C71'%2F%3E%3Cpolygon%20points%3D'75%2C93.3%2067.5%2C89.5%2073%2C85.5'%2F%3E%3Cpolygon%20points%3D'50%2C100%2046.5%2C92%2053.5%2C92'%2F%3E%3Cpolygon%20points%3D'25%2C93.3%2027%2C85.5%2032.5%2C89.5'%2F%3E%3Cpolygon%20points%3D'6.7%2C75%2014.5%2C71%2010.5%2C77.5'%2F%3E%3Cpolygon%20points%3D'0%2C50%208%2C46.5%208%2C53.5'%2F%3E%3Cpolygon%20points%3D'6.7%2C25%2010.5%2C22.5%2014.5%2C29'%2F%3E%3Cpolygon%20points%3D'25%2C6.7%2032.5%2C10.5%2027%2C14.5'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    filter:drop-shadow(0 0 8px rgba(245,204,92,.55));
+  }
+
+  /* 雕刻感攻/血角标 */
+  .card.t-minion .mstats{position:static;border:0;margin:0;padding:0}
+  .card.t-minion .matk,.card.t-minion .mhp{
+    position:absolute;bottom:5px;width:32px;height:32px;margin:0;padding:0!important;
+    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;line-height:1;
+    color:#fffdf6;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.6);z-index:6;
+    clip-path:none!important;
+  }
+  .card.t-minion .matk{
+    left:5px;border-radius:9px 9px 14px 14px;
+    background:radial-gradient(circle at 32% 24%,#fff0b8,#d8962a 60%,#7c4a0a 100%);
+    border:1.5px solid #ffefc2;
+    box-shadow:0 3px 8px rgba(0,0,0,.75),inset 0 1px 2px rgba(255,255,255,.55);
+  }
+  .card.t-minion .mhp{
+    right:5px;border-radius:50% 50% 44% 44%/42% 42% 58% 58%;
+    background:radial-gradient(circle at 34% 26%,#ff9e92,#cc2929 58%,#6e1015 100%);
+    border:1.5px solid #ffc6be;
+    box-shadow:0 3px 8px rgba(0,0,0,.75),inset 0 1px 2px rgba(255,255,255,.45);
+  }
+  #hand .card.t-minion:hover{transform:translateY(-12px) scale(1.03);z-index:15}
+  #hand .card.t-minion.sel{transform:translateY(-10px);z-index:14}
+
+  /* 商店与 PvP 手牌缩放 */
+  #ovBox.shopMode .shopCard.t-minion{min-height:212px}
+  #ovBox.shopMode .shopCard.t-minion .mfig,#pvpHand .card.t-minion .mfig{top:8px;width:82px;height:82px;margin-left:-41px}
+  #ovBox.shopMode .shopCard.t-minion .mfigPort,#pvpHand .card.t-minion .mfigPort{width:60px;height:60px;font-size:28px}
+  #ovBox.shopMode .shopCard.t-minion .cn,#pvpHand .card.t-minion .cn{top:94px;height:22px;font-size:11.5px}
+  #ovBox.shopMode .shopCard.t-minion .cd,#pvpHand .card.t-minion .cd{top:120px;bottom:34px;font-size:9.8px;line-height:1.25;padding:4px 5px}
+  #ovBox.shopMode .shopCard.t-minion .matk,#ovBox.shopMode .shopCard.t-minion .mhp,
+  #pvpHand .card.t-minion .matk,#pvpHand .card.t-minion .mhp{width:27px;height:27px;font-size:14px;bottom:4px}
+  #ovBox.shopMode .shopCard.t-minion .ct,#pvpHand .card.t-minion .ct{bottom:6px;font-size:9.5px;padding:1px 8px}
+
+  /* PvE 战场随从：暗金金属铭牌 + 关键词状态标识 + 实时攻血着彩 */
+  .unit.minion{
+    position:relative;flex:0 0 auto;width:72px;height:96px;box-sizing:border-box;padding:0;
+    border-radius:12px!important;
+    background:linear-gradient(180deg,rgba(32,36,52,.92) 0%,rgba(15,18,26,.96) 100%)!important;
+    border:1.5px solid rgba(206,166,82,.55)!important;
+    box-shadow:inset 0 1px 0 rgba(255,244,205,.18),0 5px 14px rgba(0,0,0,.55)!important;
+    display:flex;align-items:flex-start;justify-content:center;
+    transition:transform .14s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .unit.minion.idle{border-color:rgba(130,142,170,.42)!important}
+  .unit.minion.idle .umfig{filter:saturate(.85) brightness(.9)}
+  .unit.minion::before{
+    content:'';position:absolute;left:50%;top:5px;width:54px;height:54px;margin-left:-27px;
+    border-radius:50%;background:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'45.5'%20stroke%3D'%23d8ad4e'%20stroke-width%3D'6.5'%20stroke-dasharray%3D'9%207.2'%20stroke-linecap%3D'butt'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'40'%20stroke%3D'%23f0cf7b'%20stroke-width%3D'2'%20opacity%3D'.92'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'36.5'%20stroke%3D'%236e4d16'%20stroke-width%3D'1.5'%20opacity%3D'.85'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;pointer-events:none;z-index:1;
+  }
+  .unit.minion .umfig{
+    position:absolute;left:50%;top:10px;width:44px;height:44px;margin-left:-22px;border-radius:50%;
+    overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;
+    background:radial-gradient(circle,#222736,#0c0e14);z-index:2;
+    box-shadow:inset 0 0 8px 3px rgba(6,8,14,.75),0 2px 6px rgba(0,0,0,.65);
+  }
+  .unit.minion .umfig img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+  .unit.minion .uname{
+    position:absolute;left:3px;right:3px;bottom:23px;font-size:9.8px;font-weight:700;line-height:1.15;
+    color:#efe3c4;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    text-shadow:0 1px 2px #000;pointer-events:none;z-index:3;
+  }
+  .unit.minion .ustats{
+    position:absolute;left:3px;right:3px;bottom:3px;margin:0;padding:0;
+    display:flex;justify-content:space-between;align-items:center;gap:0;z-index:4;pointer-events:none;
+  }
+  .unit.minion .ustats .uatk,.unit.minion .ustats .uhp{
+    min-width:22px;height:19px;padding:0 4px;border-radius:7px;font-size:12px;font-weight:900;line-height:19px;
+    text-align:center;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.95);box-shadow:0 2px 4px rgba(0,0,0,.65);
+  }
+  .unit.minion .ustats .uatk{background:linear-gradient(160deg,#e4a63a,#8a530d);border:1px solid #ffe6a8}
+  .unit.minion .ustats .uhp{background:linear-gradient(160deg,#d83c3c,#781216);border:1px solid #ffb2a8}
+  .unit.minion .ustats .buffed{color:#8effb0!important}
+  .unit.minion .ustats .hurt{color:#ffd0d0!important;background:linear-gradient(160deg,#b02228,#580c12)!important}
+
+  /* 战场随从关键词视觉：挑衅双边框、金身光环、角标徽章、可攻击呼吸光 */
+  .unit.minion.taunt{
+    border:2px solid #e0ba68!important;
+    box-shadow:0 0 0 2px rgba(224,186,104,.35),inset 0 0 12px rgba(224,186,104,.24),0 6px 14px rgba(0,0,0,.6)!important;
+  }
+  .unit.minion.shield .umfig{
+    box-shadow:0 0 0 2.5px #ffe98a,0 0 14px rgba(255,214,84,.95),inset 0 0 8px rgba(255,236,150,.35)!important;
+    animation:shieldGlow 1.9s ease-in-out infinite;
+  }
+  @keyframes shieldGlow{
+    0%,100%{box-shadow:0 0 0 2.5px #ffe98a,0 0 10px rgba(255,214,84,.75),inset 0 0 6px rgba(255,236,150,.28)}
+    50%{box-shadow:0 0 0 3px #fff3b5,0 0 18px rgba(255,222,102,1),inset 0 0 10px rgba(255,236,150,.45)}
+  }
+  .unit.minion.ready{
+    border-color:#ffd77a!important;
+    background:linear-gradient(180deg,rgba(56,44,20,.92) 0%,rgba(22,18,12,.96) 100%)!important;
+    box-shadow:0 0 0 2px rgba(255,214,120,.38),0 0 16px rgba(255,190,70,.6)!important;
+    animation:unitReadyPulse 1.5s ease-in-out infinite;
+  }
+  .unit.minion.ready::after{
+    content:'⚔';right:-5px;top:-6px;width:19px;height:19px;font-size:11px;
+    border:1px solid #fff3cf;box-shadow:0 1px 5px rgba(0,0,0,.65);
+  }
+  .unit.minion.sel{border-color:#ffd77a!important;transform:translateY(-4px);box-shadow:0 0 0 3px rgba(255,214,120,.65),0 0 20px rgba(255,195,80,.85)!important}
+  .ukwRow{position:absolute;left:-5px;top:-6px;display:flex;gap:2px;z-index:6;pointer-events:none}
+  .ukw{
+    min-width:17px;height:17px;padding:0 3px;border-radius:9px;font-style:normal;
+    display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1;
+    box-shadow:0 1px 4px rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.45);
+  }
+  .ukw.kw-taunt{background:linear-gradient(145deg,#8ea3c4,#3f4f6b);color:#fff}
+  .ukw.kw-reborn{background:linear-gradient(145deg,#5fd4c2,#1e6f68);color:#eafffc}
+  .ukw.kw-multi{background:linear-gradient(145deg,#ffbe5c,#b85d14);color:#fff}
+
+  /* PvP 战场随从同步升级 */
+  .pvpMinion{
+    position:relative;width:88px;height:106px;border-radius:12px;padding:0;display:block;
+    background:linear-gradient(180deg,rgba(32,36,52,.94),rgba(14,17,25,.97));
+    border:1.5px solid rgba(206,166,82,.55);box-shadow:inset 0 1px 0 rgba(255,244,205,.18),0 5px 14px rgba(0,0,0,.5);
+  }
+  .pvpMinion.taunt{border:2px solid #e0ba68;box-shadow:0 0 0 2px rgba(224,186,104,.35),inset 0 0 12px rgba(224,186,104,.24)}
+  .pvpMinion .pmRing{
+    position:absolute;left:50%;top:6px;width:58px;height:58px;margin-left:-29px;
+    background:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20fill%3D'none'%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'45.5'%20stroke%3D'%23d8ad4e'%20stroke-width%3D'6.5'%20stroke-dasharray%3D'9%207.2'%20stroke-linecap%3D'butt'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'40'%20stroke%3D'%23f0cf7b'%20stroke-width%3D'2'%20opacity%3D'.92'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'36.5'%20stroke%3D'%236e4d16'%20stroke-width%3D'1.5'%20opacity%3D'.85'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;pointer-events:none;
+  }
+  .pvpMinion .ic{
+    position:absolute;left:50%;top:12px;width:46px;height:46px;margin-left:-23px;border-radius:50%;
+    overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;opacity:1;
+    background:radial-gradient(circle,#222736,#0c0e14);box-shadow:inset 0 0 8px 3px rgba(6,8,14,.75);
+  }
+  .pvpMinion.shield .ic{box-shadow:0 0 0 2.5px #ffe98a,0 0 14px rgba(255,214,84,.95);animation:shieldGlow 1.9s ease-in-out infinite}
+  .pvpMinion .ic img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;pointer-events:none}
+  .pvpMinion .mn{
+    position:absolute;left:4px;right:4px;bottom:25px;font-size:10.5px;line-height:1.15;max-height:14px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#efe3c4;text-shadow:0 1px 2px #000;padding:0;
+  }
+  .pvpMinion .atk,.pvpMinion .hp{bottom:-5px;width:25px;height:25px;font-size:12.5px}
+  .pvpMinion .atk{left:-5px}
+  .pvpMinion .hp{right:-5px}
+  .pvpMinion .atk.buffed,.pvpMinion .hp.buffed{color:#8effb0}
+  .pvpMinion .hp.hurt{color:#ffd0d0;background:#681318}
+
+  @media (max-width: 820px){
+    #hand .card.t-minion{border-radius:10px}
+    #hand .card.t-minion .cost{width:20px;height:20px;font-size:11px;left:3px;top:3px}
+    #hand .card.t-minion .mfig{top:4px;width:42px;height:42px;margin-left:-21px}
+    #hand .card.t-minion .mfigPort{width:32px;height:32px;font-size:16px}
+    #hand .card.t-minion .mGem{width:7px;height:7px;bottom:0}
+    #hand .card.t-minion .cn{left:4px;right:4px;top:48px;height:14px;font-size:9px;padding:0 2px;border-radius:4px}
+    #hand .card.t-minion .cd{left:4px;right:4px;top:64px;bottom:22px;padding:2px 3px;font-size:8px;line-height:1.18;border-radius:4px}
+    #hand .card.t-minion .ct{bottom:3px;padding:0 5px;font-size:7px}
+    #hand .card.t-minion .matk,#hand .card.t-minion .mhp{width:18px;height:18px;font-size:10.5px;bottom:2.5px}
+    #hand .card.t-minion .matk{left:2.5px}
+    #hand .card.t-minion .mhp{right:2.5px}
+    .unit.minion{width:60px;height:82px;border-radius:10px!important}
+    .unit.minion::before{top:4px;width:44px;height:44px;margin-left:-22px}
+    .unit.minion .umfig{top:8px;width:36px;height:36px;margin-left:-18px;font-size:18px}
+    .unit.minion .uname{bottom:20px;font-size:8.8px}
+    .unit.minion .ustats{left:2px;right:2px;bottom:2px}
+    .unit.minion .ustats .uatk,.unit.minion .ustats .uhp{min-width:19px;height:17px;line-height:17px;font-size:10.5px;border-radius:6px;padding:0 3px}
+    .unit.minion.ready::after{width:17px;height:17px;font-size:10px;right:-4px;top:-5px}
+    .ukw{min-width:15px;height:15px;font-size:9px}
+  }
+
+  /* ══════════ v213 全量卡牌精工美化与 AI 卡画 ══════════ */
+  .card{
+    --clsGlow:rgba(140,162,204,.14);
+    --frameIn:rgba(224,185,96,.24);
+    --frameGlow:rgba(0,0,0,0);
+    --cornerSvg:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M1.5%2011V2.5h8.5M4.5%2011V5.5h5.5'%20fill%3D'none'%20stroke%3D'%23e5be66'%20stroke-width%3D'1.25'%20stroke-opacity%3D'.58'%2F%3E%3Ccircle%20cx%3D'4.5'%20cy%3D'5.5'%20r%3D'1'%20fill%3D'%23f5d98a'%20fill-opacity%3D'.75'%2F%3E%3C%2Fsvg%3E");
+    --cornerSvgTR:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M22.5%2011V2.5H14M19.5%2011V5.5H14'%20fill%3D'none'%20stroke%3D'%23e5be66'%20stroke-width%3D'1.25'%20stroke-opacity%3D'.58'%2F%3E%3Ccircle%20cx%3D'19.5'%20cy%3D'5.5'%20r%3D'1'%20fill%3D'%23f5d98a'%20fill-opacity%3D'.75'%2F%3E%3C%2Fsvg%3E");
+    --cornerSvgBL:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M1.5%2013v8.5h8.5M4.5%2013v5.5h5.5'%20fill%3D'none'%20stroke%3D'%23e5be66'%20stroke-width%3D'1.25'%20stroke-opacity%3D'.58'%2F%3E%3Ccircle%20cx%3D'4.5'%20cy%3D'18.5'%20r%3D'1'%20fill%3D'%23f5d98a'%20fill-opacity%3D'.75'%2F%3E%3C%2Fsvg%3E");
+    --cornerSvgBR:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M22.5%2013v8.5H14M19.5%2013v5.5H14'%20fill%3D'none'%20stroke%3D'%23e5be66'%20stroke-width%3D'1.25'%20stroke-opacity%3D'.58'%2F%3E%3Ccircle%20cx%3D'19.5'%20cy%3D'18.5'%20r%3D'1'%20fill%3D'%23f5d98a'%20fill-opacity%3D'.75'%2F%3E%3C%2Fsvg%3E");
+  }
+  .card.c-sword{--clsGlow:rgba(104,184,232,.18)}
+  .card.c-talisman{--clsGlow:rgba(232,188,82,.18)}
+  .card.c-alchemy{--clsGlow:rgba(92,202,136,.18)}
+  .card.c-body{--clsGlow:rgba(218,142,68,.20)}
+  .card.c-demon{--clsGlow:rgba(214,68,94,.20)}
+  .card.c-neutral{--clsGlow:rgba(164,178,204,.14)}
+
+  .card:not(.t-minion){
+    width:168px;min-height:246px;padding:39px 10px 10px;border-radius:13px;
+    border:1.5px solid var(--tc,#6b7892);
+    background-image:
+      var(--cornerSvg),var(--cornerSvgTR),var(--cornerSvgBL),var(--cornerSvgBR),
+      radial-gradient(115% 58% at 50% 8%,var(--clsGlow),rgba(0,0,0,0) 64%),
+      linear-gradient(180deg,#252836 0%,#151822 56%,#0d0f16 100%);
+    background-position:3px 3px,calc(100% - 3px) 3px,3px calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),center,center;
+    background-size:18px 18px,18px 18px,18px 18px,18px 18px,100% 100%,100% 100%;
+    background-repeat:no-repeat;
+    box-shadow:inset 0 1px 0 rgba(255,244,210,.26),inset 0 0 0 1.5px rgba(8,10,16,.88),inset 0 0 0 3px var(--frameIn),0 10px 24px rgba(0,0,0,.55),0 0 14px var(--frameGlow);
+  }
+  .card:not(.t-minion).t-attack{
+    --tc:#b64540;
+    background-image:
+      var(--cornerSvg),var(--cornerSvgTR),var(--cornerSvgBL),var(--cornerSvgBR),
+      radial-gradient(115% 58% at 50% 8%,var(--clsGlow),rgba(0,0,0,0) 64%),
+      linear-gradient(180deg,#361c1f 0%,#1d1115 56%,#110a0d 100%);
+  }
+  .card:not(.t-minion).t-skill{
+    --tc:#4384c8;
+    background-image:
+      var(--cornerSvg),var(--cornerSvgTR),var(--cornerSvgBL),var(--cornerSvgBR),
+      radial-gradient(115% 58% at 50% 8%,var(--clsGlow),rgba(0,0,0,0) 64%),
+      linear-gradient(180deg,#1a2638 0%,#111722 56%,#0b0e15 100%);
+  }
+  .card:not(.t-minion).t-power{
+    --tc:#429c5c;
+    background-image:
+      var(--cornerSvg),var(--cornerSvgTR),var(--cornerSvgBL),var(--cornerSvgBR),
+      radial-gradient(115% 58% at 50% 8%,var(--clsGlow),rgba(0,0,0,0) 64%),
+      linear-gradient(180deg,#192b20 0%,#101b15 56%,#0a100c 100%);
+  }
+  .card:not(.t-minion).t-status,.card:not(.t-minion).t-curse{
+    --tc:#7b52a4;
+    background-image:
+      var(--cornerSvg),var(--cornerSvgTR),var(--cornerSvgBL),var(--cornerSvgBR),
+      radial-gradient(115% 58% at 50% 8%,rgba(146,84,204,.22),rgba(0,0,0,0) 64%),
+      linear-gradient(180deg,#261b32 0%,#16101e 56%,#0d0a12 100%);
+  }
+  .card:not(.t-minion).c-neutral:not(.t-status):not(.t-curse){
+    background-image:
+      var(--cornerSvg),var(--cornerSvgTR),var(--cornerSvgBL),var(--cornerSvgBR),
+      radial-gradient(115% 58% at 50% 8%,rgba(190,204,228,.14),rgba(0,0,0,0) 64%),
+      linear-gradient(180deg,#2a2d37 0%,#191c24 56%,#0f1117 100%);
+  }
+  .card:not(.t-minion).r-uncommon{--frameIn:rgba(79,154,208,.36);--frameGlow:rgba(79,154,208,.22)}
+  .card:not(.t-minion).r-rare{--frameIn:rgba(230,184,76,.48);--frameGlow:rgba(230,184,76,.32);border-color:#d8a944}
+  .card:not(.t-minion).r-special{--frameIn:rgba(182,126,232,.42);--frameGlow:rgba(182,126,232,.26)}
+  .card:not(.t-minion).up{
+    box-shadow:inset 0 1px 0 rgba(255,232,174,.26),inset 0 0 0 1px rgba(235,196,108,.24),0 10px 24px rgba(0,0,0,.55);
+  }
+  .card:not(.t-minion).up .cn{
+    color:#7ef2a6;
+    border-top-color:rgba(130,228,164,.48);
+    border-bottom-color:rgba(232,192,102,.38);
+  }
+  .card:not(.t-minion).up::after{filter:brightness(1.18)}
+  .card .upPlus{font-style:normal;color:#a8ffd0;font-weight:900;margin-left:2px;text-shadow:0 0 7px rgba(96,236,152,.7)}
+  .card .cd .upVal,#tapPreview .upVal{color:#7ef2a6;font-weight:800;text-shadow:0 0 6px rgba(74,218,128,.28)}
+  .mstats .upStat{color:#7ef2a6!important;text-shadow:0 0 6px rgba(74,218,128,.35)}
+  .upDeltaTag{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    margin-top:4px;padding:1px 7px;border-radius:999px;
+    font-size:10px;font-weight:700;line-height:1.35;color:#8cf2b0;
+    background:rgba(30,78,52,.52);border:1px solid rgba(114,224,154,.42);
+  }
+  .card:not(.t-minion).sel{
+    border-color:var(--accent)!important;
+    box-shadow:0 0 0 2px rgba(224,169,74,.45),0 0 18px rgba(224,169,74,.45),inset 0 0 0 2px rgba(242,196,106,.4)!important;
+  }
+  .card:not(.t-minion).pickable{
+    border-color:#e0a94a;
+    box-shadow:0 0 0 2px rgba(224,169,74,.45),0 0 18px rgba(224,169,74,.35),inset 0 0 0 1.5px rgba(242,196,106,.35);
+  }
+
+  /* 随从卡同步叠加四角古铜回纹 */
+  .card.t-minion{
+    background-image:
+      var(--cornerSvg),var(--cornerSvgTR),var(--cornerSvgBL),var(--cornerSvgBR),
+      radial-gradient(120% 56% at 50% 6%,rgba(232,188,88,.14),rgba(0,0,0,0) 62%),
+      linear-gradient(180deg,#242838 0%,#161923 58%,#0f1118 100%)!important;
+    background-position:3px 3px,calc(100% - 3px) 3px,3px calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),center,center!important;
+    background-size:16px 16px,16px 16px,16px 16px,16px 16px,100% 100%,100% 100%!important;
+    background-repeat:no-repeat!important;
+  }
+
+  /* 卡面 AI 插画窗 + 异形边界 */
+  .card:not(.t-minion)::before{
+    content:'';position:absolute;left:10px;right:10px;top:39px;height:86px;z-index:1;
+    border-radius:9px;
+    border:2px solid var(--rar,#7f8ba3);
+    background-image:
+      radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 42%,rgba(6,8,14,.68) 100%),
+      var(--cardArt,radial-gradient(circle at 50% 38%,#2b3140,#111319 78%));
+    background-position:center,center;
+    background-size:100% 100%,cover;
+    background-repeat:no-repeat,no-repeat;
+    box-shadow:inset 0 0 12px rgba(0,0,0,.65),0 3px 10px rgba(0,0,0,.55),0 0 10px var(--frameGlow);
+  }
+  .card:not(.t-minion).t-attack::before{border-radius:7px 7px 16px 16px/7px 7px 12px 12px}
+  .card:not(.t-minion).t-skill::before{border-radius:9px}
+  .card:not(.t-minion).t-power::before{border-radius:44px 44px 9px 9px/22px 22px 9px 9px}
+  .card:not(.t-minion).t-status::before,.card:not(.t-minion).t-curse::before{border-radius:6px 14px 6px 14px}
+
+  /* 26 张职业×牌型 AI 卡画映射 */
+  .card.art-sword-attack{--cardArt:url("assets/cardart-sword-attack.webp?v=213")}
+  .card.art-sword-block{--cardArt:url("assets/cardart-sword-block.webp?v=213")}
+  .card.art-sword-skill{--cardArt:url("assets/cardart-sword-skill.webp?v=213")}
+  .card.art-sword-power{--cardArt:url("assets/cardart-sword-power.webp?v=213")}
+  .card.art-talisman-attack{--cardArt:url("assets/cardart-talisman-attack.webp?v=213")}
+  .card.art-talisman-block{--cardArt:url("assets/cardart-talisman-block.webp?v=213")}
+  .card.art-talisman-skill{--cardArt:url("assets/cardart-talisman-skill.webp?v=213")}
+  .card.art-talisman-power{--cardArt:url("assets/cardart-talisman-power.webp?v=213")}
+  .card.art-alchemy-attack{--cardArt:url("assets/cardart-alchemy-attack.webp?v=213")}
+  .card.art-alchemy-block{--cardArt:url("assets/cardart-alchemy-block.webp?v=213")}
+  .card.art-alchemy-skill{--cardArt:url("assets/cardart-alchemy-skill.webp?v=213")}
+  .card.art-alchemy-power{--cardArt:url("assets/cardart-alchemy-power.webp?v=213")}
+  .card.art-body-attack{--cardArt:url("assets/cardart-body-attack.webp?v=213")}
+  .card.art-body-block{--cardArt:url("assets/cardart-body-block.webp?v=213")}
+  .card.art-body-skill{--cardArt:url("assets/cardart-body-skill.webp?v=213")}
+  .card.art-body-power{--cardArt:url("assets/cardart-body-power.webp?v=213")}
+  .card.art-demon-attack{--cardArt:url("assets/cardart-demon-attack.webp?v=213")}
+  .card.art-demon-block{--cardArt:url("assets/cardart-demon-block.webp?v=213")}
+  .card.art-demon-skill{--cardArt:url("assets/cardart-demon-skill.webp?v=213")}
+  .card.art-demon-power{--cardArt:url("assets/cardart-demon-power.webp?v=213")}
+  .card.art-neutral-attack{--cardArt:url("assets/cardart-neutral-attack.webp?v=213")}
+  .card.art-neutral-block{--cardArt:url("assets/cardart-neutral-block.webp?v=213")}
+  .card.art-neutral-skill{--cardArt:url("assets/cardart-neutral-skill.webp?v=213")}
+  .card.art-neutral-power{--cardArt:url("assets/cardart-neutral-power.webp?v=213")}
+  .card.art-status{--cardArt:url("assets/cardart-status.webp?v=213")}
+  .card.art-curse{--cardArt:url("assets/cardart-curse.webp?v=213")}
+
+  /* 画窗顶缘切割品质菱形宝石（彻底替代单色 Emoji） */
+  .card:not(.t-minion)::after{
+    content:'';position:absolute;left:50%;right:auto;top:34px;width:10px;height:10px;
+    transform:translateX(-50%) rotate(45deg);border-radius:2px;z-index:5;pointer-events:none;
+    display:block;filter:none;
+    background:linear-gradient(135deg,#e3eaf6,#7f8ba3);
+    border:1px solid rgba(255,255,255,.72);
+    box-shadow:0 2px 6px rgba(0,0,0,.85),0 0 8px rgba(154,165,184,.35);
+  }
+  .card:not(.t-minion).r-uncommon::after{
+    content:'';background:linear-gradient(135deg,#c4e9ff,#3a93d4);
+    box-shadow:0 2px 6px rgba(0,0,0,.85),0 0 10px rgba(78,164,224,.88);
+  }
+  .card:not(.t-minion).r-rare::after{
+    content:'';background:linear-gradient(135deg,#fff3b8,#d99a24);
+    box-shadow:0 2px 6px rgba(0,0,0,.85),0 0 12px rgba(242,190,72,.95);
+  }
+  .card:not(.t-minion).r-special::after{
+    content:'';background:linear-gradient(135deg,#efd7ff,#9b59d8);
+    box-shadow:0 2px 6px rgba(0,0,0,.85),0 0 10px rgba(185,132,235,.88);
+  }
+
+  /* 立体星蓝灵石费用 + 古铜卡名绶带 + 压边牌型铜牌 + 内凹铭文框 */
+  .card .cost{
+    z-index:8;
+    background:radial-gradient(circle at 38% 24%,#a9e4ff 0%,#3f95cf 48%,#184f7c 100%);
+    box-shadow:0 3px 9px rgba(0,0,0,.68),0 0 10px rgba(84,174,235,.32);
+  }
+  .card .cost::after{inset:2.5px;border:1px solid rgba(255,255,255,.46)}
+  .card:not(.t-minion) .cn{
+    left:41px;right:8px;top:7px;height:27px;margin:0;padding:0 5px;z-index:3;
+    font-size:13.2px;font-weight:800;letter-spacing:.03em;border-radius:6px;
+    text-shadow:0 1px 3px rgba(0,0,0,.96);
+    background:linear-gradient(90deg,rgba(12,14,20,.16),rgba(28,24,18,.9) 18%,rgba(34,28,18,.94) 50%,rgba(28,24,18,.9) 82%,rgba(12,14,20,.16));
+    border-top:1px solid rgba(224,185,96,.38);border-bottom:1px solid rgba(224,185,96,.28);
+  }
+  .card:not(.t-minion) .ct{
+    position:relative;margin:72px auto 0;padding:2px 14px;border-radius:999px;z-index:4;
+    font-size:10px;font-weight:800;letter-spacing:.1em;color:#f6ebd4;text-shadow:0 1px 2px rgba(0,0,0,.9);
+    background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.38)),var(--tc,#555);
+    border:1px solid rgba(235,198,112,.55);
+    box-shadow:0 2px 6px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.26);
+  }
+  .card:not(.t-minion) .cd{
+    position:relative;z-index:2;flex:1;margin:5px 0 0;padding:6px 7px;border-radius:7px;
+    background:rgba(7,9,15,.66);border:1px solid rgba(224,185,96,.18);
+    box-shadow:inset 0 2px 7px rgba(0,0,0,.55);
+    font-size:11.5px;line-height:1.38;color:#e4eaf6;text-align:center;
+    overflow-wrap:anywhere;word-break:break-word;
+  }
+  .card .enchBadge,.card .deckCount{position:relative;z-index:8}
+  .card .deckCount{position:absolute}
+  #hand .card:not(.no):hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 14px 28px rgba(0,0,0,.68),0 0 18px rgba(240,196,106,.38);
+    z-index:15;
+  }
+
+  /* PvP 手牌与商店缩略尺寸适配 */
+  #pvpHand .card:not(.t-minion){width:150px;min-height:226px;padding:36px 8px 7px}
+  #pvpHand .card:not(.t-minion)::before{left:8px;right:8px;top:36px;height:70px;border-width:1.5px}
+  #pvpHand .card:not(.t-minion)::after{top:32px;width:8px;height:8px}
+  #pvpHand .card:not(.t-minion) .cn{left:34px;right:6px;top:6px;height:25px;font-size:12px}
+  #pvpHand .card:not(.t-minion) .ct{margin:58px auto 0;font-size:9.2px;padding:1.5px 11px}
+  #pvpHand .card:not(.t-minion) .cd{margin:4px 0 0;padding:4px 5px;font-size:10.5px;line-height:1.32}
+
+  #ovBox.shopMode .shopCard:not(.t-minion){padding:36px 8px 8px;min-height:212px}
+  #ovBox.shopMode .shopCard:not(.t-minion)::before{left:8px;right:8px;top:36px;height:68px;border-width:1.5px}
+  #ovBox.shopMode .shopCard:not(.t-minion)::after{top:32px;width:8px;height:8px}
+  #ovBox.shopMode .shopCard:not(.t-minion) .cn{left:34px;right:6px;top:6px;height:25px;font-size:12px}
+  #ovBox.shopMode .shopCard:not(.t-minion) .ct{margin:56px auto 0;font-size:9.2px;padding:1.5px 10px}
+  #ovBox.shopMode .shopCard:not(.t-minion) .cd{margin:4px 0 0;padding:4px 5px;font-size:10.8px;line-height:1.32}
+
+  @media (max-width: 820px){
+    #hand .card:not(.t-minion){padding:20px 4px 3px;border-radius:10px}
+    #hand .card:not(.t-minion)::before{left:5px;right:5px;top:21px;height:39px;border-width:1.5px;border-radius:6px}
+    #hand .card:not(.t-minion).t-attack::before{border-radius:5px 5px 10px 10px/5px 5px 8px 8px}
+    #hand .card:not(.t-minion).t-power::before{border-radius:22px 22px 6px 6px/12px 12px 6px 6px}
+    #hand .card:not(.t-minion)::after{top:18px;width:6px;height:6px}
+    #hand .card:not(.t-minion) .cn{left:24px;right:4px;top:3px;height:17px;font-size:9.8px;padding:0 3px;border-radius:4px}
+    #hand .card:not(.t-minion) .ct{margin:31px auto 0;font-size:8px;padding:1px 7px}
+    #hand .card:not(.t-minion) .cd{margin:2px 0 0;padding:2px 3px;font-size:8.5px;line-height:1.18;border-radius:4px;max-height:40px}
+  }
+

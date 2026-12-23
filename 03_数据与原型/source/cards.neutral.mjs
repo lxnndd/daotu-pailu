@@ -118,7 +118,7 @@ export const neutralCards = [
   },
   {
     id: 'neutral_omnislice', zh: "万向斩", en: "Omnislice",
-    type: 'attack', rarity: 'uncommon', cost: 0, target: 'all_enemies',
+    type: 'attack', rarity: 'uncommon', cost: 0, target: 'single_enemy',
     effects: [{"op":"attack_damage_aoe","amount":8,"target":"target"}],
     upgrade: {"effects":[{"op":"attack_damage_aoe","amount":11,"target":"target"}]},
     tags: ["aoe"],
@@ -189,7 +189,7 @@ export const neutralCards = [
   },
   {
     id: 'neutral_seeker_strike', zh: "探寻打击", en: "Seeker Strike",
-    type: 'attack', rarity: 'uncommon', cost: 1, target: 'target',
+    type: 'attack', rarity: 'uncommon', cost: 1, target: 'single_enemy',
     note: "忠实：造成 9 点伤害；从抽牌堆随机 3 张中选 1 张加入手牌（升级 12）",
     effects: [{"op":"damage","amount":9,"target":"target"},{"op":"search_drawpile_choose","count":3,"card_type":"any"}],
     upgrade: {"effects":[{"op":"damage","amount":12,"target":"target"},{"op":"search_drawpile_choose","count":3,"card_type":"any"}]},
@@ -238,7 +238,7 @@ export const neutralCards = [
   },
   {
     id: 'neutral_thrumming_hatchet', zh: "无休手斧", en: "Thrumming Hatchet",
-    type: 'attack', rarity: 'uncommon', cost: 1, target: 'target',
+    type: 'attack', rarity: 'uncommon', cost: 1, target: 'single_enemy',
     note: "忠实：造成 11 点伤害；在你的下个回合开始时，将此卡返回你的手牌（升级 14）",
     effects: [{"op":"damage","amount":11,"target":"target"},{"op":"return_next_turn"}],
     upgrade: {"effects":[{"op":"damage","amount":14,"target":"target"},{"op":"return_next_turn"}]},
@@ -294,7 +294,7 @@ export const neutralCards = [
   },
   {
     id: 'neutral_bolas', zh: "流星锤", en: "Bolas",
-    type: 'attack', rarity: 'rare', cost: 0, target: 'target',
+    type: 'attack', rarity: 'rare', cost: 0, target: 'single_enemy',
     note: "忠实：造成 3 点伤害；在你的下个回合开始时，将此卡返回你的手牌（升级 4）",
     effects: [{"op":"damage","amount":3,"target":"target"},{"op":"return_next_turn"}],
     upgrade: {"effects":[{"op":"damage","amount":4,"target":"target"},{"op":"return_next_turn"}]},
@@ -352,7 +352,7 @@ export const neutralCards = [
   },
   {
     id: 'neutral_jackpot', zh: "大奖", en: "Jackpot",
-    type: 'attack', rarity: 'rare', cost: 3, target: 'target',
+    type: 'attack', rarity: 'rare', cost: 3, target: 'single_enemy',
     note: "忠实：造成 25 点伤害；将 3 张随机 0 费无色牌加入手牌（升级：已升级）",
     effects: [{"op":"damage","amount":25,"target":"target"},{"op":"add_random_card","class_filter":"neutral","cost_max":0,"count":3,"to":"hand"}],
     upgrade: {"effects":[{"op":"damage","amount":30,"target":"target"},{"op":"add_random_card","class_filter":"neutral","cost_max":0,"count":3,"to":"hand","upgraded":true}]},
@@ -398,7 +398,7 @@ export const neutralCards = [
   },
   {
     id: 'neutral_salvo', zh: "箭雨", en: "Salvo",
-    type: 'attack', rarity: 'rare', cost: 1, target: 'target',
+    type: 'attack', rarity: 'rare', cost: 1, target: 'single_enemy',
     note: "忠实：造成 12 点伤害；在本回合保留你的手牌（升级 16）",
     keywords: [],
     effects: [{"op":"damage","amount":12,"target":"target"},{"op":"apply_status","status":"retain_this_turn","stacks":1,"target":"self"}],

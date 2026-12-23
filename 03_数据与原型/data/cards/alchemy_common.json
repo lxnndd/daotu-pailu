@@ -532,12 +532,12 @@
         "target": "self"
       },
       {
-        "op": "exhaust",
-        "target": "hand",
+        "op": "draw",
         "count": 1
       },
       {
-        "op": "draw",
+        "op": "exhaust",
+        "target": "hand",
         "count": 1
       }
     ],
@@ -556,12 +556,12 @@
           "target": "self"
         },
         {
-          "op": "exhaust",
-          "target": "hand",
+          "op": "draw",
           "count": 1
         },
         {
-          "op": "draw",
+          "op": "exhaust",
+          "target": "hand",
           "count": 1
         }
       ],
