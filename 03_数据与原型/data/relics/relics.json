@@ -134,8 +134,8 @@
       }
     ],
     "note": "忠实：敌人额外掉落 15 金币（击杀时获得）",
-    "zh_desc": "紫水晶茄子：敌人额外掉落 15 金币（击杀时获得）",
-    "en_desc": "On kill Gain 15 Gold",
+    "zh_desc": "每击杀 1 名敌人，额外获得 15 金币。",
+    "en_desc": "On kill Gain 15 Gold.",
     "hidden": false
   },
   {
@@ -153,8 +153,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "战斗开始时，获得 10 点格挡",
-    "en_desc": "At the start of combat Gain 10 Block",
+    "zh_desc": "战斗开始时，获得 10 点格挡。",
+    "en_desc": "At the start of combat Gain 10 Block.",
     "hidden": false
   },
   {
@@ -173,8 +173,8 @@
         "target": "all_enemies"
       }
     ],
-    "zh_desc": "战斗开始时，对所有敌人施加 1 层易伤",
-    "en_desc": "At the start of combat Apply 1 Vulnerable to ALL enemies",
+    "zh_desc": "战斗开始时，对所有敌人施加 1 层易伤。",
+    "en_desc": "At the start of combat Apply 1 Vulnerable to ALL enemies.",
     "hidden": false
   },
   {
@@ -191,8 +191,8 @@
         "count": 2
       }
     ],
-    "zh_desc": "战斗开始时，抽 2 张牌",
-    "en_desc": "At the start of combat Draw 2 card(s)",
+    "zh_desc": "战斗开始时，抽 2 张牌。",
+    "en_desc": "At the start of combat Draw 2 card(s).",
     "hidden": false
   },
   {
@@ -210,8 +210,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "战斗开始时，回复 2 点生命",
-    "en_desc": "At the start of combat Heal 2 HP",
+    "zh_desc": "战斗开始时，回复 2 点生命。",
+    "en_desc": "At the start of combat Heal 2 HP.",
     "hidden": false
   },
   {
@@ -230,8 +230,8 @@
       }
     ],
     "note": "忠实：每加入 5 张牌回复 20 点生命（计数在 run.ts 里）",
-    "zh_desc": "五轮书：每加入 5 张牌回复 20 点生命",
-    "en_desc": "When a card is added Heal 20 HP",
+    "zh_desc": "每向牌组中加入 5 张牌，回复 20 点生命。",
+    "en_desc": "When a card is added Heal 20 HP.",
     "hidden": false
   },
   {
@@ -250,8 +250,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "战斗开始时，获得 3 层荆棘",
-    "en_desc": "At the start of combat Gain 3 Thorns",
+    "zh_desc": "战斗开始时，获得 3 层荆棘。",
+    "en_desc": "At the start of combat Gain 3 Thorns.",
     "hidden": false
   },
   {
@@ -273,7 +273,7 @@
     },
     "note": "忠实：每场战斗首次失去生命抽 3（limit.once_per_combat）",
     "zh_desc": "每场战斗第一次失去生命时，抽 3 张牌。",
-    "en_desc": "When you lose HP  (once per combat) Draw 3 card(s)",
+    "en_desc": "When you lose HP  (once per combat) Draw 3 card(s).",
     "hidden": false
   },
   {
@@ -291,8 +291,8 @@
         "target": "all_enemies"
       }
     ],
-    "zh_desc": "战斗开始时，对所有敌人造成 9 点伤害",
-    "en_desc": "At the start of combat Deal 9 damage to ALL enemies",
+    "zh_desc": "战斗开始时，对所有敌人造成 9 点伤害。",
+    "en_desc": "At the start of combat Deal 9 damage to ALL enemies.",
     "hidden": false
   },
   {
@@ -311,8 +311,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "战斗开始时，获得 4 层甲壳",
-    "en_desc": "At the start of combat Gain 4 Plated Armor",
+    "zh_desc": "战斗开始时，获得 4 层甲壳（回合结束时获得等量格挡，每次受攻击减少 1 层）。",
+    "en_desc": "At the start of combat, gain 4 Plated Armor.",
     "hidden": false
   },
   {
@@ -334,8 +334,8 @@
       }
     ],
     "note": "忠实：每 3 个回合获得 1 点能量",
-    "zh_desc": "开心小花：每 3 个回合获得 1 点能量",
-    "en_desc": "At the start of each turn If [undescribed condition: turn_number_mod], Gain 1 Energy",
+    "zh_desc": "每 3 个回合开始时，获得 1 点能量。",
+    "en_desc": "At the start of each turn If [undescribed condition: turn_number_mod], Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -348,8 +348,8 @@
     "trigger": "passive",
     "effects": [],
     "note": "忠实：? 房间不再遭遇常规战斗（run.ts enterNode 特判）",
-    "zh_desc": "佛珠手链：? 房间不再遭遇常规战斗（run.ts enterNode 特判）",
-    "en_desc": "No effect",
+    "zh_desc": "在「?」房间中不再遭遇普通战斗。",
+    "en_desc": "Regular enemy combats are no longer encountered in ? rooms.",
     "hidden": false
   },
   {
@@ -372,7 +372,7 @@
     ],
     "note": "忠实：战斗第一回合 +1 能量（此前误做成每回合 +1）",
     "zh_desc": "战斗第一回合额外获得 1 点能量。",
-    "en_desc": "At the start of combat If it is turn 1, Gain 1 Energy",
+    "en_desc": "At the start of combat If it is turn 1, Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -390,8 +390,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "进入商店时，回复 15 点生命",
-    "en_desc": "When entering a shop Heal 15 HP",
+    "zh_desc": "进入商店时，回复 15 点生命。",
+    "en_desc": "When entering a shop Heal 15 HP.",
     "hidden": false
   },
   {
@@ -410,8 +410,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "战斗开始时，获得 1 点敏捷",
-    "en_desc": "At the start of combat Gain 1 Dexterity",
+    "zh_desc": "战斗开始时，获得 1 点敏捷。",
+    "en_desc": "At the start of combat Gain 1 Dexterity.",
     "hidden": false
   },
   {
@@ -433,8 +433,8 @@
       }
     ],
     "note": "忠实：每 3 个回合抽 1 张牌",
-    "zh_desc": "摆动球：每 3 个回合抽 1 张牌",
-    "en_desc": "At the start of each turn If [undescribed condition: turn_number_mod], Draw 1 card(s)",
+    "zh_desc": "每 3 个回合开始时，额外抽 1 张牌。",
+    "en_desc": "At the start of each turn If [undescribed condition: turn_number_mod], Draw 1 card(s).",
     "hidden": false
   },
   {
@@ -451,8 +451,8 @@
         "amount": 2
       }
     ],
-    "zh_desc": "拾取时，获得 2 个药水栏位",
-    "en_desc": "On pickup Gain 2 potion slot(s)",
+    "zh_desc": "拾取时，获得 2 个药水栏位。",
+    "en_desc": "On pickup Gain 2 potion slot(s).",
     "hidden": false
   },
   {
@@ -471,8 +471,8 @@
         "target": "all_enemies"
       }
     ],
-    "zh_desc": "战斗开始时，对所有敌人施加 1 层虚弱",
-    "en_desc": "At the start of combat Apply 1 Weak to ALL enemies",
+    "zh_desc": "战斗开始时，对所有敌人施加 1 层虚弱。",
+    "en_desc": "At the start of combat Apply 1 Weak to ALL enemies.",
     "hidden": false
   },
   {
@@ -490,7 +490,7 @@
     "effects": [],
     "note": "忠实：生命 ≤50% 时常驻 +3 攻击伤害（damage.ts 特判）",
     "zh_desc": "生命值不高于 50% 时，攻击牌额外造成 3 点伤害。",
-    "en_desc": "If [undescribed condition: hp_below_pct], ",
+    "en_desc": "If [undescribed condition: hp_below_pct], .",
     "hidden": false
   },
   {
@@ -541,8 +541,8 @@
         "amount": 7
       }
     ],
-    "zh_desc": "拾取时，最大生命 +7",
-    "en_desc": "On pickup Raise Max HP by 7",
+    "zh_desc": "拾取时，最大生命 +7。",
+    "en_desc": "On pickup Raise Max HP by 7.",
     "hidden": false
   },
   {
@@ -578,8 +578,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "战斗开始时，获得 1 点力量",
-    "en_desc": "At the start of combat Gain 1 Strength",
+    "zh_desc": "战斗开始时，获得 1 点力量。",
+    "en_desc": "At the start of combat Gain 1 Strength.",
     "hidden": false
   },
   {
@@ -601,7 +601,7 @@
     ],
     "note": "忠实：仅休息后的下一场战斗 +2 能量（after_rest 条件）",
     "zh_desc": "休息后的下一场战斗开始时，额外获得 2 点能量。",
-    "en_desc": "At the start of combat If [undescribed condition: after_rest], Gain 2 Energy",
+    "en_desc": "At the start of combat If [undescribed condition: after_rest], Gain 2 Energy.",
     "hidden": false
   },
   {
@@ -620,8 +620,8 @@
       }
     ],
     "note": "忠实：随机升级 2 张技能牌",
-    "zh_desc": "战纹涂料：随机升级 2 张技能牌",
-    "en_desc": "On pickup [undescribed: upgrade_random_cards]",
+    "zh_desc": "拾取时，随机升级牌组中的 2 张技能牌。",
+    "en_desc": "On pickup [undescribed: upgrade_random_cards].",
     "hidden": false
   },
   {
@@ -640,8 +640,8 @@
       }
     ],
     "note": "忠实：随机升级 2 张攻击牌",
-    "zh_desc": "磨刀石：随机升级 2 张攻击牌",
-    "en_desc": "On pickup [undescribed: upgrade_random_cards]",
+    "zh_desc": "拾取时，随机升级牌组中的 2 张攻击牌。",
+    "en_desc": "On pickup [undescribed: upgrade_random_cards].",
     "hidden": false
   },
   {
@@ -695,7 +695,7 @@
     ],
     "note": "忠实：仅第 2 回合获得 2 能量（此前误做成每回合 +2）",
     "zh_desc": "第 2 回合开始时获得 2 点能量。",
-    "en_desc": "At the start of each turn If it is turn 2, Gain 2 Energy",
+    "en_desc": "At the start of each turn If it is turn 2, Gain 2 Energy.",
     "hidden": false
   },
   {
@@ -709,7 +709,7 @@
     "effects": [],
     "note": "忠实：休息时按牌组每 5 张回 3（run.ts restHeal 特判）",
     "zh_desc": "休息时，牌组每 5 张牌额外回复 3 点生命。",
-    "en_desc": "At a rest site",
+    "en_desc": "At a rest site.",
     "hidden": false
   },
   {
@@ -730,8 +730,8 @@
         "count": 1
       }
     ],
-    "zh_desc": "击杀敌人时，获得 1 点能量，抽 1 张牌",
-    "en_desc": "On kill Gain 1 Energy; Draw 1 card(s)",
+    "zh_desc": "击杀敌人时，获得 1 点能量，抽 1 张牌。",
+    "en_desc": "On kill Gain 1 Energy; Draw 1 card(s).",
     "hidden": false
   },
   {
@@ -753,8 +753,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "每回合开始时，若这是第 2 回合，获得 14 点格挡",
-    "en_desc": "At the start of each turn If it is turn 2, Gain 14 Block",
+    "zh_desc": "在第 2 回合开始时，获得 14 点格挡。",
+    "en_desc": "At the start of your 2nd turn, gain 14 Block.",
     "hidden": false
   },
   {
@@ -777,7 +777,7 @@
     ],
     "note": "忠实：每消耗 5 张抽 1（count_trigger cards_exhausted）",
     "zh_desc": "每消耗 5 张牌，抽 1 张牌。",
-    "en_desc": "Every 5 cards you exhaust, Draw 1 card(s)",
+    "en_desc": "Every 5 cards you exhaust, Draw 1 card(s).",
     "hidden": false
   },
   {
@@ -825,7 +825,7 @@
     ],
     "note": "忠实：每两场战斗的卡牌奖励额外 +1 能力牌候选",
     "zh_desc": "每 2 场战斗，卡牌奖励额外多 1 张能力牌。",
-    "en_desc": "On combat victory If [undescribed condition: battle_count_mod], [undescribed: extra_card_reward]",
+    "en_desc": "On combat victory If [undescribed condition: battle_count_mod], [undescribed: extra_card_reward].",
     "hidden": false
   },
   {
@@ -867,8 +867,8 @@
       }
     ],
     "note": "忠实：每加入 1 张牌获得 15 金币",
-    "zh_desc": "招财异鱼：每加入 1 张牌获得 15 金币",
-    "en_desc": "When a card is added Gain 15 Gold",
+    "zh_desc": "每向牌组中加入 1 张牌，获得 15 金币。",
+    "en_desc": "When a card is added Gain 15 Gold.",
     "hidden": false
   },
   {
@@ -886,8 +886,8 @@
         "target": "all_enemies"
       }
     ],
-    "zh_desc": "每回合开始时，对所有敌人造成 3 点伤害",
-    "en_desc": "At the start of each turn Deal 3 damage to ALL enemies",
+    "zh_desc": "每回合开始时，对所有敌人造成 3 点伤害。",
+    "en_desc": "At the start of each turn Deal 3 damage to ALL enemies.",
     "hidden": false
   },
   {
@@ -949,8 +949,8 @@
       }
     ],
     "note": "忠实：回合结束时若没有格挡，获得 6 点格挡",
-    "zh_desc": "奥利哈钢：回合结束时若没有格挡，获得 6 点格挡",
-    "en_desc": "At the end of each turn If [undescribed condition: block_at_most], Gain 6 Block",
+    "zh_desc": "回合结束时若你没有格挡，获得 6 点格挡。",
+    "en_desc": "At the end of each turn If [undescribed condition: block_at_most], Gain 6 Block.",
     "hidden": false
   },
   {
@@ -974,7 +974,7 @@
     ],
     "note": "忠实：每打出 3 张攻击牌，获得 4 点格挡",
     "zh_desc": "每打出 3 张攻击牌，获得 4 点格挡。",
-    "en_desc": "Every 3 attacks you play, Gain 4 Block",
+    "en_desc": "Every 3 attacks you play, Gain 4 Block.",
     "hidden": false
   },
   {
@@ -999,8 +999,8 @@
       }
     ],
     "note": "忠实：Boss 战开始时回复 25 点生命（每场一次）",
-    "zh_desc": "缩放仪：Boss 战开始时回复 25 点生命（每场一次）",
-    "en_desc": "At the start of each turn  (once per combat) If [undescribed condition: enemy_is_boss], Heal 25 HP",
+    "zh_desc": "Boss 战开始时，回复 25 点生命。",
+    "en_desc": "At the start of each turn  (once per combat) If [undescribed condition: enemy_is_boss], Heal 25 HP.",
     "hidden": false
   },
   {
@@ -1038,7 +1038,7 @@
     ],
     "note": "忠实：回合末格挡 ≥10 时对随机敌人 6 伤害",
     "zh_desc": "回合结束时若你有至少 10 点格挡，对随机敌人造成 6 点伤害。",
-    "en_desc": "At the end of each turn If you have at least 10 Block, Deal 6 damage to a random enemy",
+    "en_desc": "At the end of each turn If you have at least 10 Block, Deal 6 damage to a random enemy.",
     "hidden": false
   },
   {
@@ -1055,8 +1055,8 @@
         "amount": 10
       }
     ],
-    "zh_desc": "拾取时，最大生命 +10",
-    "en_desc": "On pickup Raise Max HP by 10",
+    "zh_desc": "拾取时，最大生命 +10。",
+    "en_desc": "On pickup Raise Max HP by 10.",
     "hidden": false
   },
   {
@@ -1102,7 +1102,7 @@
     "effects": [],
     "note": "忠实：本场首次能力牌获得 7 格挡（extra_triggers + once_per_combat）",
     "zh_desc": "每场战斗第一次打出能力牌时，获得 7 点格挡。",
-    "en_desc": " When you play a Power Gain 7 Block (once per combat) ",
+    "en_desc": " When you play a Power Gain 7 Block (once per combat) .",
     "hidden": false
   },
   {
@@ -1120,8 +1120,8 @@
       }
     ],
     "note": "忠实：获得专属药水「石肤药水」（+10 格挡；原版石头药水效果未公开，取同义石肤）",
-    "zh_desc": "拾取时，获得 1 瓶「石肤药水」。",
-    "en_desc": "On pickup [undescribed: grant_specific_potion]",
+    "zh_desc": "拾取时，获得 1 瓶「缚仙锁灵散」。",
+    "en_desc": "Upon pickup, gain a Potion of Binding.",
     "hidden": false
   },
   {
@@ -1140,7 +1140,7 @@
     ],
     "note": "忠实：进入问号房间回复 5 点",
     "zh_desc": "进入「?」房间时，回复 5 点生命。",
-    "en_desc": "When entering a ? room Heal 5 HP",
+    "en_desc": "When entering a ? room Heal 5 HP.",
     "hidden": false
   },
   {
@@ -1159,7 +1159,7 @@
       }
     ],
     "note": "忠实：使用药水时本回合 +3 力量",
-    "zh_desc": "爬行动物饰品：使用药水时本回合 +3 力量",
+    "zh_desc": "每当你使用药水时，本回合获得 3 点力量。",
     "en_desc": "When you use a potion Gain 3 Strength this turn.",
     "hidden": false
   },
@@ -1182,8 +1182,8 @@
       }
     ],
     "note": "忠实：本回合未打出攻击牌则获得 4 点格挡",
-    "zh_desc": "波纹水盆：本回合未打出攻击牌则获得 4 点格挡",
-    "en_desc": "At the end of each turn If [undescribed condition: no_attack_this_turn], Gain 4 Block",
+    "zh_desc": "回合结束时若你本回合未打出攻击牌，获得 4 点格挡。",
+    "en_desc": "At the end of each turn If [undescribed condition: no_attack_this_turn], Gain 4 Block.",
     "hidden": false
   },
   {
@@ -1205,7 +1205,7 @@
     ],
     "note": "忠实：每回合首次失血 → 下回合 3 格挡（block_next_turn）",
     "zh_desc": "每回合第一次失去生命时，下回合获得 3 点格挡。",
-    "en_desc": "When you lose HP  (once per turn) Gain 3 Block at the start of your next turn",
+    "en_desc": "When you lose HP  (once per turn) Gain 3 Block at the start of your next turn.",
     "hidden": false
   },
   {
@@ -1235,7 +1235,7 @@
       }
     ],
     "zh_desc": "在你的第 3 回合开始时，获得 1 点力量与 1 点敏捷。",
-    "en_desc": "At the start of each turn If it is turn 3, Gain 1 Strength; Gain 1 Dexterity",
+    "en_desc": "At the start of each turn If it is turn 3, Gain 1 Strength; Gain 1 Dexterity.",
     "hidden": false
   },
   {
@@ -1253,8 +1253,8 @@
       }
     ],
     "note": "忠实：战斗开始时升级抽牌堆 2 张牌",
-    "zh_desc": "碎石钻：战斗开始时升级抽牌堆 2 张牌",
-    "en_desc": "At the start of combat [undescribed: upgrade_draw_pile]",
+    "zh_desc": "战斗开始时，随机升级抽牌堆中的 2 张牌。",
+    "en_desc": "At the start of combat [undescribed: upgrade_draw_pile].",
     "hidden": false
   },
   {
@@ -1272,8 +1272,8 @@
         "target": "random_enemy"
       }
     ],
-    "zh_desc": "弃牌时，造成 3 点伤害",
-    "en_desc": "When you discard Deal 3 damage to a random enemy",
+    "zh_desc": "每当你弃掉 1 张牌时，对一名随机敌人造成 3 点伤害。",
+    "en_desc": "Whenever you discard a card, deal 3 damage to a random enemy.",
     "hidden": false
   },
   {
@@ -1292,7 +1292,7 @@
     ],
     "note": "忠实：休息时获得 2 瓶随机药水",
     "zh_desc": "在休息处休息时，获得 2 瓶随机药水。",
-    "en_desc": "At a rest site [undescribed: grant_potion]",
+    "en_desc": "At a rest site [undescribed: grant_potion].",
     "hidden": false
   },
   {
@@ -1334,8 +1334,8 @@
         "target": "all_enemies"
       }
     ],
-    "zh_desc": "战斗开始时，对所有敌人施加 4 层中毒",
-    "en_desc": "At the start of combat Apply 4 Poison to ALL enemies",
+    "zh_desc": "战斗开始时，对所有敌人施加 4 层中毒。",
+    "en_desc": "At the start of combat Apply 4 Poison to ALL enemies.",
     "hidden": false
   },
   {
@@ -1375,7 +1375,7 @@
     ],
     "note": "忠实：上回合未出攻击才 +1 能量（修复此前条件恒真的缺陷）",
     "zh_desc": "若你上回合没有打出攻击牌，本回合额外获得 1 点能量。",
-    "en_desc": "At the start of each turn If [undescribed condition: last_turn_attacks_at_most], Gain 1 Energy",
+    "en_desc": "At the start of each turn If [undescribed condition: last_turn_attacks_at_most], Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -1428,8 +1428,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "每回合开始时，若这是第 3 回合，获得 18 点格挡",
-    "en_desc": "At the start of each turn If it is turn 3, Gain 18 Block",
+    "zh_desc": "在第 3 回合开始时，获得 18 点格挡。",
+    "en_desc": "At the start of your 3rd turn, gain 18 Block.",
     "hidden": false
   },
   {
@@ -1450,8 +1450,8 @@
         "amount": 3
       }
     ],
-    "zh_desc": "每回合开始时，若这是第 3 回合，获得 3 点能量",
-    "en_desc": "At the start of each turn If it is turn 3, Gain 3 Energy",
+    "zh_desc": "在第 3 回合开始时，获得 3 点能量。",
+    "en_desc": "At the start of your 3rd turn, gain 3 Energy.",
     "hidden": false
   },
   {
@@ -1469,8 +1469,8 @@
         "target": "all_enemies"
       }
     ],
-    "zh_desc": "消耗牌时，对所有敌人造成 3 点伤害",
-    "en_desc": "When you exhaust a card Deal 3 damage to ALL enemies",
+    "zh_desc": "消耗牌时，对所有敌人造成 3 点伤害。",
+    "en_desc": "When you exhaust a card Deal 3 damage to ALL enemies.",
     "hidden": false
   },
   {
@@ -1535,7 +1535,7 @@
     ],
     "note": "忠实：战斗开始弃任意张、弃几张抽几张（界面「完成」结算）",
     "zh_desc": "战斗开始时，弃掉任意数量的牌，然后抽等量的牌。",
-    "en_desc": "At the start of combat [undescribed: discard_any_draw]",
+    "en_desc": "At the start of combat [undescribed: discard_any_draw].",
     "hidden": false
   },
   {
@@ -1554,7 +1554,7 @@
     ],
     "note": "忠实：每打出能力牌抽 1 张",
     "zh_desc": "每当你打出能力牌，抽 1 张牌。",
-    "en_desc": "When you play a Power Draw 1 card(s)",
+    "en_desc": "When you play a Power Draw 1 card(s).",
     "hidden": false
   },
   {
@@ -1568,7 +1568,7 @@
     "effects": [],
     "note": "忠实：休息累计力量（最多 3 次），战斗开始注入",
     "zh_desc": "在休息处最多可以累计获得 3 点力量。",
-    "en_desc": "At a rest site",
+    "en_desc": "At a rest site.",
     "hidden": false
   },
   {
@@ -1615,7 +1615,7 @@
     "effects": [],
     "note": "忠实：打出耗能 ≥2 的牌获得 4 格挡（on_card_played + card_cost_at_least）",
     "zh_desc": "每当你打出耗能 ≥2 的牌，获得 4 点格挡。",
-    "en_desc": " When you play a card if [undescribed condition: card_cost_at_least] Gain 4 Block",
+    "en_desc": " When you play a card if [undescribed condition: card_cost_at_least] Gain 4 Block.",
     "hidden": false
   },
   {
@@ -1658,8 +1658,8 @@
       }
     ],
     "note": "忠实：濒死以 50% 生命复活（每场一次）",
-    "zh_desc": "蜥蜴尾巴：濒死以 50% 生命复活（每场一次）",
-    "en_desc": "On death When you would die, revive with 50% HP (once per run).",
+    "zh_desc": "当你即将死亡时，回复最大生命值的 50%（每局游戏限触发 1 次）。",
+    "en_desc": "When you would die, heal to 50% of your Max HP instead (works once per run).",
     "hidden": false
   },
   {
@@ -1676,8 +1676,8 @@
         "amount": 14
       }
     ],
-    "zh_desc": "拾取时，最大生命 +14",
-    "en_desc": "On pickup Raise Max HP by 14",
+    "zh_desc": "拾取时，最大生命 +14。",
+    "en_desc": "On pickup Raise Max HP by 14.",
     "hidden": false
   },
   {
@@ -1701,7 +1701,7 @@
     ],
     "note": "忠实：战斗结束生命 ≤50% 时回复 12（run 层条件）",
     "zh_desc": "战斗结束时若你的生命值不高于 50%，回复 12 点生命。",
-    "en_desc": "On combat victory If [undescribed condition: hp_below_pct], Heal 12 HP",
+    "en_desc": "On combat victory If [undescribed condition: hp_below_pct], Heal 12 HP.",
     "hidden": false
   },
   {
@@ -1739,7 +1739,7 @@
     "effects": [],
     "note": "忠实：能力牌 → 手牌随机 1 张本回合免费（cost_zero_random_hand）",
     "zh_desc": "每当你打出能力牌，手牌中随机 1 张本回合费用变为 0。",
-    "en_desc": " When you play a Power [undescribed: cost_zero_random_hand]",
+    "en_desc": " When you play a Power [undescribed: cost_zero_random_hand].",
     "hidden": false
   },
   {
@@ -1756,8 +1756,8 @@
         "amount": 300
       }
     ],
-    "zh_desc": "拾取时，获得 300 金币",
-    "en_desc": "On pickup Gain 300 Gold",
+    "zh_desc": "拾取时，获得 300 金币。",
+    "en_desc": "On pickup Gain 300 Gold.",
     "hidden": false
   },
   {
@@ -1794,7 +1794,7 @@
     ],
     "note": "忠实：上回合 ≤3 张时本回合 +3 抽",
     "zh_desc": "若你上回合打出的牌不超过 3 张，本回合额外抽 3 张。",
-    "en_desc": "At the start of each turn If [undescribed condition: last_turn_cards_at_most], Draw 3 card(s)",
+    "en_desc": "At the start of each turn If [undescribed condition: last_turn_cards_at_most], Draw 3 card(s).",
     "hidden": false
   },
   {
@@ -1816,7 +1816,7 @@
     ],
     "note": "忠实：普通战斗额外 1 次卡牌奖励（extra_card_reward）",
     "zh_desc": "普通战斗额外掉落 1 次卡牌奖励。",
-    "en_desc": "On combat victory If [undescribed condition: enemy_is_normal], [undescribed: extra_card_reward]",
+    "en_desc": "On combat victory If [undescribed condition: enemy_is_normal], [undescribed: extra_card_reward].",
     "hidden": false
   },
   {
@@ -1904,7 +1904,7 @@
     "effects": [],
     "note": "忠实：每回合各类型首张牌 +1 力量 +1 敏捷（3 条 extra_triggers）",
     "zh_desc": "每回合首次各打出 1 张攻击/技能/能力牌时，获得 1 点力量和 1 点敏捷。",
-    "en_desc": " When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity (once per turn)  When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity (once per turn)  When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity (once per turn) ",
+    "en_desc": " When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity (once per turn)  When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity (once per turn)  When you play a card if [undescribed condition: card_type_first_this_turn] Gain 1 Strength; Gain 1 Dexterity (once per turn) .",
     "hidden": false
   },
   {
@@ -1950,7 +1950,7 @@
     ],
     "note": "忠实：休息时挖掘获得随机遗物（grant_relic）",
     "zh_desc": "在休息处可以挖掘，获得 1 件随机遗物。",
-    "en_desc": "At a rest site [undescribed: grant_relic]",
+    "en_desc": "At a rest site [undescribed: grant_relic].",
     "hidden": false
   },
   {
@@ -1997,8 +1997,8 @@
         "target": "all_enemies"
       }
     ],
-    "zh_desc": "回合结束时，若这是第 7 回合，对所有敌人造成 52 点伤害",
-    "en_desc": "At the end of each turn If it is turn 7, Deal 52 damage to ALL enemies",
+    "zh_desc": "在第 7 回合结束时，对所有敌人造成 52 点伤害。",
+    "en_desc": "At the end of turn 7, deal 52 damage to ALL enemies.",
     "hidden": false
   },
   {
@@ -2051,8 +2051,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "弃牌时，获得 3 点格挡",
-    "en_desc": "When you discard Gain 3 Block",
+    "zh_desc": "弃牌时，获得 3 点格挡。",
+    "en_desc": "When you discard Gain 3 Block.",
     "hidden": false
   },
   {
@@ -2108,7 +2108,7 @@
     "effects": [],
     "note": "忠实：手牌为空时抽 1 张（on_card_played + hand_empty）",
     "zh_desc": "每当你的手牌为空时，抽 1 张牌。",
-    "en_desc": " When you play a card if your hand is empty Draw 1 card(s)",
+    "en_desc": " When you play a card if your hand is empty Draw 1 card(s).",
     "hidden": false
   },
   {
@@ -2180,7 +2180,7 @@
     ],
     "note": "忠实：精英战额外 1 次卡牌奖励（extra_card_reward）",
     "zh_desc": "精英敌人额外掉落 1 次稀有卡牌奖励。",
-    "en_desc": "On combat victory If this is an Elite combat, [undescribed: extra_card_reward]",
+    "en_desc": "On combat victory If this is an Elite combat, [undescribed: extra_card_reward].",
     "hidden": false
   },
   {
@@ -2200,7 +2200,7 @@
     "effects": [],
     "note": "忠实：无药水时 +2 敏捷（passives.dex_when_no_potion）",
     "zh_desc": "当你没有药水时，获得 2 点敏捷。",
-    "en_desc": "If [undescribed condition: no_potion], ",
+    "en_desc": "If [undescribed condition: no_potion], .",
     "hidden": false
   },
   {
@@ -2234,7 +2234,7 @@
     ],
     "note": "忠实：每回合 +1 能量、第 1 回合额外 -2 能量",
     "zh_desc": "每回合 +1 能量，但第 1 回合会失去 2 点能量。",
-    "en_desc": "At the start of each turn Gain 1 Energy At the start of each turn if it is turn 1 Gain -2 Energy",
+    "en_desc": "At the start of each turn Gain 1 Energy At the start of each turn if it is turn 1 Gain -2 Energy.",
     "hidden": false
   },
   {
@@ -2259,8 +2259,8 @@
         "target": "all_enemies"
       }
     ],
-    "zh_desc": "每回合开始时，获得 2 点力量，对所有敌人施加 1 点力量",
-    "en_desc": "At the start of each turn Gain 2 Strength; Apply 1 Strength to ALL enemies",
+    "zh_desc": "每回合开始时，你获得 2 点力量，所有敌人获得 1 点力量。",
+    "en_desc": "At the start of your turn, gain 2 Strength and ALL enemies gain 1 Strength.",
     "hidden": false
   },
   {
@@ -2285,7 +2285,7 @@
     ],
     "note": "忠实：本场首次消耗技能牌 → 复制入手",
     "zh_desc": "每场战斗第一次消耗技能牌时，将其复制品加入手牌。",
-    "en_desc": "When you exhaust a card  (once per combat) If [undescribed condition: card_type], [undescribed: copy_last_exhausted_card]",
+    "en_desc": "When you exhaust a card  (once per combat) If [undescribed condition: card_type], [undescribed: copy_last_exhausted_card].",
     "hidden": false
   },
   {
@@ -2304,7 +2304,7 @@
     ],
     "note": "忠实：拾取时获得 5 瓶随机药水",
     "zh_desc": "拾取时，制作 5 瓶随机药水。",
-    "en_desc": "On pickup [undescribed: grant_potion]",
+    "en_desc": "On pickup [undescribed: grant_potion].",
     "hidden": false
   },
   {
@@ -2354,7 +2354,7 @@
     ],
     "note": "忠实：通过选牌 UI 复制牌组中的牌（duplicate_card / fullRun 已消费该 pendingChoice）",
     "zh_desc": "拾取时，复制牌组中 1 张牌。",
-    "en_desc": "On pickup [undescribed: duplicate_card]",
+    "en_desc": "On pickup [undescribed: duplicate_card].",
     "hidden": false
   },
   {
@@ -2409,8 +2409,8 @@
       }
     ],
     "note": "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    "zh_desc": "木札：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    "en_desc": "At the start of combat Enchant 3 random cards with Nimble 2.",
+    "zh_desc": "每场战斗开始时，随机使 3 张牌获得「伶俐 2」（格挡 +2）。",
+    "en_desc": "At the start of combat, enchant 3 random cards with Nimble 2 (+2 Block).",
     "hidden": false
   },
   {
@@ -2431,7 +2431,7 @@
     ],
     "note": "忠实：未受伤则本次卡牌奖励全部升级（upgrade_next_reward）",
     "zh_desc": "若本场战斗未受到伤害，卡牌奖励中的牌全部已升级。",
-    "en_desc": "On combat victory If [undescribed condition: no_damage_taken], [undescribed: upgrade_next_reward]",
+    "en_desc": "On combat victory If [undescribed condition: no_damage_taken], [undescribed: upgrade_next_reward].",
     "hidden": false
   },
   {
@@ -2455,7 +2455,7 @@
     ],
     "note": "忠实：最大生命 +7 并回满",
     "zh_desc": "拾取时，最大生命 +7 并回满生命。",
-    "en_desc": "On pickup Raise Max HP by 7; Heal 999 HP",
+    "en_desc": "On pickup Raise Max HP by 7; Heal 999 HP.",
     "hidden": false
   },
   {
@@ -2486,7 +2486,7 @@
     "effects": [],
     "note": "忠实：休息面板可连续做「回血 / 升级」，做完任意数量再离开",
     "zh_desc": "在休息处可以选择任意数量的选项。",
-    "en_desc": "At a rest site",
+    "en_desc": "At a rest site.",
     "hidden": false
   },
   {
@@ -2507,8 +2507,8 @@
       }
     ],
     "note": "忠实：攻击牌额外造成 9 点伤害（战斗开始随机附魔）",
-    "zh_desc": "神秘打火机：攻击牌额外造成 9 点伤害（战斗开始随机附魔）",
-    "en_desc": "At the start of combat Enchant 1 random cards with Sharp 9.",
+    "zh_desc": "每场战斗开始时，随机使 1 张攻击牌获得「锋利 9」（伤害 +9）。",
+    "en_desc": "At the start of combat, enchant 1 random Attack with Sharp 9 (+9 damage).",
     "hidden": false
   },
   {
@@ -2534,7 +2534,7 @@
     ],
     "note": "忠实：5 次三选一卡牌奖励（挂起队列，界面逐组选择）",
     "zh_desc": "拾取时，获得 5 次卡牌奖励（每次三选一，选 1 张加入牌组）。",
-    "en_desc": "On pickup [undescribed: card_reward_pick]",
+    "en_desc": "On pickup [undescribed: card_reward_pick].",
     "hidden": false
   },
   {
@@ -2555,8 +2555,8 @@
       }
     ],
     "note": "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    "zh_desc": "拳刃：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    "en_desc": "At the start of combat Enchant 1 random cards with Sharp 5.",
+    "zh_desc": "每场战斗开始时，随机使 1 张攻击牌获得「锋利 5」（伤害 +5）。",
+    "en_desc": "At the start of combat, enchant 1 random Attack with Sharp 5 (+5 damage).",
     "hidden": false
   },
   {
@@ -2580,7 +2580,7 @@
       }
     ],
     "zh_desc": "第一回合结束时保留所有手牌。",
-    "en_desc": "At the start of each turn If it is turn 1, Gain 1 Retain Hand",
+    "en_desc": "At the start of each turn If it is turn 1, Retain your hand this turn.",
     "hidden": false
   },
   {
@@ -2601,8 +2601,8 @@
       }
     ],
     "note": "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    "zh_desc": "王室印章：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    "en_desc": "At the start of combat Enchant 1 random cards with Sharp 2.",
+    "zh_desc": "每场战斗开始时，随机使 1 张牌获得「锋利 2」（伤害 +2）。",
+    "en_desc": "At the start of combat, enchant 1 random card with Sharp 2 (+2 damage).",
     "hidden": false
   },
   {
@@ -2625,7 +2625,7 @@
     ],
     "note": "忠实：回合末无手牌时全体 20 伤害",
     "zh_desc": "回合结束时若你的手牌为空，对所有敌人造成 20 点伤害。",
-    "en_desc": "At the end of each turn If your hand is empty, Deal 20 damage to ALL enemies",
+    "en_desc": "At the end of each turn If your hand is empty, Deal 20 damage to ALL enemies.",
     "hidden": false
   },
   {
@@ -2649,7 +2649,7 @@
     ],
     "note": "忠实：仅精英战开始 +2 力量",
     "zh_desc": "仅精英战开始时，获得 2 点力量。",
-    "en_desc": "At the start of combat If this is an Elite combat, Gain 2 Strength",
+    "en_desc": "At the start of combat If this is an Elite combat, Gain 2 Strength.",
     "hidden": false
   },
   {
@@ -2683,7 +2683,7 @@
     ],
     "note": "忠实：战斗内 3 张无色牌三选一加入手牌（pendingCardChoose）",
     "zh_desc": "战斗开始时，从 3 张随机无色牌中选择 1 张加入手牌。",
-    "en_desc": "At the start of combat [undescribed: card_choose]",
+    "en_desc": "At the start of combat [undescribed: card_choose].",
     "hidden": false
   },
   {
@@ -2722,8 +2722,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "战斗开始时，获得 4 点格挡",
-    "en_desc": "At the start of combat Gain 4 Block",
+    "zh_desc": "战斗开始时，获得 4 点格挡。",
+    "en_desc": "At the start of combat Gain 4 Block.",
     "hidden": true
   },
   {
@@ -2745,7 +2745,7 @@
     ],
     "note": "忠实：最大生命 +20 且每场少抽 2 张（passives.draw_per_combat_minus）",
     "zh_desc": "拾取时最大生命 +20；每场战斗开始时少抽 2 张牌。",
-    "en_desc": "On pickup Raise Max HP by 20",
+    "en_desc": "On pickup Raise Max HP by 20.",
     "hidden": false
   },
   {
@@ -2780,8 +2780,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "战斗开始时，回复 1 点生命",
-    "en_desc": "At the start of combat Heal 1 HP",
+    "zh_desc": "战斗开始时，回复 1 点生命。",
+    "en_desc": "At the start of combat Heal 1 HP.",
     "hidden": true
   },
   {
@@ -2832,7 +2832,7 @@
       }
     ],
     "zh_desc": "每当你打出 1 张攻击牌，获得 1 点格挡。",
-    "en_desc": "Every 1 attacks you play, Gain 1 Block",
+    "en_desc": "Every 1 attacks you play, Gain 1 Block.",
     "hidden": false
   },
   {
@@ -2854,7 +2854,7 @@
     ],
     "note": "忠实：休息时获得 1 次三选一卡牌奖励（官方为任意自选；按玩家决定保持三选一并改判忠实）",
     "zh_desc": "休息时，获得 1 次三选一卡牌奖励。",
-    "en_desc": "At a rest site [undescribed: card_reward_pick]",
+    "en_desc": "At a rest site [undescribed: card_reward_pick].",
     "hidden": false
   },
   {
@@ -2875,7 +2875,7 @@
     ],
     "note": "忠实：5 场战斗内每场开始 +2 力量（run.ts flags 计时，用完移除）",
     "zh_desc": "接下来 5 场战斗开始时获得 2 点力量。",
-    "en_desc": "At the start of combat Gain 2 Strength",
+    "en_desc": "At the start of combat Gain 2 Strength.",
     "hidden": false
   },
   {
@@ -2893,8 +2893,8 @@
         "target": "random_enemy"
       }
     ],
-    "zh_desc": "消耗牌时，造成 1 点伤害",
-    "en_desc": "When you exhaust a card Deal 1 damage to a random enemy",
+    "zh_desc": "每当你消耗 1 张牌时，对一名随机敌人造成 1 点伤害。",
+    "en_desc": "Whenever you exhaust a card, deal 1 damage to a random enemy.",
     "hidden": false
   },
   {
@@ -2917,7 +2917,7 @@
     ],
     "note": "忠实：拾取时失去 15 生命 + 随机升级 2 张",
     "zh_desc": "拾取时，失去 15 点生命，随机升级 2 张牌。",
-    "en_desc": "On pickup Lose 15 HP; [undescribed: upgrade_random_cards]",
+    "en_desc": "On pickup Lose 15 HP; [undescribed: upgrade_random_cards].",
     "hidden": false
   },
   {
@@ -2938,8 +2938,8 @@
       }
     ],
     "note": "忠实：格挡牌附魔「灵巧 2」（战斗开始随机附魔）",
-    "zh_desc": "菲涅耳透镜：格挡牌附魔「灵巧 2」（战斗开始随机附魔）",
-    "en_desc": "At the start of combat Enchant 1 random cards with Nimble 2.",
+    "zh_desc": "每场战斗开始时，随机使 1 张技能牌获得「伶俐 2」（格挡 +2）。",
+    "en_desc": "At the start of combat, enchant 1 random Skill with Nimble 2 (+2 Block).",
     "hidden": false
   },
   {
@@ -2976,7 +2976,7 @@
     ],
     "note": "忠实：每 5 回合 +1 能量",
     "zh_desc": "每 5 个回合获得 1 点能量。",
-    "en_desc": "At the start of each turn If [undescribed condition: turn_number_mod], Gain 1 Energy",
+    "en_desc": "At the start of each turn If [undescribed condition: turn_number_mod], Gain 1 Energy.",
     "hidden": true
   },
   {
@@ -2994,7 +2994,7 @@
     ],
     "note": "忠实：复制上回合最后打出的攻击/技能牌",
     "zh_desc": "回合开始时，将上回合最后打出的攻击/技能牌的复制品加入手牌。",
-    "en_desc": "At the start of each turn [undescribed: copy_last_played_card]",
+    "en_desc": "At the start of each turn [undescribed: copy_last_played_card].",
     "hidden": false
   },
   {
@@ -3013,7 +3013,7 @@
     ],
     "note": "忠实：回复 10% 最大生命",
     "zh_desc": "拾取时，回复 10% 生命。",
-    "en_desc": "On pickup [undescribed: heal_pct]",
+    "en_desc": "On pickup [undescribed: heal_pct].",
     "hidden": true
   },
   {
@@ -3039,7 +3039,7 @@
     "effects": [],
     "note": "忠实：每打出能力牌全体 8 伤害（extra_triggers on_play_power）",
     "zh_desc": "每当你打出能力牌，对所有敌人造成 8 点伤害。",
-    "en_desc": " When you play a Power Deal 8 damage to ALL enemies",
+    "en_desc": " When you play a Power Deal 8 damage to ALL enemies.",
     "hidden": false
   },
   {
@@ -3056,8 +3056,8 @@
         "amount": 3
       }
     ],
-    "zh_desc": "拾取时，最大生命 +3",
-    "en_desc": "On pickup Raise Max HP by 3",
+    "zh_desc": "拾取时，最大生命 +3。",
+    "en_desc": "On pickup Raise Max HP by 3.",
     "hidden": true
   },
   {
@@ -3076,7 +3076,7 @@
     ],
     "note": "忠实：每层 +12 金币，商店消费后失效（run.ts 特判）",
     "zh_desc": "每攀爬 1 层获得 12 金币；一旦在商店消费，此效果永久失效。",
-    "en_desc": "On climbing a floor Gain 12 Gold",
+    "en_desc": "On climbing a floor Gain 12 Gold.",
     "hidden": false
   },
   {
@@ -3097,7 +3097,7 @@
     ],
     "note": "忠实：伤害等于当前回合数（amount_from_turn）",
     "zh_desc": "回合开始时，对所有敌人造成等于当前回合数的伤害。",
-    "en_desc": "At the start of each turn Deal 0 damage to ALL enemies",
+    "en_desc": "At the start of each turn Deal 0 damage to ALL enemies.",
     "hidden": false
   },
   {
@@ -3121,7 +3121,7 @@
     ],
     "note": "忠实：无格挡时回合末获得 3 格挡",
     "zh_desc": "回合结束时若你没有格挡，获得 3 点格挡。",
-    "en_desc": "At the end of each turn If [undescribed condition: block_at_most], Gain 3 Block",
+    "en_desc": "At the end of each turn If [undescribed condition: block_at_most], Gain 3 Block.",
     "hidden": true
   },
   {
@@ -3144,7 +3144,7 @@
     ],
     "note": "忠实：每 4 回合抽 2",
     "zh_desc": "每 4 个回合额外抽 2 张牌。",
-    "en_desc": "At the start of each turn If [undescribed condition: turn_number_mod], Draw 2 card(s)",
+    "en_desc": "At the start of each turn If [undescribed condition: turn_number_mod], Draw 2 card(s).",
     "hidden": false
   },
   {
@@ -3165,7 +3165,7 @@
     ],
     "note": "忠实：每场战斗开始失去 4 点生命",
     "zh_desc": "每场战斗开始时失去 4 点生命。",
-    "en_desc": "At the start of combat Lose 4 HP",
+    "en_desc": "At the start of combat Lose 4 HP.",
     "hidden": false
   },
   {
@@ -3224,8 +3224,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "战斗开始时，获得 3 点力量",
-    "en_desc": "At the start of combat Gain 3 Strength",
+    "zh_desc": "战斗开始时，获得 3 点力量。",
+    "en_desc": "At the start of combat Gain 3 Strength.",
     "hidden": false
   },
   {
@@ -3273,8 +3273,8 @@
         "amount": 1
       }
     ],
-    "zh_desc": "战斗胜利时，最大生命 +1",
-    "en_desc": "On combat victory Raise Max HP by 1",
+    "zh_desc": "战斗胜利时，最大生命 +1。",
+    "en_desc": "On combat victory Raise Max HP by 1.",
     "hidden": false
   },
   {
@@ -3296,7 +3296,7 @@
     ],
     "note": "忠实：仅休息后的下一场战斗 +1 能量（after_rest 条件）",
     "zh_desc": "休息后的下一场战斗开始时，额外获得 1 点能量。",
-    "en_desc": "At the start of combat If [undescribed condition: after_rest], Gain 1 Energy",
+    "en_desc": "At the start of combat If [undescribed condition: after_rest], Gain 1 Energy.",
     "hidden": true
   },
   {
@@ -3320,7 +3320,7 @@
     "once_per_run": true,
     "note": "近似：官方为 5 场战斗后 3 件；按用户要求改为累计 7 场后 2 件、整局仅一次（平衡调整）",
     "zh_desc": "累计赢得 7 场战斗后，获得 2 件随机遗物（整局仅一次）。",
-    "en_desc": "On combat victory If [undescribed condition: battle_count_mod], [undescribed: grant_relic]",
+    "en_desc": "On combat victory If [undescribed condition: battle_count_mod], [undescribed: grant_relic].",
     "hidden": true
   },
   {
@@ -3344,7 +3344,7 @@
     ],
     "note": "忠实：+4 药水栏并立即用随机药水填满",
     "zh_desc": "拾取时，获得 4 个装满随机药水的药水栏位。",
-    "en_desc": "On pickup Gain 4 potion slot(s); [undescribed: fill_potions]",
+    "en_desc": "On pickup Gain 4 potion slot(s); [undescribed: fill_potions].",
     "hidden": false
   },
   {
@@ -3387,8 +3387,8 @@
       }
     ],
     "note": "忠实：变化 1 张基础牌",
-    "zh_desc": "古老牙齿：变化 1 张基础牌",
-    "en_desc": "On pickup [undescribed: transform_cards]",
+    "zh_desc": "拾取时，变化牌组中的 1 张基础牌。",
+    "en_desc": "On pickup [undescribed: transform_cards].",
     "hidden": false
   },
   {
@@ -3409,8 +3409,8 @@
       }
     ],
     "note": "忠实：变化 3 张牌并升级",
-    "zh_desc": "星盘：变化 3 张牌并升级",
-    "en_desc": "On pickup [undescribed: transform_cards]",
+    "zh_desc": "拾取时，变化牌组中的 3 张牌并将其升级。",
+    "en_desc": "On pickup [undescribed: transform_cards].",
     "hidden": false
   },
   {
@@ -3457,7 +3457,7 @@
     ],
     "note": "忠实：精英战额外掉落 1 件遗物",
     "zh_desc": "精英敌人被击败时额外掉落 1 件遗物。",
-    "en_desc": "On combat victory If this is an Elite combat, [undescribed: grant_relic]",
+    "en_desc": "On combat victory If this is an Elite combat, [undescribed: grant_relic].",
     "hidden": false
   },
   {
@@ -3491,7 +3491,7 @@
     ],
     "note": "忠实：每回合 +1 能量与战斗开始洗入 3 张「晕眩」均已表达",
     "zh_desc": "每回合获得 1 点能量；战斗开始时将 3 张「晕眩」洗入抽牌堆。",
-    "en_desc": "At the start of each turn Gain 1 Energy At the start of combat Shuffle 3 Dazed into your draw pile",
+    "en_desc": "At the start of each turn Gain 1 Energy At the start of combat Shuffle 3 Dazed into your draw pile.",
     "hidden": false
   },
   {
@@ -3524,7 +3524,7 @@
     ],
     "note": "忠实：「执迷」诅咒与每回合 +1 能量均已表达",
     "zh_desc": "拾取时，加入 1 张「执迷」；每回合开始时获得 1 点能量。",
-    "en_desc": "At the start of each turn Gain 1 Energy On pickup Shuffle 1 Enthralled into your hand",
+    "en_desc": "At the start of each turn Gain 1 Energy On pickup Shuffle 1 Enthralled into your hand.",
     "hidden": false
   },
   {
@@ -3552,7 +3552,7 @@
     ],
     "note": "忠实：仅精英战开始 +2 抽 +1 能量",
     "zh_desc": "仅精英战开始时，额外抽 2 张牌并获得 1 点能量。",
-    "en_desc": "At the start of combat If this is an Elite combat, Draw 2 card(s); Gain 1 Energy",
+    "en_desc": "At the start of combat If this is an Elite combat, Draw 2 card(s); Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -3597,7 +3597,7 @@
     ],
     "note": "忠实：独特诅咒用卡池中为此预留的「铃铛的诅咒」+ 3 件随机遗物",
     "zh_desc": "拾取时，获得 1 个独特诅咒「铃铛的诅咒」和 3 件遗物。",
-    "en_desc": "On pickup Shuffle 1 Curse of the Bell into your hand; [undescribed: grant_relic]",
+    "en_desc": "On pickup Shuffle 1 Curse of the Bell into your hand; [undescribed: grant_relic].",
     "hidden": false
   },
   {
@@ -3620,7 +3620,7 @@
     ],
     "note": "忠实：5 张随机牌选 1 加入手牌且带保留（CardInstance.retain）",
     "zh_desc": "战斗开始时，从 5 张随机牌中选择 1 张加入手牌，该牌获得「保留」。",
-    "en_desc": "At the start of combat [undescribed: card_choose]",
+    "en_desc": "At the start of combat [undescribed: card_choose].",
     "hidden": false
   },
   {
@@ -3640,8 +3640,8 @@
       }
     ],
     "note": "忠实：变化至多 6 张牌（原版变为「撕咬」，此处随机变化）",
-    "zh_desc": "利爪：变化至多 6 张牌（原版变为「撕咬」，此处随机变化）",
-    "en_desc": "On pickup [undescribed: transform_cards]",
+    "zh_desc": "拾取时，变化牌组中至多 6 张牌。",
+    "en_desc": "Upon pickup, transform up to 6 cards in your deck.",
     "hidden": false
   },
   {
@@ -3691,7 +3691,7 @@
     ],
     "note": "忠实：加入 STS2 同名诅咒「贪婪」+ 333 金币",
     "zh_desc": "拾取时，获得卡牌「贪婪」，并获得 333 金币。",
-    "en_desc": "On pickup Shuffle 1 Greed into your hand; Gain 333 Gold",
+    "en_desc": "On pickup Shuffle 1 Greed into your hand; Gain 333 Gold.",
     "hidden": false
   },
   {
@@ -3711,7 +3711,7 @@
     ],
     "note": "忠实：填满所有空药水栏位",
     "zh_desc": "拾取时，用随机药水填满所有空药水栏位。",
-    "en_desc": "On pickup [undescribed: fill_potions]",
+    "en_desc": "On pickup [undescribed: fill_potions].",
     "hidden": false
   },
   {
@@ -3736,7 +3736,7 @@
     ],
     "note": "忠实：开局 20 点格挡保留到第 2 回合（passives.block_retain）",
     "zh_desc": "战斗开始时获得 20 点格挡，该格挡在第 2 回合开始前不被移除。",
-    "en_desc": "At the start of combat Gain 20 Block",
+    "en_desc": "At the start of combat Gain 20 Block.",
     "hidden": false
   },
   {
@@ -3764,7 +3764,7 @@
     ],
     "note": "忠实：最大生命 -9 + 3 张「灵体」（1 费获得无相、消耗）",
     "zh_desc": "拾取时，失去 9 点最大生命，并将 3 张「灵体」加入牌组。",
-    "en_desc": "On pickup Raise Max HP by -9; [undescribed: add_specific_card]",
+    "en_desc": "On pickup Raise Max HP by -9; [undescribed: add_specific_card].",
     "hidden": false
   },
   {
@@ -3807,7 +3807,7 @@
     ],
     "note": "忠实：从 4 张先古牌中随机获得 1 张",
     "zh_desc": "拾取时，获得 1 张随机先古牌。",
-    "en_desc": "On pickup [undescribed: add_specific_card]",
+    "en_desc": "On pickup [undescribed: add_specific_card].",
     "hidden": false
   },
   {
@@ -3831,7 +3831,7 @@
     ],
     "note": "忠实：每回合 +1 能量且不能再获得金币（passives.no_gold）",
     "zh_desc": "每回合 +1 能量，但不能再获得金币。",
-    "en_desc": "At the start of each turn Gain 1 Energy",
+    "en_desc": "At the start of each turn Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -3854,8 +3854,8 @@
       }
     ],
     "note": "忠实：技能牌附魔（战斗开始随机附魔）",
-    "zh_desc": "放电异虾：技能牌附魔（战斗开始随机附魔）",
-    "en_desc": "At the start of combat Enchant 1 random cards with Nimble 2.",
+    "zh_desc": "每场战斗开始时，随机使 1 张技能牌获得「伶俐 2」（格挡 +2）。",
+    "en_desc": "At the start of combat, enchant 1 random Skill with Nimble 2 (+2 Block).",
     "hidden": false
   },
   {
@@ -3875,7 +3875,7 @@
       }
     ],
     "note": "忠实：拾取时移除 2 张牌",
-    "zh_desc": "空鸟笼：拾取时移除 2 张牌",
+    "zh_desc": "拾取时，从牌组中移除 2 张牌。",
     "en_desc": "On pickup Remove 2 card(s).",
     "hidden": false
   },
@@ -3900,7 +3900,7 @@
     ],
     "note": "忠实：每回合额外抽 2 张，但回合进行中不能再抽牌（passives.no_draw_mid_turn）",
     "zh_desc": "每回合额外抽 2 张牌，但回合开始后不能再抽牌。",
-    "en_desc": "At the start of each turn Draw 2 card(s)",
+    "en_desc": "At the start of each turn Draw 2 card(s).",
     "hidden": false
   },
   {
@@ -3933,7 +3933,7 @@
     ],
     "note": "忠实：每 3 场普通战斗随机升级 1 张（run 层组合条件）",
     "zh_desc": "每 3 场普通战斗后，随机升级 1 张牌。",
-    "en_desc": "On combat victory If [undescribed condition: all], [undescribed: upgrade_random_cards]",
+    "en_desc": "On combat victory If [undescribed condition: all], [undescribed: upgrade_random_cards].",
     "hidden": false
   },
   {
@@ -3961,7 +3961,7 @@
     ],
     "note": "忠实：2 普 + 2 罕 + 1 稀共 5 次三选一",
     "zh_desc": "拾取时，获得 5 次卡牌奖励：2 组普通、2 组罕见、1 组稀有。",
-    "en_desc": "On pickup [undescribed: card_reward_pick]",
+    "en_desc": "On pickup [undescribed: card_reward_pick].",
     "hidden": false
   },
   {
@@ -3982,7 +3982,7 @@
     ],
     "note": "忠实：之后所有卡牌奖励附魔「华彩」（每场战斗可重放一次）",
     "zh_desc": "之后的所有卡牌奖励附魔「华彩」。",
-    "en_desc": "On pickup [undescribed: future_rewards_enchant]",
+    "en_desc": "On pickup [undescribed: future_rewards_enchant].",
     "hidden": false
   },
   {
@@ -4001,8 +4001,8 @@
         "amount": 150
       }
     ],
-    "zh_desc": "拾取时，获得 150 金币",
-    "en_desc": "On pickup Gain 150 Gold",
+    "zh_desc": "拾取时，获得 150 金币。",
+    "en_desc": "On pickup Gain 150 Gold.",
     "hidden": false
   },
   {
@@ -4028,7 +4028,7 @@
     ],
     "note": "忠实：稀有牌三选一（pendingRareChoice）+ 受伤诅咒",
     "zh_desc": "拾取时，从 3 张稀有牌中选择 1 张加入牌组，并加入 1 张「受伤」。",
-    "en_desc": "On pickup [undescribed: grant_rare_card_choice]; Shuffle 1 Injury into your hand",
+    "en_desc": "On pickup [undescribed: grant_rare_card_choice]; Shuffle 1 Injury into your hand.",
     "hidden": false
   },
   {
@@ -4095,7 +4095,7 @@
     ],
     "note": "忠实：加入先古牌「神化」（2 费升级本场所有牌）",
     "zh_desc": "拾取时，将 1 张「神化」加入牌组。",
-    "en_desc": "On pickup Shuffle 1 Apotheosis into your hand",
+    "en_desc": "On pickup Shuffle 1 Apotheosis into your hand.",
     "hidden": false
   },
   {
@@ -4120,7 +4120,7 @@
     ],
     "note": "忠实：奖励池包含其他角色的牌（跨职业奖励）",
     "zh_desc": "拾取时，获得 2 次卡牌奖励；这些奖励里会出现其他职业的牌。",
-    "en_desc": "On pickup [undescribed: card_reward_pick]",
+    "en_desc": "On pickup [undescribed: card_reward_pick].",
     "hidden": false
   },
   {
@@ -4149,7 +4149,7 @@
     ],
     "note": "忠实：2 件遗物 + 当前职业基础打击/防御各 1 张",
     "zh_desc": "拾取时，获得 2 件随机遗物，并加入 1 张「打击」与 1 张「防御」。",
-    "en_desc": "On pickup [undescribed: grant_relic]; Shuffle 1 undefined into your hand; Shuffle 1 undefined into your hand",
+    "en_desc": "On pickup [undescribed: grant_relic]; Shuffle 1 undefined into your hand; Shuffle 1 undefined into your hand.",
     "hidden": false
   },
   {
@@ -4181,8 +4181,8 @@
       }
     ],
     "note": "忠实：第一阶段 Boss 额外 2 件遗物",
-    "zh_desc": "第一阶段 Boss 额外掉落 2 件遗物。",
-    "en_desc": "On combat victory If [undescribed condition: all], [undescribed: grant_relic]",
+    "zh_desc": "第 1 层 Boss 额外掉落 2 件遗物。",
+    "en_desc": "On combat victory If [undescribed condition: all], [undescribed: grant_relic].",
     "hidden": false
   },
   {
@@ -4207,7 +4207,7 @@
     ],
     "note": "忠实：2 张无色牌二选一加入牌组（choices=2）",
     "zh_desc": "拾取时，从 2 张无色牌中选择 1 张加入牌组。",
-    "en_desc": "On pickup [undescribed: card_reward_pick]",
+    "en_desc": "On pickup [undescribed: card_reward_pick].",
     "hidden": false
   },
   {
@@ -4231,8 +4231,8 @@
       }
     ],
     "note": "忠实：变化 2 张牌并失去 12 点最大生命",
-    "zh_desc": "树叶药膏：变化 2 张牌并失去 12 点最大生命",
-    "en_desc": "On pickup [undescribed: transform_cards]; Raise Max HP by -12",
+    "zh_desc": "拾取时，变化牌组中的 2 张牌，并失去 12 点最大生命。",
+    "en_desc": "On pickup [undescribed: transform_cards]; Raise Max HP by -12.",
     "hidden": false
   },
   {
@@ -4251,8 +4251,8 @@
         "amount": 31
       }
     ],
-    "zh_desc": "拾取时，最大生命 +31",
-    "en_desc": "On pickup Raise Max HP by 31",
+    "zh_desc": "拾取时，最大生命 +31。",
+    "en_desc": "On pickup Raise Max HP by 31.",
     "hidden": false
   },
   {
@@ -4268,7 +4268,7 @@
     "effects": [],
     "note": "忠实：进入商店直接获得全部商品（不扣金币，删卡服务除外）",
     "zh_desc": "遇到商人时，立即获得他出售的全部物品。",
-    "en_desc": "When entering a shop",
+    "en_desc": "When entering a shop.",
     "hidden": false
   },
   {
@@ -4296,7 +4296,7 @@
     ],
     "note": "忠实：1 次三选一卡牌奖励 + 1 瓶随机药水",
     "zh_desc": "拾取时，获得 1 次卡牌奖励和 1 瓶随机药水。",
-    "en_desc": "On pickup [undescribed: card_reward_pick]; [undescribed: grant_potion]",
+    "en_desc": "On pickup [undescribed: card_reward_pick]; [undescribed: grant_potion].",
     "hidden": false
   },
   {
@@ -4312,7 +4312,7 @@
     "effects": [],
     "note": "忠实：每休息处 1 次，删除 2 张牌并永久 +5 最大生命（用户口径）",
     "zh_desc": "在休息处可以进行「烹饪」（每个休息处限 1 次）：删除 2 张牌，永久 +5 最大生命。",
-    "en_desc": "At a rest site",
+    "en_desc": "At a rest site.",
     "hidden": false
   },
   {
@@ -4335,7 +4335,7 @@
     ],
     "note": "忠实：每回合首张攻击牌的虚无复制品入手",
     "zh_desc": "本回合打出第 1 张攻击牌时，将其「虚无」复制品加入手牌。",
-    "en_desc": "When you play an Attack  (once per turn) [undescribed: copy_played_card_ethereal]",
+    "en_desc": "When you play an Attack  (once per turn) [undescribed: copy_played_card_ethereal].",
     "hidden": false
   },
   {
@@ -4360,7 +4360,7 @@
     ],
     "note": "忠实：拾取时获得 1 瓶龙涎香（回复 50% 最大生命；战斗中使用额外进行一个回合）与 1 张「愧疚」诅咒；属涅奥诅咒池（v75 修正：以前缺 ancient_group 会混进普通随机池）",
     "zh_desc": "拾取时，获得 1 瓶「龙涎香」，并将 1 张「愧疚」加入牌组。",
-    "en_desc": "On pickup [undescribed: grant_specific_potion]; Shuffle 1 Guilty into your hand",
+    "en_desc": "On pickup [undescribed: grant_specific_potion]; Shuffle 1 Guilty into your hand.",
     "hidden": false
   },
   {
@@ -4387,7 +4387,7 @@
     ],
     "note": "忠实：按 tag 升级 1 张打击 + 1 张防御（基础防御牌已补 tag:defense）",
     "zh_desc": "拾取时，升级 1 张「打击」和 1 张「防御」。",
-    "en_desc": "On pickup [undescribed: upgrade_cards_with_tag]; [undescribed: upgrade_cards_with_tag]",
+    "en_desc": "On pickup [undescribed: upgrade_cards_with_tag]; [undescribed: upgrade_cards_with_tag].",
     "hidden": false
   },
   {
@@ -4408,7 +4408,7 @@
     ],
     "note": "忠实：加入「涅奥之怒」（1 费 10 伤 + 弃牌堆回收 2 张、消耗）",
     "zh_desc": "拾取时，将 1 张「涅奥之怒」加入牌组。",
-    "en_desc": "On pickup Shuffle 1 Neow's Fury into your hand",
+    "en_desc": "On pickup Shuffle 1 Neow's Fury into your hand.",
     "hidden": false
   },
   {
@@ -4428,8 +4428,8 @@
       }
     ],
     "note": "忠实：变化 1 张牌",
-    "zh_desc": "新叶：变化 1 张牌",
-    "en_desc": "On pickup [undescribed: transform_cards]",
+    "zh_desc": "拾取时，变化牌组中的 1 张牌。",
+    "en_desc": "On pickup [undescribed: transform_cards].",
     "hidden": false
   },
   {
@@ -4454,7 +4454,7 @@
     ],
     "note": "忠实：拾取时最大生命 +11 并回复 11 点生命（生命不会留空）",
     "zh_desc": "拾取时，最大生命 +11，并回复 11 点生命。",
-    "en_desc": "On pickup Raise Max HP by 11; Heal 11 HP",
+    "en_desc": "On pickup Raise Max HP by 11; Heal 11 HP.",
     "hidden": false
   },
   {
@@ -4477,8 +4477,8 @@
       }
     ],
     "note": "忠实：打击牌附魔（战斗开始随机附魔攻击牌）",
-    "zh_desc": "营养汤：打击牌附魔（战斗开始随机附魔攻击牌）",
-    "en_desc": "At the start of combat Enchant 3 random cards with Sharp 2.",
+    "zh_desc": "每场战斗开始时，随机使 3 张攻击牌获得「锋利 2」（伤害 +2）。",
+    "en_desc": "At the start of combat, enchant 3 random Attacks with Sharp 2 (+2 damage).",
     "hidden": false
   },
   {
@@ -4497,8 +4497,8 @@
         "count": 1
       }
     ],
-    "zh_desc": "每回合开始时，抽 1 张牌",
-    "en_desc": "At the start of each turn Draw 1 card(s)",
+    "zh_desc": "每回合开始时，抽 1 张牌。",
+    "en_desc": "At the start of each turn Draw 1 card(s).",
     "hidden": false
   },
   {
@@ -4521,8 +4521,8 @@
       }
     ],
     "note": "忠实：防御牌附魔「黏糊」（战斗开始随机附魔技能牌）",
-    "zh_desc": "佩尔之爪：防御牌附魔「黏糊」（战斗开始随机附魔技能牌）",
-    "en_desc": "At the start of combat Enchant 3 random cards with Nimble 2.",
+    "zh_desc": "每场战斗开始时，随机使 3 张技能牌获得「伶俐 2」（格挡 +2）。",
+    "en_desc": "At the start of combat, enchant 3 random Skills with Nimble 2 (+2 Block).",
     "hidden": false
   },
   {
@@ -4563,7 +4563,7 @@
     ],
     "note": "忠实：第 3 回合起每回合 +1 能量",
     "zh_desc": "从第 3 回合开始，每回合额外获得 1 点能量。",
-    "en_desc": "At the start of each turn If it is turn 3 or later, Gain 1 Energy",
+    "en_desc": "At the start of each turn If it is turn 3 or later, Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -4586,8 +4586,8 @@
       }
     ],
     "note": "忠实：1 张牌附魔（战斗开始随机附魔）",
-    "zh_desc": "佩尔的增生组织：1 张牌附魔（战斗开始随机附魔）",
-    "en_desc": "At the start of combat Enchant 1 random cards with Sharp 3.",
+    "zh_desc": "每场战斗开始时，随机使 1 张牌获得「锋利 3」（伤害 +3）。",
+    "en_desc": "At the start of combat, enchant 1 random card with Sharp 3 (+3 damage).",
     "hidden": false
   },
   {
@@ -4611,7 +4611,7 @@
     ],
     "note": "忠实：加入 2 张「放松」（3 费 15 格挡 + 下回合抽 2）",
     "zh_desc": "拾取时，将 2 张「放松」加入牌组。",
-    "en_desc": "On pickup [undescribed: add_specific_card]",
+    "en_desc": "On pickup [undescribed: add_specific_card].",
     "hidden": false
   },
   {
@@ -4652,7 +4652,7 @@
     ],
     "note": "忠实：上回合有剩余能量则本回合 +2 能量",
     "zh_desc": "若你上回合结束时还有未花费的能量，本回合额外获得 2 点能量。",
-    "en_desc": "At the start of each turn If [undescribed condition: last_turn_energy_at_least], Gain 2 Energy",
+    "en_desc": "At the start of each turn If [undescribed condition: last_turn_energy_at_least], Gain 2 Energy.",
     "hidden": false
   },
   {
@@ -4710,8 +4710,8 @@
       }
     ],
     "note": "忠实：变化所有基础牌（打击/防御）",
-    "zh_desc": "潘多拉魔盒：变化所有基础牌（打击/防御）",
-    "en_desc": "On pickup [undescribed: transform_cards]",
+    "zh_desc": "拾取时，变化牌组中的所有基础牌（打击与防御）。",
+    "en_desc": "On pickup [undescribed: transform_cards].",
     "hidden": false
   },
   {
@@ -4736,7 +4736,7 @@
     ],
     "note": "忠实：+1 药水栏 + 2 瓶随机药水",
     "zh_desc": "拾取时，获得 1 个药水栏位和 2 瓶随机药水。",
-    "en_desc": "On pickup Gain 1 potion slot(s); [undescribed: grant_potion]",
+    "en_desc": "On pickup Gain 1 potion slot(s); [undescribed: grant_potion].",
     "hidden": false
   },
   {
@@ -4770,7 +4770,7 @@
     ],
     "note": "忠实：每回合 +1 能量且所有敌人开局 +1 力量",
     "zh_desc": "每回合 +1 能量，所有敌人开局 +1 力量。",
-    "en_desc": "At the start of each turn Gain 1 Energy At the start of combat Apply 1 Strength to ALL enemies",
+    "en_desc": "At the start of each turn Gain 1 Energy At the start of combat Apply 1 Strength to ALL enemies.",
     "hidden": false
   },
   {
@@ -4791,7 +4791,7 @@
     ],
     "note": "忠实：拾取时升级 1 张牌（玩家自选）",
     "zh_desc": "拾取时，升级任意 1 张牌。",
-    "en_desc": "On pickup [undescribed: upgrade_card_choose]",
+    "en_desc": "On pickup [undescribed: upgrade_card_choose].",
     "hidden": false
   },
   {
@@ -4816,7 +4816,7 @@
     ],
     "note": "忠实：拾取时移除 2 张牌，并失去 16 点生命（当前生命）",
     "zh_desc": "拾取时，从牌组中移除 2 张牌，并失去 16 点生命。",
-    "en_desc": "On pickup Remove 2 card(s).; Lose 16 HP",
+    "en_desc": "On pickup Remove 2 card(s).; Lose 16 HP.",
     "hidden": false
   },
   {
@@ -4836,7 +4836,7 @@
       }
     ],
     "note": "忠实：拾取时移除 1 张牌",
-    "zh_desc": "精准剪刀：拾取时移除 1 张牌",
+    "zh_desc": "拾取时，从牌组中移除 1 张牌。",
     "en_desc": "On pickup Remove 1 card(s).",
     "hidden": false
   },
@@ -4863,8 +4863,8 @@
       }
     ],
     "note": "忠实：移除 3 张牌并加入 1 张「愚行」",
-    "zh_desc": "腌制活雾：移除 3 张牌并加入 1 张「愚行」",
-    "en_desc": "On pickup Remove 3 card(s).; Shuffle 1 Folly into your hand",
+    "zh_desc": "拾取时，从牌组中移除 3 张牌，并将 1 张「愚行」加入牌组。",
+    "en_desc": "On pickup Remove 3 card(s).; Shuffle 1 Folly into your hand.",
     "hidden": false
   },
   {
@@ -4885,7 +4885,7 @@
     ],
     "note": "忠实：每回合 +1 能量，5 场战斗后熄灭，可在休息处添火重新点燃",
     "zh_desc": "每回合开始时获得 1 点能量；5 场战斗后熄灭，可以在休息处添火。",
-    "en_desc": "At the start of each turn Gain 1 Energy",
+    "en_desc": "At the start of each turn Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -4906,7 +4906,7 @@
     ],
     "note": "忠实：加入「冷光」（0 费 +2 能量、保留、消耗）",
     "zh_desc": "拾取时，将 1 张「冷光」加入牌组。",
-    "en_desc": "On pickup Shuffle 1 Cold Light into your hand",
+    "en_desc": "On pickup Shuffle 1 Cold Light into your hand.",
     "hidden": false
   },
   {
@@ -4927,8 +4927,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "回合结束时，获得 1 层符文金字塔",
-    "en_desc": "At the end of each turn Gain 1 Runic Pyramid",
+    "zh_desc": "在你的回合结束时，不再丢弃手牌。",
+    "en_desc": "At the end of your turn, you no longer discard your hand.",
     "hidden": false
   },
   {
@@ -4948,8 +4948,8 @@
         "target": "self"
       }
     ],
-    "zh_desc": "每回合开始时，获得 7 点格挡",
-    "en_desc": "At the start of each turn Gain 7 Block",
+    "zh_desc": "每回合开始时，获得 7 点格挡。",
+    "en_desc": "At the start of each turn Gain 7 Block.",
     "hidden": false
   },
   {
@@ -4970,7 +4970,7 @@
     ],
     "note": "忠实：随机升级 6 张",
     "zh_desc": "拾取时，随机升级 6 张牌。",
-    "en_desc": "On pickup [undescribed: upgrade_random_cards]",
+    "en_desc": "On pickup [undescribed: upgrade_random_cards].",
     "hidden": false
   },
   {
@@ -4993,7 +4993,7 @@
     ],
     "note": "忠实：从 2 个卡牌包中选择 1 包（每包 3 张本职业牌）",
     "zh_desc": "拾取时，从 2 包卡牌中选 1 包，把整包 3 张加入牌组。",
-    "en_desc": "On pickup [undescribed: card_pack_choice]",
+    "en_desc": "On pickup [undescribed: card_pack_choice].",
     "hidden": false
   },
   {
@@ -5015,7 +5015,7 @@
     ],
     "note": "忠实：回合开始花 5 金币换 1 能量，战斗结束把金币带回 run",
     "zh_desc": "回合开始时，花费 5 金币获得 1 点能量（金币不足则不触发）。",
-    "en_desc": "At the start of each turn [undescribed: exchange_gold_for_energy]",
+    "en_desc": "At the start of each turn [undescribed: exchange_gold_for_energy].",
     "hidden": false
   },
   {
@@ -5043,7 +5043,7 @@
     ],
     "note": "忠实：2 张随机诅咒 + 3 张「许愿」（0 费检索抽牌堆 1 张、消耗）",
     "zh_desc": "拾取时，将 2 张随机诅咒和 3 张「许愿」加入牌组。",
-    "en_desc": "On pickup [undescribed: add_random_curse]; [undescribed: add_specific_card]",
+    "en_desc": "On pickup [undescribed: add_random_curse]; [undescribed: add_specific_card].",
     "hidden": false
   },
   {
@@ -5062,8 +5062,8 @@
         "amount": 999
       }
     ],
-    "zh_desc": "拾取时，获得 999 金币",
-    "en_desc": "On pickup Gain 999 Gold",
+    "zh_desc": "拾取时，获得 999 金币。",
+    "en_desc": "On pickup Gain 999 Gold.",
     "hidden": false
   },
   {
@@ -5086,7 +5086,7 @@
     ],
     "note": "忠实：失去全部金币；第一次卡牌奖励全部附魔「华彩」",
     "zh_desc": "拾取时失去所有金币，第一次卡牌奖励的牌附魔「华彩」。",
-    "en_desc": "On pickup [undescribed: clear_gold]; [undescribed: glam_first_reward]",
+    "en_desc": "On pickup [undescribed: clear_gold]; [undescribed: glam_first_reward].",
     "hidden": false
   },
   {
@@ -5123,7 +5123,7 @@
     ],
     "note": "忠实：拾取时获得 1 件随机遗物",
     "zh_desc": "拾取时，获得 1 件随机遗物。",
-    "en_desc": "On pickup [undescribed: grant_relic]",
+    "en_desc": "On pickup [undescribed: grant_relic].",
     "hidden": false
   },
   {
@@ -5147,7 +5147,7 @@
     ],
     "note": "忠实：每回合额外抽 2 张且战斗开始获得混乱（passives.confused）",
     "zh_desc": "每回合额外抽 2 张牌，战斗开始时获得混乱（抽到的牌费用随机）。",
-    "en_desc": "At the start of each turn Draw 2 card(s)",
+    "en_desc": "At the start of each turn Draw 2 card(s).",
     "hidden": false
   },
   {
@@ -5171,7 +5171,7 @@
     ],
     "note": "忠实：每回合 +1 能量且不能再获得药水（passives.no_potion）",
     "zh_desc": "每回合 +1 能量，但不能再获得药水。",
-    "en_desc": "At the start of each turn Gain 1 Energy",
+    "en_desc": "At the start of each turn Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -5195,7 +5195,7 @@
     ],
     "note": "忠实：每回合 +1 能量且能力牌耗能 +1（passives.power_cost_plus）",
     "zh_desc": "每回合 +1 能量，能力牌耗能 +1。",
-    "en_desc": "At the start of each turn Gain 1 Energy",
+    "en_desc": "At the start of each turn Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -5214,8 +5214,8 @@
         "amount": 5
       }
     ],
-    "zh_desc": "休息时，最大生命 +5",
-    "en_desc": "At a rest site Raise Max HP by 5",
+    "zh_desc": "休息时，最大生命 +5。",
+    "en_desc": "At a rest site Raise Max HP by 5.",
     "hidden": false
   },
   {
@@ -5236,7 +5236,7 @@
     ],
     "note": "忠实：加入先古牌「至亮之焰」（抽 2、+2 能量、失去 1 最大生命）",
     "zh_desc": "拾取时，将 1 张「至亮之焰」加入牌组。",
-    "en_desc": "On pickup Shuffle 1 Brightest Flame into your hand",
+    "en_desc": "On pickup Shuffle 1 Brightest Flame into your hand.",
     "hidden": false
   },
   {
@@ -5257,7 +5257,7 @@
     ],
     "note": "忠实：加入「吹哨」（2 费 33 伤 + 1 层眩晕、消耗）；眩晕已做成状态（敌人跳过下回合行动）",
     "zh_desc": "拾取时，将 1 张「吹哨」加入牌组。",
-    "en_desc": "On pickup Shuffle 1 Whistle into your hand",
+    "en_desc": "On pickup Shuffle 1 Whistle into your hand.",
     "hidden": false
   },
   {
@@ -5297,7 +5297,7 @@
     ],
     "note": "忠实：回合开始消耗牌堆顶 + 1 力量",
     "zh_desc": "回合开始时，消耗抽牌堆顶 1 张牌并获得 1 点力量。",
-    "en_desc": "At the start of each turn [undescribed: exhaust_draw_top]",
+    "en_desc": "At the start of each turn [undescribed: exhaust_draw_top].",
     "hidden": false
   },
   {
@@ -5340,8 +5340,8 @@
       }
     ],
     "note": "忠实：3 张攻击牌附魔「本能」（战斗开始随机附魔攻击牌）",
-    "zh_desc": "三刃回旋镖：3 张攻击牌附魔「本能」（战斗开始随机附魔攻击牌）",
-    "en_desc": "At the start of combat Enchant 3 random cards with Sharp 2.",
+    "zh_desc": "每场战斗开始时，随机使 3 张攻击牌获得「锋利 2」（伤害 +2）。",
+    "en_desc": "At the start of combat, enchant 3 random Attacks with Sharp 2 (+2 damage).",
     "hidden": false
   },
   {
@@ -5365,7 +5365,7 @@
     ],
     "note": "忠实：每回合 +1 能量且每回合最多打出 6 张牌（passives.max_cards_per_turn）",
     "zh_desc": "每回合 +1 能量，但每回合最多打出 6 张牌。",
-    "en_desc": "At the start of each turn Gain 1 Energy",
+    "en_desc": "At the start of each turn Gain 1 Energy.",
     "hidden": false
   },
   {
@@ -5384,8 +5384,8 @@
         "amount": 4
       }
     ],
-    "zh_desc": "战斗开始时，获得 4 点能量",
-    "en_desc": "At the start of combat Gain 4 Energy",
+    "zh_desc": "战斗开始时，获得 4 点能量。",
+    "en_desc": "At the start of combat Gain 4 Energy.",
     "hidden": false
   },
   {
@@ -5409,7 +5409,7 @@
     ],
     "note": "忠实：每击败精英随机升级 4 张",
     "zh_desc": "每击败 1 名精英，随机升级 4 张牌。",
-    "en_desc": "On combat victory If this is an Elite combat, [undescribed: upgrade_random_cards]",
+    "en_desc": "On combat victory If this is an Elite combat, [undescribed: upgrade_random_cards].",
     "hidden": false
   },
   {
@@ -5446,7 +5446,7 @@
     ],
     "note": "忠实：自选升级 4 张（pendingChoice upgrade 4）",
     "zh_desc": "拾取时，升级牌组中任意 4 张牌。",
-    "en_desc": "On pickup [undescribed: upgrade_card_choose]",
+    "en_desc": "On pickup [undescribed: upgrade_card_choose].",
     "hidden": false
   },
   {
@@ -5467,7 +5467,7 @@
     ],
     "note": "忠实：欧洛巴斯之触的强化版初始遗物（3 力量 → 5 力量）",
     "zh_desc": "每场战斗开始时获得 5 点力量。",
-    "en_desc": "At the start of combat Gain 5 Strength",
+    "en_desc": "At the start of combat Gain 5 Strength.",
     "hidden": false
   },
   {
@@ -5493,7 +5493,7 @@
     ],
     "note": "忠实：欧洛巴斯之触的强化版初始遗物（追加回复 2 点生命）",
     "zh_desc": "每当你失去生命时，获得四倍于该数值的格挡，并回复 1 点生命。",
-    "en_desc": "When you lose HP Gain undefined Block; Heal 1 HP",
+    "en_desc": "When you lose HP Gain undefined Block; Heal 1 HP.",
     "hidden": false
   },
   {
@@ -5525,8 +5525,8 @@
       }
     ],
     "note": "忠实：欧洛巴斯之触的强化版初始遗物（追加 1 点荆棘）",
-    "zh_desc": "每回合开始时获得 3 点格挡；每场战斗开始时获得 1 点荆棘。",
-    "en_desc": "At the start of each turn Gain 3 Block At the start of combat Gain 1 Thorns",
+    "zh_desc": "每回合开始时获得 3 点格挡；每场战斗开始时获得 1 层荆棘。",
+    "en_desc": "At the start of each turn Gain 3 Block At the start of combat Gain 1 Thorns.",
     "hidden": false
   },
   {
@@ -5554,7 +5554,7 @@
     ],
     "note": "忠实：欧洛巴斯之触的强化版初始遗物（追加 2 层灼烧）",
     "zh_desc": "每场战斗开始时对所有敌人施加 3 层中毒与 2 层灼烧。",
-    "en_desc": "At the start of combat Apply 3 Poison to ALL enemies; Apply 2 Burn to ALL enemies",
+    "en_desc": "At the start of combat Apply 3 Poison to ALL enemies; Apply 2 Burn to ALL enemies.",
     "hidden": false
   },
   {
@@ -5595,7 +5595,7 @@
     ],
     "note": "忠实：欧洛巴斯之触的强化版初始遗物（比本体多召唤 1 个护符，避免同名符去重）",
     "zh_desc": "每场战斗开始时召唤力符、霜符与护符各 1 个，获得 4 点格挡。",
-    "en_desc": "At the start of combat Summon 1 Force Rune（Each turn, grant you 1 Strength. Decays after 3 turns. Untargetable. Unique）; Summon 1 Frost Rune（Each turn, deal 8 damage to a random enemy. Decays after 6 turns. Untargetable）; Summon 1 Ward Rune（Each turn, grant you 9 Block. Decays after 5 turns. Untargetable）; Summon limit +3; Gain 4 Block",
+    "en_desc": "At the start of combat Summon 1 Force Rune（Each turn, grant you 1 Strength. Decays after 3 turns. Untargetable. Unique）; Summon 1 Frost Rune（Each turn, deal 8 damage to a random enemy. Decays after 6 turns. Untargetable）; Summon 1 Ward Rune（Each turn, grant you 9 Block. Decays after 5 turns. Untargetable）; Summon limit +3; Gain 4 Block.",
     "hidden": false
   },
   {
@@ -5624,7 +5624,7 @@
     ],
     "note": "忠实：拾取时获得 2 件随机涅奥遗物，并将 1 张随机诅咒加入牌组",
     "zh_desc": "拾取时，获得 2 件随机涅奥遗物，并将 1 张随机诅咒加入牌组。",
-    "en_desc": "On pickup [undescribed: grant_relic]; [undescribed: add_random_curse]",
+    "en_desc": "On pickup [undescribed: grant_relic]; [undescribed: add_random_curse].",
     "hidden": false
   }
 ]

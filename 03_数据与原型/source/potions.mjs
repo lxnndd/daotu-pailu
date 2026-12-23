@@ -107,6 +107,8 @@ export const potions = [
     id: 'potion_fairy', zh: '瓶中仙', en: 'Fairy in a Bottle', rarity: 'rare', target: 'none',
     out_of_combat: true,
     effects: [{ op: 'heal_pct_max', pct: 30 }],
+    zh_desc: '受到致命伤害时自动触发（或主动饮用），回复最大生命值的 30%。',
+    en_desc: 'When you would die (or when used), heal 30% of your Max HP.',
   },
   // 涅奥的牺牲「龙涎香」：先古药水（官方）。回复最大生命 50%；战斗中使用额外获得一个回合。
   {
@@ -143,6 +145,8 @@ export const potions = [
       { op: 'apply_status', status: 'strength', stacks: 5, target: 'self' },
       { op: 'apply_status', status: 'temp_strength', stacks: 5, target: 'self' },
     ],
+    zh_desc: '获得 5 点力量。在你的回合结束时，失去 5 点力量。',
+    en_desc: 'Gain 5 Strength. At the end of your turn, lose 5 Strength.',
   },
   {
     id: 'potion_speed', zh: '御风神行露', en: 'Speed Potion', rarity: 'common', target: 'none',
@@ -150,6 +154,8 @@ export const potions = [
       { op: 'apply_status', status: 'dexterity', stacks: 5, target: 'self' },
       { op: 'apply_status', status: 'temp_dexterity', stacks: 5, target: 'self' },
     ],
+    zh_desc: '获得 5 点敏捷。在你的回合结束时，失去 5 点敏捷。',
+    en_desc: 'Gain 5 Dexterity. At the end of your turn, lose 5 Dexterity.',
   },
   {
     id: 'potion_blessing_forge', zh: '百炼淬锋液', en: 'Blessing of the Forge', rarity: 'uncommon', target: 'none',

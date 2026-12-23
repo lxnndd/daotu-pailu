@@ -31,11 +31,15 @@ export const statuses = [
   { id: 'plated', zh: '甲壳', en: 'Plated Armor', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'on_hit_decrement',
     trigger: { on: 'owner_turn_end', effects: [{ op: 'block', amount_from: 'self.plated', target: 'self' }] },
-    zh_desc: '回合结束时获得等量格挡；每次受击减少 1 层。', en_desc: 'At end of turn gain equal Block; loses 1 stack when hit.' },
+    zh_desc: '回合结束时获得等量格挡；每次受击减少 1 层。', en_desc: 'At end of turn gain equal Block; loses 1 stack when hit.',
+    power_template_zh: '获得 {stacks} 层甲壳（回合结束时获得等量格挡，每次受攻击减少 1 层）。',
+    power_template_en: 'Gain {stacks} Plated Armor (gain equal Block at end of turn; loses 1 when hit).' },
   { id: 'ritual', zh: '仪式', en: 'Ritual', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
     trigger: { on: 'owner_turn_end', effects: [{ op: 'apply_status', status: 'strength', stacks_from: 'self.ritual', target: 'self' }] },
-    zh_desc: '回合结束时获得等量力量。', en_desc: 'At end of turn, gain equal Strength.' },
+    zh_desc: '回合结束时获得等量力量。', en_desc: 'At end of turn, gain equal Strength.',
+    power_template_zh: '获得 {stacks} 层仪式（每回合结束时获得 {stacks} 点力量）。',
+    power_template_en: 'Gain {stacks} Ritual (at the end of each turn, gain {stacks} Strength).' },
   { id: 'regen', zh: '再生', en: 'Regeneration', is_debuff: false,
     stacking: 'intensity_then_expire', decay: 'turn_end_decrement',
     trigger: { on: 'owner_turn_end', effects: [{ op: 'heal', amount_from: 'self.regen', target: 'self' }] },
@@ -183,8 +187,8 @@ export const statuses = [
   { id: 'stun', zh: '眩晕', en: 'Stun', is_debuff: true,
     stacking: 'intensity_permanent', decay: 'none',
     zh_desc: '跳过下一次行动。', en_desc: 'Skip the next action.',
-    power_template_zh: '将跳过接下来 {stacks} 次行动。',
-    power_template_en: 'Will skip the next {stacks} action(s).' },
+    power_template_zh: '使目标眩晕（跳过接下来 {stacks} 次行动）。',
+    power_template_en: 'Stun the target (skips its next {stacks} action(s)).' },
   // 自动化（Automation）：每抽 10 张牌获得 1 点能量（抽牌计数在 state.ts drawCards 里）
   { id: 'energy_per_10_draws', zh: '自动化', en: 'Automation', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
@@ -195,8 +199,8 @@ export const statuses = [
   { id: 'temp_strength_down', zh: '力量削弱', en: 'Temporary Strength Down', is_debuff: true,
     stacking: 'intensity_then_expire', decay: 'turn_end_clear',
     zh_desc: '本回合内攻击伤害降低。', en_desc: 'Reduces attack damage this turn.',
-    power_template_zh: '本回合攻击伤害降低 {stacks} 点。',
-    power_template_en: 'Attack damage reduced by {stacks} this turn.' },
+    power_template_zh: '使目标本回合攻击伤害降低 {stacks} 点。',
+    power_template_en: 'Target deals {stacks} less attack damage this turn.' },
   // 勒紧（Fasten）：本场战斗所有「防御」牌额外格挡
   { id: 'defense_block_bonus', zh: '防御强化', en: 'Fasten', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
@@ -240,7 +244,9 @@ export const statuses = [
   // 撕咬（Maul）：本场战斗中所有「撕咬」额外伤害
   { id: 'maul_bonus', zh: '撕咬强化', en: 'Maul Bonus', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
-    zh_desc: '本场战斗中「撕咬」额外造成等量伤害。', en_desc: 'Your Mauls deal this much extra damage this combat.' },
+    zh_desc: '本场战斗中「撕咬」额外造成等量伤害。', en_desc: 'Your Mauls deal this much extra damage this combat.',
+    power_template_zh: '本场战斗中所有「撕咬」的伤害永久 +{stacks}。',
+    power_template_en: 'Increase the damage of all Maul cards by {stacks} this combat.' },
   // 乱战（Mayhem）：每回合开始时打出抽牌堆顶部的牌
   { id: 'mayhem', zh: '乱战', en: 'Mayhem', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
@@ -250,7 +256,9 @@ export const statuses = [
   // 均衡 / 箭雨：本回合结束时不弃手牌
   { id: 'retain_this_turn', zh: '手牌保留', en: 'Retain Hand', is_debuff: false,
     stacking: 'duration_only', decay: 'turn_end_clear',
-    zh_desc: '本回合结束时不再弃掉手牌。', en_desc: 'You do not discard your hand this turn.' },
+    zh_desc: '本回合结束时不再弃掉手牌。', en_desc: 'You do not discard your hand this turn.',
+    power_template_zh: '本回合结束时保留你的手牌。',
+    power_template_en: 'Retain your hand this turn.' },
   // 熵（Entropy）：每回合开始变化手牌中的 1 张牌
   { id: 'entropy', zh: '熵', en: 'Entropy', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
@@ -272,14 +280,20 @@ export const statuses = [
   // 孤注一掷（The Gambit）：受到未被格挡的攻击伤害会立刻死亡
   { id: 'gambit', zh: '孤注一掷', en: 'The Gambit', is_debuff: true,
     stacking: 'intensity_permanent', decay: 'none',
-    zh_desc: '如果你在本场战斗中受到未被格挡的攻击伤害，则立刻死亡。', en_desc: 'If you take unblocked attack damage this combat, you die.' },
+    zh_desc: '如果你在本场战斗中受到未被格挡的攻击伤害，则立刻死亡。', en_desc: 'If you take unblocked attack damage this combat, you die.',
+    power_template_zh: '本场战斗中每当你受到未被格挡的攻击伤害时，立刻死亡。',
+    power_template_en: 'If you take unblocked attack damage this combat, you die.' },
   // 应急按钮（Panic Button）：N 回合内无法从卡牌获得格挡
   { id: 'no_card_block', zh: '禁格挡', en: 'No Card Block', is_debuff: true,
     stacking: 'intensity_then_expire', decay: 'none',
-    zh_desc: '在剩余回合内无法从卡牌获得格挡。', en_desc: 'You cannot gain Block from cards for the remaining turns.' },
+    zh_desc: '在剩余回合内无法从卡牌获得格挡。', en_desc: 'You cannot gain Block from cards for the remaining turns.',
+    power_template_zh: '在接下来的 {stacks} 回合内无法从卡牌获得格挡。',
+    power_template_en: 'You cannot gain Block from cards for the next {stacks} turn(s).' },
   { id: 'retain_hand', zh: '符文金字塔', en: 'Runic Pyramid', is_debuff: false,
     stacking: 'duration_only', decay: 'none',
-    zh_desc: '回合结束时不再弃掉手牌。', en_desc: 'You no longer discard your hand at the end of your turn.' },
+    zh_desc: '回合结束时不再弃掉手牌。', en_desc: 'You no longer discard your hand at the end of your turn.',
+    power_template_zh: '回合结束时不再丢弃手牌。',
+    power_template_en: 'At the end of your turn, you no longer discard your hand.' },
   { id: 'turn_start_damage_block', zh: '万夫莫敌', en: 'Matchless', is_debuff: false,
     stacking: 'intensity_permanent', decay: 'none',
     trigger: { on: 'owner_turn_start', effects: [
@@ -793,7 +807,7 @@ export const balance = {
 
   // 游戏版本号：自 v1.0.0 起采用 M.Y.X 语义化版本（界面与对局导出记录均直接展示）；
   // 末位 X 递增的小更新只上线不推 GitHub，次版本 Y 收口时统一推上 GitHub 并打标。
-  version: 'v1.4.6',
+  version: 'v1.4.7',
 
   combat: {
     // 2026-12 大改：能量改为炉石式法力曲线（玩家要求「费用从 3 涨到 10，每回合涨 1」）。

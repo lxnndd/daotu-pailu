@@ -288,7 +288,9 @@
         "op": "heal_pct_max",
         "pct": 30
       }
-    ]
+    ],
+    "zh_desc": "受到致命伤害时自动触发（或主动饮用），回复最大生命值的 30%。",
+    "en_desc": "When you would die (or when used), heal 30% of your Max HP."
   },
   {
     "id": "potion_ambergris",
@@ -403,7 +405,9 @@
         "stacks": 5,
         "target": "self"
       }
-    ]
+    ],
+    "zh_desc": "获得 5 点力量。在你的回合结束时，失去 5 点力量。",
+    "en_desc": "Gain 5 Strength. At the end of your turn, lose 5 Strength."
   },
   {
     "id": "potion_speed",
@@ -424,7 +428,9 @@
         "stacks": 5,
         "target": "self"
       }
-    ]
+    ],
+    "zh_desc": "获得 5 点敏捷。在你的回合结束时，失去 5 点敏捷。",
+    "en_desc": "Gain 5 Dexterity. At the end of your turn, lose 5 Dexterity."
   },
   {
     "id": "potion_blessing_forge",

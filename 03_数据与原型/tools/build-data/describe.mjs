@@ -38,16 +38,18 @@ function describeOne(e, lang) {
         const capTxt = e.times_cap !== undefined ? (zh ? `（上限 ${e.times_cap} 次）` : ` (max ${e.times_cap})`) : '';
         if (e.times_from === 'attacks_played_this_turn') {
           const bonus = e.times_bonus ?? 0;
+          const bonusTxt = bonus > 0 ? ` + ${bonus}` : '';
           return zh
-            ? `造成 ${e.amount} 点伤害，次数为本回合已打出攻击牌数 + ${bonus}${capTxt}`
-            : `Deal ${e.amount} damage (${bonus} + Attacks played this turn${capTxt})`;
+            ? `造成 ${e.amount} 点伤害，次数为本回合已打出攻击牌数${bonusTxt}${capTxt}`
+            : `Deal ${e.amount} damage (${bonus > 0 ? `${bonus} + ` : ''}Attacks played this turn${capTxt})`;
         }
         return zh ? `造成 ${e.amount} 点伤害（动态次数${capTxt}）` : `Deal ${e.amount} damage (variable hits${capTxt})`;
       }
       const multi = e.times > 1 ? (zh ? `，共 ${e.times} 次` : ` ${e.times} times`) : '';
       const ls = e.lifesteal ? (zh ? '，并回复等量生命' : ' and heal that much') : '';
       if (zh) {
-        const base = e.target === 'all_enemies' ? `对所有敌人造成 ${e.amount} 点伤害` : `造成 ${e.amount} 点伤害`;
+        const prefix = e.target === 'all_enemies' ? '对所有敌人' : e.target === 'random_enemy' ? '对一名随机敌人' : '';
+        const base = `${prefix}造成 ${e.amount} 点伤害`;
         return base + multi + ls;
       }
       return `Deal ${e.amount} damage${TARGET_EN[e.target] || ''}${multi}${ls}`;
@@ -273,9 +275,9 @@ function describeOne(e, lang) {
       const typeEn = e.type === 'attack' ? 'Attack' : e.type === 'skill' ? 'Skill' : e.type === 'power' ? 'Power' : 'card';
       const rarZh = e.rarity === 'rare' ? '稀有' : '';
       const rarEn = e.rarity === 'rare' ? 'Rare ' : '';
-      const whatZh = e.class_filter === 'neutral' && e.cost_max === 0 ? '0 费无色牌'
+      const whatZh = e.class_filter === 'neutral' && e.cost_max === 0 ? ' 0 费无色牌'
         : e.class_filter === 'neutral' ? '无色牌'
-        : e.cost_max === 0 ? '0 费牌'
+        : e.cost_max === 0 ? ' 0 费牌'
         : `${rarZh}${typeZh}`;
       const whatEn = e.class_filter === 'neutral' && e.cost_max === 0 ? '0-cost Colorless cards'
         : e.class_filter === 'neutral' ? 'Colorless cards'
@@ -390,7 +392,9 @@ function describeOne(e, lang) {
     case 'damage_then_block':
       return zh ? `造成 ${e.amount} 点伤害，并获得等同于实际伤害的格挡。` : `Deal ${e.amount} damage and gain Block equal to the damage dealt.`;
     case 'damage_per_cards_played':
-      return zh ? `造成（本场战斗已打出牌数 × ${e.amount ?? 1}）点伤害。` : `Deal damage equal to ${e.amount ?? 1}× the cards played this combat.`;
+      return (e.amount ?? 1) === 1
+        ? (zh ? '造成等同于本场战斗已打出牌数的伤害。' : 'Deal damage equal to the number of cards played this combat.')
+        : (zh ? `造成（本场战斗已打出牌数 × ${e.amount}）点伤害。` : `Deal damage equal to ${e.amount}× the cards played this combat.`);
     case 'attack_damage_aoe':
       return zh ? `造成 ${e.amount} 点伤害，并对其他所有敌人造成等量伤害。` : `Deal ${e.amount} damage; other enemies take the same damage.`;
     case 'delay_damage':
@@ -438,7 +442,9 @@ function describeOne(e, lang) {
     case 'kill_gold':
       return zh ? `斩杀时，获得 ${e.amount ?? 20} 金币。` : `If this kills an enemy, gain ${e.amount ?? 20} Gold.`;
     case 'enchant_random_drawpile':
-      return zh ? `抽牌堆中一张随机牌获得 ${e.value ?? 2} 层重放。` : `A random card in your draw pile gains ${e.value ?? 2} Replay.`;
+      return zh
+        ? `使抽牌堆中 1 张随机牌获得「重放 ${e.value ?? 2}」（打出时额外结算 ${e.value ?? 2} 次）。`
+        : `Give a random card in your draw pile Replay ${e.value ?? 2} (plays ${e.value ?? 2} extra time(s)).`;
     case 'play_random_from_draw':
       return zh ? `从抽牌堆随机打出 ${e.count ?? 1} 张牌。` : `Play ${e.count ?? 1} random card(s) from your draw pile.`;
     case 'block_per_hand':
@@ -720,7 +726,9 @@ function relicDesc(r, lang) {
     const tl = limitZh(t.limit);
     if (seg) out += (zh ? '；' : ' ') + seg + (tl.length ? (zh ? `（${tl.join('、')}）` : ` (${tl.join(', ')}) `) : '');
   }
-  return out || (zh ? '无效果' : 'No effect');
+  if (!out) return zh ? '无效果' : 'No effect';
+  if (!/[。.]$/.test(out)) out += zh ? '。' : '.';
+  return out;
 }
 
   return { statusName, describeOne, moveEffectsText, moveDesc, condText, buildDesc, relicDesc };

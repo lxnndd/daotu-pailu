@@ -138,6 +138,8 @@ export const swordCards = [
     id: 'sword_unfallen', zh: '不败', en: 'Unfallen',
     type: 'power', rarity: 'rare', cost: 6, target: 'self',
     effects: [ST('half_damage_low_hp', 1, 'self'), ST('undying_rage', 1, 'self')],
+    zh_desc: '生命值低于 50% 时，你受到的伤害减半且造成的伤害翻倍。',
+    en_desc: 'While below 50% HP, take half damage and deal double damage.',
     upgrade: { cost: 5 },
     tags: ['comeback'],
   },

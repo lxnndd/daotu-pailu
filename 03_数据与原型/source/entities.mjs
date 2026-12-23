@@ -112,7 +112,7 @@ export const relics = [
     trigger: 'on_kill',
     effects: [{"op":"gain_gold","amount":15}],
     note: "忠实：敌人额外掉落 15 金币（击杀时获得）",
-    zh_desc: "紫水晶茄子：敌人额外掉落 15 金币（击杀时获得）",
+    zh_desc: "每击杀 1 名敌人，额外获得 15 金币。",
     en_desc: "Amethyst Aubergine",
   },
   {
@@ -153,7 +153,7 @@ export const relics = [
     trigger: 'card_added',
     effects: [{"op":"heal","amount":20,"target":"self"}],
     note: "忠实：每加入 5 张牌回复 20 点生命（计数在 run.ts 里）",
-    zh_desc: "五轮书：每加入 5 张牌回复 20 点生命",
+    zh_desc: "每向牌组中加入 5 张牌，回复 20 点生命。",
     en_desc: "Book of Five Rings",
   },
   {
@@ -187,8 +187,8 @@ export const relics = [
     rarity_key: "common", pool: "shared",
     trigger: 'combat_start',
     effects: [{"op":"apply_status","status":"plated","stacks":4,"target":"self"}],
-    zh_desc: "护喉甲",
-    en_desc: "Gorget",
+    zh_desc: "战斗开始时，获得 4 层甲壳（回合结束时获得等量格挡，每次受攻击减少 1 层）。",
+    en_desc: "At the start of combat, gain 4 Plated Armor.",
   },
   {
     id: 'relic_happy_flower', zh: "开心小花", en: "Happy Flower", rarity: 'relic',
@@ -197,7 +197,7 @@ export const relics = [
     condition: {"type":"turn_number_mod","value":3},
     effects: [{"op":"gain_energy","amount":1}],
     note: "忠实：每 3 个回合获得 1 点能量",
-    zh_desc: "开心小花：每 3 个回合获得 1 点能量",
+    zh_desc: "每 3 个回合开始时，获得 1 点能量。",
     en_desc: "Happy Flower",
   },
   {
@@ -206,8 +206,8 @@ export const relics = [
     trigger: 'passive',
     effects: [],
     note: "忠实：? 房间不再遭遇常规战斗（run.ts enterNode 特判）",
-    zh_desc: "佛珠手链：? 房间不再遭遇常规战斗（run.ts enterNode 特判）",
-    en_desc: "Juzu Bracelet",
+    zh_desc: "在「?」房间中不再遭遇普通战斗。",
+    en_desc: "Regular enemy combats are no longer encountered in ? rooms.",
   },
   {
     id: 'relic_lantern', zh: "灯笼", en: "Lantern", rarity: 'relic',
@@ -242,7 +242,7 @@ export const relics = [
     condition: {"type":"turn_number_mod","value":3},
     effects: [{"op":"draw","count":1}],
     note: "忠实：每 3 个回合抽 1 张牌",
-    zh_desc: "摆动球：每 3 个回合抽 1 张牌",
+    zh_desc: "每 3 个回合开始时，额外抽 1 张牌。",
     en_desc: "Pendulum",
   },
   {
@@ -333,7 +333,7 @@ export const relics = [
     trigger: 'pick_up',
     effects: [{"op":"upgrade_random_cards","count":2,"card_type":"skill"}],
     note: "忠实：随机升级 2 张技能牌",
-    zh_desc: "战纹涂料：随机升级 2 张技能牌",
+    zh_desc: "拾取时，随机升级牌组中的 2 张技能牌。",
     en_desc: "War Paint",
   },
   {
@@ -342,7 +342,7 @@ export const relics = [
     trigger: 'pick_up',
     effects: [{"op":"upgrade_random_cards","count":2,"card_type":"attack"}],
     note: "忠实：随机升级 2 张攻击牌",
-    zh_desc: "磨刀石：随机升级 2 张攻击牌",
+    zh_desc: "拾取时，随机升级牌组中的 2 张攻击牌。",
     en_desc: "Whetstone",
   },
   {
@@ -397,8 +397,8 @@ export const relics = [
     trigger: 'turn_start',
     condition: {"type":"turn_number","value":2},
     effects: [{"op":"block","amount":14,"target":"self"}],
-    zh_desc: "船夹板",
-    en_desc: "Horn Cleat",
+    zh_desc: "在第 2 回合开始时，获得 14 点格挡。",
+    en_desc: "At the start of your 2nd turn, gain 14 Block.",
   },
   {
     id: 'relic_joss_paper', zh: "金纸", en: "Joss Paper", rarity: 'relic',
@@ -444,7 +444,7 @@ export const relics = [
     trigger: 'card_added',
     effects: [{"op":"gain_gold","amount":15}],
     note: "忠实：每加入 1 张牌获得 15 金币",
-    zh_desc: "招财异鱼：每加入 1 张牌获得 15 金币",
+    zh_desc: "每向牌组中加入 1 张牌，获得 15 金币。",
     en_desc: "Lucky Fysh",
   },
   {
@@ -481,7 +481,7 @@ export const relics = [
     condition: {"type":"block_at_most","value":0},
     effects: [{"op":"block","amount":6,"target":"self"}],
     note: "忠实：回合结束时若没有格挡，获得 6 点格挡",
-    zh_desc: "奥利哈钢：回合结束时若没有格挡，获得 6 点格挡",
+    zh_desc: "回合结束时若你没有格挡，获得 6 点格挡。",
     en_desc: "Orichalcum",
   },
   {
@@ -502,7 +502,7 @@ export const relics = [
     condition: {"type":"enemy_is_boss"},
     effects: [{"op":"heal","amount":25,"target":"self"}],
     note: "忠实：Boss 战开始时回复 25 点生命（每场一次）",
-    zh_desc: "缩放仪：Boss 战开始时回复 25 点生命（每场一次）",
+    zh_desc: "Boss 战开始时，回复 25 点生命。",
     en_desc: "Pantograph",
   },
   {
@@ -558,8 +558,8 @@ export const relics = [
     trigger: 'pick_up',
     effects: [{"op":"grant_specific_potion","potion_id":"potion_stone_skin"}],
     note: "忠实：获得专属药水「石肤药水」（+10 格挡；原版石头药水效果未公开，取同义石肤）",
-    zh_desc: "拾取时，获得 1 瓶「石肤药水」。",
-    en_desc: "Petrified Toad",
+    zh_desc: "拾取时，获得 1 瓶「缚仙锁灵散」。",
+    en_desc: "Upon pickup, gain a Potion of Binding.",
   },
   {
     id: 'relic_planisphere', zh: "活动星图", en: "Planisphere", rarity: 'relic',
@@ -576,7 +576,7 @@ export const relics = [
     trigger: 'on_use_potion',
     effects: [{"op":"temp_strength","amount":3,"target":"self"}],
     note: "忠实：使用药水时本回合 +3 力量",
-    zh_desc: "爬行动物饰品：使用药水时本回合 +3 力量",
+    zh_desc: "每当你使用药水时，本回合获得 3 点力量。",
     en_desc: "Reptile Trinket",
   },
   {
@@ -586,7 +586,7 @@ export const relics = [
     condition: {"type":"no_attack_this_turn"},
     effects: [{"op":"block","amount":4,"target":"self"}],
     note: "忠实：本回合未打出攻击牌则获得 4 点格挡",
-    zh_desc: "波纹水盆：本回合未打出攻击牌则获得 4 点格挡",
+    zh_desc: "回合结束时若你本回合未打出攻击牌，获得 4 点格挡。",
     en_desc: "Ripple Basin",
   },
   {
@@ -614,7 +614,7 @@ export const relics = [
     trigger: 'combat_start',
     effects: [{"op":"upgrade_draw_pile","count":2}],
     note: "忠实：战斗开始时升级抽牌堆 2 张牌",
-    zh_desc: "碎石钻：战斗开始时升级抽牌堆 2 张牌",
+    zh_desc: "战斗开始时，随机升级抽牌堆中的 2 张牌。",
     en_desc: "Stone Cracker",
   },
   {
@@ -622,8 +622,8 @@ export const relics = [
     rarity_key: "uncommon", pool: "shared",
     trigger: 'on_discard',
     effects: [{"op":"damage","amount":3,"target":"random_enemy"}],
-    zh_desc: "铜钹",
-    en_desc: "Tingsha",
+    zh_desc: "每当你弃掉 1 张牌时，对一名随机敌人造成 3 点伤害。",
+    en_desc: "Whenever you discard a card, deal 3 damage to a random enemy.",
   },
   {
     id: 'relic_tiny_mailbox', zh: "小邮箱", en: "Tiny Mailbox", rarity: 'relic',
@@ -696,8 +696,8 @@ export const relics = [
     trigger: 'turn_start',
     condition: {"type":"turn_number","value":3},
     effects: [{"op":"block","amount":18,"target":"self"}],
-    zh_desc: "舵盘",
-    en_desc: "Captain's Wheel",
+    zh_desc: "在第 3 回合开始时，获得 18 点格挡。",
+    en_desc: "At the start of your 3rd turn, gain 18 Block.",
   },
   {
     id: 'relic_chandelier', zh: "吊灯", en: "Chandelier", rarity: 'relic',
@@ -705,8 +705,8 @@ export const relics = [
     trigger: 'turn_start',
     condition: {"type":"turn_number","value":3},
     effects: [{"op":"gain_energy","amount":3}],
-    zh_desc: "吊灯",
-    en_desc: "Chandelier",
+    zh_desc: "在第 3 回合开始时，获得 3 点能量。",
+    en_desc: "At the start of your 3rd turn, gain 3 Energy.",
   },
   {
     id: 'relic_charons_ashes', zh: "卡戎之灰", en: "Charon's Ashes", rarity: 'relic',
@@ -804,8 +804,8 @@ export const relics = [
     trigger: 'on_death',
     effects: [{"op":"revive","hp_pct":50}],
     note: "忠实：濒死以 50% 生命复活（每场一次）",
-    zh_desc: "蜥蜴尾巴：濒死以 50% 生命复活（每场一次）",
-    en_desc: "Lizard Tail",
+    zh_desc: "当你即将死亡时，回复最大生命值的 50%（每局游戏限触发 1 次）。",
+    en_desc: "When you would die, heal to 50% of your Max HP instead (works once per run).",
   },
   {
     id: 'relic_mango', zh: "芒果", en: "Mango", rarity: 'relic',
@@ -933,8 +933,8 @@ export const relics = [
     trigger: 'turn_end',
     condition: {"type":"turn_number","value":7},
     effects: [{"op":"damage","amount":52,"target":"all_enemies"}],
-    zh_desc: "历石",
-    en_desc: "Stone Calendar",
+    zh_desc: "在第 7 回合结束时，对所有敌人造成 52 点伤害。",
+    en_desc: "At the end of turn 7, deal 52 damage to ALL enemies.",
   },
   {
     id: 'relic_sturdy_clamp', zh: "坚固钳子", en: "Sturdy Clamp", rarity: 'relic',
@@ -1055,8 +1055,8 @@ export const relics = [
     rarity_key: "shop", pool: "shop",
     trigger: 'turn_start',
     effects: [{"op":"apply_status","status":"strength","stacks":2,"target":"self"},{"op":"apply_status","status":"strength","stacks":1,"target":"all_enemies"}],
-    zh_desc: "硫磺",
-    en_desc: "Brimstone",
+    zh_desc: "每回合开始时，你获得 2 点力量，所有敌人获得 1 点力量。",
+    en_desc: "At the start of your turn, gain 2 Strength and ALL enemies gain 1 Strength.",
   },
   {
     id: 'relic_burning_sticks', zh: "燃烧木棍", en: "Burning Sticks", rarity: 'relic',
@@ -1132,8 +1132,8 @@ export const relics = [
     trigger: 'combat_start',
     effects: [{"op":"enchant_random","card_type":"any","enchant":"nimble","value":2,"count":3}],
     note: "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    zh_desc: "木札：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    en_desc: "Kifuda",
+    zh_desc: "每场战斗开始时，随机使 3 张牌获得「伶俐 2」（格挡 +2）。",
+    en_desc: "At the start of combat, enchant 3 random cards with Nimble 2 (+2 Block).",
   },
   {
     id: 'relic_lava_lamp', zh: "熔岩灯", en: "Lava Lamp", rarity: 'relic',
@@ -1179,8 +1179,8 @@ export const relics = [
     trigger: 'combat_start',
     effects: [{"op":"enchant_random","card_type":"attack","enchant":"sharp","value":9,"count":1}],
     note: "忠实：攻击牌额外造成 9 点伤害（战斗开始随机附魔）",
-    zh_desc: "神秘打火机：攻击牌额外造成 9 点伤害（战斗开始随机附魔）",
-    en_desc: "Mystic Lighter",
+    zh_desc: "每场战斗开始时，随机使 1 张攻击牌获得「锋利 9」（伤害 +9）。",
+    en_desc: "At the start of combat, enchant 1 random Attack with Sharp 9 (+9 damage).",
   },
   {
     id: 'relic_orrery', zh: "星系仪", en: "Orrery", rarity: 'relic',
@@ -1197,8 +1197,8 @@ export const relics = [
     trigger: 'combat_start',
     effects: [{"op":"enchant_random","card_type":"attack","enchant":"sharp","value":5,"count":1}],
     note: "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    zh_desc: "拳刃：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    en_desc: "Punch Dagger",
+    zh_desc: "每场战斗开始时，随机使 1 张攻击牌获得「锋利 5」（伤害 +5）。",
+    en_desc: "At the start of combat, enchant 1 random Attack with Sharp 5 (+5 damage).",
   },
   {
     id: 'relic_ringing_triangle', zh: "三角铃鼓", en: "Ringing Triangle", rarity: 'relic',
@@ -1215,8 +1215,8 @@ export const relics = [
     trigger: 'combat_start',
     effects: [{"op":"enchant_random","card_type":"any","enchant":"sharp","value":2,"count":1}],
     note: "忠实（战斗内附魔）：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    zh_desc: "王室印章：原效果是拾取时给卡牌附魔，这里改为每场战斗开始时随机附魔",
-    en_desc: "Royal Stamp",
+    zh_desc: "每场战斗开始时，随机使 1 张牌获得「锋利 2」（伤害 +2）。",
+    en_desc: "At the start of combat, enchant 1 random card with Sharp 2 (+2 damage).",
   },
   {
     id: 'relic_screaming_flagon', zh: "尖叫酒壶", en: "Screaming Flagon", rarity: 'relic',
@@ -1351,8 +1351,8 @@ export const relics = [
     rarity_key: "event", pool: "event",
     trigger: 'on_exhaust',
     effects: [{"op":"damage","amount":1,"target":"random_enemy"}],
-    zh_desc: "遗忘之魂",
-    en_desc: "Forgotten Soul",
+    zh_desc: "每当你消耗 1 张牌时，对一名随机敌人造成 1 点伤害。",
+    en_desc: "Whenever you exhaust a card, deal 1 damage to a random enemy.",
   },
   {
     id: 'relic_fragrant_mushroom', zh: "芳香蘑菇", en: "Fragrant Mushroom", rarity: 'relic',
@@ -1369,8 +1369,8 @@ export const relics = [
     trigger: 'combat_start',
     effects: [{"op":"enchant_random","card_type":"skill","enchant":"nimble","value":2,"count":1}],
     note: "忠实：格挡牌附魔「灵巧 2」（战斗开始随机附魔）",
-    zh_desc: "菲涅耳透镜：格挡牌附魔「灵巧 2」（战斗开始随机附魔）",
-    en_desc: "Fresnel Lens",
+    zh_desc: "每场战斗开始时，随机使 1 张技能牌获得「伶俐 2」（格挡 +2）。",
+    en_desc: "At the start of combat, enchant 1 random Skill with Nimble 2 (+2 Block).",
   },
   {
     id: 'relic_hand_drill', zh: "手钻", en: "Hand Drill", rarity: 'relic',
@@ -1580,7 +1580,7 @@ export const relics = [
     ancient_act: 2,
     effects: [{"op":"transform_cards","count":1,"scope":"basic"}],
     note: "忠实：变化 1 张基础牌",
-    zh_desc: "古老牙齿：变化 1 张基础牌",
+    zh_desc: "拾取时，变化牌组中的 1 张基础牌。",
     en_desc: "Archaic Tooth",
   },
   {
@@ -1591,7 +1591,7 @@ export const relics = [
     ancient_act: 0,
     effects: [{"op":"transform_cards","count":3,"upgrade":true}],
     note: "忠实：变化 3 张牌并升级",
-    zh_desc: "星盘：变化 3 张牌并升级",
+    zh_desc: "拾取时，变化牌组中的 3 张牌并将其升级。",
     en_desc: "Astrolabe",
   },
   {
@@ -1695,8 +1695,8 @@ export const relics = [
     ancient_act: 3,
     effects: [{"op":"transform_cards","count":6}],
     note: "忠实：变化至多 6 张牌（原版变为「撕咬」，此处随机变化）",
-    zh_desc: "利爪：变化至多 6 张牌（原版变为「撕咬」，此处随机变化）",
-    en_desc: "Claws",
+    zh_desc: "拾取时，变化牌组中至多 6 张牌。",
+    en_desc: "Upon pickup, transform up to 6 cards in your deck.",
   },
   {
     id: 'relic_crossbow', zh: "十字弓", en: "Crossbow", rarity: 'relic',
@@ -1796,8 +1796,8 @@ export const relics = [
     ancient_act: 2,
     effects: [{"op":"enchant_random","card_type":"skill","enchant":"nimble","value":2,"count":1}],
     note: "忠实：技能牌附魔（战斗开始随机附魔）",
-    zh_desc: "放电异虾：技能牌附魔（战斗开始随机附魔）",
-    en_desc: "Electric Shrymp",
+    zh_desc: "每场战斗开始时，随机使 1 张技能牌获得「伶俐 2」（格挡 +2）。",
+    en_desc: "At the start of combat, enchant 1 random Skill with Nimble 2 (+2 Block).",
   },
   {
     id: 'relic_empty_cage', zh: "空鸟笼", en: "Empty Cage", rarity: 'relic',
@@ -1807,7 +1807,7 @@ export const relics = [
     ancient_act: 0,
     effects: [{"op":"remove_cards","count":2}],
     note: "忠实：拾取时移除 2 张牌",
-    zh_desc: "空鸟笼：拾取时移除 2 张牌",
+    zh_desc: "拾取时，从牌组中移除 2 张牌。",
     en_desc: "Empty Cage",
   },
   {
@@ -1941,7 +1941,7 @@ export const relics = [
     ancient_act: 1,
     effects: [{"op":"grant_relic","count":2}],
     note: "忠实：第一阶段 Boss 额外 2 件遗物",
-    zh_desc: "第一阶段 Boss 额外掉落 2 件遗物。",
+    zh_desc: "第 1 层 Boss 额外掉落 2 件遗物。",
     en_desc: "Lava Rock",
   },
   {
@@ -1963,7 +1963,7 @@ export const relics = [
     ancient_act: 1,
     effects: [{"op":"transform_cards","count":2},{"op":"max_hp","amount":-12}],
     note: "忠实：变化 2 张牌并失去 12 点最大生命",
-    zh_desc: "树叶药膏：变化 2 张牌并失去 12 点最大生命",
+    zh_desc: "拾取时，变化牌组中的 2 张牌，并失去 12 点最大生命。",
     en_desc: "Leafy Poultice",
   },
   {
@@ -2062,7 +2062,7 @@ export const relics = [
     ancient_act: 1,
     effects: [{"op":"transform_cards","count":1}],
     note: "忠实：变化 1 张牌",
-    zh_desc: "新叶：变化 1 张牌",
+    zh_desc: "拾取时，变化牌组中的 1 张牌。",
     en_desc: "New Leaf",
   },
   {
@@ -2084,8 +2084,8 @@ export const relics = [
     ancient_act: 2,
     effects: [{"op":"enchant_random","card_type":"attack","enchant":"sharp","value":2,"count":3}],
     note: "忠实：打击牌附魔（战斗开始随机附魔攻击牌）",
-    zh_desc: "营养汤：打击牌附魔（战斗开始随机附魔攻击牌）",
-    en_desc: "Nutritious Soup",
+    zh_desc: "每场战斗开始时，随机使 3 张攻击牌获得「锋利 2」（伤害 +2）。",
+    en_desc: "At the start of combat, enchant 3 random Attacks with Sharp 2 (+2 damage).",
   },
   {
     id: 'relic_paels_blood', zh: "佩尔之血", en: "Pael's Blood", rarity: 'relic',
@@ -2105,8 +2105,8 @@ export const relics = [
     ancient_act: 2,
     effects: [{"op":"enchant_random","card_type":"skill","enchant":"nimble","value":2,"count":3}],
     note: "忠实：防御牌附魔「黏糊」（战斗开始随机附魔技能牌）",
-    zh_desc: "佩尔之爪：防御牌附魔「黏糊」（战斗开始随机附魔技能牌）",
-    en_desc: "Pael's Claw",
+    zh_desc: "每场战斗开始时，随机使 3 张技能牌获得「伶俐 2」（格挡 +2）。",
+    en_desc: "At the start of combat, enchant 3 random Skills with Nimble 2 (+2 Block).",
   },
   {
     id: 'relic_paels_eye', zh: "佩尔之眼", en: "Pael's Eye", rarity: 'relic',
@@ -2139,8 +2139,8 @@ export const relics = [
     ancient_act: 2,
     effects: [{"op":"enchant_random","card_type":"any","enchant":"sharp","value":3,"count":1}],
     note: "忠实：1 张牌附魔（战斗开始随机附魔）",
-    zh_desc: "佩尔的增生组织：1 张牌附魔（战斗开始随机附魔）",
-    en_desc: "Pael's Growth",
+    zh_desc: "每场战斗开始时，随机使 1 张牌获得「锋利 3」（伤害 +3）。",
+    en_desc: "At the start of combat, enchant 1 random card with Sharp 3 (+3 damage).",
   },
   {
     id: 'relic_paels_horn', zh: "佩尔之角", en: "Pael's Horn", rarity: 'relic',
@@ -2206,7 +2206,7 @@ export const relics = [
     ancient_act: 0,
     effects: [{"op":"transform_cards","count":99,"scope":"basic"}],
     note: "忠实：变化所有基础牌（打击/防御）",
-    zh_desc: "潘多拉魔盒：变化所有基础牌（打击/防御）",
+    zh_desc: "拾取时，变化牌组中的所有基础牌（打击与防御）。",
     en_desc: "Pandora's Box",
   },
   {
@@ -2262,7 +2262,7 @@ export const relics = [
     ancient_act: 1,
     effects: [{"op":"remove_cards","count":1}],
     note: "忠实：拾取时移除 1 张牌",
-    zh_desc: "精准剪刀：拾取时移除 1 张牌",
+    zh_desc: "拾取时，从牌组中移除 1 张牌。",
     en_desc: "Precise Scissors",
   },
   {
@@ -2273,7 +2273,7 @@ export const relics = [
     ancient_act: 3,
     effects: [{"op":"remove_cards","count":3},{"op":"add_card","card_id":"curse_folly","to":"deck","count":1}],
     note: "忠实：移除 3 张牌并加入 1 张「愚行」",
-    zh_desc: "腌制活雾：移除 3 张牌并加入 1 张「愚行」",
+    zh_desc: "拾取时，从牌组中移除 3 张牌，并将 1 张「愚行」加入牌组。",
     en_desc: "Preserved Fog",
   },
   {
@@ -2305,8 +2305,8 @@ export const relics = [
     ancient_group: "darv",
     ancient_act: 0,
     effects: [{"op":"apply_status","status":"retain_hand","stacks":1,"target":"self"}],
-    zh_desc: "符文金字塔",
-    en_desc: "Runic Pyramid",
+    zh_desc: "在你的回合结束时，不再丢弃手牌。",
+    en_desc: "At the end of your turn, you no longer discard your hand.",
   },
   {
     id: 'relic_sai', zh: "钗", en: "Sai", rarity: 'relic',
@@ -2515,8 +2515,8 @@ export const relics = [
     ancient_act: 3,
     effects: [{"op":"enchant_random","card_type":"attack","enchant":"sharp","value":2,"count":3}],
     note: "忠实：3 张攻击牌附魔「本能」（战斗开始随机附魔攻击牌）",
-    zh_desc: "三刃回旋镖：3 张攻击牌附魔「本能」（战斗开始随机附魔攻击牌）",
-    en_desc: "Tri-Boomerang",
+    zh_desc: "每场战斗开始时，随机使 3 张攻击牌获得「锋利 2」（伤害 +2）。",
+    en_desc: "At the start of combat, enchant 3 random Attacks with Sharp 2 (+2 damage).",
   },
   {
     id: 'relic_velvet_choker', zh: "天鹅绒颈圈", en: "Velvet Choker", rarity: 'relic',
@@ -2599,7 +2599,7 @@ export const relics = [
     extra_triggers: [{"trigger":"combat_start","effects":[{"op":"apply_status","status":"thorns","stacks":1,"target":"self"}]}],
     effects: [{"op":"block","amount":3,"target":"self"}],
     note: "忠实：欧洛巴斯之触的强化版初始遗物（追加 1 点荆棘）",
-    zh_desc: "每回合开始时获得 3 点格挡；每场战斗开始时获得 1 点荆棘。",
+    zh_desc: "每回合开始时获得 3 点格挡；每场战斗开始时获得 1 层荆棘。",
     en_desc: "Iron Mirror: Reverse Scale",
   },
   {

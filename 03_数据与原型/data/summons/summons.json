@@ -265,7 +265,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "2 攻 / 3 血。光环/相邻嘲讽（简化为白板）",
+    "zh_desc": "2 攻 / 3 血。",
     "en_desc": "2 Attack / 3 Health."
   },
   {
@@ -280,7 +280,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "2 攻 / 2 血。光环 +1 攻（简化为白板）",
+    "zh_desc": "2 攻 / 2 血。",
     "en_desc": "2 Attack / 2 Health."
   },
   {
@@ -295,7 +295,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "2 攻 / 3 血。激怒（简化为白板）",
+    "zh_desc": "2 攻 / 3 血。",
     "en_desc": "2 Attack / 3 Health."
   },
   {
@@ -340,7 +340,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "3 攻 / 2 血。铺场触发（简化为白板）",
+    "zh_desc": "3 攻 / 2 血。",
     "en_desc": "3 Attack / 2 Health."
   },
   {
@@ -575,7 +575,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "2 攻 / 3 血。剧毒（简化为白板）",
+    "zh_desc": "2 攻 / 3 血。",
     "en_desc": "2 Attack / 3 Health."
   },
   {
@@ -590,7 +590,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "2 攻 / 2 血。光环 +1 攻（简化为白板）",
+    "zh_desc": "2 攻 / 2 血。",
     "en_desc": "2 Attack / 2 Health."
   },
   {
@@ -765,7 +765,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "2 攻 / 3 血。相邻增益（简化为白板）",
+    "zh_desc": "2 攻 / 3 血。",
     "en_desc": "2 Attack / 3 Health."
   },
   {
@@ -932,7 +932,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "3 攻 / 5 血。战吼点杀（简化为白板）",
+    "zh_desc": "3 攻 / 5 血。",
     "en_desc": "3 Attack / 5 Health."
   },
   {
@@ -1093,7 +1093,7 @@
         "target": "all_enemies"
       }
     ],
-    "zh_desc": "5 攻 / 5 血。亡语清场（简化）",
+    "zh_desc": "5 攻 / 5 血。",
     "en_desc": "5 Attack / 5 Health."
   },
   {
@@ -1130,7 +1130,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "4 攻 / 4 血。回合末召唤（简化为白板）",
+    "zh_desc": "4 攻 / 4 血。",
     "en_desc": "4 Attack / 4 Health."
   },
   {
@@ -1201,7 +1201,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "6 攻 / 6 血。光环 +1/+1（简化为白板）",
+    "zh_desc": "6 攻 / 6 血。",
     "en_desc": "6 Attack / 6 Health."
   },
   {
@@ -1216,7 +1216,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "7 攻 / 5 血。回合末清场（简化为白板）",
+    "zh_desc": "7 攻 / 5 血。",
     "en_desc": "7 Attack / 5 Health."
   },
   {
@@ -1246,7 +1246,7 @@
       "type": "guard",
       "absorb_pct": 0
     },
-    "zh_desc": "8 攻 / 8 血。随机 8 点直伤（简化为白板）",
+    "zh_desc": "8 攻 / 8 血。",
     "en_desc": "8 Attack / 8 Health."
   },
   {

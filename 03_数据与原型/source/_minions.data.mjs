@@ -98,19 +98,19 @@ export const minionSummons = [
     id: 'summon_sunfury_protector', zh: "日怒保卫者", en: "Sunfury Protector",
     kind: 'minion', hp: 3, atk: 2, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "2 攻 / 3 血。光环/相邻嘲讽（简化为白板）", en_desc: "2 Attack / 3 Health.",
+    zh_desc: "2 攻 / 3 血。", en_desc: "2 Attack / 3 Health.",
   },
   {
     id: 'summon_dire_wolf_alpha', zh: "恐狼前锋", en: "Dire Wolf Alpha",
     kind: 'minion', hp: 2, atk: 2, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "2 攻 / 2 血。光环 +1 攻（简化为白板）", en_desc: "2 Attack / 2 Health.",
+    zh_desc: "2 攻 / 2 血。", en_desc: "2 Attack / 2 Health.",
   },
   {
     id: 'summon_amani_berserker', zh: "阿曼尼狂战士", en: "Amani Berserker",
     kind: 'minion', hp: 3, atk: 2, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "2 攻 / 3 血。激怒（简化为白板）", en_desc: "2 Attack / 3 Health.",
+    zh_desc: "2 攻 / 3 血。", en_desc: "2 Attack / 3 Health.",
   },
   {
     id: 'summon_ironbeak_owl', zh: "铁喙猫头鹰", en: "Ironbeak Owl",
@@ -128,7 +128,7 @@ export const minionSummons = [
     id: 'summon_knife_juggler', zh: "飞刀杂耍者", en: "Knife Juggler",
     kind: 'minion', hp: 2, atk: 3, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "3 攻 / 2 血。铺场触发（简化为白板）", en_desc: "3 Attack / 2 Health.",
+    zh_desc: "3 攻 / 2 血。", en_desc: "3 Attack / 2 Health.",
   },
   {
     id: 'summon_korvas_bloodthorn', zh: "考瓦斯·血棘", en: "Korvas Bloodthorn",
@@ -213,13 +213,13 @@ export const minionSummons = [
     id: 'summon_emperor_cobra', zh: "帝王眼镜蛇", en: "Emperor Cobra",
     kind: 'minion', hp: 3, atk: 2, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "2 攻 / 3 血。剧毒（简化为白板）", en_desc: "2 Attack / 3 Health.",
+    zh_desc: "2 攻 / 3 血。", en_desc: "2 Attack / 3 Health.",
   },
   {
     id: 'summon_raid_leader', zh: "团队领袖", en: "Raid Leader",
     kind: 'minion', hp: 2, atk: 2, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "2 攻 / 2 血。光环 +1 攻（简化为白板）", en_desc: "2 Attack / 2 Health.",
+    zh_desc: "2 攻 / 2 血。", en_desc: "2 Attack / 2 Health.",
   },
   {
     id: 'summon_chillwind_yeti', zh: "冰风雪人", en: "Chillwind Yeti",
@@ -285,7 +285,7 @@ export const minionSummons = [
     id: 'summon_defender_of_argus', zh: "阿古斯防御者", en: "Defender of Argus",
     kind: 'minion', hp: 3, atk: 2, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "2 攻 / 3 血。相邻增益（简化为白板）", en_desc: "2 Attack / 3 Health.",
+    zh_desc: "2 攻 / 3 血。", en_desc: "2 Attack / 3 Health.",
   },
   {
     id: 'summon_leeroy_jenkins', zh: "火车王里诺艾", en: "Leeroy Jenkins",
@@ -346,7 +346,7 @@ export const minionSummons = [
     id: 'summon_stampeding_kodo', zh: "狂奔科多兽", en: "Stampeding Kodo",
     kind: 'minion', hp: 5, atk: 3, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "3 攻 / 5 血。战吼点杀（简化为白板）", en_desc: "3 Attack / 5 Health.",
+    zh_desc: "3 攻 / 5 血。", en_desc: "3 Attack / 5 Health.",
   },
   {
     id: 'summon_darkscale_healer', zh: "暗鳞治愈者", en: "Darkscale Healer",
@@ -402,7 +402,7 @@ export const minionSummons = [
     kind: 'minion', hp: 5, atk: 5, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
     deathrattle: [{"op":"damage","amount":5,"target":"all_enemies"}],
-    zh_desc: "5 攻 / 5 血。亡语清场（简化）", en_desc: "5 Attack / 5 Health.",
+    zh_desc: "5 攻 / 5 血。", en_desc: "5 Attack / 5 Health.",
   },
   {
     id: 'summon_savannah_highmane', zh: "长鬃草原狮", en: "Savannah Highmane",
@@ -415,7 +415,7 @@ export const minionSummons = [
     id: 'summon_hogger', zh: "霍格", en: "Hogger",
     kind: 'minion', hp: 4, atk: 4, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "4 攻 / 4 血。回合末召唤（简化为白板）", en_desc: "4 Attack / 4 Health.",
+    zh_desc: "4 攻 / 4 血。", en_desc: "4 Attack / 4 Health.",
   },
   {
     id: 'summon_windfury_harpy', zh: "风怒鹰身人", en: "Windfury Harpy",
@@ -440,13 +440,13 @@ export const minionSummons = [
     id: 'summon_stormwind_champion', zh: "暴风城勇士", en: "Stormwind Champion",
     kind: 'minion', hp: 6, atk: 6, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "6 攻 / 6 血。光环 +1/+1（简化为白板）", en_desc: "6 Attack / 6 Health.",
+    zh_desc: "6 攻 / 6 血。", en_desc: "6 Attack / 6 Health.",
   },
   {
     id: 'summon_baron_geddon', zh: "迦顿男爵", en: "Baron Geddon",
     kind: 'minion', hp: 5, atk: 7, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "7 攻 / 5 血。回合末清场（简化为白板）", en_desc: "7 Attack / 5 Health.",
+    zh_desc: "7 攻 / 5 血。", en_desc: "7 Attack / 5 Health.",
   },
   {
     id: 'summon_guardian_of_kings', zh: "列王守卫", en: "Guardian of Kings",
@@ -458,7 +458,7 @@ export const minionSummons = [
     id: 'summon_ragnaros_the_firelord', zh: "炎魔之王拉格纳罗斯", en: "Ragnaros the Firelord",
     kind: 'minion', hp: 8, atk: 8, keywords: [],
     action: { type: 'guard', absorb_pct: 0 },
-    zh_desc: "8 攻 / 8 血。随机 8 点直伤（简化为白板）", en_desc: "8 Attack / 8 Health.",
+    zh_desc: "8 攻 / 8 血。", en_desc: "8 Attack / 8 Health.",
   },
   {
     id: 'summon_tirion_fordring', zh: "提里奥·弗丁", en: "Tirion Fordring",
