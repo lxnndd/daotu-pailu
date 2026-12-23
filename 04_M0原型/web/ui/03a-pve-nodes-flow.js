@@ -398,6 +398,51 @@ function formatEventResultHtml(text) {
   });
 }
 
+function eventOptItemRefsHtml(o) {
+  const seen = new Set();
+  const items = [];
+  const pushItem = (key, cls, icon, name, meta, desc) => {
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    items.push(`<div class="evItemRef ${cls}"><span>${icon} <b>${escapeHtml(name)}</b>${meta}</span>：${escapeHtml(desc || '（无说明）')}</div>`);
+  };
+  const walk = (arr) => {
+    for (const e of arr || []) {
+      if (!e || typeof e !== 'object') continue;
+      if (e.op === 'grant_specific_relic' && e.relic_id) {
+        pushItem('r:' + e.relic_id, 'relic', '🏺', relicName(e.relic_id), '', relicDesc(e.relic_id));
+      } else if (e.op === 'grant_specific_potion' && e.potion_id) {
+        pushItem('p:' + e.potion_id, 'pot', '🧪', potionName(e.potion_id), '', potionDesc(e.potion_id));
+      } else if (e.op === 'add_specific_card' && Array.isArray(e.card_ids)) {
+        for (const cid of e.card_ids) {
+          const def = data.cards.get(cid);
+          if (!def) continue;
+          const isCurse = def.type === 'curse';
+          const cost = (!isCurse && !def.unplayable) ? `（${cardDisplayCost(def, false)}费）` : '';
+          pushItem('c:' + cid, isCurse ? 'curse' : 'card', isCurse ? '☠' : '🃏', cardName(cid, false), cost, cardDesc(cid, false));
+        }
+      } else if ((e.op === 'add_card' || e.op === 'transform_to_card') && e.card_id) {
+        const def = data.cards.get(e.card_id);
+        if (def) {
+          const isCurse = def.type === 'curse';
+          const cost = (!isCurse && !def.unplayable) ? `（${cardDisplayCost(def, false)}费）` : '';
+          pushItem('c:' + e.card_id, isCurse ? 'curse' : 'card', isCurse ? '☠' : '🃏', cardName(e.card_id, false), cost, cardDesc(e.card_id, false));
+        }
+      }
+      if (e.then) walk(e.then);
+      if (e.else) walk(e.else);
+    }
+  };
+  if (o.cost?.curse) {
+    const def = data.cards.get(o.cost.curse);
+    if (def) pushItem('c:' + o.cost.curse, 'curse', '☠', cardName(o.cost.curse, false), '', cardDesc(o.cost.curse, false));
+  }
+  walk(o.effects);
+  walk(o.failEffects);
+  if (o.battle) walk(o.battle.onWin);
+  return items.length ? `<div class="evItemRefs">${items.join('')}</div>` : '';
+}
+
 function showEvent() {
   const run = G.run;
   // 玩家反馈「连续遇到同一个事件三次」：优先抽没见过的；本层都见过就重置一轮。
@@ -433,6 +478,7 @@ function showEvent() {
     return `<button class="evOpt optBtn" data-i="${i}" ${ok ? '' : 'disabled'}>
       <div class="evOptHead"><b>${escapeHtml(optText(ev, o))}</b>${badges.length ? `<div class="evBadges">${badges.join('')}</div>` : ''}</div>
       ${resultTxt ? `<div class="evOptRes">${formatEventResultHtml(resultTxt)}</div>` : ''}
+      ${eventOptItemRefsHtml(o)}
     </button>`;
   }).join('');
 
@@ -503,6 +549,7 @@ function showEvent() {
         </div></div>`;
       })() : '';
       const nextFromEvent = () => {
+        G.run.lastUpgraded = [];
         G.run.lastTransformed = null;
         G.run.lastGainedCards = null;
         if (G.run.pendingChoice) showRemovalPick(afterNode);
@@ -617,7 +664,10 @@ function showShop() {
         <span class="shopMetaPill">❤ ${run.hp}/${run.maxHp}</span>
       </div>
       <div class="shopPotions"><span>药水 ${(run.potions || []).length}/${run.potionSlots}：</span>${potionChips}</div>
-      <button class="primary" id="ovLeave">离开商店</button>
+      <div class="shopTopActs">
+        <button type="button" class="mBtn mDeck" id="ovShopDeck">卡组 <span class="mCnt">${run.deck.length}</span></button>
+        <button class="primary" id="ovLeave">离开商店</button>
+      </div>
     </div>
     <div class="shopRug">
       <div class="shopRowTop">${classRowHtml}</div>
@@ -671,6 +721,7 @@ function showShop() {
   document.querySelectorAll('#ovBox .shopCard[data-i], #ovBox .shopIconCard[data-i]').forEach((el) => {
     el.onclick = () => buy(Number(el.dataset.i));
   });
+  document.getElementById('ovShopDeck').onclick = () => showDeck();
   document.getElementById('ovLeave').onclick = () => {
     recStep('shop_leave', { goldLeft: run.gold });
     document.getElementById('ovBox').classList.remove('wide', 'shopMode');

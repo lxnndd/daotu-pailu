@@ -6,7 +6,7 @@ function showTreasure() {
     <p>你撬开一只落满灰尘的箱子。${last.replace('宝箱：', '')}</p>
     ${upgradedNoteHtml()}
     <button class="primary" id="ovNext">继续前进</button>`);
-  document.getElementById('ovNext').onclick = () => afterNode();
+  document.getElementById('ovNext').onclick = () => { G.run.lastUpgraded = []; afterNode(); };
 }
 
 /**
@@ -99,7 +99,7 @@ function showRelicGained(id, next) {
   const ob = document.getElementById('ovBox');
   ob.classList.add('relicGainMode');
   if (hasExtras) ob.classList.add('hasExtras');
-  document.getElementById('ovNext').onclick = () => { G.run.lastGainedCards = null; G.run.lastTransformed = null; (next ?? afterNode)(); };
+  document.getElementById('ovNext').onclick = () => { G.run.lastUpgraded = []; G.run.lastGainedCards = null; G.run.lastTransformed = null; (next ?? afterNode)(); };
 }
 
 /**

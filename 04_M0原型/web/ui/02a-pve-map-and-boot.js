@@ -111,7 +111,20 @@ function showMap() {
     };
   });
   const reach = new Set(reachableCols(run));
-  const done = new Set(run.path.filter((p) => p.act === run.act).map((p) => `${p.row}:${p.col}`));
+  const actPath = run.path.filter((p) => p.act === run.act);
+  const done = new Set(actPath.map((p) => `${p.row}:${p.col}`));
+  const lastVisited = actPath.length ? actPath[actPath.length - 1] : null;
+  const futureReach = new Set();
+  const bfsQ = [...reach].map((c) => [run.nodeIndex, c]);
+  while (bfsQ.length) {
+    const [rr, cc] = bfsQ.shift();
+    const k = `${rr}:${cc}`;
+    if (futureReach.has(k)) continue;
+    futureReach.add(k);
+    const node = map.rows[rr]?.[cc];
+    if (!node) continue;
+    for (const nc of node.next || []) bfsQ.push([rr + 1, nc]);
+  }
   const host = document.getElementById('mapRows');
   host.innerHTML = '';
   // 从最上面一行（Boss）往下画，玩家的起点在最底部 —— 与《杀戮尖塔》一致。
@@ -129,7 +142,9 @@ function showMap() {
       const el = document.createElement('div');
       const isReach = r === run.nodeIndex && reach.has(c);
       const isDone = done.has(`${r}:${c}`);
-      el.className = `mNode t-${n.type}${isReach ? ' reach' : ''}${isDone ? ' visited' : ''}`;
+      const isCurrent = !!lastVisited && lastVisited.row === r && lastVisited.col === c;
+      const isDim = !isDone && !isReach && !futureReach.has(`${r}:${c}`);
+      el.className = `mNode t-${n.type}${isReach ? ' reach' : ''}${isDone ? ' visited' : ''}${isCurrent ? ' current' : ''}${isDim ? ' dim' : ''}`;
       el.dataset.r = String(r);
       el.dataset.c = String(c);
       el.innerHTML = `<span class="ic">${NODE_ICON[n.type]}</span>`;
@@ -154,7 +169,7 @@ function showMap() {
   // 先在 1:1 下把连线画好（连线的坐标、SVG 的尺寸都按未缩放算），
   // 再整体等比缩放 —— zoom 会同时缩放假 SVG，所以线不会和圆点错位。
   wrapEl.style.zoom = '1';
-  drawMapEdges(map);
+  drawMapEdges(map, { actPath, reach, currentRow: run.nodeIndex, lastVisited, futureReach });
   // 一层是 15 行房间 + 1 行 Boss，1:1 下总高度远超一屏。而玩家最需要一眼看到的是
   // 「中间那排固定的宝箱」和「Boss 前面那排固定的火堆」，所以整张图等比缩到一屏内。
   // 宽度也要一起算：地图是 7 列 × 62px，在 390px 的手机上不缩就会横向溢出、最右一列被切掉。
@@ -195,7 +210,7 @@ function closeBattleMap() {
 }
 
 /** 把地图连线画成 SVG（必须在 #mapPanel 显示出来、元素有尺寸之后调用） */
-function drawMapEdges(map) {
+function drawMapEdges(map, ctx) {
   const svg = document.getElementById('mapSvg');
   const wrap = document.getElementById('mapWrap');
   const wb = wrap.getBoundingClientRect();
@@ -212,7 +227,24 @@ function drawMapEdges(map) {
     const r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2 - wb.left, y: r.top + r.height / 2 - wb.top };
   };
-  let out = '';
+  const actPath = (ctx && ctx.actPath) || [];
+  const reach = (ctx && ctx.reach) || new Set();
+  const currentRow = ctx ? ctx.currentRow : -1;
+  const lastVisited = ctx ? ctx.lastVisited : null;
+  const futureReach = (ctx && ctx.futureReach) || new Set();
+  const walkedEdges = new Set();
+  for (let i = 0; i + 1 < actPath.length; i++) {
+    const p1 = actPath[i], p2 = actPath[i + 1];
+    walkedEdges.add(`${p1.row}:${p1.col}->${p2.row}:${p2.col}`);
+  }
+  const nextEdges = new Set();
+  if (lastVisited) {
+    for (const c2 of reach) nextEdges.add(`${lastVisited.row}:${lastVisited.col}->${currentRow}:${c2}`);
+  }
+  const dimLines = [];
+  const futureLines = [];
+  const walkedLines = [];
+  const nextLines = [];
   for (let r = 0; r < map.rows.length; r++) {
     map.rows[r].forEach((n, c) => {
       if (!n) return;
@@ -223,11 +255,23 @@ function drawMapEdges(map) {
         const b = document.querySelector(`.mNode[data-r="${r + 1}"][data-c="${c2}"]`);
         if (!b) continue;
         const pb = mid(b);
-        out += `<line x1="${pa.x}" y1="${pa.y}" x2="${pb.x}" y2="${pb.y}" stroke="#4a5470" stroke-width="2.5"/>`;
+        const key = `${r}:${c}->${r + 1}:${c2}`;
+        const coords = `x1="${pa.x}" y1="${pa.y}" x2="${pb.x}" y2="${pb.y}"`;
+        if (walkedEdges.has(key)) {
+          walkedLines.push(`<line ${coords} stroke="rgba(91,227,166,0.28)" stroke-width="9" stroke-linecap="round"/>`);
+          walkedLines.push(`<line ${coords} stroke="#62eab0" stroke-width="4" stroke-linecap="round"/>`);
+        } else if (nextEdges.has(key)) {
+          nextLines.push(`<line ${coords} stroke="rgba(255,215,110,0.32)" stroke-width="9" stroke-linecap="round"/>`);
+          nextLines.push(`<line ${coords} stroke="#ffd86e" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round"/>`);
+        } else if (futureReach.has(`${r}:${c}`) && futureReach.has(`${r + 1}:${c2}`)) {
+          futureLines.push(`<line ${coords} stroke="#5b6b8f" stroke-width="2.5" stroke-opacity="0.72"/>`);
+        } else {
+          dimLines.push(`<line ${coords} stroke="#2b3246" stroke-width="2" stroke-opacity="0.38"/>`);
+        }
       }
     });
   }
-  svg.innerHTML = out;
+  svg.innerHTML = [...dimLines, ...futureLines, ...walkedLines, ...nextLines].join('');
 }
 
 /** 状态机：按 run.phase 决定展示什么 */

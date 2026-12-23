@@ -61,7 +61,7 @@ export const sts2Events = [
     zh_text: '一只受伤的绿色异鸟逃走，留下了一颗无人看守的蛋。你的肚子咕咕作响。', en_text: 'A wounded byrd flees, leaving its egg behind.',
     options: [
       { id: 'eat', zh: '吃掉这颗蛋', en: 'Eat the Egg', effects: [MAXHP(7)], zh_result: '获得 7 点最大生命。', en_result: 'Gain 7 Max HP.' },
-      { id: 'take', zh: '带走这颗蛋', en: 'Take the Egg', effects: [CARD('rare', 1, 'attack')], zh_result: '获得一张随机稀有攻击牌（异鸟蛋牌）。', en_result: 'Gain a random rare Attack.' },
+      { id: 'take', zh: '带走这颗蛋', en: 'Take the Egg', effects: [CARD('rare', 1, 'attack')], zh_result: '获得 1 张随机稀有攻击牌。', en_result: 'Gain a random rare Attack.' },
     ],
   },
   {
@@ -116,8 +116,8 @@ export const sts2Events = [
     id: 'sts2_drowning_beacon', act: 1, zh: '淹水灯塔', en: 'Drowning Beacon',
     zh_text: '一座沉没的灯塔散发着逆流的光，诡异的发光水积在塔底。', en_text: 'A sunken lighthouse glows with reversed light.',
     options: [
-      { id: 'bottle', zh: '装瓶', en: 'Bottle', effects: [POTION(1)], zh_result: '获得 1 瓶随机药水（发光水）。', en_result: 'Gain 1 random Potion.' },
-            { id: 'climb', zh: '攀爬', en: 'Climb', cost: { max_hp: 13 }, effects: [SPECIFIC_RELIC('relic_fresnel_lens')], zh_result: '获得菲涅耳透镜，失去 13 点最大生命。', en_result: 'Obtain Fresnel Lens. Lose 13 Max HP.' },
+      { id: 'bottle', zh: '装瓶', en: 'Bottle', effects: [POTION(1)], zh_result: '获得 1 瓶随机药水。', en_result: 'Gain 1 random Potion.' },
+            { id: 'climb', zh: '攀爬', en: 'Climb', cost: { max_hp: 13 }, effects: [SPECIFIC_RELIC('relic_fresnel_lens')], zh_result: '失去 13 点最大生命，获得遗物「菲涅尔透镜」。', en_result: 'Obtain Fresnel Lens. Lose 13 Max HP.' },
     ],
   },
   {
@@ -132,7 +132,7 @@ export const sts2Events = [
     id: 'sts2_spiral_vortex', act: 1, zh: '螺旋漩涡', en: 'Spiral Vortex',
     zh_text: '巨大的螺旋漩涡以精准优雅的韵律回旋，墙壁上布满螺旋纹路。', en_text: 'A vast spiral vortex spins with elegant rhythm.',
     options: [
-            { id: 'observe', zh: '观察', en: 'Observe', effects: [ENCHANT_CHOOSE('replay', 1)], zh_result: '为一张牌附魔「涡旋」（获得重放 1：每次打出额外结算一次）。', en_result: 'Enchant a card with Spiral.' },
+            { id: 'observe', zh: '观察', en: 'Observe', effects: [ENCHANT_CHOOSE('replay', 1)], zh_result: '为一张牌附魔「重放 1」（每次打出额外结算一次）。', en_result: 'Enchant a card with Spiral.' },
       { id: 'drink', zh: '饮用', en: 'Drink', effects: [{ op: 'heal_pct_max', pct: 33 }], zh_result: '回复 33% 生命。', en_result: 'Heal 33% of your Max HP.' },
     ],
   },
@@ -183,7 +183,7 @@ export const sts2Events = [
     zh_text: '一枚泛着蓝光的种子悬在半空，藤蔓正从种子里汲取魂力。', en_text: 'A sapphire seed floats, tendrils draining something from it.',
     options: [
       { id: 'consume', zh: '吞噬', en: 'Consume', effects: [HEAL(9), UP(1)], zh_result: '你吸收种子的蓝光，回复 9 点生命，并升级一张牌。', en_result: 'Heal 9 HP. Upgrade a card.' },
-      { id: 'nourish', zh: '培育', en: 'Plant and Nourish', effects: [ENCHANT_CHOOSE('vigorous', 2)], zh_result: '你为种子注入魂力，为一张牌附上「活力 2」（原版「播种」以活力近似）。', en_result: 'Enchant a card with Vigorous 2 (Sown approximated).' },
+      { id: 'nourish', zh: '培育', en: 'Plant and Nourish', effects: [ENCHANT_CHOOSE('vigorous', 2)], zh_result: '你为种子注入魂力，为一张牌附魔「活力 2」（首次打出额外造成 2 点伤害）。', en_result: 'Enchant a card with Vigorous 2 (Sown approximated).' },
     ],
   },
   {
@@ -224,7 +224,7 @@ export const sts2Events = [
     id: 'sts2_colorful_philosophers', act: 2, zh: '色彩哲学家', en: 'Colorful Philosophers',
     zh_text: '三座不同颜色的石像争论着哪种颜色最棒，你的意见也被计入其中。', en_text: 'Three statues debate the best color.',
     options: [
-      { id: 'join', zh: '加入争论', en: 'Join the Debate', effects: [CARD('uncommon', 3)], zh_result: '获得 3 张随机罕见牌（本作没有角色颜色之分）。', en_result: 'Gain 3 random uncommon cards.' },
+      { id: 'join', zh: '加入争论', en: 'Join the Debate', effects: [CARD('uncommon', 3)], zh_result: '获得 3 张随机罕见牌。', en_result: 'Gain 3 random uncommon cards.' },
       { id: 'listen', zh: '只是旁听', en: 'Just Listen', effects: [UP(1)], zh_result: '随机升级一张牌。', en_result: 'Upgrade a random card.' },
     ],
   },
@@ -256,7 +256,7 @@ export const sts2Events = [
     id: 'sts2_lost_wisp', act: 2, zh: '迷失鬼火', en: 'Lost Wisp',
     zh_text: '昆虫残骸环绕着一团微小的光，它迸发出火焰。', en_text: 'A tiny flame surrounded by insect husks.',
     options: [
-            { id: 'grab', zh: '抓住这团鬼火', en: 'Grab the Wisp', effects: [], battle: { enemyIds: ['act2_blood_wisp', 'act2_blood_wisp'], onWin: [CURSE('curse_decay'), RELIC(1)], onLose: [] }, zh_result: '鬼火化作两只血灵扑来（战斗）。胜利获得「腐朽」与迷失鬼火（随机遗物）。', en_result: 'Fight two blood wisps. Win: add Decay and gain a Relic.' },
+            { id: 'grab', zh: '抓住这团鬼火', en: 'Grab the Wisp', effects: [], battle: { enemyIds: ['act2_blood_wisp', 'act2_blood_wisp'], onWin: [CURSE('curse_decay'), RELIC(1)], onLose: [] }, zh_result: '鬼火化作两只血灵扑来（战斗）。胜利获得 1 件随机遗物与诅咒「腐朽」。', en_result: 'Fight two blood wisps. Win: add Decay and gain a Relic.' },
       { id: 'search', zh: '搜索附近', en: 'Search Around', effects: [GOLD(60)], zh_result: '获得 60 金币。', en_result: 'Gain 60 Gold.' },
     ],
   },
@@ -288,7 +288,7 @@ export const sts2Events = [
     id: 'sts2_olrobas_ancient', act: 2, zh: '欧洛巴斯', en: 'Orobas',
     zh_text: '活体虹光的先古存在大笑：“傀儡傀儡！！一路来到这里？！收下这些，拿去拿去！”', en_text: 'The living rainbow laughs and offers gifts.',
     options: [
-      { id: 'accept', zh: '收下赠礼', en: 'Accept the Gift', effects: [RELIC(2)], zh_result: '获得 2 件随机先古遗物（先古池未细分，用随机遗物近似）。', en_result: 'Gain 2 random Relics.' },
+      { id: 'accept', zh: '收下赠礼', en: 'Accept the Gift', effects: [RELIC(2)], zh_result: '获得 2 件随机遗物。', en_result: 'Gain 2 random Relics.' },
       { id: 'refuse', zh: '婉拒', en: 'Decline', effects: [MAXHP(5)], zh_result: '获得 5 点最大生命。', en_result: 'Gain 5 Max HP.' },
     ],
   },
@@ -296,7 +296,7 @@ export const sts2Events = [
     id: 'sts2_mushroom_hunger', act: 2, zh: '蘑菇饥渴', en: 'Mushroom Hunger',
     zh_text: '温馨营地的火上烤着各种蘑菇，你饿得连旁边的死者都没注意到。', en_text: 'Mushrooms roast over a campfire; you are starving.',
     options: [
-            { id: 'big', zh: '吃下大蘑菇', en: 'Eat the Big Mushroom', effects: [SPECIFIC_RELIC('relic_big_mushroom')], zh_result: '获得「大蘑菇」（+20 最大生命）。', en_result: 'Gain Big Mushroom (+20 Max HP).' },
+            { id: 'big', zh: '吃下大蘑菇', en: 'Eat the Big Mushroom', effects: [SPECIFIC_RELIC('relic_big_mushroom')], zh_result: '获得遗物「大蘑菇」。', en_result: 'Gain Big Mushroom (+20 Max HP).' },
       { id: 'fragrant', zh: '芳香蘑菇', en: 'Fragrant Mushroom', effects: [HURT(15), UP(2)], zh_result: '失去 15 点生命，随机升级 2 张牌。', en_result: 'Lose 15 HP. Upgrade 2 cards.' },
     ],
   },
@@ -339,8 +339,8 @@ export const sts2Events = [
     id: 'sts2_mirror_reflection', act: 3, zh: '镜中倒影', en: 'Mirror Reflection',
     zh_text: '这里感觉不太对劲……镜子里的字句是倒着的。', en_text: 'Something is wrong here; the mirror writes backwards.',
     options: [
-      { id: 'touch', zh: '触碰镜子', en: 'Touch the Mirror', effects: [HURT(5), UP(4)], zh_result: '降级 2 张牌、升级 4 张牌（降级无法表达，简化为失去 5 点生命 + 升级 4 张）。', en_result: 'Upgrade 4 cards (downgrade simplified).' },
-      { id: 'break', zh: '打碎', en: 'Shatter', effects: [CURSE('curse_bad_luck'), { op: 'duplicate_card', count: 1, mode: 'choose' }], zh_result: '复制你的牌组（简化为复制 1 张自选牌），并获得「霉运」。', en_result: 'Duplicate a card of your choice. Gain Bad Luck.' },
+      { id: 'touch', zh: '触碰镜子', en: 'Touch the Mirror', effects: [HURT(5), UP(4)], zh_result: '失去 5 点生命，随机升级 4 张牌。', en_result: 'Upgrade 4 cards (downgrade simplified).' },
+      { id: 'break', zh: '打碎', en: 'Shatter', effects: [CURSE('curse_bad_luck'), { op: 'duplicate_card', count: 1, mode: 'choose' }], zh_result: '自选复制 1 张牌，并获得诅咒「霉运」。', en_result: 'Duplicate a card of your choice. Gain Bad Luck.' },
     ],
   },
   {
@@ -380,7 +380,7 @@ export const sts2Events = [
     zh_text: '第一个恶魔：“把你自己交给我，你就能变得和我一样万众畏惧。”', en_text: 'The first demon offers you its power.',
     options: [
       { id: 'pact', zh: '立下契约', en: 'Make a Pact', effects: [HURT(10), RELIC(3)], zh_result: '失去 10 点生命，获得 3 件随机遗物。', en_result: 'Lose 10 HP. Gain 3 Relics.' },
-      { id: 'refuse', zh: '拒绝', en: 'Refuse', effects: [CURSE('curse_doubt')], zh_result: '获得「怀疑」诅咒。', en_result: 'Add a Doubt curse.' },
+      { id: 'refuse', zh: '拒绝', en: 'Refuse', effects: [CURSE('curse_doubt')], zh_result: '获得诅咒「疑虑」。', en_result: 'Add a Doubt curse.' },
     ],
   },
   {
@@ -396,7 +396,7 @@ export const sts2Events = [
     zh_text: '“请随意查看我们的商品，祝您在旺购过得愉快。”店员头也不抬。', en_text: 'A clerk lists Wongo’s goods without looking up.',
     options: [
       { id: 'discount', zh: '旺购的打折货物', en: 'Wongo’s Discount Goods', cost: { gold: 100 }, effects: [RELIC(1)], zh_result: '支付 100 金币，获得 1 件随机遗物。', en_result: 'Pay 100 Gold. Gain a Relic.' },
-      { id: 'leave', zh: '离开', en: 'Leave', effects: [TRANSFORM(1)], zh_result: '离开时随机降级一张牌（降级无法表达，简化为随机变化一张）。', en_result: 'Randomly downgrade a card (approximated as transform).' },
+      { id: 'leave', zh: '离开', en: 'Leave', effects: [TRANSFORM(1)], zh_result: '离开时随机变化 1 张牌。', en_result: 'Randomly downgrade a card (approximated as transform).' },
     ],
   },
   {

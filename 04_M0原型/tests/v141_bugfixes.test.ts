@@ -241,3 +241,12 @@ test('12. onPlayerExhausts 遵守 exhaust_energy 每回合上限 2', () => {
   onPlayerExhausts(data, st, rng, 4);
   assert.equal(st.energy, 2, 'exhaust_energy 每回合最多返还 2 点能量');
 });
+
+test('13. finishBattle 清空战前残留的 lastUpgraded（如开局涅奥护符）', () => {
+  const rng = new Rng(404);
+  const run = createRun(data, { classId: 'sword', seed: 404, rng });
+  run.lastUpgraded = ['sword_strike', 'sword_guard'];
+  run.currentType = 'battle';
+  finishBattle(data, run, rng, true, run.hp, run.gold, run.maxHp);
+  assert.deepEqual(run.lastUpgraded, [], '战斗结算应清空战前残留的 lastUpgraded');
+});

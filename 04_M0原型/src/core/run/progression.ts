@@ -222,6 +222,7 @@ export function finishBattle(data: GameData, run: RunState, rng: Rng, victory: b
   run.flags.restedLastNode = false;
   run.flags.teaDiscourtesy = false;
   run.flags.boneTea = false;
+  run.lastUpgraded = [];
   // 第三层 Boss 胜利直接通关，不再发放奖励或先古遗物 3 选 1
   if (type === 'boss' && run.act >= 3) {
     run.floorsCleared++;

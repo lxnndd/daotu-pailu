@@ -20,6 +20,8 @@ function pvpMoveDrag(ev) {
   if (!d.moved) {
     if (Math.hypot(dx, dy) < 8) return;
     d.moved = true;
+    document.body.classList.add('dragging-active');
+    try { window.getSelection?.()?.removeAllRanges?.(); } catch {}
     const r = d.el.getBoundingClientRect();
     const g = d.el.cloneNode(true);
     g.classList.add('pvpGhost');
@@ -36,7 +38,9 @@ function pvpMoveDrag(ev) {
   if (d.needTarget) drawAim(d.el, ev.clientX, ev.clientY, !!tgt);
 }
 function pvpEndDrag(ev) {
-  const d = PVP_DRAG; PVP_DRAG = null; if (!d) return;
+  const d = PVP_DRAG; PVP_DRAG = null;
+  document.body.classList.remove('dragging-active');
+  if (!d) return;
   if (d.ghost) d.ghost.remove();
   if (d.el) d.el.classList.remove('dragging');
   pvpClearDropHints();
@@ -67,6 +71,7 @@ document.addEventListener('pointermove', (ev) => { if (PVP_DRAG) pvpMoveDrag(ev)
 document.addEventListener('pointerup', (ev) => { if (PVP_DRAG) pvpEndDrag(ev); });
 document.addEventListener('pointercancel', () => {
   if (PVP_DRAG) {
+    document.body.classList.remove('dragging-active');
     if (PVP_DRAG.ghost) PVP_DRAG.ghost.remove();
     if (PVP_DRAG.el) PVP_DRAG.el.classList.remove('dragging');
     pvpClearDropHints();

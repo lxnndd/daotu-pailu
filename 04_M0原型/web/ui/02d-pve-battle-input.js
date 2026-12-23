@@ -217,6 +217,8 @@ function moveDrag(ev, key) {
       return;
     }
     DRAG.moved = true;
+    document.body.classList.add('dragging-active');
+    try { window.getSelection?.()?.removeAllRanges?.(); } catch {}
     DRAG.hoverEnemyIdx = -1;
     const g = DRAG.el.cloneNode(true);
     g.classList.add('ghost');
@@ -267,6 +269,7 @@ function endDrag(ev, key) {
   if (!DRAG || DRAG.key !== key) return;
   const d = DRAG;
   DRAG = null;
+  document.body.classList.remove('dragging-active');
   hideAim();
   if (d.ghost) d.ghost.remove();
   if (d.el) d.el.classList.remove('dragging');
@@ -309,6 +312,7 @@ function cancelDrag() {
   if (!DRAG) return;
   const d = DRAG;
   DRAG = null;
+  document.body.classList.remove('dragging-active');
   if (d.ghost) d.ghost.remove();
   if (d.el) d.el.classList.remove('dragging');
   G.atkMinion = null;

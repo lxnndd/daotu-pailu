@@ -685,4 +685,49 @@
     #ovBox.relicGainMode .rbDesc{font-size:12.5px;padding:9px 10px}
   }
 
+  /* ══════════ v1.4.3 事件物品说明卡 & 地图路径高对比度 ══════════ */
+  .evItemRefs{display:flex;flex-direction:column;gap:5px;margin-top:4px;width:100%}
+  .evItemRef{
+    padding:6px 9px;border-radius:7px;font-size:11.8px;line-height:1.45;text-align:left;
+    background:rgba(8,11,18,.72);border:1px solid rgba(116,134,174,.24);
+    border-left:2.5px solid rgba(116,154,224,.7);color:#cfd8eb;
+  }
+  .evItemRef.relic{border-left-color:#e8b954}
+  .evItemRef.relic b{color:#f7d98b}
+  .evItemRef.curse{border-left-color:#e05a5a;background:rgba(48,14,18,.52)}
+  .evItemRef.curse b{color:#ffa0a0}
+  .evItemRef.card b{color:#9fd0ff}
+  .evItemRef.pot b{color:#8ce6b8}
+
+  #mapRows .mNode{position:relative}
+  #mapRows .mNode.dim{opacity:.28;filter:saturate(.35);border-color:#262c3d;background:#12151f}
+  #mapRows .mNode.visited{
+    background:radial-gradient(circle at 35% 30%,#236a52,#133d2f 76%);
+    border:2.5px solid #62eab0;color:#b8ffe0;
+    box-shadow:0 0 12px rgba(98,234,176,.32);opacity:1;
+  }
+  #mapRows .mNode.visited::after{
+    content:'✓';position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;
+    background:#19a36f;border:1.5px solid #d2ffec;color:#fff;font-size:11px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.6);
+  }
+  #mapRows .mNode.current{
+    background:radial-gradient(circle at 35% 30%,#2d8c6a,#164a38 74%);
+    border:3px solid #ffe082;color:#fff6d6;
+    box-shadow:0 0 0 4px rgba(98,234,176,.28),0 0 22px rgba(98,234,176,.62);
+    transform:scale(1.08);z-index:4;
+  }
+  #mapRows .mNode.reach{
+    background:radial-gradient(circle at 35% 28%,#5a4419,#2d210b 78%);
+    border:3px solid #ffd86e;color:#fff0be;
+    box-shadow:0 0 0 4px rgba(255,216,110,.26),0 0 20px rgba(255,204,88,.62);
+    transform:scale(1.08);z-index:3;
+    animation:mapPulseStrong 1.25s ease-in-out infinite;
+  }
+  #mapRows .mNode.reach:hover{transform:scale(1.16);background:radial-gradient(circle at 35% 28%,#735820,#3b2b0e 78%)}
+  @keyframes mapPulseStrong{
+    0%,100%{box-shadow:0 0 0 3px rgba(255,216,110,.28),0 0 16px rgba(255,204,88,.5)}
+    50%{box-shadow:0 0 0 8px rgba(255,216,110,.14),0 0 28px rgba(255,204,88,.82)}
+  }
+
 

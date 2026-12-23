@@ -157,7 +157,7 @@
               "type": "attack"
             }
           ],
-          "zh_result": "获得一张随机稀有攻击牌（异鸟蛋牌）。",
+          "zh_result": "获得 1 张随机稀有攻击牌。",
           "en_result": "Gain a random rare Attack."
         }
       ]
@@ -419,7 +419,7 @@
               "rarity": "random"
             }
           ],
-          "zh_result": "获得 1 瓶随机药水（发光水）。",
+          "zh_result": "获得 1 瓶随机药水。",
           "en_result": "Gain 1 random Potion."
         },
         {
@@ -435,7 +435,7 @@
               "relic_id": "relic_fresnel_lens"
             }
           ],
-          "zh_result": "获得菲涅耳透镜，失去 13 点最大生命。",
+          "zh_result": "失去 13 点最大生命，获得遗物「菲涅尔透镜」。",
           "en_result": "Obtain Fresnel Lens. Lose 13 Max HP."
         }
       ]
@@ -498,7 +498,7 @@
               "value": 1
             }
           ],
-          "zh_result": "为一张牌附魔「涡旋」（获得重放 1：每次打出额外结算一次）。",
+          "zh_result": "为一张牌附魔「重放 1」（每次打出额外结算一次）。",
           "en_result": "Enchant a card with Spiral."
         },
         {
@@ -766,7 +766,7 @@
               "value": 2
             }
           ],
-          "zh_result": "你为种子注入魂力，为一张牌附上「活力 2」（原版「播种」以活力近似）。",
+          "zh_result": "你为种子注入魂力，为一张牌附魔「活力 2」（首次打出额外造成 2 点伤害）。",
           "en_result": "Enchant a card with Vigorous 2 (Sown approximated)."
         }
       ]
@@ -975,7 +975,7 @@
               "count": 3
             }
           ],
-          "zh_result": "获得 3 张随机罕见牌（本作没有角色颜色之分）。",
+          "zh_result": "获得 3 张随机罕见牌。",
           "en_result": "Gain 3 random uncommon cards."
         },
         {
@@ -1154,7 +1154,7 @@
             ],
             "onLose": []
           },
-          "zh_result": "鬼火化作两只血灵扑来（战斗）。胜利获得「腐朽」与迷失鬼火（随机遗物）。",
+          "zh_result": "鬼火化作两只血灵扑来（战斗）。胜利获得 1 件随机遗物与诅咒「腐朽」。",
           "en_result": "Fight two blood wisps. Win: add Decay and gain a Relic."
         },
         {
@@ -1320,7 +1320,7 @@
               "relic_id": "relic_big_mushroom"
             }
           ],
-          "zh_result": "获得「大蘑菇」（+20 最大生命）。",
+          "zh_result": "获得遗物「大蘑菇」。",
           "en_result": "Gain Big Mushroom (+20 Max HP)."
         },
         {
@@ -1546,7 +1546,7 @@
               "count": 4
             }
           ],
-          "zh_result": "降级 2 张牌、升级 4 张牌（降级无法表达，简化为失去 5 点生命 + 升级 4 张）。",
+          "zh_result": "失去 5 点生命，随机升级 4 张牌。",
           "en_result": "Upgrade 4 cards (downgrade simplified)."
         },
         {
@@ -1564,7 +1564,7 @@
               "mode": "choose"
             }
           ],
-          "zh_result": "复制你的牌组（简化为复制 1 张自选牌），并获得「霉运」。",
+          "zh_result": "自选复制 1 张牌，并获得诅咒「霉运」。",
           "en_result": "Duplicate a card of your choice. Gain Bad Luck."
         }
       ]
@@ -1722,7 +1722,7 @@
               "count": 1
             }
           ],
-          "zh_result": "离开时随机降级一张牌（降级无法表达，简化为随机变化一张）。",
+          "zh_result": "离开时随机变化 1 张牌。",
           "en_result": "Randomly downgrade a card (approximated as transform)."
         }
       ]

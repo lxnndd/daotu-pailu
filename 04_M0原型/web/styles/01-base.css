@@ -392,7 +392,19 @@
   .potionRow .prDesc{font-size:12.5px;color:var(--fg3);margin-top:3px;line-height:1.5}
   .potionRow .prBtns{display:flex;gap:8px;flex:none}
   /* ══ v208 杀戮尖塔2 商人锦毯商店布局 ══ */
-  #ovBox.shopMode{max-width:1040px;width:100%;padding:6px 12px 10px;background:transparent;border:none;box-shadow:none;max-height:96vh;overflow-y:auto}
+  #ovBox.shopMode{max-width:1140px;width:100%;padding:6px 12px 10px;background:transparent;border:none;box-shadow:none;max-height:96vh;overflow-y:auto}
+  .shopTopActs{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+  .shopTopActs .mBtn.mDeck{
+    height:34px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:700;margin-left:0;
+    background:linear-gradient(180deg,rgba(64,49,22,.92),rgba(34,26,12,.95));
+    border:1px solid rgba(228,186,92,.72);color:#f6dca0;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+    box-shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  .shopTopActs .mBtn.mDeck:hover{border-color:#ffd778;background:linear-gradient(180deg,rgba(82,63,28,.95),rgba(44,34,15,.98))}
+  .shopTopActs .mBtn.mDeck .mCnt{
+    padding:1px 6px;border-radius:999px;background:rgba(240,196,106,.22);color:#ffe6a8;font-size:11.5px;font-weight:800;
+  }
   .shopTopBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
     margin:0 auto 10px;padding:8px 16px;border-radius:12px;
     background:rgba(16,20,30,.92);border:1px solid rgba(212,169,84,.42);box-shadow:0 6px 20px rgba(0,0,0,.45)}
@@ -404,7 +416,7 @@
   .shopPotions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--fg3)}
   .shopPotions .shopPot{padding:3px 7px;border-radius:10px;background:#1d2333;border:1px solid #3a4260;color:var(--fg);cursor:pointer;display:inline-flex;align-items:center}
   .shopPotions .shopPot:hover{border-color:#e05a5a;color:#ffb4b4}
-  .shopRug{position:relative;padding:15px 22px 14px;border-radius:10px;border:2px solid #a87f36;
+  .shopRug{position:relative;padding:18px 24px 18px;border-radius:10px;border:2px solid #a87f36;
     background:
       repeating-linear-gradient(45deg,rgba(255,208,120,.028) 0 12px,transparent 12px 24px),
       repeating-linear-gradient(-45deg,rgba(0,0,0,.13) 0 12px,transparent 12px 24px),
@@ -414,20 +426,20 @@
     background:repeating-linear-gradient(180deg,rgba(218,176,92,.58) 0 3px,transparent 3px 9px)}
   .shopRug::before{left:-8px}
   .shopRug::after{right:-8px}
-  .shopRowTop,.shopRowBot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:start}
+  .shopRowTop,.shopRowBot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:start}
   .shopRugDivider{height:1px;margin:10px 0;background:linear-gradient(90deg,transparent,rgba(218,176,92,.48) 14%,rgba(218,176,92,.48) 86%,transparent)}
   .shopNeutralPair{display:contents}
   .shopCardSlot{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
   .shopCardWrap{position:relative;width:100%;max-width:170px;margin:0 auto}
-  #ovBox.shopMode .shopCard:not(.t-minion){width:100%;min-height:212px;padding:39px 8px 7px;margin:0;cursor:pointer;
+  #ovBox.shopMode .shopCard:not(.t-minion){width:100%;min-height:238px;padding:41px 8px 8px;margin:0;cursor:pointer;
     transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
-  #ovBox.shopMode .shopCard:not(.t-minion)::before,#ovBox.shopMode .shopCard:not(.t-minion)::after{top:41px;height:68px;left:8px;right:8px}
+  #ovBox.shopMode .shopCard:not(.t-minion)::before,#ovBox.shopMode .shopCard:not(.t-minion)::after{top:43px;height:78px;left:8px;right:8px}
   #ovBox.shopMode .shopCard:not(.t-minion)::after{font-size:36px}
   #ovBox.shopMode .shopCard:not(.t-minion) .cost{width:28px;height:28px;font-size:14px;left:4px;top:4px}
   #ovBox.shopMode .shopCard:not(.t-minion) .cn{left:34px;right:6px;top:6px;height:26px;font-size:12.5px}
-  #ovBox.shopMode .shopCard:not(.t-minion) .ct{margin-top:74px;font-size:9.5px;padding:1.5px 8px}
-  #ovBox.shopMode .shopCard:not(.t-minion) .cd{font-size:11.5px;line-height:1.38;margin:5px 0 0}
-  #ovBox.shopMode .shopCard.t-minion{width:100%;min-height:212px;margin:0;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease}
+  #ovBox.shopMode .shopCard:not(.t-minion) .ct{margin-top:84px;font-size:9.5px;padding:1.5px 8px}
+  #ovBox.shopMode .shopCard:not(.t-minion) .cd{font-size:12px;line-height:1.42;margin:6px 0 0}
+  #ovBox.shopMode .shopCard.t-minion{width:100%;min-height:238px;margin:0;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease}
   #ovBox.shopMode .shopCard:not(.sold):not(.cantAfford):hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.62),0 0 16px rgba(240,196,106,.32)}
   .shopCard.sold{opacity:.26;filter:grayscale(.75);pointer-events:none}
   .shopSaleBadge{position:absolute;top:-7px;right:-6px;z-index:6;padding:2px 7px;border-radius:6px;pointer-events:none;
@@ -440,12 +452,12 @@
   .shopTag.sale{color:#7ef0a6;border-color:rgba(118,236,158,.55)}
   .shopTag.cant{color:#ff7e7e;border-color:rgba(224,90,90,.48)}
   .shopTag.sold{color:#7a8298;border-color:rgba(120,130,150,.22);background:rgba(14,12,18,.42)}
-  .shopMidShelf{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-    padding:9px 10px 10px;border-radius:10px;background:rgba(16,6,9,.38);border:1px solid rgba(218,176,92,.24);min-height:212px;box-sizing:border-box}
+  .shopMidShelf{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+    padding:12px;border-radius:10px;background:rgba(16,6,9,.38);border:1px solid rgba(218,176,92,.24);min-height:238px;box-sizing:border-box}
   .shopShelfBlock{display:flex;flex-direction:column;gap:5px}
   .shopShelfLbl{font-size:11px;color:rgba(232,202,138,.78);letter-spacing:3px;text-align:center}
   .shopShelfRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
-  .shopRemoveCard{width:100%;max-width:170px;min-height:212px;margin:0 auto;padding:16px 10px 14px;border-radius:14px;box-sizing:border-box;
+  .shopRemoveCard{width:100%;max-width:170px;min-height:238px;margin:0 auto;padding:16px 10px 14px;border-radius:14px;box-sizing:border-box;
     background:radial-gradient(circle at 50% 34%,rgba(128,28,42,.56),rgba(18,10,16,.96) 76%);
     border:2px solid rgba(218,170,76,.74);
     box-shadow:inset 0 0 0 4px rgba(16,6,10,.66),inset 0 0 0 5px rgba(218,170,76,.26),0 8px 20px rgba(0,0,0,.55);
@@ -501,4 +513,7 @@
     25%{box-shadow:inset 0 0 90px rgba(224,80,80,.5)}
   }
   #board.hurt{animation:hurtPulse .5s ease-out}
+  #top,#relicStrip,#board,#handArea,#mapPanel{user-select:none;-webkit-user-select:none}
+  input,textarea,#log,#traceBox{user-select:text;-webkit-user-select:text}
+  body.dragging-active,body.dragging-active *{user-select:none!important;-webkit-user-select:none!important}
 

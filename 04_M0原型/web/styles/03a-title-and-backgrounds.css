@@ -195,8 +195,8 @@
   .shopIconCard.sold{opacity:.28;filter:grayscale(.75);pointer-events:none}
   .shopIconCard .sicPrice{font-size:11.5px;font-weight:700;color:#ffd479;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
   .shopIconCard .sicPrice .orig{text-decoration:line-through;color:#9ea6bc;font-size:10px;margin-right:3px;font-weight:500}
-  .shopIconCard .sicMark{font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;height:42px}
-  .shopIconCard .sicMark .ri{width:40px;height:40px;border-radius:9px;object-fit:cover}
+  .shopIconCard .sicMark{font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;height:50px}
+  .shopIconCard .sicMark .ri{width:46px;height:46px;border-radius:9px;object-fit:cover}
   .shopIconCard .sicMark .remoji{font-size:34px;line-height:1}
   .upDiffBox{margin:12px auto 0;max-width:520px;border:1px solid var(--line2);border-radius:10px;background:rgba(30,36,50,.6);padding:10px 14px;text-align:left}
   .upDiffTitle{color:var(--accent);font-size:13px;margin-bottom:6px}
