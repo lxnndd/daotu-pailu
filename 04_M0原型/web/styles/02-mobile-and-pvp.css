@@ -354,20 +354,11 @@
     box-shadow:0 8px 22px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;gap:0}
   .card::before{content:'';position:absolute;left:9px;right:9px;top:46px;height:84px;border-radius:9px;
     background:radial-gradient(circle at 50% 38%,#2b3140,#111319 78%);border:3px solid #6b7280;z-index:0}
-  .card::after{content:'⚔';position:absolute;left:9px;right:9px;top:46px;height:84px;display:flex;
-    align-items:center;justify-content:center;font-size:44px;line-height:1;pointer-events:none;
-    filter:drop-shadow(0 3px 8px rgba(0,0,0,.75));z-index:0}
   .card.t-attack{--tc:#a03a3a;background:linear-gradient(180deg,#341a1c,#180e10);border-color:var(--tc)}
-  .card.t-attack::after{content:'⚔'}
   .card.t-skill{--tc:#3f7fc4;background:linear-gradient(180deg,#16202f,#0f1319);border-color:var(--tc)}
-  .card.t-skill::after{content:'📖'}
-  .card.has-block.t-skill::after{content:'🛡'}
   .card.t-power{--tc:#3f9a52;background:linear-gradient(180deg,#16281c,#0f1812);border-color:var(--tc)}
-  .card.t-power::after{content:'✦'}
   .card.t-minion{--tc:#8a5fc0;background:linear-gradient(180deg,#251c33,#141019);border-color:var(--tc)}
-  .card.t-minion::after{content:'🐾'}
   .card.t-status,.card.t-curse{--tc:#6a4a8a;background:linear-gradient(180deg,#221a2a,#120f17);border-color:var(--tc)}
-  .card.t-status::after,.card.t-curse::after{content:'☠'}
   .card.c-neutral{background:linear-gradient(180deg,#2a2d35,#16181d)}
   /* 图画边框 = 品质 */
   .card.r-basic::before,.card.r-common::before{border-color:#7f8ba3}

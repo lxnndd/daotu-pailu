@@ -472,7 +472,7 @@
 
   /* 画窗顶缘切割品质菱形宝石（彻底替代单色 Emoji） */
   .card:not(.t-minion)::after{
-    content:'';position:absolute;left:50%;right:auto;top:34px;width:10px;height:10px;
+    content:''!important;position:absolute;left:50%;right:auto;top:34px;width:10px;height:10px;
     transform:translateX(-50%) rotate(45deg);border-radius:2px;z-index:5;pointer-events:none;
     display:block;filter:none;
     background:linear-gradient(135deg,#e3eaf6,#7f8ba3);
