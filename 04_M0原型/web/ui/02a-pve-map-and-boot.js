@@ -6,6 +6,7 @@ function startRun(classId) {
   G.classId = classId; G.trace = []; recReset(G.run);
   recordDiscoveredCards(G.run.deck || []);
   clearSave();          // 新开局：旧存档作废
+  delete document.body.dataset.battleBg;
   hideOverlay();
   renderTop();
   // 第一层开局也有先古遗物（玩家反馈）：先让玩家选一件，再进地图
@@ -52,8 +53,9 @@ function showMap() {
   const run = G.run;
   const map = run.maps[run.act - 1];
   if (!map) return;
-  if (!G.battleMapOpen) hideOverlay();
+  if (!G.battleMapOpen) { hideOverlay(); delete document.body.dataset.battleBg; }
   document.getElementById('logPanel')?.classList.remove('on');
+  document.getElementById('mapPanel').dataset.act = String(Math.max(1, Math.min(3, Number(run.act || 1))));
   document.getElementById('mapTitle').textContent = ACT_NAMES[run.act - 1] ?? '';
   document.getElementById('mapHint').textContent =
     '';
@@ -173,11 +175,11 @@ function showMap() {
   // 一层是 15 行房间 + 1 行 Boss，1:1 下总高度远超一屏。而玩家最需要一眼看到的是
   // 「中间那排固定的宝箱」和「Boss 前面那排固定的火堆」，所以整张图等比缩到一屏内。
   // 宽度也要一起算：地图是 7 列 × 62px，在 390px 的手机上不缩就会横向溢出、最右一列被切掉。
-  const availH = panel.clientHeight - 16;
-  const availW = panel.clientWidth - 12;
+  const availH = panel.clientHeight - 24;
+  const availW = panel.clientWidth - 20;
   const naturalH = wrapEl.scrollHeight || 1;
   const naturalW = wrapEl.scrollWidth || 1;
-  const s = Math.max(0.5, Math.min(1, availH / naturalH, availW / naturalW));
+  const s = Math.max(0.42, Math.min(1, availH / naturalH, availW / naturalW));
   wrapEl.style.zoom = String(s);
   // 缩完还是放不下（窗口很矮）就退回到原来的「自动滚到当前行」。
   if (s <= 0.501) {
@@ -256,17 +258,20 @@ function drawMapEdges(map, ctx) {
         if (!b) continue;
         const pb = mid(b);
         const key = `${r}:${c}->${r + 1}:${c2}`;
-        const coords = `x1="${pa.x}" y1="${pa.y}" x2="${pb.x}" y2="${pb.y}"`;
+        const wobble = (((r * 13 + c * 7 + c2 * 11) % 9) - 4) * 3.5;
+        const cx = (pa.x + pb.x) / 2 + wobble;
+        const cy = (pa.y + pb.y) / 2 + (((r * 5 + c2 * 3) % 5) - 2) * 2;
+        const dPath = `M ${pa.x.toFixed(1)} ${pa.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${pb.x.toFixed(1)} ${pb.y.toFixed(1)}`;
         if (walkedEdges.has(key)) {
-          walkedLines.push(`<line ${coords} stroke="rgba(91,227,166,0.28)" stroke-width="9" stroke-linecap="round"/>`);
-          walkedLines.push(`<line ${coords} stroke="#62eab0" stroke-width="4" stroke-linecap="round"/>`);
+          walkedLines.push(`<path d="${dPath}" fill="none" stroke="rgba(91,227,166,0.28)" stroke-width="9" stroke-linecap="round"/>`);
+          walkedLines.push(`<path d="${dPath}" fill="none" stroke="#62eab0" stroke-width="4" stroke-linecap="round"/>`);
         } else if (nextEdges.has(key)) {
-          nextLines.push(`<line ${coords} stroke="rgba(255,215,110,0.32)" stroke-width="9" stroke-linecap="round"/>`);
-          nextLines.push(`<line ${coords} stroke="#ffd86e" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round"/>`);
+          nextLines.push(`<path d="${dPath}" fill="none" stroke="rgba(227,176,75,0.38)" stroke-width="10" stroke-linecap="round"/>`);
+          nextLines.push(`<path d="${dPath}" fill="none" stroke="#f0c869" stroke-width="4.2" stroke-dasharray="10 6" stroke-linecap="round"/>`);
         } else if (futureReach.has(`${r}:${c}`) && futureReach.has(`${r + 1}:${c2}`)) {
-          futureLines.push(`<line ${coords} stroke="#5b6b8f" stroke-width="2.5" stroke-opacity="0.72"/>`);
+          futureLines.push(`<path d="${dPath}" fill="none" stroke="#6a7999" stroke-width="2.6" stroke-opacity="0.7" stroke-linecap="round"/>`);
         } else {
-          dimLines.push(`<line ${coords} stroke="#2b3246" stroke-width="2" stroke-opacity="0.38"/>`);
+          dimLines.push(`<path d="${dPath}" fill="none" stroke="#2d3448" stroke-width="2" stroke-opacity="0.34" stroke-linecap="round"/>`);
         }
       }
     });

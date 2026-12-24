@@ -5,7 +5,7 @@ function showOverlay(html, titleMode) {
   closeCmpDetail();
   const _ob = document.getElementById('ovBox');
   _ob.innerHTML = html;
-  _ob.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode', 'cmpMode', 'relicPickMode', 'relicGainMode', 'hasExtras');
+  _ob.classList.remove('wide', 'shopMode', 'restMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode', 'cmpMode', 'relicPickMode', 'relicGainMode', 'hasExtras');
   const ov = document.getElementById('ov');
   ov.classList.add('on');
   ov.classList.toggle('titleMode', !!titleMode);
@@ -15,7 +15,7 @@ function hideOverlay() {
   closeDeckCompare();
   closeCmpDetail();
   document.getElementById('ov').classList.remove('on');
-  document.getElementById('ovBox')?.classList.remove('wide', 'shopMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode', 'cmpMode', 'relicPickMode', 'relicGainMode', 'hasExtras');
+  document.getElementById('ovBox')?.classList.remove('wide', 'shopMode', 'restMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode', 'cmpMode', 'relicPickMode', 'relicGainMode', 'hasExtras');
 }
 
 /**
@@ -83,6 +83,7 @@ function renderAscPick() {
 }
 
 function showClassSelect() {
+  delete document.body.dataset.battleBg;
   const btns = CLASSES.map((c) => `<button class="classCard" data-id="${c.id}" data-tip="<b>${c.zh}</b>${c.desc}">
       <div class="seal">${classAvatar(c.id)}</div>
       <div class="cname">${c.zh}</div>
@@ -264,13 +265,13 @@ function openCmpCardDetail(id) {
   const owned = getCollectedSet().has(id);
   const rarZh = CARD_RARITY_ZH[def.rarity || 'common'] || (def.rarity || '');
   const raceMeta = def.race ? (data.balance?.races || []).find((r) => r.id === def.race) : null;
-  const grpZh = raceMeta ? `${raceMeta.icon} ${raceMeta.zh}` : (CLASS_ZH[cmpGroupOf(def)] || '');
+  const grpZh = raceMeta ? `${raceIconOf(def.race)} ${raceMeta.zh}` : (CLASS_ZH[cmpGroupOf(def)] || '');
   let synHtml = '';
   if (raceMeta) {
     if (raceMeta.unique_pool) {
-      synHtml = `<div class="cmpDetSyn"><b>${raceMeta.icon} ${raceMeta.zh} · 绝对唯一</b>每副牌组仅限携带 1 张，10 费扭转战局。</div>`;
+      synHtml = `<div class="cmpDetSyn"><b>${raceIconOf(def.race)} ${raceMeta.zh} · 绝对唯一</b>每副牌组仅限携带 1 张，10 费扭转战局。</div>`;
     } else if ((raceMeta.tiers || []).length) {
-      synHtml = `<div class="cmpDetSyn"><b>${raceMeta.icon} ${raceMeta.zh}羁绊</b>${raceMeta.tiers.map((t) => `${t.count} 张：${escapeHtml(t.zh)}`).join('<br>')}</div>`;
+      synHtml = `<div class="cmpDetSyn"><b>${raceIconOf(def.race)} ${raceMeta.zh}羁绊</b>${raceMeta.tiers.map((t) => `${t.count} 张：${escapeHtml(t.zh)}`).join('<br>')}</div>`;
     }
   }
   const pop = document.createElement('div');
@@ -407,17 +408,18 @@ function renderPotionBody() {
 }
 
 function renderCmpTabs() {
-  document.querySelectorAll('#cmpTabs .cmpTab').forEach((el) => el.classList.toggle('on', el.dataset.t === CMP.tab));
+  const sel = document.getElementById('cmpClassSel');
+  if (sel && sel.value !== CMP.tab) sel.value = CMP.tab;
   const raceBox = document.getElementById('cmpRaceTabs');
   if (!raceBox) return;
   if (CMP.tab !== 'minion') { raceBox.innerHTML = ''; return; }
   const allMinions = [...data.cards.values()].filter((d) => cmpGroupOf(d) === 'minion');
   const races = (data.balance?.races || []);
   const btns = [
-    `<div class="cmpSubTab${CMP.race === 'all' ? ' on' : ''}" data-r="all">全部（${allMinions.length}）</div>`,
+    `<button type="button" class="cmpSubTab${CMP.race === 'all' ? ' on' : ''}" data-r="all">全部（${allMinions.length}）</button>`,
     ...races.map((r) => {
       const cnt = allMinions.filter((d) => d.race === r.id).length;
-      return `<div class="cmpSubTab${CMP.race === r.id ? ' on' : ''}" style="--rc:${r.color}" data-r="${r.id}">${r.icon} ${r.zh}（${cnt}）</div>`;
+      return `<button type="button" class="cmpSubTab raceIconTab${CMP.race === r.id ? ' on' : ''}" style="--rc:${r.color}" data-r="${r.id}" title="${r.zh}（${cnt}）">${raceIconOf(r.id)}<span>${r.zh}</span></button>`;
     }),
   ];
   raceBox.innerHTML = btns.join('');
@@ -474,25 +476,24 @@ function showCompendium() {
   const countOf = (c) => [...data.cards.values()].filter((d) => cmpGroupOf(d) === c).length;
   const avail = CLASS_ORDER.filter((c) => countOf(c) > 0);
   if (!CMP.tab || !avail.includes(CMP.tab)) CMP.tab = avail[0];
-  const tabs = avail
-    .map((c) => `<div class="cmpTab${c === CMP.tab ? ' on' : ''}" data-t="${c}">${CLASS_ZH[c]}（${countOf(c)}）</div>`)
+  const optsHtml = avail
+    .map((c) => `<option value="${c}"${c === CMP.tab ? ' selected' : ''}>${CLASS_ZH[c]}（${countOf(c)}）</option>`)
     .join('');
   const rightCtrl = `<button type="button" class="upSwitch${CMP.up ? ' on' : ''}" id="cmpUpToggle" role="switch" aria-checked="${CMP.up ? 'true' : 'false'}">
       <span class="upTrack"><i class="upThumb"></i></span>
       <span class="upLbl">查看升级</span>
     </button>
     <button type="button" class="cmpChipBtn${CMP.onlyCol ? ' on' : ''}" id="cmpColOnly">${CMP.onlyCol ? '已收录 ✓' : '仅看已收录'}</button>`;
-  const filterRow = `<div class="cmpFilterRow">
-      <div class="cmpTabs" id="cmpTabs">${tabs}</div>
+  const filterRow = `<div class="cmpFilterRow cmpTwoRow">
+      <select class="cmpClassSel" id="cmpClassSel" aria-label="选择道途或分类">${optsHtml}</select>
+      <div class="cmpSubTabs inlineRaceBar" id="cmpRaceTabs"></div>
       <div class="cmpColBar"><span class="cmpColPill">已收录 ${col.owned}/${col.total} · 魔神 ${col.dgOwned}/${col.dgTotal}</span></div>
-    </div>
-    <div class="cmpSubTabs" id="cmpRaceTabs"></div>`;
+    </div>`;
   showOverlay(cmpShellHtml('cards', '搜索卡名或效果…', rightCtrl, filterRow, 'cmpBody'));
   document.getElementById('ovBox').classList.add('wide', 'cmpMode');
   bindCmpShell(renderCmpBody);
-  document.querySelectorAll('#cmpTabs .cmpTab').forEach((el) => {
-    el.onclick = () => { CMP.tab = el.dataset.t; CMP.race = 'all'; resetCmpScroll(); renderCmpTabs(); renderCmpBody(); };
-  });
+  const classSel = document.getElementById('cmpClassSel');
+  if (classSel) classSel.onchange = () => { CMP.tab = classSel.value; CMP.race = 'all'; resetCmpScroll(); renderCmpTabs(); renderCmpBody(); };
   const colBtn = document.getElementById('cmpColOnly');
   if (colBtn) colBtn.onclick = () => {
     CMP.onlyCol = !CMP.onlyCol;

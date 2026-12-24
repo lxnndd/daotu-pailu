@@ -94,6 +94,8 @@ function beginBattle() {
   render();
   maybeShowBattleGuide();
   const kind = G.state.enemies.length ? data.enemies.get(G.state.enemies[0].defId)?.kind : 'normal';
+  const bgKind = kind === 'boss' ? 'boss' : kind === 'elite' ? 'elite' : 'normal';
+  document.body.dataset.battleBg = `act${Math.max(1, Math.min(3, Number(run.act || 1)))}-${bgKind}`;
   banner(kind === 'boss' ? 'BOSS 战' : kind === 'elite' ? '精英战' : '战斗开始');
 }
 
@@ -105,14 +107,16 @@ function renderTop() {
   const hp = G.state ? G.state.player.hp : run.hp;
   const maxHp = G.state ? G.state.player.maxHp : run.maxHp;
   const gold = G.state ? (G.state.gold ?? run.gold) : run.gold;
-  document.getElementById('tGold').innerHTML = `金币 <b>${gold}</b>`;
+  document.getElementById('tGold').innerHTML = `${STAT_SVG.gold}<b>${gold}</b>`;
   const ascLv = run.ascension ?? 0;
   document.getElementById('tAsc').innerHTML =
-    `难度 <b style="color:${ascLv > 0 ? 'var(--accent)' : 'var(--fg2)'}">${ascLv > 0 ? 'N' + ascLv : '基准'}</b>`;
-  document.getElementById('tHp').innerHTML = `生命 <b>${hp}/${maxHp}</b>`;
-  // 顶栏只放一条紧凑的进度带：走过的行显示实际节点类型，当前行显示 ?（待选路）
+    `${STAT_SVG.asc}<b style="color:${ascLv > 0 ? 'var(--accent)' : 'var(--fg2)'}">${ascLv > 0 ? 'N' + ascLv : '基准'}</b>`;
+  document.getElementById('tHp').innerHTML = `${STAT_SVG.hp}<b>${hp}/${maxHp}</b>`;
+  // 顶栏进度带：明确层数与当前行数（桌面端隐藏无说明小方块，保留进度胶囊）
   const map = run.maps[run.act - 1];
-  document.getElementById('track').innerHTML = (map ? map.rows.slice(0, NODES_PER_ACT) : []).map((_row, r) => {
+  const curFloor = Math.min((run.nodeIndex ?? 0) + 1, NODES_PER_ACT);
+  const floorBadge = `<span class="floorBadge" title="${ACT_NAMES[run.act - 1] ?? ''}">第 ${run.act} 层 · ${curFloor}/${NODES_PER_ACT}</span>`;
+  document.getElementById('track').innerHTML = floorBadge + (map ? map.rows.slice(0, NODES_PER_ACT) : []).map((_row, r) => {
     const picked = run.path.find((p) => p.act === run.act && p.row === r);
     if (picked) return `<div class="nd done" title="第 ${r + 1} 行：${NODE_LABEL[picked.type]}">${NODE_ICON[picked.type]}</div>`;
     if (r === run.nodeIndex) return `<div class="nd cur" title="第 ${r + 1} 行：待选择">?</div>`;
@@ -192,15 +196,23 @@ function renderEnemies() {
       intentFx = moveFx(e.defId, move.id);
     }
     return `<div class="enemy kind-${def.kind || 'normal'} ${e.hp <= 0 ? 'dead' : ''} ${canTarget ? 'targetable' : ''}" data-i="${i}">
+      <div class="eIntentBox">
+        <div class="eIntent ${move ? move.intent : ''}">下回合：${intentTxt}</div>
+        ${intentFx ? `<div class="eIntentFx">✦ ${intentFx}</div>` : ''}
+      </div>
+      ${enemySpriteHtml(e.defId)}
       <div class="eAvWrap">
         <div class="eAvatar">${enemyAvatar(e.defId)}</div>
         <div class="hpOrb" style="--pct:${Math.round(pct)}%"><span>${Math.max(0, e.hp)}</span></div>
         ${e.block > 0 ? `<div class="blk">🛡 ${e.block}</div>` : ''}
       </div>
+      <div class="stHpBar">
+        <i style="width:${Math.round(pct)}%"></i>
+        <span>${Math.max(0, e.hp)} / ${e.maxHp}</span>
+        ${e.block > 0 ? `<b class="stBlk">${e.block}</b>` : ''}
+      </div>
       <div class="enm"><span>${enemyName(e.defId)}</span>
         <span class="kind ${def.kind}">${def.kind === 'boss' ? 'BOSS' : def.kind === 'elite' ? '精英' : '普通'}</span></div>
-      <div class="eIntent ${move ? move.intent : ''}">下回合：${intentTxt}</div>
-      ${intentFx ? `<div class="eIntentFx">✦ ${intentFx}</div>` : ''}
       <div class="chips">${chipHtml(e)}</div>
     </div>`;
   }).join('');
@@ -225,14 +237,22 @@ function renderPlayer() {
   const energyUpper = st.energyMax + (p.statuses.get('energy_cap_up') || 0);
   const pips = Array.from({ length: Math.max(energyUpper, st.energy) }, (_, i) => `<i class="${i < st.energy ? 'on' : ''}${i >= energyUpper ? ' extra' : ''}"></i>`).join('');
   box.classList.add('pveFight');
-  box.innerHTML = `<div class="eAvWrap">
+  box.innerHTML = `${heroSpriteHtml(G.run.classId)}
+    <div class="eAvWrap">
       <div class="eAvatar me">${classAvatar(G.run.classId)}</div>
       <div class="hpOrb" style="--pct:${Math.round(pct)}%"><span>${p.hp}</span></div>
       ${p.block > 0 ? `<div class="blk">🛡 ${p.block}</div>` : ''}
     </div>
+    <div class="stHpBar heroBar">
+      <i style="width:${Math.round(pct)}%"></i>
+      <span>${p.hp} / ${p.maxHp}</span>
+      ${p.block > 0 ? `<b class="stBlk">${p.block}</b>` : ''}
+    </div>
+    <div class="heroNameTag">${clsZh}</div>
     <div class="chips">${chipHtml(p)}</div>`;
   const manaRow = document.getElementById('manaRow');
-  if (manaRow) manaRow.innerHTML = `<div class="mOrb" title="法力 ${st.energy}/${energyUpper}"><b>${st.energy}</b><span>/${energyUpper}</span></div><div class="manaPips">${pips}</div>`;
+  const isFullMana = st.energy >= energyUpper;
+  if (manaRow) manaRow.innerHTML = `<div class="mOrb" data-full="${isFullMana ? '1' : '0'}" title="真元 ${st.energy}/${energyUpper}"><i class="mTaiji" aria-hidden="true"></i><b>${st.energy}</b><span>/${energyUpper}</span></div><div class="manaPips">${pips}</div>`;
 
   // 随从区 / 符区（2026-12 随从机制）：随从可点选→再点敌人攻击；符不可被攻击、显示剩余消散回合
   const minions = st.summons.filter((s) => s.kind !== 'rune');
@@ -334,7 +354,7 @@ function renderHand() {
     const cls = picking
       ? (canPick ? 'pickable' : 'no')
       : (playable ? '' : 'no');
-    return `<div class="card ${cls}${rarityClass(c.defId)}${c.upgraded ? ' up' : ''} ${G.sel && G.sel.uid === c.uid ? 'sel' : ''}" data-i="${i}">
+    return `<div class="card ${cls}${rarityClass(c.defId)}${cardNoDescClass(c.defId, c.upgraded)}${c.upgraded ? ' up' : ''} ${G.sel && G.sel.uid === c.uid ? 'sel' : ''}" data-i="${i}"${cardArtStyle(c.defId)}>
       <div class="cost${costBadgeClass(cost, def, c.upgraded)}">${cost === -1 ? 'X' : cost}</div>
       <div class="cn">${cardNameHtml(c.defId, c.upgraded)}</div>
       <div class="ct">${typeZh}</div>
@@ -426,8 +446,22 @@ function renderHand() {
     if (need > avail) ovh = -Math.min(CARD_W * 0.5, Math.ceil((need - avail) / (2 * (n - 1))));
   }
   box.style.setProperty('--ovh', ovh + 'px');
+  // 电脑端扇形弧线排列（手机端保持横向滚动，角度归零）
+  const cardEls = box.querySelectorAll('.card');
+  const mid = (n - 1) / 2;
+  const stepDeg = n > 1 ? Math.min(3.2, 18 / n) : 0;
+  cardEls.forEach((el, idx) => {
+    if (!narrow && n > 1) {
+      const d = idx - mid;
+      el.style.setProperty('--fanDeg', (d * stepDeg).toFixed(2) + 'deg');
+      el.style.setProperty('--fanY', Math.round(d * d * 2.1) + 'px');
+    } else {
+      el.style.setProperty('--fanDeg', '0deg');
+      el.style.setProperty('--fanY', '0px');
+    }
+  });
   // 出牌交互：**只有拖动**（攻击拖到敌人、技能/能力/随从向上拖，只剩一个敌人时攻击牌也向上拖）
-  box.querySelectorAll('.card').forEach((el) => {
+  cardEls.forEach((el) => {
     const i = Number(el.dataset.i);
     el.onpointerdown = (ev) => { if (ev.button === undefined || ev.button === 0) startDrag(ev, i, el); };
     el.onpointermove = (ev) => moveDrag(ev, handKey(i));

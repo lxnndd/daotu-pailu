@@ -90,10 +90,22 @@ for (const [id, uri] of Object.entries(rawMinionIcons)) {
   }
 }
 
+// 扫描一卡一图与全身立绘清单（缺图自动回退旧通用图/圆头像）
+const cardsAssetDir = join(ROOT, 'assets', 'cards');
+const cardArts = existsSync(cardsAssetDir)
+  ? readdirSync(cardsAssetDir).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5))
+  : [];
+const spritesAssetDir = join(ROOT, 'assets', 'sprites');
+const sprites = existsSync(spritesAssetDir)
+  ? readdirSync(spritesAssetDir).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5))
+  : [];
+
 const iconBundle = {
   relicIcons: readIconJson('_relic-icons.json'),
   potionIcons: readIconJson('_potion-icons.json'),
   minionIcons: minionUrlMap,
+  cardArts,
+  sprites,
 };
 const assetsDir = join(ROOT, 'assets');
 if (!existsSync(assetsDir)) mkdirSync(assetsDir, { recursive: true });
@@ -145,7 +157,8 @@ const dataJs = `\nconst RAW = ${JSON.stringify(rawData)};\n` +
   `    cards: toMap(RAW.cards), statuses: toMap(RAW.statuses), summons: toMap(RAW.summons),\n` +
   `    relics: toMap(RAW.relics), potions: toMap(RAW.potions), keywords: toMap(RAW.keywords), enemies: toMap(RAW.enemies),\n` +
   `    balance: RAW.balance, i18n: RAW.i18n, events: RAW.events,\n` +
-  `    relicIcons: icons.relicIcons || {}, potionIcons: icons.potionIcons || {}, minionIcons: icons.minionIcons || {},\n` +
+  `    relicIcons: icons.relicIcons || {}, potionIcons: icons.potionIcons || {}, minionIcons: icons.minionIcons || {},
+    cardArts: new Set(icons.cardArts || []), sprites: new Set(icons.sprites || []),\n` +
   `    encounters: new Map(Object.entries(RAW.encounters).map(([k,v])=>[Number(k),v])),\n` +
   `  };\n` +
   `}\n`;

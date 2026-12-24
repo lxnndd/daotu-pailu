@@ -194,6 +194,8 @@ export async function runScene(cdp, scene, opts) {
       const pips = document.querySelectorAll('#manaRow .manaPips i.on');
       const guideBar = document.getElementById('guideBar');
       const badgeEl = document.querySelector('.unit.minion .ukwRow .ukw');
+      const heroSp = document.querySelector('.heroSprite');
+      const enemySp = document.querySelector('.enemySprite');
       return {
         handCount: handCards.length,
         orbVisible: !!orb && orb.getBoundingClientRect().width > 0,
@@ -201,6 +203,8 @@ export async function runScene(cdp, scene, opts) {
         guideVisible: !!guideBar && guideBar.getBoundingClientRect().height > 0,
         badgeCount: document.querySelectorAll('.unit.minion .ukwRow .ukw').length,
         badgeText: badgeEl ? badgeEl.textContent : '',
+        heroSpVisible: !!heroSp && getComputedStyle(heroSp).display !== 'none',
+        enemySpVisible: !!enemySp && getComputedStyle(enemySp).display !== 'none',
         scrollW: document.documentElement.scrollWidth,
         innerW: window.innerWidth,
       };
@@ -209,6 +213,9 @@ export async function runScene(cdp, scene, opts) {
     assert(info.orbVisible && info.pipsOn >= 3, `${scene}: 法力匣或灵珠未正常渲染`);
     assert(info.guideVisible, `${scene}: 首次战斗引导条 #guideBar 未显示`);
     assert(info.badgeCount >= 1, `${scene}: 场上随从词条角标 .ukw 未渲染`);
+    if (isMobile) {
+      assert(!info.heroSpVisible && !info.enemySpVisible, `${scene}: 手机端不应显示电脑端全身立绘`);
+    }
     assert(info.scrollW <= info.innerW + 1, `${scene}: 横向溢出 ${info.scrollW} > ${info.innerW}`);
 
     let shotPath = '';
@@ -247,8 +254,12 @@ export async function runScene(cdp, scene, opts) {
     const info = await cdp.evalJs(`(async () => {
       document.getElementById('mapPanel')?.classList.remove('on');
       showCompendium();
-      const tab = [...document.querySelectorAll('#cmpTabs .cmpTab')].find((e) => /随从/.test(e.textContent));
-      if (tab) tab.click();
+      const sel = document.getElementById('cmpClassSel');
+      if (sel) { sel.value = 'minion'; sel.dispatchEvent(new Event('change')); }
+      else {
+        const tab = [...document.querySelectorAll('#cmpTabs .cmpTab')].find((e) => /随从/.test(e.textContent));
+        if (tab) tab.click();
+      }
       await new Promise((r) => setTimeout(r, 80));
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const cards = [...document.querySelectorAll('#cmpBody .card.t-minion')];

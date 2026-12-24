@@ -92,7 +92,7 @@ function pvpCardHtml(c, i, myTurn, picking, choosing) {
     : picking ? true
     : myTurn && (cost === -1 || (PVP.view && PVP.view.me.energy >= cost)) && !def.unplayable;
   const cls = (playable ? '' : 'no') + rarityClass(c.defId) + (c.upgraded ? ' up' : '') + (PVP.picked === i ? ' sel' : '');
-  return `<div class="card ${cls}" data-i="${i}">
+  return `<div class="card ${cls}${cardNoDescClass(c.defId, c.upgraded)}" data-i="${i}"${cardArtStyle(c.defId)}>
     <div class="cost${costBadgeClass(cost, def, c.upgraded)}">${cost === -1 ? 'X' : cost}</div>
     <div class="cn">${cardNameHtml(c.defId, c.upgraded)}</div>
     <div class="ct">${cardTypeLabel(def)}</div>

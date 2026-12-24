@@ -139,7 +139,7 @@ function upgradedNoteHtml(idsOverride) {
   const cards = pool.map((id, i) => {
     const def = data.cards.get(id);
     const cost = cardDisplayCost(def, false);
-    return `<div class="card${rarityClass(id)}" data-i="${i}" style="cursor:pointer">
+    return `<div class="card${rarityClass(id)}${cardNoDescClass(id, false)}" data-i="${i}" style="cursor:pointer"${cardArtStyle(id).replace(' style="', ' data-art-pending="')}>`.replace(/ style="cursor:pointer" data-art-pending="([^"]+)"/, ` style="cursor:pointer;$1"`) + `
       <div class="cost${costBadgeClass(cost, def, false)}">${cost}</div>
       <div class="cn">${cardName(id)}</div>
       <div class="ct">${cardTypeLabel(def)}</div>
@@ -171,7 +171,7 @@ function upgradedNoteHtml(idsOverride) {
       <div class="packCards">${pack.map((id) => {
         const def = data.cards.get(id);
         const cost = cardDisplayCost(def, false);
-        return `<div class="card${rarityClass(id)}">
+        return `<div class="card${rarityClass(id)}${cardNoDescClass(id, false)}"${cardArtStyle(id)}>
           <div class="cost${costBadgeClass(cost, def, false)}">${cost}</div>
           <div class="cn">${cardName(id)}</div>
           <div class="ct">${cardTypeLabel(def)}</div>
@@ -283,7 +283,9 @@ function renderPreviewCardHtml(id, up, opts = {}) {
   const cdBody = showUp ? descHtmlUpDiff(id) : descHtml(id, false);
   const deltaTags = opts.deltaTags ? upgradeDeltaTags(id) : [];
   const deltaHtml = deltaTags.length ? `<div class="upDeltaTag">${escapeHtml(deltaTags.join(' · '))}</div>` : '';
-  return `<div class="card${rarityClass(id)}${showUp ? ' up' : ''}"${opts.attr || ' style="cursor:default"'}>
+  const cardArtRaw = cardArtStyle(id);
+  const cardArtCss = cardArtRaw ? ';' + cardArtRaw.slice(8, -1) : '';
+  return `<div class="card${rarityClass(id)}${cardNoDescClass(id, showUp)}${showUp ? ' up' : ''}"${(opts.attr ? opts.attr + cardArtRaw : ` style="cursor:default${cardArtCss}"`)}>
     <div class="cost${costBadgeClass(cost, def, showUp)}">${cost}</div>
     <div class="cn">${cardNameHtml(id, showUp)}</div>
     <div class="ct">${cardTypeLabel(def)}</div>
@@ -365,7 +367,7 @@ function traceText() {
   for (const [act, list] of [...byAct.entries()].sort((a, b) => a[0] - b[0])) {
     const first = list[0], last = list[list.length - 1];
     lines.push(`第${act}层：进层 ${first.hp}/${first.maxHp} → 末节点 ${last.hp}/${last.maxHp}（${list.length} 节点）`);
-    lines.push('  ' + list.map((e) => `${NODE_ICON[e.type] ?? '?'}${e.hp}`).join(' '));
+    lines.push('  ' + list.map((e) => `${NODE_TEXT_ICON[e.type] ?? '?'}${e.hp}`).join(' '));
   }
   const result = run.phase === 'victory'
     ? '✔ 通关三层'

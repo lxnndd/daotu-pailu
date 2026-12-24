@@ -23,7 +23,8 @@ function showReward() {
     const up = !!(def && def.upgrade && def.type !== 'minion'
       && (run.flags?.rewardUpgrade || (eggId && (run.relics || []).includes(eggId))));
     const cost = cardDisplayCost(def, up);
-    return `<div class="card${rarityClass(id)}${up ? ' up' : ''}" data-i="${i}" style="cursor:pointer">
+    const artCss = cardArtStyle(id) ? ';' + cardArtStyle(id).slice(8, -1) : '';
+    return `<div class="card${rarityClass(id)}${cardNoDescClass(id, up)}${up ? ' up' : ''}" data-i="${i}" style="cursor:pointer${artCss}">
       <div class="cost${costBadgeClass(cost, def, up)}">${cost}</div>
       <div class="cn">${cardNameHtml(id, up)}</div>
       <div class="ct">${cardTypeLabel(def)}</div>
@@ -188,9 +189,10 @@ function showRest() {
   } else {
     btns = healBtn + upBtn + cookBtn;
   }
-  showOverlay(`<div class="rwHead"><h2>休息点</h2><button class="rwBtn sm" id="ovUpPreview">查看升级效果</button></div>
+  showOverlay(`<div class="restInner"><div class="rwHead"><h2>休息点</h2><button class="rwBtn sm" id="ovUpPreview">查看升级效果</button></div>
     <p>你在灵气汇聚处坐下。生命 ${run.hp}/${run.maxHp} · 卡组 ${run.deck.length} 张${tent ? ' · 微型帐篷：可做任意数量选项' : ''}</p>
-    <div class="optRow">${btns}</div>`);
+    <div class="optRow">${btns}</div></div>`);
+  document.getElementById('ovBox').classList.add('restMode');
   if (!doneHeal || !tent) document.getElementById('ovHeal').onclick = () => {
     const hpBefore = run.hp;
     restHeal(data, run);
@@ -310,7 +312,7 @@ function showRemovalPick(onDone) {
     const cost = cardDisplayCost(def, showUp);
     const typeZh = cardTypeLabel(def);
     return `<div class="pickWrap${ok ? '' : ' no'}" data-id="${d.id}" data-up="${up ? 1 : 0}">
-      <div class="card${rarityClass(d.id)}${showUp ? ' up' : ''}">
+      <div class="card${rarityClass(d.id)}${cardNoDescClass(d.id, showUp)}${showUp ? ' up' : ''}"${cardArtStyle(d.id)}>
         <div class="cost${costBadgeClass(cost, def, showUp)}">${cost}</div>
         <div class="cn">${cardNameHtml(d.id, showUp)}</div>
         <div class="ct">${typeZh}</div>
@@ -404,7 +406,8 @@ function eventOptItemRefsHtml(o) {
   const pushItem = (key, cls, icon, name, meta, desc) => {
     if (!key || seen.has(key)) return;
     seen.add(key);
-    items.push(`<div class="evItemRef ${cls}"><span>${icon} <b>${escapeHtml(name)}</b>${meta}</span>：${escapeHtml(desc || '（无说明）')}</div>`);
+    const cleanDesc = String(desc || '').replace(/^[：:\s]+/, '').trim();
+    items.push(`<div class="evItemRef ${cls}"><span class="evRefHead">${icon} <b>${escapeHtml(name)}</b>${meta}</span>${cleanDesc ? `<span class="evRefSep">·</span><span class="evRefDesc">${escapeHtml(cleanDesc)}</span>` : ''}</div>`);
   };
   const walk = (arr) => {
     for (const e of arr || []) {
@@ -541,7 +544,7 @@ function showEvent() {
         const def = data.cards.get(gainedCard);
         const cost = cardDisplayCost(def, false);
         return `<p style="color:var(--accent);margin:4px 0 8px;font-weight:700">获得卡牌</p>
-        <div class="choiceRow" style="margin-bottom:10px"><div class="card${rarityClass(gainedCard)}">
+        <div class="choiceRow" style="margin-bottom:10px"><div class="card${rarityClass(gainedCard)}${cardNoDescClass(gainedCard, false)}"${cardArtStyle(gainedCard)}>
           <div class="cost${costBadgeClass(cost, def, false)}">${cost}</div>
           <div class="cn">${cardName(gainedCard)}</div>
           <div class="ct">${cardTypeLabel(def)}</div>
@@ -596,7 +599,7 @@ function showShop() {
     return `<div class="shopCardSlot">
       <div class="shopCardWrap">
         ${saleBadge}
-        <div class="card shopCard${rarityClass(it.id)}${it.sold ? ' sold' : ''}${cant ? ' cantAfford' : ''}" data-i="${i}">
+        <div class="card shopCard${rarityClass(it.id)}${cardNoDescClass(it.id, false)}${it.sold ? ' sold' : ''}${cant ? ' cantAfford' : ''}" data-i="${i}"${cardArtStyle(it.id)}>
           <div class="cost${costBadgeClass(cost, c, false)}">${cost}</div>
           <div class="cn">${cardName(it.id)}${it.sold ? '（已售）' : ''}</div>
           <div class="ct">${cardTypeLabel(c)}</div>
