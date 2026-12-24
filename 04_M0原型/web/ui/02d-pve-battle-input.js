@@ -400,7 +400,7 @@ function endTurn() {
   // 第一段：玩家回合结束时的自身结算（DoT、格挡清零）
   const before = snap();
   endPlayerTurn(data, st, G.rng, tracker);
-  G.busy = false;
+  G.busy = !isOver(st) && st.phase !== 'player_action';
   render();
   showFx(before);
   if (isOver(st)) {
@@ -414,8 +414,6 @@ function endTurn() {
     return;
   }
   // 第二段：留出一拍让"敌人回合"看得见，再结算敌方行动
-  G.busy = true;
-  render();
   banner('敌人回合 ⚔', 'enemy');
   if (G._turnTimer) clearTimeout(G._turnTimer);
   G._turnTimer = setTimeout(() => {

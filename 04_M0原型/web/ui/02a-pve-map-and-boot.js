@@ -149,7 +149,8 @@ function showMap() {
       el.className = `mNode t-${n.type}${isReach ? ' reach' : ''}${isDone ? ' visited' : ''}${isCurrent ? ' current' : ''}${isDim ? ' dim' : ''}`;
       el.dataset.r = String(r);
       el.dataset.c = String(c);
-      el.innerHTML = `<span class="ic">${NODE_ICON[n.type]}</span>`;
+      const shortLb = n.type === 'boss' ? '首领' : NODE_LABEL[n.type];
+      el.innerHTML = `<span class="ic">${NODE_ICON[n.type]}</span><span class="lb">${shortLb}</span>`;
       el.title = r === map.rows.length - 1 ? '层末 Boss' : `第 ${r + 1} 行 · ${NODE_LABEL[n.type]}`;
       if (isReach && !G.battleMapOpen) el.onclick = () => {
         recStep('choose_map_node', {
@@ -269,9 +270,10 @@ function drawMapEdges(map, ctx) {
           nextLines.push(`<path d="${dPath}" fill="none" stroke="rgba(227,176,75,0.38)" stroke-width="10" stroke-linecap="round"/>`);
           nextLines.push(`<path d="${dPath}" fill="none" stroke="#f0c869" stroke-width="4.2" stroke-dasharray="10 6" stroke-linecap="round"/>`);
         } else if (futureReach.has(`${r}:${c}`) && futureReach.has(`${r + 1}:${c2}`)) {
-          futureLines.push(`<path d="${dPath}" fill="none" stroke="#6a7999" stroke-width="2.6" stroke-opacity="0.7" stroke-linecap="round"/>`);
+          futureLines.push(`<path d="${dPath}" fill="none" stroke="rgba(6,9,15,0.75)" stroke-width="6.5" stroke-linecap="round"/>`);
+          futureLines.push(`<path d="${dPath}" fill="none" stroke="#c8d8f6" stroke-width="3.2" stroke-opacity="0.92" stroke-linecap="round"/>`);
         } else {
-          dimLines.push(`<path d="${dPath}" fill="none" stroke="#2d3448" stroke-width="2" stroke-opacity="0.34" stroke-linecap="round"/>`);
+          dimLines.push(`<path d="${dPath}" fill="none" stroke="#2b3348" stroke-width="1.6" stroke-opacity="0.24" stroke-linecap="round"/>`);
         }
       }
     });

@@ -43,7 +43,7 @@ function heroSpriteHtml(classId) {
   const name = 'hero-' + classId;
   if (!data.sprites || !data.sprites.has(name)) return '';
   const ver = encodeURIComponent(VERSION);
-  return `<div class="heroSprite"><img src="assets/sprites/${name}.webp?v=${ver}" alt="" decoding="async" draggable="false" onerror="this.parentElement.style.display='none'"><i class="groundShadow" aria-hidden="true"></i></div>`;
+  return `<div class="heroSprite"><img src="assets/sprites/${name}.webp?v=${ver}" alt="" draggable="false" onerror="this.parentElement.style.display='none'"><i class="groundShadow" aria-hidden="true"></i></div>`;
 }
 
 function enemySpriteHtml(defId) {
@@ -51,5 +51,5 @@ function enemySpriteHtml(defId) {
   const name = 'enemy-' + defId;
   if (!data.sprites || !data.sprites.has(name)) return '';
   const ver = encodeURIComponent(VERSION);
-  return `<div class="enemySprite"><img src="assets/sprites/${name}.webp?v=${ver}" alt="" decoding="async" draggable="false" onerror="this.parentElement.style.display='none'"><i class="groundShadow" aria-hidden="true"></i></div>`;
+  return `<div class="enemySprite"><img src="assets/sprites/${name}.webp?v=${ver}" alt="" draggable="false" onerror="this.parentElement.style.display='none'"><i class="groundShadow" aria-hidden="true"></i></div>`;
 }

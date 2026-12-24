@@ -224,6 +224,41 @@ export async function runScene(cdp, scene, opts) {
       await cdp.shot(shotPath);
     }
 
+    if (!isMobile) {
+      const stability = await cdp.evalJs(`(async () => {
+        const cards = [...document.querySelectorAll('#hand .card')];
+        const tops = cards.map((c) => Math.round(c.getBoundingClientRect().top));
+        const maxTopDiff = tops.length ? Math.max(...tops) - Math.min(...tops) : 0;
+        const rotated = cards.filter((c) => {
+          const tf = getComputedStyle(c).transform;
+          return tf && tf !== 'none' && !tf.startsWith('matrix(1, 0, 0, 1,');
+        }).length;
+        const snapRects = () => {
+          const pick = (sel) => {
+            const el = document.querySelector(sel);
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            return { top: Math.round(r.top), height: Math.round(r.height) };
+          };
+          return { board: pick('#board'), handArea: pick('#handArea'), player: pick('#player') };
+        };
+        const r0 = snapRects();
+        document.getElementById('btnEnd')?.click();
+        await new Promise((r) => setTimeout(r, 120));
+        const r1 = snapRects();
+        await new Promise((r) => setTimeout(r, 600));
+        const r2 = snapRects();
+        const delta = (a, b) => Math.max(
+          Math.abs(a.board.top - b.board.top), Math.abs(a.board.height - b.board.height),
+          Math.abs(a.handArea.top - b.handArea.top), Math.abs(a.handArea.height - b.handArea.height),
+          Math.abs(a.player.top - b.player.top), Math.abs(a.player.height - b.player.height),
+        );
+        return { maxTopDiff, rotated, d1: delta(r0, r1), d2: delta(r0, r2), r0, r1, r2 };
+      })()`);
+      assert(stability.maxTopDiff <= 1 && stability.rotated === 0, `${scene}: 手牌未整齐平排 maxTopDiff=${stability.maxTopDiff} rotated=${stability.rotated}`);
+      assert(stability.d1 <= 1 && stability.d2 <= 1, `${scene}: 结束回合后界面上下跳动 d1=${stability.d1} d2=${stability.d2} ${JSON.stringify(stability)}`);
+    }
+
     const guideState = await cdp.evalJs(`(() => {
       document.getElementById('btnGuideNext')?.click();
       const step2 = document.querySelector('#guideBar .gStep')?.textContent || '';

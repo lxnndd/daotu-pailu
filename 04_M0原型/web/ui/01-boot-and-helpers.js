@@ -389,7 +389,7 @@ const ACT_NAMES = ['第一层 · 妖域边缘', '第二层 · 万妖深域', '�
 // 否则会原样进产物、整页 SyntaxError（2026-10-21 线上白屏就是这样挂的）。
 const VERSION = data.balance.version ?? 'v0';
 const NODE_LABEL = { battle:'战斗', elite:'精英', rest:'休息', treasure:'宝箱', shop:'商店', event:'事件', boss:'Boss' };
-const NODE_ICON  = (typeof NODE_SVG !== 'undefined') ? NODE_SVG : { battle:'⚔️', elite:'☠️', rest:'🔥', treasure:'🎁', shop:'🏪', event:'❓', boss:'👑' };
+const NODE_ICON  = { battle:'⚔️', elite:'☠️', rest:'🔥', treasure:'🎁', shop:'🏪', event:'❓', boss:'👑' };
 const NODE_TEXT_ICON = { battle:'战', elite:'精', rest:'休', treasure:'宝', shop:'商', event:'奇', boss:'王' };
 
 const ASC_KEY = 'dfxx.asc.v1';

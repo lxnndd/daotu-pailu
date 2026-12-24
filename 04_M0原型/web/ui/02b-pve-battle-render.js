@@ -446,20 +446,7 @@ function renderHand() {
     if (need > avail) ovh = -Math.min(CARD_W * 0.5, Math.ceil((need - avail) / (2 * (n - 1))));
   }
   box.style.setProperty('--ovh', ovh + 'px');
-  // 电脑端扇形弧线排列（手机端保持横向滚动，角度归零）
   const cardEls = box.querySelectorAll('.card');
-  const mid = (n - 1) / 2;
-  const stepDeg = n > 1 ? Math.min(3.2, 18 / n) : 0;
-  cardEls.forEach((el, idx) => {
-    if (!narrow && n > 1) {
-      const d = idx - mid;
-      el.style.setProperty('--fanDeg', (d * stepDeg).toFixed(2) + 'deg');
-      el.style.setProperty('--fanY', Math.round(d * d * 2.1) + 'px');
-    } else {
-      el.style.setProperty('--fanDeg', '0deg');
-      el.style.setProperty('--fanY', '0px');
-    }
-  });
   // 出牌交互：**只有拖动**（攻击拖到敌人、技能/能力/随从向上拖，只剩一个敌人时攻击牌也向上拖）
   cardEls.forEach((el) => {
     const i = Number(el.dataset.i);
