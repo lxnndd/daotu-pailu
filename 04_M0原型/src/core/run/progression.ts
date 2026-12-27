@@ -12,6 +12,8 @@ import { applyRelicOutOfCombat, grantRandomRelic, rollRelicChoices } from './rel
 import { cardPoolOf, rollCardPool, rollCardChoices, addCardToRunDeck, rollPotionDef } from './rewards.ts';
 import { buildShop, awardLordsParasolShop } from './shop.ts';
 
+const UNKNOWN_BASE = { battle: 10, shop: 3, treasure: 2 } as const;
+
 export function createRun(data: GameData, opts: RunOptions): RunState {
   const cfg = data.balance.player;
   const ascension = Math.max(0, Math.min(maxAscLevel(data), opts.ascension ?? 0));
@@ -49,6 +51,7 @@ export function createRun(data: GameData, opts: RunOptions): RunState {
     potionSlots: Math.max(0, ((cfg.potion_slots as number) ?? 3) + (mods.potion_slots ?? 0)
       + relicIds.reduce((n, id) => n + (((data.relics.get(id) as unknown as { extra_potion_slots?: number })?.extra_potion_slots) ?? 0), 0)),
     potionDropChance: (data.balance.potions?.drop_chance_base as number) ?? 40,
+    unknownOdds: { ...UNKNOWN_BASE },
     rareOffset: -(((data.balance.card_rewards?.rare_offset as Record<string, unknown> | undefined)?.start_minus as number) ?? 5),
     phase: 'map',
     rewardChoices: [],
@@ -105,12 +108,21 @@ export function enterNode(data: GameData, run: RunState, rng: Rng): NodeType | n
     case 'event': {
       applyRelicOutOfCombat(data, run, 'event_enter', rng);
       const noCombat = run.relics.includes('relic_juzu_bracelet');
+      const odds = run.unknownOdds ?? { ...UNKNOWN_BASE };
+      const battlePct = noCombat ? 0 : odds.battle;
+      const shopPct = odds.shop;
+      const treasurePct = odds.treasure;
       const roll = rng.int(1, 100);
       let pick: 'event' | 'battle' | 'treasure' | 'shop' = 'event';
-      if (roll <= 50) pick = 'event';
-      else if (roll <= 75) pick = noCombat ? 'event' : 'battle';
-      else if (roll <= 90) pick = 'treasure';
-      else pick = 'shop';
+      if (roll <= battlePct) pick = 'battle';
+      else if (roll <= battlePct + shopPct) pick = 'shop';
+      else if (roll <= battlePct + shopPct + treasurePct) pick = 'treasure';
+      else pick = 'event';
+      run.unknownOdds = {
+        battle: noCombat ? odds.battle : (pick === 'battle' ? UNKNOWN_BASE.battle : Math.min(100, odds.battle + UNKNOWN_BASE.battle)),
+        shop: pick === 'shop' ? UNKNOWN_BASE.shop : Math.min(100, odds.shop + UNKNOWN_BASE.shop),
+        treasure: pick === 'treasure' ? UNKNOWN_BASE.treasure : Math.min(100, odds.treasure + UNKNOWN_BASE.treasure),
+      };
       if (pick === 'battle') {
         run.currentType = 'battle';
         run.phase = 'battle';
@@ -176,6 +188,7 @@ export function advanceNode(data: GameData, run: RunState): void {
     run.nodeCol = -1;
     run.fromCol = -1;
     run.potionDropChance = Number((data.balance.potions as { drop_chance_base?: number } | undefined)?.drop_chance_base ?? 40);
+    run.unknownOdds = { ...UNKNOWN_BASE };
     if (run.flags) run.flags.eliteBuffStrength = 0;
     run.log.push(`进入第 ${run.act} 层`);
   }

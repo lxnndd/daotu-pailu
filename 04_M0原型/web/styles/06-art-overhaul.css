@@ -84,13 +84,13 @@ body.ov-on #guideBar{display:none!important}
   box-shadow:0 18px 50px rgba(0,0,0,.72),inset 0 0 0 1px rgba(227,176,75,.28),inset 0 0 80px rgba(6,8,14,.55);
 }
 #mapPanel[data-act="1"] #mapWrap{
-  background-image:linear-gradient(180deg,rgba(10,14,22,.46),rgba(10,14,22,.32) 50%,rgba(10,14,22,.5)),url("assets/map-act1.webp?v=v1.5.2");
+  background-image:linear-gradient(180deg,rgba(10,14,22,.46),rgba(10,14,22,.32) 50%,rgba(10,14,22,.5)),url("assets/map-act1.webp?v=v1.5.3");
 }
 #mapPanel[data-act="2"] #mapWrap{
-  background-image:linear-gradient(180deg,rgba(14,10,22,.46),rgba(14,10,22,.32) 50%,rgba(14,10,22,.5)),url("assets/map-act2.webp?v=v1.5.2");
+  background-image:linear-gradient(180deg,rgba(14,10,22,.46),rgba(14,10,22,.32) 50%,rgba(14,10,22,.5)),url("assets/map-act2.webp?v=v1.5.3");
 }
 #mapPanel[data-act="3"] #mapWrap{
-  background-image:linear-gradient(180deg,rgba(10,13,26,.46),rgba(10,13,26,.32) 50%,rgba(10,13,26,.5)),url("assets/map-act3.webp?v=v1.5.2");
+  background-image:linear-gradient(180deg,rgba(10,13,26,.46),rgba(10,13,26,.32) 50%,rgba(10,13,26,.5)),url("assets/map-act3.webp?v=v1.5.3");
 }
 #mapRows .mNode{
   background:radial-gradient(circle at 38% 30%,rgba(26,32,46,.96),rgba(12,16,26,.96));
@@ -113,7 +113,7 @@ body.ov-on #guideBar{display:none!important}
 #ovBox.shopMode{
   background:
     linear-gradient(180deg,rgba(12,10,9,.68) 0%,rgba(12,10,9,.52) 50%,rgba(10,8,7,.78) 100%),
-    url("assets/bg-shop.webp?v=v1.5.2") center/cover no-repeat,
+    url("assets/bg-shop.webp?v=v1.5.3") center/cover no-repeat,
     #110f0d!important;
   border:1.5px solid rgba(227,176,75,.42)!important;
   border-radius:16px;padding:12px 18px 18px;
@@ -142,7 +142,7 @@ body.ov-on #guideBar{display:none!important}
   border-radius:18px;border:1.5px solid rgba(227,176,75,.44);
   background:
     radial-gradient(ellipse at 50% 48%,rgba(12,10,10,.34),rgba(6,8,12,.82) 78%),
-    url("assets/bg-rest.webp?v=v1.5.2") center/cover no-repeat,
+    url("assets/bg-rest.webp?v=v1.5.3") center/cover no-repeat,
     #0e1118!important;
   box-shadow:0 24px 64px rgba(0,0,0,.78);
 }
@@ -162,15 +162,15 @@ body.ov-on #guideBar{display:none!important}
 
 /* 战斗场景背景（9 张：3 层 × 普通/精英/首领，去人物；桌面端使用） */
 @media (min-width:821px){
-  body[data-cls][data-battle-bg="act1-normal"]::before{background-image:url("assets/battle-act1-normal.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.04)}
-  body[data-cls][data-battle-bg="act1-elite"]::before{background-image:url("assets/battle-act1-elite.webp?v=v1.5.2");background-position:center;filter:brightness(.76) saturate(1.06)}
-  body[data-cls][data-battle-bg="act1-boss"]::before{background-image:url("assets/battle-act1-boss.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.08)}
-  body[data-cls][data-battle-bg="act2-normal"]::before{background-image:url("assets/battle-act2-normal.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.04)}
-  body[data-cls][data-battle-bg="act2-elite"]::before{background-image:url("assets/battle-act2-elite.webp?v=v1.5.2");background-position:center;filter:brightness(.76) saturate(1.06)}
-  body[data-cls][data-battle-bg="act2-boss"]::before{background-image:url("assets/battle-act2-boss.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.08)}
-  body[data-cls][data-battle-bg="act3-normal"]::before{background-image:url("assets/battle-act3-normal.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.04)}
-  body[data-cls][data-battle-bg="act3-elite"]::before{background-image:url("assets/battle-act3-elite.webp?v=v1.5.2");background-position:center;filter:brightness(.76) saturate(1.06)}
-  body[data-cls][data-battle-bg="act3-boss"]::before{background-image:url("assets/battle-act3-boss.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.08)}
+  body[data-cls][data-battle-bg="act1-normal"]::before{background-image:url("assets/battle-act1-normal.webp?v=v1.5.3");background-position:center;filter:brightness(.78) saturate(1.04)}
+  body[data-cls][data-battle-bg="act1-elite"]::before{background-image:url("assets/battle-act1-elite.webp?v=v1.5.3");background-position:center;filter:brightness(.76) saturate(1.06)}
+  body[data-cls][data-battle-bg="act1-boss"]::before{background-image:url("assets/battle-act1-boss.webp?v=v1.5.3");background-position:center;filter:brightness(.78) saturate(1.08)}
+  body[data-cls][data-battle-bg="act2-normal"]::before{background-image:url("assets/battle-act2-normal.webp?v=v1.5.3");background-position:center;filter:brightness(.78) saturate(1.04)}
+  body[data-cls][data-battle-bg="act2-elite"]::before{background-image:url("assets/battle-act2-elite.webp?v=v1.5.3");background-position:center;filter:brightness(.76) saturate(1.06)}
+  body[data-cls][data-battle-bg="act2-boss"]::before{background-image:url("assets/battle-act2-boss.webp?v=v1.5.3");background-position:center;filter:brightness(.78) saturate(1.08)}
+  body[data-cls][data-battle-bg="act3-normal"]::before{background-image:url("assets/battle-act3-normal.webp?v=v1.5.3");background-position:center;filter:brightness(.78) saturate(1.04)}
+  body[data-cls][data-battle-bg="act3-elite"]::before{background-image:url("assets/battle-act3-elite.webp?v=v1.5.3");background-position:center;filter:brightness(.76) saturate(1.06)}
+  body[data-cls][data-battle-bg="act3-boss"]::before{background-image:url("assets/battle-act3-boss.webp?v=v1.5.3");background-position:center;filter:brightness(.78) saturate(1.08)}
 }
 
 /* ══════════ 仅电脑端：杀戮尖塔左右全身对峙 + 单行顶栏 + 真元盘 + 扇形手牌 ══════════ */

@@ -9,7 +9,7 @@ import { startBattle, startPlayerTurn, endPlayerTurn, enemyTurn, newTracker } fr
 import { runEffects, playCard, usePotionInBattle, onPlayerLosesHp, onPlayerExhausts } from '../src/core/effects.ts';
 import {
   createRun, cardPoolOf, addCardToRunDeck, resolveDuplicate, applyRunEffects,
-  rollRelicChoices, finishBattle, canRemoveCard, buyFromShop, buildShop,
+  rollRelicChoices, finishBattle, canRemoveCard, buyFromShop, buildShop, enterNode, advanceNode,
 } from '../src/core/run.ts';
 import { addRelic } from '../src/core/run/relics.ts';
 import { Rng } from '../src/core/rng.ts';
@@ -266,4 +266,58 @@ test('14. 连锁遗物（涅奥骨骰）拾取反馈按栈帧各自隔离', () =
   assert.equal((metas[0]!.transformed ?? []).length, 0, '子遗物的变化记录不应串到骨骰上');
   assert.equal((metas[0]!.upgraded ?? []).length, 0, '子遗物的升级记录不应串到骨骰上');
   assert.ok((metas[0]!.gainedCards ?? []).length >= 1, '骨骰自身的诅咒应记录在骨骰 meta 上');
+});
+
+test('15. ? 房间概率采用杀戮尖塔动态累加保底并在换层时重置', () => {
+  const fixedRng = (val: number) => {
+    let used = false;
+    return {
+      int: (lo: number, hi: number) => {
+        if (!used && lo === 1 && hi === 100) { used = true; return val; }
+        return lo;
+      },
+      next: () => 0.5,
+      chance: () => false,
+      pick: <T>(arr: readonly T[]) => arr[0]!,
+      shuffle: <T>(arr: T[]) => arr,
+    } as unknown as Rng;
+  };
+
+  const run = createRun(data, { classId: 'sword', seed: 606, rng: new Rng(606) });
+  assert.deepEqual(run.unknownOdds, { battle: 10, shop: 3, treasure: 2 });
+  run.maps[0]!.rows[0]![0] = { type: 'event', next: [] };
+  run.nodeIndex = 0;
+  run.nodeCol = 0;
+
+  // roll=90 (> 10+3+2=15) -> event，三项未命中各累加一次基础值
+  enterNode(data, run, fixedRng(90));
+  assert.equal(run.phase, 'event');
+  assert.deepEqual(run.unknownOdds, { battle: 20, shop: 6, treasure: 4 });
+
+  // roll=15 (<= 20) -> battle，battle 重置为 10，shop/treasure 继续累加
+  enterNode(data, run, fixedRng(15));
+  assert.equal(run.phase, 'battle');
+  assert.deepEqual(run.unknownOdds, { battle: 10, shop: 9, treasure: 6 });
+
+  // roll=15 (<= 10+9=19) -> shop，shop 重置为 3，battle/treasure 继续累加
+  enterNode(data, run, fixedRng(15));
+  assert.equal(run.phase, 'shop');
+  assert.deepEqual(run.unknownOdds, { battle: 20, shop: 3, treasure: 8 });
+
+  // roll=28 (<= 20+3+8=31) -> treasure，treasure 重置为 2，battle/shop 继续累加
+  enterNode(data, run, fixedRng(28));
+  assert.equal(run.phase, 'treasure');
+  assert.deepEqual(run.unknownOdds, { battle: 30, shop: 6, treasure: 2 });
+
+  // 持有念珠手环时不出战斗且不累加 battle 概率
+  run.relics.push('relic_juzu_bracelet');
+  enterNode(data, run, fixedRng(1));
+  assert.equal(run.phase, 'shop', '念珠手环禁战后 roll=1 应落入 shop (1..6)');
+  assert.deepEqual(run.unknownOdds, { battle: 30, shop: 3, treasure: 4 });
+
+  // 跨层推进时三项概率重置回基础值
+  run.nodeIndex = run.maps[0]!.rows.length;
+  advanceNode(data, run);
+  assert.equal(run.act, 2);
+  assert.deepEqual(run.unknownOdds, { battle: 10, shop: 3, treasure: 2 });
 });

@@ -96,6 +96,7 @@ export interface RunState {
     text?: string;
   } | null;
   potionDropChance: number;
+  unknownOdds?: { battle: number; shop: number; treasure: number };
   rareOffset: number;
   phase: RunPhase;
   rewardChoices: string[];
