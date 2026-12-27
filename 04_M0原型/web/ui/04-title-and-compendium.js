@@ -1,6 +1,7 @@
 // ─────────── 覆盖层与工具 ───────────
 function showOverlay(html, titleMode) {
   G.potionReplaceOpen = false;
+  if (typeof resetDragState === 'function') resetDragState();
   closeDeckCompare();
   closeCmpDetail();
   const _ob = document.getElementById('ovBox');
@@ -9,6 +10,7 @@ function showOverlay(html, titleMode) {
   const ov = document.getElementById('ov');
   ov.classList.add('on');
   ov.classList.toggle('titleMode', !!titleMode);
+  document.body.classList.add('ov-on');
 }
 function hideOverlay() {
   G.potionReplaceOpen = false;
@@ -16,6 +18,7 @@ function hideOverlay() {
   closeCmpDetail();
   document.getElementById('ov').classList.remove('on');
   document.getElementById('ovBox')?.classList.remove('wide', 'shopMode', 'restMode', 'rewardMode', 'eventMode', 'eventResMode', 'deckMode', 'cmpMode', 'relicPickMode', 'relicGainMode', 'hasExtras');
+  document.body.classList.remove('ov-on');
 }
 
 /**

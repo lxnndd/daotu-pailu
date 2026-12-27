@@ -121,6 +121,8 @@ export function decayStatuses(data: GameData, holder: Combatant | SummonInstance
 // ─────────────── 战斗开始 ───────────────
 export function startBattle(data: GameData, state: BattleState, rng: Rng, tracker: Tracker): void {
   state.phase = 'battle_start';
+  const foeNames = state.enemies.map((e) => data.enemies.get(e.defId)?.zh ?? e.defId).join('、');
+  if (foeNames) state.log.push(`⚔ 战斗开始：遭遇 ${foeNames}`);
   state.relicPassives = collectRelicPassives(data, state.relics);
   if (state.relics.includes('relic_paels_legion')) state.legionReady = true;
   if (passiveOf(state, 'ethereal_basics') === true) {
@@ -260,6 +262,7 @@ export function startPlayerTurn(data: GameData, state: BattleState, rng: Rng, tr
   const carry = keepEnergy ? (state.carryEnergy ?? 0) : 0;
   state.energy = state.energyMax + getStatus(state.player, 'energy_cap_up') + carry;
   state.carryEnergy = 0;
+  state.log.push(`── 第 ${state.turn} 回合开始（真元 ${state.energy}/${state.energyMax}）──`);
   if ((state.nextTurnEnergyBonus ?? 0) > 0) {
     state.energy += state.nextTurnEnergyBonus!;
     state.log.push(`额外能量：+${state.nextTurnEnergyBonus}`);

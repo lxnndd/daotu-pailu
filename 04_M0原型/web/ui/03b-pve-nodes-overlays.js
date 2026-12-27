@@ -1,11 +1,19 @@
 // ─────────── 宝箱 ───────────
 function showTreasure() {
   const run = G.run;
+  if ((run.pendingRelicShow || []).length) {
+    showPendingRelics(() => { G.run.lastUpgraded = []; afterNode(); }, '宝箱奇获');
+    return;
+  }
   const last = run.log.filter((l) => l.startsWith('宝箱') || l.startsWith('白银熔炉：第一个宝箱')).slice(-1)[0] ?? '';
-  showOverlay(`<h2>宝箱</h2>
-    <p>你撬开一只落满灰尘的箱子。${last.replace('宝箱：', '')}</p>
+  showOverlay(`<div class="rgHead"><span class="rgTag">宝箱</span></div>
+    <div class="relicBig r-rare rare">
+      <div class="rbName">空空如也</div>
+      <div class="rbDesc">${escapeHtml(last || '你撬开一只落满灰尘的箱子，里面什么也没有。')}</div>
+    </div>
     ${upgradedNoteHtml()}
-    <button class="primary" id="ovNext">继续前进</button>`);
+    <div class="rgFoot"><button class="rwBtn gold" id="ovNext">继续前进</button></div>`);
+  document.getElementById('ovBox').classList.add('relicGainMode');
   document.getElementById('ovNext').onclick = () => { G.run.lastUpgraded = []; afterNode(); };
 }
 
@@ -16,7 +24,7 @@ function showTreasure() {
  * 所以这里用一张大牌把名字、稀有度和效果完整摊开，玩家点「收下」才继续。
  */
 /** v70：把队列里的「获得遗物」依次弹完（巨大扭蛋一次给多件时逐个弹） */
-function showPendingRelics(next) {
+function showPendingRelics(next, customTag) {
   const q = (G.run && G.run.pendingRelicShow) ? G.run.pendingRelicShow : [];
   if (!q.length) {
     G.run.lastRelic = null;
@@ -32,7 +40,7 @@ function showPendingRelics(next) {
     if (mi >= 0) meta = mq.splice(mi, 1)[0];
   }
   G.run.lastRelic = null;
-  showRelicGained(id, () => showPendingRelics(next), meta);
+  showRelicGained(id, () => showPendingRelics(next, customTag), meta, customTag);
 }
 
 const RELIC_RARITY_ZH = { starter: '初始', relic: '遗物', basic: '初始', common: '普通', uncommon: '罕见', rare: '稀有', boss: 'Boss', shop: '商店', event: '事件', ancient: '先古', special: '特殊' };
@@ -83,7 +91,7 @@ function gainedCardsHtml(listOverride) {
   if (!list.length) return '';
   return `<div class="gainBox"><div class="gainTitle">同时获得卡牌</div><div class="gainCards">${list.map((id) => renderPreviewCardHtml(id, false)).join('')}</div></div>`;
 }
-function showRelicGained(id, next, meta) {
+function showRelicGained(id, next, meta, customTag) {
   const r = data.relics.get(id);
   if (!r) { (next ?? afterNode)(); return; }
   // 玩家反馈：「第一层打完一间后还是会弹出之前选的遗物」——
@@ -96,7 +104,7 @@ function showRelicGained(id, next, meta) {
   const trans = meta ? (meta.transformed || []) : (G.run.lastTransformed || []);
   const gained = meta ? (meta.gainedCards || []) : (G.run.lastGainedCards || []);
   const hasExtras = !!(ups.length || trans.length || gained.length);
-  showOverlay(`<div class="rgHead"><span class="rgTag">获得遗物</span></div>
+  showOverlay(`<div class="rgHead"><span class="rgTag">${escapeHtml(customTag || '获得遗物')}</span></div>
     <div class="relicBig r-${rar} ${rar}">
       <div class="rbPedestal">${relicMark(id, 'big')}</div>
       <span class="rbRarity">${RELIC_RARITY_ZH[rar] ?? rar}</span>

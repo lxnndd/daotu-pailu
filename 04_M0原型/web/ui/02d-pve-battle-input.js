@@ -307,6 +307,19 @@ function endDrag(ev, key) {
   else doPlay(d.card, target, d.el);
 }
 
+function resetDragState() {
+  hideAim();
+  const prev = DRAG;
+  DRAG = null;
+  document.body.classList.remove('dragging-active');
+  document.querySelectorAll('.card.ghost, .unit.ghost').forEach((g) => g.remove());
+  document.querySelectorAll('.dragging').forEach((el) => el.classList.remove('dragging'));
+  if (prev && prev.ghost) prev.ghost.remove();
+  if (prev && prev.el) prev.el.classList.remove('dragging');
+  clearDragHints();
+  G.atkMinion = null;
+}
+
 function cancelDrag() {
   hideAim();
   if (!DRAG) return;
@@ -437,6 +450,7 @@ function endTurn() {
 function onBattleEnd() {
   const st = G.state;
   if (!st) return;
+  resetDragState();
   document.getElementById('logPanel')?.classList.remove('on');
   // v87：测试平台 —— 战斗结束直接显示结果并返回测试台
   if (G.testMode) {

@@ -71,7 +71,7 @@ function showReward() {
     <div class="relicPickRow ancPickRow" id="ovRelicPick">${relicChoices.map((id, i) => {
       const desc = escapeHtml(relicDesc(id) || '（无说明）');
       const tip = `<b>${relicName(id)}</b>${relicDesc(id)}`.replace(/"/g, '&quot;');
-      return `<button class="relicPick ancCard inReward" data-i="${i}" data-tip="${tip}">
+      return `<button class="relicPick ancCard inReward" data-i="${i}">
         <div class="rpIconWrap">${relicMark(id, 'big')}</div>
         <div class="rpName">${escapeHtml(relicName(id))}</div>
         <div class="rpDesc">${desc}</div>

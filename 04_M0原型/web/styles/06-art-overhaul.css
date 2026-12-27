@@ -72,6 +72,10 @@
   100%{opacity:0}
 }
 
+/* 弹窗开启时压暗背景并隐藏战斗新手引导条，防止残影漏出 */
+#ov{background:rgba(7,9,14,.975)}
+body.ov-on #guideBar{display:none!important}
+
 /* 地图背景：深墨夜色水墨长卷（随滚动条移动） + 清晰房间类型色环 */
 #mapPanel{background:#0b0f17}
 #mapPanel #mapWrap{
@@ -80,13 +84,13 @@
   box-shadow:0 18px 50px rgba(0,0,0,.72),inset 0 0 0 1px rgba(227,176,75,.28),inset 0 0 80px rgba(6,8,14,.55);
 }
 #mapPanel[data-act="1"] #mapWrap{
-  background-image:linear-gradient(180deg,rgba(10,14,22,.46),rgba(10,14,22,.32) 50%,rgba(10,14,22,.5)),url("assets/map-act1.webp?v=v1.5.1");
+  background-image:linear-gradient(180deg,rgba(10,14,22,.46),rgba(10,14,22,.32) 50%,rgba(10,14,22,.5)),url("assets/map-act1.webp?v=v1.5.2");
 }
 #mapPanel[data-act="2"] #mapWrap{
-  background-image:linear-gradient(180deg,rgba(14,10,22,.46),rgba(14,10,22,.32) 50%,rgba(14,10,22,.5)),url("assets/map-act2.webp?v=v1.5.1");
+  background-image:linear-gradient(180deg,rgba(14,10,22,.46),rgba(14,10,22,.32) 50%,rgba(14,10,22,.5)),url("assets/map-act2.webp?v=v1.5.2");
 }
 #mapPanel[data-act="3"] #mapWrap{
-  background-image:linear-gradient(180deg,rgba(10,13,26,.46),rgba(10,13,26,.32) 50%,rgba(10,13,26,.5)),url("assets/map-act3.webp?v=v1.5.1");
+  background-image:linear-gradient(180deg,rgba(10,13,26,.46),rgba(10,13,26,.32) 50%,rgba(10,13,26,.5)),url("assets/map-act3.webp?v=v1.5.2");
 }
 #mapRows .mNode{
   background:radial-gradient(circle at 38% 30%,rgba(26,32,46,.96),rgba(12,16,26,.96));
@@ -109,7 +113,7 @@
 #ovBox.shopMode{
   background:
     linear-gradient(180deg,rgba(12,10,9,.68) 0%,rgba(12,10,9,.52) 50%,rgba(10,8,7,.78) 100%),
-    url("assets/bg-shop.webp?v=v1.5.1") center/cover no-repeat,
+    url("assets/bg-shop.webp?v=v1.5.2") center/cover no-repeat,
     #110f0d!important;
   border:1.5px solid rgba(227,176,75,.42)!important;
   border-radius:16px;padding:12px 18px 18px;
@@ -138,7 +142,7 @@
   border-radius:18px;border:1.5px solid rgba(227,176,75,.44);
   background:
     radial-gradient(ellipse at 50% 48%,rgba(12,10,10,.34),rgba(6,8,12,.82) 78%),
-    url("assets/bg-rest.webp?v=v1.5.1") center/cover no-repeat,
+    url("assets/bg-rest.webp?v=v1.5.2") center/cover no-repeat,
     #0e1118!important;
   box-shadow:0 24px 64px rgba(0,0,0,.78);
 }
@@ -158,15 +162,15 @@
 
 /* 战斗场景背景（9 张：3 层 × 普通/精英/首领，去人物；桌面端使用） */
 @media (min-width:821px){
-  body[data-cls][data-battle-bg="act1-normal"]::before{background-image:url("assets/battle-act1-normal.webp?v=v1.5.1");background-position:center;filter:brightness(.78) saturate(1.04)}
-  body[data-cls][data-battle-bg="act1-elite"]::before{background-image:url("assets/battle-act1-elite.webp?v=v1.5.1");background-position:center;filter:brightness(.76) saturate(1.06)}
-  body[data-cls][data-battle-bg="act1-boss"]::before{background-image:url("assets/battle-act1-boss.webp?v=v1.5.1");background-position:center;filter:brightness(.78) saturate(1.08)}
-  body[data-cls][data-battle-bg="act2-normal"]::before{background-image:url("assets/battle-act2-normal.webp?v=v1.5.1");background-position:center;filter:brightness(.78) saturate(1.04)}
-  body[data-cls][data-battle-bg="act2-elite"]::before{background-image:url("assets/battle-act2-elite.webp?v=v1.5.1");background-position:center;filter:brightness(.76) saturate(1.06)}
-  body[data-cls][data-battle-bg="act2-boss"]::before{background-image:url("assets/battle-act2-boss.webp?v=v1.5.1");background-position:center;filter:brightness(.78) saturate(1.08)}
-  body[data-cls][data-battle-bg="act3-normal"]::before{background-image:url("assets/battle-act3-normal.webp?v=v1.5.1");background-position:center;filter:brightness(.78) saturate(1.04)}
-  body[data-cls][data-battle-bg="act3-elite"]::before{background-image:url("assets/battle-act3-elite.webp?v=v1.5.1");background-position:center;filter:brightness(.76) saturate(1.06)}
-  body[data-cls][data-battle-bg="act3-boss"]::before{background-image:url("assets/battle-act3-boss.webp?v=v1.5.1");background-position:center;filter:brightness(.78) saturate(1.08)}
+  body[data-cls][data-battle-bg="act1-normal"]::before{background-image:url("assets/battle-act1-normal.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.04)}
+  body[data-cls][data-battle-bg="act1-elite"]::before{background-image:url("assets/battle-act1-elite.webp?v=v1.5.2");background-position:center;filter:brightness(.76) saturate(1.06)}
+  body[data-cls][data-battle-bg="act1-boss"]::before{background-image:url("assets/battle-act1-boss.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.08)}
+  body[data-cls][data-battle-bg="act2-normal"]::before{background-image:url("assets/battle-act2-normal.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.04)}
+  body[data-cls][data-battle-bg="act2-elite"]::before{background-image:url("assets/battle-act2-elite.webp?v=v1.5.2");background-position:center;filter:brightness(.76) saturate(1.06)}
+  body[data-cls][data-battle-bg="act2-boss"]::before{background-image:url("assets/battle-act2-boss.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.08)}
+  body[data-cls][data-battle-bg="act3-normal"]::before{background-image:url("assets/battle-act3-normal.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.04)}
+  body[data-cls][data-battle-bg="act3-elite"]::before{background-image:url("assets/battle-act3-elite.webp?v=v1.5.2");background-position:center;filter:brightness(.76) saturate(1.06)}
+  body[data-cls][data-battle-bg="act3-boss"]::before{background-image:url("assets/battle-act3-boss.webp?v=v1.5.2");background-position:center;filter:brightness(.78) saturate(1.08)}
 }
 
 /* ══════════ 仅电脑端：杀戮尖塔左右全身对峙 + 单行顶栏 + 真元盘 + 扇形手牌 ══════════ */
@@ -293,12 +297,14 @@
   }
   .stHpBar i{
     position:absolute;left:1px;top:1px;bottom:1px;border-radius:999px;max-width:calc(100% - 2px);
-    background:linear-gradient(90deg,#9c2226,#e04842);transition:width .24s ease;
+    background:linear-gradient(90deg,#8c1c20,#c93b36);transition:width .24s ease;
+    box-shadow:inset 0 -2px 4px rgba(0,0,0,.35);
   }
-  .stHpBar.heroBar i{background:linear-gradient(90deg,#1e6f4a,#38b874)}
+  .stHpBar.heroBar i{background:linear-gradient(90deg,#1a5e40,#2d965f)}
   .stHpBar span{
     position:relative;z-index:2;font-size:12px;font-weight:800;color:#fff;
-    text-shadow:0 1px 3px rgba(0,0,0,.95);letter-spacing:.02em;
+    text-shadow:0 1px 2px #000,0 -1px 2px #000,1px 0 2px #000,-1px 0 2px #000,0 0 6px rgba(0,0,0,.95);
+    letter-spacing:.03em;
   }
   .stHpBar .stBlk{
     position:absolute;left:-14px;top:50%;transform:translateY(-50%);
@@ -348,20 +354,32 @@
   body #board #manaRow .mOrb span{font-size:12px;color:#dcc080;margin-top:6px}
   @keyframes taijiSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
-  /* 5. 电脑端手牌：锁高整齐一排排列（取消扇形，避免结束回合上下跳动） */
+  /* 商店特惠划线原价更清晰 */
+  .shopTag{gap:7px}
+  .shopTag .orig{font-size:12.5px;color:#b4bdd2;text-decoration-thickness:1.5px}
+  .shopIconCard .sicPrice .orig{font-size:11.5px;margin-right:5px;color:#b4bdd2}
+
+  /* 桌面卡面：放大插画窗、效果文字居中，减少短描述卡底部留白 */
+  .card:not(.t-minion)::before{height:94px}
+  .card:not(.t-minion) .ct{margin-top:80px}
+  .card:not(.t-minion) .cd{align-content:center;padding:6px 8px}
+
+  /* 5. 电脑端手牌：锁高整齐一排排列（首尾不外溢，避免压盖药水栏与结束回合） */
   #handArea{
     padding:2px 12px 6px!important;margin-top:0!important;flex:0 0 auto;
     background:linear-gradient(180deg,rgba(8,11,18,.22),rgba(4,6,11,.94) 44%)!important;
   }
   #hand{
     display:flex!important;align-items:flex-end!important;justify-content:center!important;
-    height:266px!important;min-height:266px!important;padding:12px 16px 8px!important;overflow:visible!important;
+    height:266px!important;min-height:266px!important;padding:12px 6px 8px!important;overflow:visible!important;
   }
   #hand .card{
     height:246px;min-height:246px;
     transition:transform .16s cubic-bezier(.22,.61,.36,1),box-shadow .16s ease,z-index 0s;
     flex:0 0 auto;
   }
+  #hand .card:first-child{margin-left:0!important}
+  #hand .card:last-child{margin-right:0!important}
   #hand .card:not(.t-minion) .cd{overflow-y:auto;scrollbar-width:none}
   #hand .card:not(.t-minion) .cd::-webkit-scrollbar{display:none}
   #hand .card:not(.no):hover,#hand .card.t-minion:hover{

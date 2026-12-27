@@ -44,7 +44,27 @@ export function applyEventOption(
   const success = rolledSuccess !== null
     ? rolledSuccess
     : branchNote ? branchNote.startsWith('成功') : true;
-  const text = opt.zh_result + (notes.length ? `（${notes.join('、')}）` : '');
+  const baseRes = opt.zh_result || '';
+  const redundantNote = (n: string): boolean => {
+    if (!baseRes) return false;
+    const mHeal = n.match(/^回复 (\d+) 生命$/);
+    if (mHeal && (baseRes.includes(`回复 ${mHeal[1]} 点生命`) || baseRes.includes(`回复 ${mHeal[1]} 生命`))) return true;
+    const mLose = n.match(/^失去 (\d+) 生命$/);
+    if (mLose && (baseRes.includes(`失去 ${mLose[1]} 点生命`) || baseRes.includes(`失去 ${mLose[1]} 生命`))) return true;
+    const mGold = n.match(/^\+(\d+) 金币$/);
+    if (mGold && baseRes.includes(`获得 ${mGold[1]} 金币`)) return true;
+    const mMaxHp = n.match(/^最大生命 ([+-]\d+)$/);
+    if (mMaxHp) {
+      const val = Number(mMaxHp[1]);
+      if (val > 0 && (baseRes.includes(`最大生命 +${val}`) || baseRes.includes(`获得 ${val} 点最大生命`))) return true;
+      if (val < 0 && (baseRes.includes(`最大生命 ${val}`) || baseRes.includes(`失去 ${-val} 点最大生命`))) return true;
+    }
+    const mUp = n.match(/^随机升级了 (\d+) 张卡$/);
+    if (mUp && (baseRes.includes('随机升级') || (mUp[1] === '1' && baseRes.includes('升级一张牌')))) return true;
+    return false;
+  };
+  const filteredNotes = notes.filter((n) => !redundantNote(n));
+  const text = baseRes + (filteredNotes.length ? `（${filteredNotes.join('、')}）` : '');
   run.log.push(`事件：${opt.zh} → ${success ? '成功' : '失败'}${notes.length ? '：' + notes.join('、') : ''}`);
   if (opt.battle) {
     run.pendingEventBattle = { ...opt.battle, text };

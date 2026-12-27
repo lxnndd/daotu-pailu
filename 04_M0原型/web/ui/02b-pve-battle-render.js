@@ -76,6 +76,7 @@ function beginBattle() {
   G.rng.shuffle(G.state.drawPile);
   G.state.log.length = 0;
   G.sel = null; G.atkMinion = null; G.potionSel = null; G.busy = false;
+  if (typeof resetDragState === 'function') resetDragState();
   startBattle(data, G.state, G.rng, tracker);
   if (!G.testMode) {
     if (!G.actionLog) recReset(run);
@@ -162,7 +163,7 @@ function isSingleTarget(cardInst) {
 function renderEnemies() {
   const st = G.state;
   const box = document.getElementById('enemies');
-  if (!st) { box.innerHTML = '<span style="color:var(--fg3)">（非战斗节点）</span>'; return; }
+  if (!st) { box.innerHTML = ''; return; }
   box.innerHTML = st.enemies.map((e, i) => {
     const def = data.enemies.get(e.defId);
     const move = def.moves.find((m) => m.id === e.nextMoveId);
@@ -229,6 +230,8 @@ function renderPlayer() {
       <div style="font-size:16px;font-weight:700;margin:4px 0">${run.hp} / ${run.maxHp}</div>
       <div class="bar"><i style="width:${(run.hp / run.maxHp) * 100}%"></i></div>
       <div style="font-size:13.5px;color:var(--fg3);margin-top:6px">${CLASSES.find(c => c.id === run.classId)?.zh ?? ''} · 遗物 ${run.relics.map(relicName).join('、') || '无'}</div>`;
+    const manaRow0 = document.getElementById('manaRow');
+    if (manaRow0) manaRow0.innerHTML = '';
     return;
   }
   const p = st.player;
@@ -438,12 +441,17 @@ function renderHand() {
   // 所以手机上直接不重叠，让玩家左右滑动手牌。
   const n = st.hand.length;
   const narrow = window.matchMedia('(max-width: 820px)').matches;
-  const CARD_W = narrow ? 118 : 160, GAP = narrow ? 8 : 9;
+  const measuredW = !narrow ? (box.querySelector('.card')?.offsetWidth || 168) : 118;
+  const CARD_W = measuredW, GAP = narrow ? 8 : 9;
   const avail = box.clientWidth || box.getBoundingClientRect().width || 0;
+  const innerAvail = Math.max(200, avail - 16);
   let ovh = 0;
-  if (!narrow && n > 1 && avail > 0) {
+  if (!narrow && n > 1 && innerAvail > 0) {
     const need = n * CARD_W + (n - 1) * GAP;
-    if (need > avail) ovh = -Math.min(CARD_W * 0.5, Math.ceil((need - avail) / (2 * (n - 1))));
+    if (need > innerAvail) {
+      const needMargin = Math.ceil((need - innerAvail) / (2 * (n - 1)));
+      ovh = -Math.min(Math.round(CARD_W * 0.56), needMargin);
+    }
   }
   box.style.setProperty('--ovh', ovh + 'px');
   const cardEls = box.querySelectorAll('.card');
