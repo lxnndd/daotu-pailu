@@ -122,6 +122,7 @@ function showClassSelect() {
     </details>
     <div class="titleActions">
       <button class="tBtn accent" id="ovPvp">⚔ 对战模式</button>
+      <button class="tBtn endless${isEndlessUnlocked() ? '' : ' locked'}" id="ovEndless"${isEndlessUnlocked() ? '' : ' disabled title="通关 N10（渡劫）后解锁"'}>♾ 无尽模式</button>
       <button class="tBtn" id="ovHistory">战绩</button>
       <button class="tBtn" id="ovTestBench">测试台</button>
       <button class="tBtn" id="ovEncyclopedia">百科</button>
@@ -138,6 +139,8 @@ function showClassSelect() {
   });
   document.getElementById('ovEncyclopedia').onclick = () => showCompendium();
   document.getElementById('ovPvp').onclick = () => { hideOverlay(); pvpOpenLobby(); };
+  const endlessBtn = document.getElementById('ovEndless');
+  if (endlessBtn && !endlessBtn.disabled) endlessBtn.onclick = () => showEndlessLobby();
   const pvpResumeBtn = document.getElementById('ovPvpResume');
   if (pvpResumeBtn) pvpResumeBtn.onclick = () => { hideOverlay(); pvpResumeSession(); };
   document.getElementById('ovTestBench').onclick = () => showTestSetup();

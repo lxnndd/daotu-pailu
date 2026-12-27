@@ -38,6 +38,7 @@ const FILES = [
   'core/run/rewards.ts',
   'core/run/events.ts',
   'core/run/shop.ts',
+  'core/run/endless.ts',
   'core/run/progression.ts',
   'sim/bot/eval.ts',
   'sim/bot/scoring.ts',

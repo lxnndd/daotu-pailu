@@ -38,6 +38,7 @@ const CORE_FILES = [
   'core/run/rewards.ts',
   'core/run/events.ts',
   'core/run/shop.ts',
+  'core/run/endless.ts',
   'core/run/progression.ts',          // 局内爬塔逻辑（与模拟器共用同一套）
 ];
 

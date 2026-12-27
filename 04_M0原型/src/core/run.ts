@@ -20,7 +20,7 @@ export {
 } from './run/map.ts';
 
 export type {
-  RunPhase, ShopItem, RunOptions, EventDef, EventOption, RunState,
+  RunPhase, ShopItem, RunOptions, EventDef, EventOption, RunState, ClearArchiveSnapshot,
 } from './run/state.ts';
 export {
   canRemoveCard,
@@ -87,6 +87,14 @@ export {
   resolveDuplicate,
   resolveUpgrade,
 } from './run/shop.ts';
+
+export {
+  ENDLESS_ACT_NAMES,
+  effectiveRunMods,
+  pickEndlessEncounter,
+  applyEndlessEnemyAffixes,
+  createEndlessRunFromClear,
+} from './run/endless.ts';
 
 export {
   createRun,

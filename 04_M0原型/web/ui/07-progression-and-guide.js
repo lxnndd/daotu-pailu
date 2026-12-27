@@ -74,6 +74,8 @@ function recordRunHistory(outcome) {
       ts: Date.now(),
       classId: run.classId,
       ascension: run.ascension ?? 0,
+      endless: !!run.endless,
+      endlessLoop: run.endless ? (run.endlessLoop || 1) : 0,
       outcome,
       act: run.act ?? 1,
       node: (run.nodeIndex ?? 0) + 1,
@@ -98,7 +100,7 @@ function showHistoryWall() {
     const isWin = h.outcome === 'victory';
     const d = new Date(h.ts);
     const dt = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-    const asc = h.ascension > 0 ? `N${h.ascension}` : '基准';
+    const asc = h.endless ? `无尽第${h.endlessLoop || 1}轮` : (h.ascension > 0 ? `N${h.ascension}` : '基准');
     const synTxt = (h.synergies && h.synergies.length) ? ` · ${h.synergies.join(' ')}` : '';
     return `<div class="histItem ${isWin ? 'win' : 'lose'}">
       <div><b>${isWin ? '🎉 通关' : '💀 阵亡'} · ${clsZh}</b> <span class="histMeta">(${asc} · 第${h.act}层第${h.node}节)</span>

@@ -12,7 +12,7 @@ function beginBattle() {
     enemyIds = pickEncounter(data, run, G.rng);
   }
   try {
-    G.state = createBattle(data, { classId: run.classId, enemyIds, seed: G.rng.int(1, 1e9), rng: G.rng, ascension: run.mods, reviveAllowed: !run.reviveUsed });
+    G.state = createBattle(data, { classId: run.classId, enemyIds, seed: G.rng.int(1, 1e9), rng: G.rng, ascension: effectiveRunMods(run), reviveAllowed: !run.reviveUsed });
   } catch (err) {
     console.error('战斗初始化失败', err);
     alert('战斗初始化失败：' + (err && err.message ? err.message : err));
@@ -75,6 +75,7 @@ function beginBattle() {
   }
   G.rng.shuffle(G.state.drawPile);
   G.state.log.length = 0;
+  if (run.endless) applyEndlessEnemyAffixes(G.state, run.endlessLoop || 1);
   G.sel = null; G.atkMinion = null; G.potionSel = null; G.busy = false;
   if (typeof resetDragState === 'function') resetDragState();
   startBattle(data, G.state, G.rng, tracker);
@@ -110,13 +111,17 @@ function renderTop() {
   const gold = G.state ? (G.state.gold ?? run.gold) : run.gold;
   document.getElementById('tGold').innerHTML = `${STAT_SVG.gold}<b>${gold}</b>`;
   const ascLv = run.ascension ?? 0;
-  document.getElementById('tAsc').innerHTML =
-    `${STAT_SVG.asc}<b style="color:${ascLv > 0 ? 'var(--accent)' : 'var(--fg2)'}">${ascLv > 0 ? 'N' + ascLv : '基准'}</b>`;
+  document.getElementById('tAsc').innerHTML = run.endless
+    ? `${STAT_SVG.asc}<b class="endlessBadge">♾ 无尽 ${run.endlessLoop || 1} 轮</b>`
+    : `${STAT_SVG.asc}<b style="color:${ascLv > 0 ? 'var(--accent)' : 'var(--fg2)'}">${ascLv > 0 ? 'N' + ascLv : '基准'}</b>`;
   document.getElementById('tHp').innerHTML = `${STAT_SVG.hp}<b>${hp}/${maxHp}</b>`;
   // 顶栏进度带：明确层数与当前行数（桌面端隐藏无说明小方块，保留进度胶囊）
   const map = run.maps[run.act - 1];
   const curFloor = Math.min((run.nodeIndex ?? 0) + 1, NODES_PER_ACT);
-  const floorBadge = `<span class="floorBadge" title="${ACT_NAMES[run.act - 1] ?? ''}">第 ${run.act} 层 · ${curFloor}/${NODES_PER_ACT}</span>`;
+  const floorLabel = run.endless
+    ? `第 ${run.endlessLoop || 1} 轮 · 第 ${run.act} 层 · ${curFloor}/${NODES_PER_ACT}`
+    : `第 ${run.act} 层 · ${curFloor}/${NODES_PER_ACT}`;
+  const floorBadge = `<span class="floorBadge" title="${escapeHtml(runActTitle(run))}">${floorLabel}</span>`;
   document.getElementById('track').innerHTML = floorBadge + (map ? map.rows.slice(0, NODES_PER_ACT) : []).map((_row, r) => {
     const picked = run.path.find((p) => p.act === run.act && p.row === r);
     if (picked) return `<div class="nd done" title="第 ${r + 1} 行：${NODE_LABEL[picked.type]}">${NODE_ICON[picked.type]}</div>`;

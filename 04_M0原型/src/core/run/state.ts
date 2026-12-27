@@ -54,12 +54,29 @@ export interface EventDef {
   options: EventOption[];
 }
 
+export interface ClearArchiveSnapshot {
+  classId: string;
+  maxHp: number;
+  gold: number;
+  deck: string[];
+  upgraded: string[];
+  relics: string[];
+  potions: string[];
+  potionSlots: number;
+  enchants?: { id: string; type: 'sharp' | 'nimble' | 'swift' | 'glam' | 'replay' | 'slither' | 'perfect_fit' | 'vigorous' | 'steady'; value: number }[];
+  cardRemovalCost: number;
+  flags?: Record<string, any>;
+}
+
 export interface RunState {
   classId: string;
   seed: number;
   act: number;
   nodeIndex: number;
   ascension: number;
+  endless?: boolean;
+  endlessLoop?: number;
+  endlessSourceId?: string;
   mods: AscMods;
   maps: RunMap[];
   nodeCol: number;

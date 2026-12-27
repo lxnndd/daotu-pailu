@@ -488,7 +488,7 @@ function showEvent() {
   showOverlay(`<div class="evLayout">
       <div class="evArtCol">
         <img src="assets/event-act${actIdx}.webp?v=217" alt="">
-        <span class="evActTag">${ACT_NAMES[actIdx - 1] || '秘境奇遇'}</span>
+        <span class="evActTag">${escapeHtml(runActTitle(run) || '秘境奇遇')}</span>
       </div>
       <div class="evMain">
         <div class="evHeader">

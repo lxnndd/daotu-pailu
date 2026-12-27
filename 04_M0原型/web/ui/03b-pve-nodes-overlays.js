@@ -6,9 +6,10 @@ function showTreasure() {
     return;
   }
   const last = run.log.filter((l) => l.startsWith('宝箱') || l.startsWith('白银熔炉：第一个宝箱')).slice(-1)[0] ?? '';
+  const gotGold = last.includes('金币');
   showOverlay(`<div class="rgHead"><span class="rgTag">宝箱</span></div>
     <div class="relicBig r-rare rare">
-      <div class="rbName">空空如也</div>
+      <div class="rbName">${gotGold ? '金光闪闪' : '空空如也'}</div>
       <div class="rbDesc">${escapeHtml(last || '你撬开一只落满灰尘的箱子，里面什么也没有。')}</div>
     </div>
     ${upgradedNoteHtml()}
@@ -237,30 +238,50 @@ function showCardRewardPick(onDone) {
 function showVictory() {
   const run = G.run;
   recordRunHistory('victory');
+  const savedArchive = (run.ascension ?? 0) >= 10 && !run.endless ? saveN10ClearArchive(run) : null;
   clearSave();   // 这局已经结束，不能再"继续上次"
+  const archiveNote = savedArchive
+    ? `<p class="elUnlockNote">♾ 已解锁并保存渡劫通关存档，可直接携本局构筑进入无尽模式。</p>`
+    : '';
+  const endlessBtnHtml = savedArchive
+    ? `<button class="primary" id="ovEnterEndless">♾ 进入无尽模式</button>`
+    : '';
   showOverlay(`<h2>🎉 通关三层！</h2>
     <p style="color:var(--fg3)">版本 ${VERSION} · 难度 ${run.ascension > 0 ? 'N' + run.ascension : '基准'}</p>
     <p>你击破了天劫仙墟，天道化身在你面前崩解。</p>
     <p>生命 ${run.hp}/${run.maxHp} · 卡组 ${run.deck.length} 张 · 遗物 ${run.relics.length} 件 · 金币 ${run.gold}</p>
+    ${archiveNote}
     <div style="margin-top:12px">${deckListHtml()}</div>
     ${traceHtml()}
-    <div style="margin-top:16px"><button class="primary" id="ovAgain">再来一局</button></div>`);
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${endlessBtnHtml}<button class="${savedArchive ? 'btn' : 'primary'}" id="ovAgain">再来一局</button></div>`);
   wireTrace('victory');
+  if (savedArchive) {
+    document.getElementById('ovEnterEndless').onclick = () => startEndlessFromClear(savedArchive.id);
+  }
   document.getElementById('ovAgain').onclick = () => { hideOverlay(); showClassSelect(); };
 }
 
 function showDefeat() {
   const run = G.run;
   recordRunHistory('defeat');
+  if (run.endless) updateN10ClearBest(run);
   clearSave();   // 同上：死了就没有可续的进度
-  showOverlay(`<h2>💀 倒下了</h2>
-    <p style="color:var(--fg3)">版本 ${VERSION} · 难度 ${run.ascension > 0 ? 'N' + run.ascension : '基准'}</p>
-    <p>你在${ACT_NAMES[run.act - 1]}的第 ${run.nodeIndex + 1} 个节点（${NODE_LABEL[run.currentType] ?? '—'}）倒下。</p>
-    <p>生命 ${run.hp}/${run.maxHp} · 卡组 ${run.deck.length} 张 · 遗物 ${run.relics.length} 件 · 金币 ${run.gold}</p>
+  const isEndless = !!run.endless;
+  const heading = isEndless ? `💀 无尽止步于第 ${run.endlessLoop || 1} 轮` : '💀 倒下了';
+  const diffTxt = isEndless ? `无尽第 ${run.endlessLoop || 1} 轮 · N${run.ascension || 10}` : (run.ascension > 0 ? 'N' + run.ascension : '基准');
+  const posTxt = `${runActTitle(run)}的第 ${run.nodeIndex + 1} 个节点（${NODE_LABEL[run.currentType] ?? '—'}）`;
+  const extraStats = isEndless ? ` · 累计 ${run.floorsCleared || 0} 节点 · 胜场 ${run.battlesWon || 0}` : '';
+  const backBtn = isEndless ? `<button class="primary" id="ovEndlessLobby">返回无尽存档</button>` : '';
+  showOverlay(`<h2>${heading}</h2>
+    <p style="color:var(--fg3)">版本 ${VERSION} · 难度 ${diffTxt}</p>
+    <p>你在${posTxt}倒下。</p>
+    <p>生命 ${run.hp}/${run.maxHp} · 卡组 ${run.deck.length} 张 · 遗物 ${run.relics.length} 件 · 金币 ${run.gold}${extraStats}</p>
     <div style="margin-top:12px">${deckListHtml()}</div>
     ${traceHtml()}
-    <div style="margin-top:16px"><button class="primary" id="ovAgain">再来一局</button></div>`);
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${backBtn}<button class="${isEndless ? 'btn' : 'primary'}" id="ovAgain">再来一局</button></div>`);
   wireTrace('defeat');
+  const lobbyBtn = document.getElementById('ovEndlessLobby');
+  if (lobbyBtn) lobbyBtn.onclick = () => showEndlessLobby();
   document.getElementById('ovAgain').onclick = () => { hideOverlay(); showClassSelect(); };
 }
 
@@ -380,8 +401,8 @@ function traceText() {
   const result = run.phase === 'victory'
     ? '✔ 通关三层'
     : run.phase === 'defeat'
-      ? `✘ 倒在${ACT_NAMES[run.act - 1]} 第 ${run.nodeIndex + 1} 节点（${NODE_LABEL[run.currentType] ?? '—'}）`
-      : `… 进行中（${ACT_NAMES[run.act - 1]} 第 ${run.nodeIndex + 1} 节点）`;
+      ? `✘ 倒在${runActTitle(run)} 第 ${run.nodeIndex + 1} 节点（${NODE_LABEL[run.currentType] ?? '—'}）`
+      : `… 进行中（${runActTitle(run)} 第 ${run.nodeIndex + 1} 节点）`;
   return [
     '【道途牌录 · 试玩战绩】',
     `职业：${cls ? cls.zh : G.classId}`,

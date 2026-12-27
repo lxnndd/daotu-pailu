@@ -1,7 +1,7 @@
 // 局创建、节点进出推进、战斗编队与战后结算
 
 import type { GameData, PotionDef } from '../types.ts';
-import type { Rng } from '../rng.ts';
+import { Rng } from '../rng.ts';
 import {
   ASCENSION_CURSE_ID, type NodeType, maxAscLevel, resolveAscension, genActMap,
 } from './map.ts';
@@ -11,6 +11,7 @@ import {
 import { applyRelicOutOfCombat, grantRandomRelic, rollRelicChoices } from './relics.ts';
 import { cardPoolOf, rollCardPool, rollCardChoices, addCardToRunDeck, rollPotionDef } from './rewards.ts';
 import { buildShop, awardLordsParasolShop } from './shop.ts';
+import { pickEndlessEncounter } from './endless.ts';
 
 const UNKNOWN_BASE = { battle: 10, shop: 3, treasure: 2 } as const;
 
@@ -165,7 +166,12 @@ function openTreasure(data: GameData, run: RunState, rng: Rng): void {
   const count = 1 + Math.max(0, extra);
   for (let i = 0; i < count; i++) {
     const relic = grantRandomRelic(data, run, rng);
-    if (relic) run.log.push(`${i === 0 ? '宝箱' : '宝箱额外'}：获得遗物「${relic.zh}」`);
+    if (relic) {
+      run.log.push(`${i === 0 ? '宝箱' : '宝箱额外'}：获得遗物「${relic.zh}」`);
+    } else if (run.endless) {
+      const gained = gainGold(data, run, 80);
+      run.log.push(`${i === 0 ? '宝箱' : '宝箱额外'}：遗物已集齐，改为获得 ${gained} 金币`);
+    }
   }
 }
 
@@ -180,17 +186,37 @@ export function advanceNode(data: GameData, run: RunState): void {
   const map = run.maps[run.act - 1];
   if (!map || run.nodeIndex >= map.rows.length) {
     if (run.act >= 3) {
-      run.phase = 'victory';
-      return;
+      if (run.endless) {
+        const nextLoop = (run.endlessLoop ?? 1) + 1;
+        run.endlessLoop = nextLoop;
+        run.act = 1;
+        run.nodeIndex = 0;
+        run.nodeCol = -1;
+        run.fromCol = -1;
+        const loopRng = new Rng(((run.seed ^ Math.imul(nextLoop, 2654435761)) >>> 0) || 1);
+        run.maps = [1, 2, 3].map((a) => genActMap(a, loopRng, run.mods));
+        run.potionDropChance = Number((data.balance.potions as { drop_chance_base?: number } | undefined)?.drop_chance_base ?? 40);
+        run.unknownOdds = { ...UNKNOWN_BASE };
+        run.seenEvents = [];
+        run.flags = run.flags ?? {};
+        run.flags.eliteBuffStrength = 0;
+        run.flags.ancientGroup = undefined;
+        run.flags.ancientGroupAct = undefined;
+        run.log.push(`♾ 进入无尽第 ${nextLoop} 轮 · 重返第 1 层`);
+      } else {
+        run.phase = 'victory';
+        return;
+      }
+    } else {
+      run.act++;
+      run.nodeIndex = 0;
+      run.nodeCol = -1;
+      run.fromCol = -1;
+      run.potionDropChance = Number((data.balance.potions as { drop_chance_base?: number } | undefined)?.drop_chance_base ?? 40);
+      run.unknownOdds = { ...UNKNOWN_BASE };
+      if (run.flags) run.flags.eliteBuffStrength = 0;
+      run.log.push(`进入第 ${run.act} 层`);
     }
-    run.act++;
-    run.nodeIndex = 0;
-    run.nodeCol = -1;
-    run.fromCol = -1;
-    run.potionDropChance = Number((data.balance.potions as { drop_chance_base?: number } | undefined)?.drop_chance_base ?? 40);
-    run.unknownOdds = { ...UNKNOWN_BASE };
-    if (run.flags) run.flags.eliteBuffStrength = 0;
-    run.log.push(`进入第 ${run.act} 层`);
   }
   run.phase = 'map';
   run.currentType = null;
@@ -201,6 +227,7 @@ export function advanceNode(data: GameData, run: RunState): void {
 
 // ─────────────── 战斗编队 ───────────────
 export function pickEncounter(data: GameData, run: RunState, rng: Rng): string[] {
+  if (run.endless) return pickEndlessEncounter(data, run, rng);
   const enc = data.encounters.get(run.act);
   if (!enc) throw new Error(`缺少第 ${run.act} 层的编队数据`);
   const type = run.currentType ?? 'battle';
@@ -236,8 +263,8 @@ export function finishBattle(data: GameData, run: RunState, rng: Rng, victory: b
   run.flags.teaDiscourtesy = false;
   run.flags.boneTea = false;
   run.lastUpgraded = [];
-  // 第三层 Boss 胜利直接通关，不再发放奖励或先古遗物 3 选 1
-  if (type === 'boss' && run.act >= 3) {
+  // 第三层 Boss 胜利直接通关，不再发放奖励或先古遗物 3 选 1（无尽模式继续发奖并进入下一轮）
+  if (type === 'boss' && run.act >= 3 && !run.endless) {
     run.floorsCleared++;
     run.rewardChoices = [];
     run.relicChoices = [];
@@ -278,9 +305,15 @@ export function finishBattle(data: GameData, run: RunState, rng: Rng, victory: b
 
   if (type === 'elite') {
     const relic = grantRandomRelic(data, run, rng);
-    if (relic) run.log.push(`精英奖励：遗物「${relic.zh}」`);
+    if (relic) {
+      run.log.push(`精英奖励：遗物「${relic.zh}」`);
+    } else if (run.endless) {
+      const gained = gainGold(data, run, 80);
+      run.log.push(`精英奖励：遗物已集齐，改为获得 ${gained} 金币`);
+    }
   } else if (type === 'boss') {
-    run.relicChoices = rollRelicChoices(data, run, rng, 3, run.act + 1);
+    const nextAct = run.act >= 3 ? 1 : run.act + 1;
+    run.relicChoices = rollRelicChoices(data, run, rng, 3, nextAct);
     run.log.push(`Boss 奖励：先古遗物 ${run.relicChoices.length} 选 1`);
   }
 

@@ -56,7 +56,7 @@ function showMap() {
   if (!G.battleMapOpen) { hideOverlay(); delete document.body.dataset.battleBg; }
   document.getElementById('logPanel')?.classList.remove('on');
   document.getElementById('mapPanel').dataset.act = String(Math.max(1, Math.min(3, Number(run.act || 1))));
-  document.getElementById('mapTitle').textContent = ACT_NAMES[run.act - 1] ?? '';
+  document.getElementById('mapTitle').textContent = runActTitle(run);
   document.getElementById('mapHint').textContent =
     '';
   // 局内信息条：紧凑状态胶囊（血量/金币/迷你药水圆槽）+ 卡组主按钮 + 遗物图标带

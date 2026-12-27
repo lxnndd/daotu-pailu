@@ -623,7 +623,7 @@ function resumeRun() {
 function saveSummary(sv) {
   const run = sv.run;
   const cls = CLASSES.find((c) => c.id === run.classId);
-  return `${cls ? cls.zh : run.classId} · ${ACT_NAMES[run.act - 1] ?? ''} · 第 ${run.nodeIndex + 1}/${NODES_PER_ACT} 行 · 生命 ${run.hp}/${run.maxHp} · 卡组 ${run.deck.length} 张`;
+  return `${cls ? cls.zh : run.classId} · ${typeof runActTitle === 'function' ? runActTitle(run) : (ACT_NAMES[run.act - 1] ?? '')} · 第 ${run.nodeIndex + 1}/${NODES_PER_ACT} 行 · 生命 ${run.hp}/${run.maxHp} · 卡组 ${run.deck.length} 张`;
 }
 
 function newRng() { return new Rng((Date.now() ^ (Math.random() * 1e9)) >>> 0); }
